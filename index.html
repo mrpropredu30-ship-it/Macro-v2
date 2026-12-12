@@ -510,20 +510,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .auto-trade {
-      margin-top: 10px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      font-size: 0.76rem;
-      line-height: 1.45;
-    }
-    .auto-trade .at-title { font-weight: 800; font-size: 0.8rem; }
-    .auto-trade .at-levels { color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
-    .auto-trade.at-win { border-color: rgba(34,197,94,0.55); background: rgba(34,197,94,0.1); }
-    .auto-trade.at-loss { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.1); }
-    .auto-trade.at-open { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.1); }
     .auto-stats {
       padding: 12px 14px;
       border-radius: 14px;
@@ -946,6 +932,25 @@
       savedOffsets = Object.assign({}, DEFAULT_OFFSETS);
     }
 
+    function getTechMap(data) {
+      if (!data) return {};
+      if (data.technicals && typeof data.technicals === "object") return data.technicals;
+      if (data.tech && typeof data.tech === "object") return data.tech;
+      return {};
+    }
+
+    function getSetupForSym(data, sym, assetData) {
+      if (assetData && assetData.setup && typeof assetData.setup === "object") return assetData.setup;
+      if (data && data.setups && data.setups[sym] && typeof data.setups[sym] === "object") return data.setups[sym];
+      if (assetData && assetData.mtf_setups && assetData.mtf_setups.H4_M15) return assetData.mtf_setups.H4_M15;
+      return {};
+    }
+
+    function getObDetails(setup) {
+      if (!setup || !setup.ob || typeof setup.ob !== "object") return {};
+      return setup.ob;
+    }
+
     function orderSymbols(keys) {
       const arr = Array.from(keys || []);
       arr.sort((a, b) => {
@@ -991,6 +996,7 @@
     }
 
     function applyOffset(rawVal, offset, decimals) {
+      if (rawVal === null || rawVal === undefined || rawVal === "") return "—";
       const n = Number(rawVal);
       if (Number.isNaN(n)) return "—";
       const adjusted = n + offset;
@@ -1001,8 +1007,9 @@
       if (setup && setup.setup_id) {
         return `${sym}::${setup.setup_id}`;
       }
+      const ob = getObDetails(setup);
       const bias = (setup && setup.bias) || "UNKNOWN";
-      const entry = (setup && setup.entry_ref) ?? "";
+      const entry = (setup && setup.entry_ref) ?? ob.entry_ref ?? "";
       return `${sym}::${bias}::${entry}`;
     }
 
@@ -1023,8 +1030,11 @@
       return "conf-low";
     }
 
-    function buildSparklineSvg(values, isBull) {
-      if (!Array.isArray(values) || values.length < 2) {
+    function buildSparklineSvg(ohlc, isBull) {
+      const values = Array.isArray(ohlc)
+        ? ohlc.slice(-30).map((b) => Array.isArray(b) ? Number(b[4]) : Number(b)).filter((v) => !Number.isNaN(v))
+        : [];
+      if (values.length < 2) {
         return "";
       }
       const w = 112;
@@ -1107,12 +1117,15 @@
     }
 
     function updateWinrateSummary() {
-      const ats = stateData && stateData.trade_stats && stateData.trade_stats.total;
-      if (ats && ats.wins + ats.losses > 0) {
-        document.getElementById("winrate-badge").textContent =
-          `Auto : ${ats.wins}/${ats.wins + ats.losses} (${ats.pct}%)`;
+      const st = stateData && stateData.stats;
+      if (st && (Number(st.wins || 0) + Number(st.losses || 0)) > 0) {
+        const w = Number(st.wins || 0);
+        const l = Number(st.losses || 0);
+        const pct = st.winrate_pct != null ? Math.round(Number(st.winrate_pct)) : Math.round((w / (w + l)) * 100);
+        document.getElementById("winrate-badge").textContent = `Auto : ${w}/${w + l} (${pct}%)`;
         return;
       }
+
       let wins = 0;
       let losses = 0;
       const perAsset = {};
@@ -1169,84 +1182,51 @@
       return d.toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
     }
 
-    function autoTradeHtml(sym, setup, offset, decimals) {
-      const log = (stateData && stateData.trade_log) || {};
-      const t = setup && setup.setup_id ? log[`${sym}__${setup.setup_id}`] : null;
-      if (!t) {
-        return `<div class="auto-trade"><div class="at-title">🤖 Suivi auto : enregistrement au prochain cycle…</div></div>`;
-      }
-      let cls = "", title = "";
-      if (t.status === "pending") {
-        title = "⏳ EN ATTENTE — entrée pas encore touchée";
-      } else if (t.status === "entered") {
-        cls = "at-open"; title = `🟡 ENTRÉ (${fmtTradeDate(t.entered_at)}) — en cours`;
-      } else if (t.status === "tp1") {
-        cls = "at-win"; title = `✅ TP1 atteint (${fmtTradeDate(t.tp1_at)}) — vise TP2`;
-      } else {
-        const when = fmtTradeDate(t.closed_at);
-        const map = {
-          TP2: ["at-win", `🏆 TP2 ATTEINT (${when})`],
-          TP1: ["at-win", `✅ TP1 atteint, clôturé (${when})`],
-          TP1_SL: ["at-win", `✅ TP1 atteint puis SL touché (${when})`],
-          SL: ["at-loss", `❌ SL TOUCHÉ (${when})`],
-          MANQUE: ["", `⚪ Manqué : TP1 atteint sans retour sur l'entrée (${when})`],
-          EXPIRE: ["", "⚪ Expiré : entrée jamais touchée"],
-          EXPIRE_ENTRE: ["", "⚪ Expiré après entrée, sans TP ni SL"],
-          REMPLACE: ["", "⚪ Remplacé par un nouveau setup"]
-        };
-        const m = map[t.result] || ["", "⚪ Clôturé"];
-        cls = m[0]; title = m[1];
-      }
-      const f = (v) => applyOffset(v, offset, decimals);
-      return `
-        <div class="auto-trade ${cls}">
-          <div class="at-title">🤖 ${title}</div>
-          <div class="at-levels">Niveaux figés le ${fmtTradeDate(t.created_at)} — MT5 : entrée ${f(t.entry)} • SL ${f(t.sl)} • TP1 ${f(t.tp1)} • TP2 ${f(t.tp2)}</div>
-        </div>`;
-    }
-
     function autoStatsHtml() {
-      const st = stateData && stateData.trade_stats;
-      if (!st || !st.total) {
+      const st = stateData && stateData.stats;
+      if (!st) {
         return `<div class="card"><div class="mtf-meta">Aucune statistique automatique enregistrée pour le moment.</div></div>`;
       }
-      const pctTxt = (b) => (b && b.pct != null ? `${b.pct}%` : "—");
-      const pctColor = (b) => (!b || b.pct == null ? "var(--muted)" : b.pct >= 50 ? "#22c55e" : "#ef4444");
-      const t = st.total;
-      const n = t.wins + t.losses;
-      const tp2Pct = n > 0 ? Math.round((t.tp2 / n) * 100) : null;
+      const wins = Number(st.wins || 0);
+      const losses = Number(st.losses || 0);
+      const done = wins + losses;
+      const totalLogged = Number(st.total_logged || 0);
+      const openCount = Math.max(0, totalLogged - Number(st.closed_count || 0));
+      const pctVal = st.winrate_pct != null ? Number(st.winrate_pct) : (done > 0 ? (wins / done) * 100 : null);
+      const pctTxt = pctVal != null ? `${Math.round(pctVal)}%` : "—";
+      const pctColor = pctVal == null ? "var(--muted)" : pctVal >= 50 ? "#22c55e" : "#ef4444";
 
       const row = (label, b) => {
-        const nb = b ? b.wins + b.losses : 0;
+        const w = Number((b && b.wins) || 0);
+        const l = Number((b && b.losses) || 0);
+        const nb = b && b.done != null ? Number(b.done) : (w + l);
+        const rPct = b && b.pct != null ? `${Math.round(Number(b.pct))}%` : (nb > 0 ? `${Math.round((w / nb) * 100)}%` : "—");
+        const rCol = nb === 0 ? "var(--muted)" : ((b && b.pct != null ? Number(b.pct) : (w / nb) * 100) >= 50 ? "#22c55e" : "#ef4444");
         return `
           <div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--border);">
             <span>${label}</span>
-            <span><strong style="color:${pctColor(b)}">${pctTxt(b)}</strong>
-              <span style="color:var(--muted)"> (${b ? b.wins : 0} réussis / ${nb} terminés${b && b.pending + b.open > 0 ? ` • ${b.pending + b.open} en cours` : ""})</span></span>
+            <span><strong style="color:${rCol}">${rPct}</strong>
+              <span style="color:var(--muted)"> (${w} réussis / ${nb} terminés)</span></span>
           </div>`;
       };
 
       const symKeys = orderSymbols(Object.keys(ASSET_NAMES));
-      Object.keys(st.per_sym || {}).forEach((k) => { if (!symKeys.includes(k)) symKeys.push(k); });
-      const perAsset = symKeys.map((k) => row(k, (st.per_sym || {})[k])).join("");
-
-      const band = st.score_band || 70;
-      const hi = st.by_score && st.by_score.high, lo = st.by_score && st.by_score.low;
+      Object.keys(st.by_symbol || {}).forEach((k) => { if (!symKeys.includes(k)) symKeys.push(k); });
+      const perAsset = symKeys.map((k) => row(k, (st.by_symbol || {})[k])).join("");
 
       return `
         <div class="auto-stats">
           <div><strong>🤖 Résultats &amp; statistiques automatiques</strong></div>
           <div style="display:flex;align-items:baseline;gap:10px;margin:6px 0 8px;">
-            <span style="font-size:1.9rem;font-weight:800;color:${pctColor(t)}">${pctTxt(t)}</span>
-            <span>de setups réussis<br><span style="color:var(--muted)">${t.wins} réussis / ${n} terminés${tp2Pct != null ? ` • TP2 : ${tp2Pct}%` : ""}</span></span>
+            <span style="font-size:1.9rem;font-weight:800;color:${pctColor}">${pctTxt}</span>
+            <span>de setups réussis<br><span style="color:var(--muted)">${wins} réussis / ${done} terminés • ${totalLogged} journalisés</span></span>
           </div>
-          <div style="color:var(--muted);margin-bottom:6px;">En attente : ${t.pending} • En cours : ${t.open}</div>
+          <div style="color:var(--muted);margin-bottom:6px;">Clôturés : ${Number(st.closed_count || 0)} • En suivi : ${openCount}</div>
           <div><strong>Par actif</strong></div>
           ${perAsset}
-          <div style="margin-top:8px;"><strong>Par score</strong></div>
-          ${row(`Score ≥ ${band}`, hi)}
-          ${row(`Score < ${band}`, lo)}
-          <div style="color:var(--muted);margin-top:8px;">Réussi = TP1 atteint. SL et TP dans la même bougie 5 min : le SL est retenu.</div>
+          <div style="margin-top:8px;"><strong>Score ≥ 70</strong></div>
+          ${row("Score ≥ 70", st.score_gte_70)}
+          <div style="color:var(--muted);margin-top:8px;">Régime actuel : <strong>${esc((stateData && stateData.regime) || "—")}</strong></div>
         </div>`;
     }
 
@@ -1271,52 +1251,72 @@
           `;
         }
 
-        const setup = (data.mtf_setups && data.mtf_setups.H4_M15) || {};
+        const st = data.structure || {};
+        const leg = st.leg || {};
+        const setup = getSetupForSym(stateData, sym, data);
+        const ob = getObDetails(setup);
+
         const key = getSetupKey(sym, setup);
         const flags = savedChecks[key] || { watched: false, entered: false, tp: false, sl: false };
 
-        const bias = setup.bias || data.trend_h4 || "BULLISH";
+        const bias = setup.bias || st.trend || "BULLISH";
         const isBull = bias === "BULLISH";
         const biasClass = isBull ? "bias-bull" : "bias-bear";
         const biasArrow = isBull ? "↑ BULLISH" : "↓ BEARISH";
 
-        const score = setup.confidence_score ?? data.confidence_score ?? "—";
+        const score = setup.confidence_score ?? setup.raw_confidence_score ?? "—";
         const confClass = getConfClass(score);
 
-        const decimals = getDecimalsForAsset(sym, data.price);
+        const spotRaw = data.price ?? st.price;
+        const decimals = getDecimalsForAsset(sym, spotRaw);
         const offset = getOffsetForAsset(sym);
-        const mt5Spot = applyOffset(data.price, offset, decimals);
+        const mt5Spot = applyOffset(spotRaw, offset, decimals);
 
-        const price = Number(data.price);
-        const ote618 = Number(data.ote_618);
-        const ote786 = Number(data.ote_786);
-        const oteLow = Math.min(ote618, ote786);
-        const oteHigh = Math.max(ote618, ote786);
-        const inOteZone = !Number.isNaN(price) && !Number.isNaN(oteLow) && !Number.isNaN(oteHigh) && price >= oteLow && price <= oteHigh;
+        const oteArr = Array.isArray(leg.ote) ? leg.ote : [];
+        const oteLowRaw = oteArr.length ? Math.min(Number(oteArr[0]), Number(oteArr[1])) : NaN;
+        const oteHighRaw = oteArr.length ? Math.max(Number(oteArr[0]), Number(oteArr[1])) : NaN;
+        const priceNum = Number(spotRaw);
+        const inOteZone = !Number.isNaN(priceNum) && !Number.isNaN(oteLowRaw) && !Number.isNaN(oteHighRaw)
+          && priceNum >= oteLowRaw && priceNum <= oteHighRaw;
 
         const zoneBadgeText = inOteZone ? "DANS LA ZONE OTE" : "HORS ZONE (ATTENTE REPLI)";
         const actionText = isBull ? "ACHAT (OTE)" : "VENTE (OTE)";
         const actionClass = isBull ? "action-buy" : "action-sell";
 
-        const slVal = setup.sl_ref ?? data.sl_ref ?? "—";
-        const tp1Val = setup.tp1_ref ?? data.tp1_ref ?? "—";
-        const tp2Val = setup.tp2_ref ?? data.tp2_ref ?? "—";
-        const sweetVal = data.ote_705 ?? "—";
-        const entryRefVal = setup.entry_ref ?? "—";
+        const slVal = setup.sl_ref ?? ob.sl_ref ?? "—";
+        const tp1Val = setup.tp1_ref ?? ob.tp1_ref ?? "—";
+        const tp2Val = setup.tp2_ref ?? ob.tp2_ref ?? "—";
+        const entryRefVal = setup.entry_ref ?? ob.entry_ref ?? "—";
+
+        let sweetVal = "—";
+        if (!Number.isNaN(oteLowRaw) && !Number.isNaN(oteHighRaw)) {
+          sweetVal = ((oteLowRaw + oteHighRaw) / 2).toFixed(decimals);
+        }
+
         const rr = setup.rr_tp1 != null ? `1:${setup.rr_tp1}` : "—";
-        const sparklineSvg = buildSparklineSvg(data.sparkline, isBull);
+        const sparklineSvg = buildSparklineSvg(st.ohlc, isBull);
         const eventAlert = getUpcomingEventForAsset(sym, events);
 
-        const ote786Adj = applyOffset(data.ote_786, offset, decimals);
-        const ote618Adj = applyOffset(data.ote_618, offset, decimals);
+        const oteLowAdj = applyOffset(oteLowRaw, offset, decimals);
+        const oteHighAdj = applyOffset(oteHighRaw, offset, decimals);
         const slAdj = applyOffset(slVal, offset, decimals);
         const tp1Adj = applyOffset(tp1Val, offset, decimals);
         const tp2Adj = applyOffset(tp2Val, offset, decimals);
         const sweetAdj = applyOffset(sweetVal, offset, decimals);
         const entryRefAdj = applyOffset(entryRefVal, offset, decimals);
 
-        const obText = setup.ob
-          ? `${setup.ob.type} [${setup.ob.low} - ${setup.ob.high}] <span class="mt5-inline">MT5: [${applyOffset(setup.ob.low, offset, decimals)} - ${applyOffset(setup.ob.high, offset, decimals)}]</span>`
+        const h4High = leg.hi ?? "—";
+        const h4Low = leg.lo ?? "—";
+        const firstFvg = Array.isArray(st.fvg) && st.fvg.length ? st.fvg[st.fvg.length - 1] : null;
+        const fvgLabel = firstFvg
+          ? `FVG ${firstFvg.tf || "H1"} ${firstFvg.dir || ""} [${firstFvg.low ?? firstFvg.lo} - ${firstFvg.high ?? firstFvg.hi}]`
+          : "";
+        const confluencesText = Array.isArray(setup.entry_confluences) && setup.entry_confluences.length
+          ? `Confluences : ${setup.entry_confluences.join(", ")}`
+          : "";
+
+        const obText = ob && (ob.type || ob.low != null)
+          ? `${esc(ob.type || "OB")} [${ob.low ?? ob.lo} - ${ob.high ?? ob.hi}] <span class="mt5-inline">MT5: [${applyOffset(ob.low ?? ob.lo, offset, decimals)} - ${applyOffset(ob.high ?? ob.hi, offset, decimals)}]</span>`
           : "—";
 
         return `
@@ -1324,12 +1324,12 @@
             <div class="card-top">
               <div>
                 <div class="asset-header-line">
-                  <span class="asset-sym">${sym}</span>
-                  <span class="asset-sub">${ASSET_NAMES[sym] || ""}</span>
+                  <span class="asset-sym">${esc(sym)}</span>
+                  <span class="asset-sub">${esc(data.name || ASSET_NAMES[sym] || "")}</span>
                 </div>
-                <span class="conf-badge ${confClass}">CONFIANCE ${score}/100</span>
-                <div class="spot-price">${data.price ?? "—"}</div>
-                <div class="mt5-price-line">MT5 est. : ${mt5Spot}</div>
+                <span class="conf-badge ${confClass}">CONFIANCE ${esc(score)}/100</span>
+                <div class="spot-price">${esc(spotRaw ?? "—")}</div>
+                <div class="mt5-price-line">MT5 est. : ${esc(mt5Spot)}</div>
               </div>
               <div class="card-right">
                 <span class="bias-pill ${biasClass}">${biasArrow}</span>
@@ -1337,17 +1337,18 @@
               </div>
             </div>
 
-            ${eventAlert ? `<div class="news-alert-banner">${eventAlert}</div>` : ""}
+            ${eventAlert ? `<div class="news-alert-banner">${esc(eventAlert)}</div>` : ""}
 
             <div class="struct-pills">
-              <span class="struct-pill">H4 High: ${data.swing_high_h4 ?? "—"}</span>
-              <span class="struct-pill">H4 Low: ${data.swing_low_h4 ?? "—"}</span>
+              <span class="struct-pill">Borne haute: ${esc(h4High)}</span>
+              <span class="struct-pill">Borne basse: ${esc(h4Low)}</span>
+              ${confluencesText ? `<span class="struct-pill">${esc(confluencesText)}</span>` : ""}
             </div>
 
-            ${data.fvg_h1 ? `<div class="fvg-pill">${data.fvg_h1}</div>` : ""}
+            ${fvgLabel ? `<div class="fvg-pill">${esc(fvgLabel)}</div>` : ""}
 
             <div class="plan-box">
-              <div class="plan-title">PLAN TECHNIQUE (OTE / H4-H1)</div>
+              <div class="plan-title">PLAN TECHNIQUE (OTE / ${esc(setup.pair || "H4/M15")})</div>
               <div class="plan-status-row">
                 <span class="zone-status-badge ${inOteZone ? "in-zone" : ""}">${zoneBadgeText}</span>
                 <span class="action-label ${actionClass}">${actionText}</span>
@@ -1356,56 +1357,54 @@
               <div class="grid-2">
                 <div class="kv ote-box">
                   <div class="kv-label">ZONE OTE</div>
-                  <div class="kv-val">${data.ote_786 ?? "—"} - ${data.ote_618 ?? "—"}</div>
-                  <div class="kv-sub">MT5 : ${ote786Adj} - ${ote618Adj}</div>
+                  <div class="kv-val">${Number.isNaN(oteLowRaw) ? "—" : `${oteLowRaw.toFixed(decimals)} - ${oteHighRaw.toFixed(decimals)}`}</div>
+                  <div class="kv-sub">MT5 : ${oteLowAdj} - ${oteHighAdj}</div>
                 </div>
                 <div class="kv sl-box">
                   <div class="kv-label">STOP LOSS</div>
-                  <div class="kv-val neg">${slVal}</div>
+                  <div class="kv-val neg">${esc(slVal)}</div>
                   <div class="kv-sub">MT5 : ${slAdj}</div>
                 </div>
                 <div class="kv tp-box">
                   <div class="kv-label">TP 1</div>
-                  <div class="kv-val pos">${tp1Val}</div>
+                  <div class="kv-val pos">${esc(tp1Val)}</div>
                   <div class="kv-sub">MT5 : ${tp1Adj}</div>
                 </div>
                 <div class="kv tp-box">
                   <div class="kv-label">TP 2</div>
-                  <div class="kv-val pos">${tp2Val}</div>
+                  <div class="kv-val pos">${esc(tp2Val)}</div>
                   <div class="kv-sub">MT5 : ${tp2Adj}</div>
                 </div>
               </div>
 
               <div class="fibo-footer">
                 <div class="fibo-col">
-                  <div>0.618 : <strong>${data.ote_618 ?? "—"}</strong> <span class="mt5-inline">MT5: ${ote618Adj}</span></div>
-                  <div>0.786 : <strong>${data.ote_786 ?? "—"}</strong> <span class="mt5-inline">MT5: ${ote786Adj}</span></div>
+                  <div>Borne basse OTE : <strong>${Number.isNaN(oteLowRaw) ? "—" : oteLowRaw.toFixed(decimals)}</strong> <span class="mt5-inline">MT5: ${oteLowAdj}</span></div>
+                  <div>Borne haute OTE : <strong>${Number.isNaN(oteHighRaw) ? "—" : oteHighRaw.toFixed(decimals)}</strong> <span class="mt5-inline">MT5: ${oteHighAdj}</span></div>
                 </div>
                 <div class="fibo-col" style="text-align:right;">
-                  <div>0.705 (Sweet) : <strong class="sweet-highlight">${sweetVal}</strong> <span class="mt5-inline">MT5: ${sweetAdj}</span></div>
-                  <div>R:R (TP1) : <strong>${rr}</strong></div>
+                  <div>Milieu OTE : <strong class="sweet-highlight">${esc(sweetVal)}</strong> <span class="mt5-inline">MT5: ${sweetAdj}</span></div>
+                  <div>R:R (TP1) : <strong>${esc(rr)}</strong></div>
                 </div>
               </div>
             </div>
 
             <div class="mtf-meta">
-              OB M15 : ${obText} • Entrée réf. : <strong>${entryRefVal}</strong> <span class="mt5-inline">MT5: ${entryRefAdj}</span> • ID : <code>${key}</code>
+              OB : ${obText} • Entrée réf. : <strong>${esc(entryRefVal)}</strong> <span class="mt5-inline">MT5: ${entryRefAdj}</span> • ID : <code>${esc(key)}</code>
             </div>
 
             <div class="offset-row">
-              <span>Décalage MT5 (${sym}) :</span>
+              <span>Décalage MT5 (${esc(sym)}) :</span>
               <input
                 type="number"
                 step="any"
                 class="offset-input"
-                data-offset-sym="${sym}"
+                data-offset-sym="${esc(sym)}"
                 value="${offset}"
               />
             </div>
 
-            ${autoTradeHtml(sym, setup, offset, decimals)}
-
-            <div class="tracker-row" data-setup-key="${key}">
+            <div class="tracker-row" data-setup-key="${esc(key)}">
               <label class="tracker-item">
                 <input type="checkbox" data-field="watched" ${flags.watched ? "checked" : ""} />
                 Surveillé
@@ -1451,7 +1450,7 @@
           savedChecks[setupKey] = nextFlags;
           persistChecks();
           updateWinrateSummary();
-          renderSetups(stateData && stateData.tech, stateData && stateData.events);
+          renderSetups(getTechMap(stateData), stateData && stateData.events);
         };
       });
 
@@ -1461,7 +1460,7 @@
           const parsed = Number(el.value);
           savedOffsets[sym] = Number.isNaN(parsed) ? 0 : parsed;
           persistOffsets();
-          renderSetups(stateData && stateData.tech, stateData && stateData.events);
+          renderSetups(getTechMap(stateData), stateData && stateData.events);
         };
         inp.onchange = (e) => commitOffset(e.target);
         inp.onkeydown = (e) => {
@@ -1494,8 +1493,10 @@
       const badge = document.getElementById("ai-model-badge");
       const box = document.getElementById("ai-summary");
       if (!aiSynthesis) {
-        badge.textContent = "Aucune";
-        box.textContent = "Synthèse indisponible.";
+        badge.textContent = (stateData && stateData.regime) || "Aucune";
+        box.textContent = stateData && stateData.regime
+          ? `Régime détecté : ${stateData.regime}.\nAucune synthèse textuelle IA générée dans data.json.`
+          : "Synthèse indisponible.";
         return;
       }
       badge.textContent = aiSynthesis.model || aiSynthesis.status || "IA";
@@ -1608,7 +1609,7 @@
       updateWinrateSummary();
       renderMacro(stateData.macro);
       renderSynthesis(stateData.ai_synthesis);
-      renderSetups(stateData.tech, stateData.events);
+      renderSetups(getTechMap(stateData), stateData.events);
       renderResults();
       renderNews(stateData.headlines, stateData.events);
       renderImprovements(stateData);
@@ -1622,8 +1623,6 @@
     // ================= ONGLET STRUCTURE =================
     const ST_KEY = "alpha_terminal_structure_v1";
     const ST_TFS = [
-      ["H4", "4 h"],
-      ["H1", "1 h"],
       ["M15", "15 min"]
     ];
     const ST_LAYERS = [
@@ -1633,10 +1632,9 @@
       ["liq", "Liquidité"],
       ["ote", "OTE"],
       ["piv", "Pivots"],
-      ["poc", "POC"],
       ["plan", "Plan"]
     ];
-    let stPrefs = { asset: "XAUUSD", tf: "H4", mt5: true, layers: ["zones", "liq", "ote", "plan"] };
+    let stPrefs = { asset: "XAUUSD", tf: "M15", mt5: true, layers: ["zones", "liq", "ote", "plan"] };
     try {
       stPrefs = Object.assign(stPrefs, JSON.parse(localStorage.getItem(ST_KEY) || "{}"));
     } catch (_) {}
@@ -1692,21 +1690,17 @@
     }
 
     function stChart(sym, st, setup) {
-      const tfMap = {
-        H4: st.ohlc_h4,
-        H1: st.ohlc_h1,
-        M15: st.ohlc_m15
-      };
-      const activeTf = tfMap[stPrefs.tf] ? stPrefs.tf : "H4";
+      const ob = getObDetails(setup);
       const pxOff = stPrefs.mt5 ? getOffsetForAsset(sym) : 0;
       const shPx = (v) => (v == null || Number.isNaN(Number(v)) ? null : Number(v) + pxOff);
 
-      const bars = (tfMap[activeTf] || st.ohlc_h4 || [])
+      const rawBars = Array.isArray(st.ohlc_m15) ? st.ohlc_m15 : (Array.isArray(st.ohlc) ? st.ohlc : []);
+      const bars = rawBars
         .filter((b) => Array.isArray(b) && b[2] != null && b[3] != null)
         .slice(-90)
         .map((b) => [b[0], shPx(b[1]), shPx(b[2]), shPx(b[3]), shPx(b[4])]);
 
-      if (bars.length < 10) return `<div class="st-note">Pas assez de bougies ${esc(activeTf)} pour le graphique (relance une MAJ si besoin).</div>`;
+      if (bars.length < 10) return `<div class="st-note">Pas assez de bougies pour le graphique.</div>`;
       const W = 360, H = 250, X1 = 296, PAD = 8;
       let lo = Math.min(...bars.map((b) => b[3])), hi = Math.max(...bars.map((b) => b[2]));
       const sp = hi - lo || 1;
@@ -1740,31 +1734,36 @@
         out.push(`<line x1="0" x2="${X1}" y1="${y(sv)}" y2="${y(sv)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="${dash || ""}"/><text x="${X1 - 3}" y="${y(sv) - 3}" text-anchor="end" fill="${col}" font-size="9">${esc(lab)}</text>`);
       };
 
-      const xOf = (iso) => {
-        const i = bars.findIndex((b) => b[0] >= iso);
-        return i < 0 ? X1 - bw * 3 : i * bw;
-      };
-
       if (on("ote") && st.leg && Array.isArray(st.leg.ote)) band(st.leg.ote[0], st.leg.ote[1], "#a855f7", "OTE");
-      if (on("zones") && st.zones) {
-        [...(st.zones.resistances || []), ...(st.zones.supports || []), ...(st.zones.en_cours || [])]
-          .forEach((z) => band(z.low, z.high, z.type === "support" ? "#22c55e" : z.type === "resistance" ? "#ef4444" : "#f59e0b", ""));
+      if (on("zones") && Array.isArray(st.zones)) {
+        st.zones.forEach((z) => {
+          const zLow = z.low ?? z.lo;
+          const zHigh = z.high ?? z.hi;
+          const col = z.kind === "support" ? "#22c55e" : z.kind === "resistance" ? "#ef4444" : "#f59e0b";
+          band(zLow, zHigh, col, "");
+        });
       }
-      if (on("fvg")) {
-        const tfMatch = activeTf === "H1" ? "H1" : "H4";
-        (st.fvg || []).filter((z) => z.tf === tfMatch).forEach((z) => band(z.low, z.high, z.type.includes("haussier") ? "#38bdf8" : "#f472b6", `FVG ${z.tf}`, Math.min(X1 - 30, xOf(z.time))));
+      if (on("fvg") && Array.isArray(st.fvg)) {
+        st.fvg.slice(-6).forEach((z) => {
+          band(z.low ?? z.lo, z.high ?? z.hi, String(z.dir || "").includes("bull") ? "#38bdf8" : "#f472b6", `FVG ${z.tf || ""}`, X1 * 0.6);
+        });
       }
-      if (on("ob")) (st.ob || []).forEach((z) => band(z.low, z.high, z.type.includes("haussier") ? "#22c55e" : "#ef4444", "OB H4", X1 * 0.55));
-      if (on("liq") && st.liquidity) [...(st.liquidity.above || []).slice(0, 2), ...(st.liquidity.below || []).slice(0, 2)].forEach((l) => line(l.price, "#f59e0b", l.label, "2 3"));
-      if (on("piv") && st.reperes) {
-        const p = st.reperes.pivots_semaine || {};
-        ["R1", "P", "S1"].forEach((k) => line(p[k], "#8b9bb4", `${k} hebdo`, "6 4"));
+      if (on("ob") && Array.isArray(st.ob)) {
+        st.ob.forEach((z) => band(z.low ?? z.lo, z.high ?? z.hi, String(z.dir || "").includes("BULL") ? "#22c55e" : "#ef4444", "OB", X1 * 0.55));
       }
-      if (on("poc") && st.reperes && st.reperes.profil) line(st.reperes.profil.poc_prec, "#fb923c", "POC sem. préc.", "4 2");
+      if (on("liq") && st.liquidity) {
+        [...(st.liquidity.above || []).slice(0, 2), ...(st.liquidity.below || []).slice(0, 2)].forEach((v) => line(v, "#f59e0b", "Liq", "2 3"));
+      }
+      if (on("piv") && st.pivots && st.pivots.w) {
+        const p = st.pivots.w;
+        line(p.r1, "#8b9bb4", "R1 hebdo", "6 4");
+        line(p.p, "#8b9bb4", "P hebdo", "6 4");
+        line(p.s1, "#8b9bb4", "S1 hebdo", "6 4");
+      }
       if (on("plan") && setup) {
-        line(setup.entry_ref, "#38bdf8", "Entrée");
-        line(setup.sl_ref, "#ef4444", "SL");
-        line(setup.tp1_ref, "#22c55e", "TP1");
+        line(setup.entry_ref ?? ob.entry_ref, "#38bdf8", "Entrée");
+        line(setup.sl_ref ?? ob.sl_ref, "#ef4444", "SL");
+        line(setup.tp1_ref ?? ob.tp1_ref, "#22c55e", "TP1");
       }
 
       bars.forEach((b, i) => {
@@ -1779,34 +1778,25 @@
         out.push(`<line x1="0" x2="${X1}" y1="${y(curSh)}" y2="${y(curSh)}" stroke="#fff" stroke-dasharray="1 2"/><rect x="${X1 + 1}" y="${y(curSh) - 8}" width="${W - X1 - 1}" height="16" rx="3" fill="#22c55e"/><text x="${W - 3}" y="${y(curSh) + 4}" text-anchor="end" fill="#0b0e14" font-size="9" font-weight="700">${esc(stPx(sym, st.price))}</text>`);
       }
 
-      return `<svg class="st-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique ${esc(activeTf)} avec calques">${out.join("")}</svg>`;
+      return `<svg class="st-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graphique avec calques">${out.join("")}</svg>`;
     }
 
     function stEvents(sym) {
       const ccy = ASSET_CURRENCIES[sym] || ["USD"];
-      const stats = (stateData.event_stats && stateData.event_stats[sym]) || {};
       const evs = (stateData.events || []).filter((e) => e && ccy.includes(String(e.country).toUpperCase())).slice(0, 8);
       if (!evs.length) return `<div class="st-note">Aucune publication à fort impact prévue pour cet actif.</div>`;
       return evs.map((e) => {
-        const arr = stats[`${e.country}|${e.title}`] || [];
-        let txt = "Pas encore assez d'historique mesuré";
-        if (arr.length >= 3) {
-          const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
-          txt = `Habituellement ±${avg.toFixed(2)} % en 15 min · max ${Math.max(...arr).toFixed(2)} % · sur ${arr.length} publications`;
-        }
         const d = Date.parse(e.date);
         const when = Number.isNaN(d) ? esc(e.date || "") : new Date(d).toLocaleString("fr-FR", { weekday: "short", day: "2-digit", hour: "2-digit", minute: "2-digit" });
-        return `<div class="news-item"><div class="news-title">[${esc(e.country)}] ${esc(e.title)} <span class="st-sub">${when}</span></div><div class="news-meta">${txt}</div></div>`;
+        return `<div class="news-item"><div class="news-title">[${esc(e.country)}] ${esc(e.title)} <span class="st-sub">${when}</span></div><div class="news-meta">Prév : ${esc(e.forecast || "—")} • Préc : ${esc(e.previous || "—")}</div></div>`;
       }).join("");
     }
 
     function renderStructure() {
-      const tech = (stateData && stateData.tech) || {};
+      const tech = getTechMap(stateData);
       const syms = orderSymbols(Object.keys(tech));
       if (!syms.includes(stPrefs.asset) && syms.length) stPrefs.asset = syms[0];
       const sym = stPrefs.asset;
-      const activeTf = ST_TFS.some(([k]) => k === stPrefs.tf) ? stPrefs.tf : "H4";
-      const activeTfLabel = (ST_TFS.find(([k]) => k === activeTf) || ["H4", "4 h"])[1];
       document.getElementById("st-assets").innerHTML = syms.map((s) => `<button class="st-chip ${s === sym ? "on" : ""}" data-st-asset="${esc(s)}">${esc(s)}</button>`).join("");
       document.getElementById("st-mt5").checked = !!stPrefs.mt5;
       const body = document.getElementById("st-body");
@@ -1819,101 +1809,125 @@
       }
 
       const P = (x) => esc(stPx(sym, x));
-      const price = st.price;
+      const price = st.price ?? data.price;
       const bull = st.trend === "BULLISH";
-      const setup = (data.mtf_setups && data.mtf_setups.H4_M15) || null;
+      const setup = getSetupForSym(stateData, sym, data);
       const leg = st.leg || {};
-      const oteArr = Array.isArray(leg.ote) ? leg.ote : [leg.low, leg.high];
-      const posC = Math.max(0, Math.min(100, Number(leg.pos) || 50));
-      const left = (v) => Math.max(0, Math.min(100, ((Number(v) - Number(leg.low)) / ((Number(leg.high) - Number(leg.low)) || 1)) * 100));
-      const disc = Number(leg.pos) < 50;
+      const legLo = leg.lo ?? leg.low;
+      const legHi = leg.hi ?? leg.high;
+      const oteArr = Array.isArray(leg.ote) ? leg.ote : [legLo, legHi];
+      const rawPos = Number(leg.pos);
+      const posPct = Number.isNaN(rawPos) ? 50 : (rawPos <= 1 ? rawPos * 100 : rawPos);
+      const posC = Math.max(0, Math.min(100, posPct));
+      const spanLeg = (Number(legHi) - Number(legLo)) || 1;
+      const left = (v) => Math.max(0, Math.min(100, ((Number(v) - Number(legLo)) / spanLeg) * 100));
+      const disc = posC < 50;
       const zoneTxt = disc
-        ? `Zone basse (discount) · ${Math.round(leg.pos)} %${bull ? " : bon marché pour acheter" : " : tard pour vendre"}`
-        : `Zone haute (premium) · ${Math.round(leg.pos)} %${bull ? " : cher pour acheter" : " : bon prix pour vendre"}`;
+        ? `Zone basse (discount) · ${Math.round(posC)} %${bull ? " : bon marché pour acheter" : " : tard pour vendre"}`
+        : `Zone haute (premium) · ${Math.round(posC)} %${bull ? " : cher pour acheter" : " : bon prix pour vendre"}`;
       const sig = st.signal;
       const sigTxt = sig
         ? `Dernier signal : ${sig.kind === "CHoCH" ? "retournement" : "cassure"} ${sig.dir === "BULLISH" ? "haussier" : "baissier"} (${sig.kind}) de ${P(sig.level)}, ${stAgo(sig.time)}`
         : "Pas de cassure de structure récente.";
 
-      const zs0 = st.zones || { resistances: [], supports: [] };
-      let summary = `Structure ${bull ? "haussière" : "baissière"} en 4 h. Le prix est dans la ${disc ? "moitié basse (discount)" : "moitié haute (premium)"} de la jambe en cours`;
-      if (zs0.resistances && zs0.resistances[0]) summary += ` ; résistance la plus proche ${stPx(sym, zs0.resistances[0].low)} – ${stPx(sym, zs0.resistances[0].high)} (${stPct(zs0.resistances[0].low, price)})`;
-      if (zs0.supports && zs0.supports[0]) summary += `, support ${stPx(sym, zs0.supports[0].low)} – ${stPx(sym, zs0.supports[0].high)} (${stPct(zs0.supports[0].high, price)})`;
+      const zonesArr = Array.isArray(st.zones) ? st.zones : [];
+      const nearestRes = zonesArr.find((z) => z.kind === "resistance");
+      const nearestSup = zonesArr.find((z) => z.kind === "support");
+
+      let summary = `Structure ${bull ? "haussière" : "baissière"}. Le prix est dans la ${disc ? "moitié basse (discount)" : "moitié haute (premium)"} de la jambe en cours`;
+      if (nearestRes) summary += ` ; résistance ${stPx(sym, nearestRes.low ?? nearestRes.lo)} – ${stPx(sym, nearestRes.high ?? nearestRes.hi)} (${stPct(nearestRes.low ?? nearestRes.lo, price)})`;
+      if (nearestSup) summary += `, support ${stPx(sym, nearestSup.low ?? nearestSup.lo)} – ${stPx(sym, nearestSup.high ?? nearestSup.hi)} (${stPct(nearestSup.high ?? nearestSup.hi, price)})`;
       summary += ".";
 
       const liq = st.liquidity || { above: [], below: [] };
-      const liqHtml = [...(liq.above || [])].reverse().map((l) => stRow(esc(l.label), P(l.price), stPct(l.price, price), "pos")).join("")
+      const liqHtml = [...(liq.above || [])].reverse().map((v, idx) => stRow(`Liquidité haute #${idx + 1}`, P(v), stPct(v, price), "pos")).join("")
         + `<div class="st-row st-now"><span>— prix actuel</span><span class="v">${P(price)}</span></div>`
-        + (liq.below || []).map((l) => stRow(esc(l.label), P(l.price), stPct(l.price, price), "neg")).join("");
+        + (liq.below || []).map((v, idx) => stRow(`Liquidité basse #${idx + 1}`, P(v), stPct(v, price), "neg")).join("");
 
-      const zr = (z, lab, cls) => stRow(`<span class="${cls}">${lab}</span><div class="st-sub">${z.reactions ? `${z.reactions} réactions · ` : ""}${z.last_touch ? stAgo(z.last_touch) : esc(z.tf || "")}</div>`, `${P(z.low)} – ${P(z.high)}`, stPct((Number(z.low) + Number(z.high)) / 2, price));
-      const zones = st.zones || { resistances: [], supports: [], en_cours: [] };
-      const zonesHtml = [
-        ...(zones.resistances || []).map((z) => zr(z, "Résistance", "neg")),
-        ...(zones.en_cours || []).map((z) => zr(z, "Zone en cours", "amb")),
-        ...(zones.supports || []).map((z) => zr(z, "Support", "pos")),
-      ].join("") || `<div class="st-note">Aucune zone avec au moins 2 réactions.</div>`;
+      const zonesHtml = zonesArr.map((z) => {
+        const zLow = z.low ?? z.lo;
+        const zHigh = z.high ?? z.hi;
+        const cls = z.kind === "support" ? "pos" : z.kind === "resistance" ? "neg" : "amb";
+        const lab = z.kind === "support" ? "Support" : z.kind === "resistance" ? "Résistance" : "Zone en cours";
+        const sub = `${z.n ? `${z.n} touches · ` : ""}${z.age != null ? `âge ${z.age}` : ""}`;
+        return stRow(`<span class="${cls}">${lab}</span><div class="st-sub">${esc(sub)}</div>`, `${P(zLow)} – ${P(zHigh)}`, stPct((Number(zLow) + Number(zHigh)) / 2, price));
+      }).join("") || `<div class="st-note">Aucune zone structurelle disponible.</div>`;
 
       const imbHtml = [
-        ...(st.ob || []).map((z) => stRow(`<span class="${z.type.includes("haussier") ? "pos" : "neg"}">Order block ${z.type.includes("haussier") ? "haussier" : "baissier"}</span><div class="st-sub">${esc(z.tf)}</div>`, `${P(z.low)} – ${P(z.high)}`, stPct((Number(z.low) + Number(z.high)) / 2, price))),
-        ...(st.fvg || []).map((z) => stRow(`<span class="${z.type.includes("haussier") ? "pos" : "neg"}">FVG ${z.type.includes("haussier") ? "haussier" : "baissier"}</span><div class="st-sub">${esc(z.tf)} · non comblé</div>`, `${P(z.low)} – ${P(z.high)}`, stPct((Number(z.low) + Number(z.high)) / 2, price))),
+        ...(st.ob || []).map((z) => {
+          const zLow = z.low ?? z.lo;
+          const zHigh = z.high ?? z.hi;
+          const isB = String(z.dir || "").includes("BULL");
+          return stRow(`<span class="${isB ? "pos" : "neg"}">Order block ${isB ? "haussier" : "baissier"}</span>`, `${P(zLow)} – ${P(zHigh)}`, stPct((Number(zLow) + Number(zHigh)) / 2, price));
+        }),
+        ...(st.fvg || []).slice(-6).map((z) => {
+          const zLow = z.low ?? z.lo;
+          const zHigh = z.high ?? z.hi;
+          const isB = String(z.dir || "").includes("bull");
+          return stRow(`<span class="${isB ? "pos" : "neg"}">FVG ${isB ? "haussier" : "baissier"}</span><div class="st-sub">${esc(z.tf || "")} · âge ${esc(z.age ?? "—")}</div>`, `${P(zLow)} – ${P(zHigh)}`, stPct((Number(zLow) + Number(zHigh)) / 2, price));
+        }),
       ].join("");
 
-      const rp = st.reperes || {};
-      const pw = rp.pivots_semaine || {}, pj = rp.pivots_jour || {};
-      const prof = rp.profil;
+      const piv = st.pivots || {};
+      const pw = piv.w || {}, pj = piv.d || {};
+      const rng = st.ranges || {};
+      const nwog = st.nwog;
       const repHtml = `
         <div class="st-sec">Pivots de la semaine</div>
-        ${stRow('<span class="neg">Pivot R1</span>', P(pw.R1), stPct(pw.R1, price))}
-        ${stRow("Pivot P", P(pw.P), stPct(pw.P, price))}
-        ${stRow('<span class="pos">Pivot S1</span>', P(pw.S1), stPct(pw.S1, price))}
+        ${stRow('<span class="neg">Pivot R1</span>', P(pw.r1), stPct(pw.r1, price))}
+        ${stRow("Pivot P", P(pw.p), stPct(pw.p, price))}
+        ${stRow('<span class="pos">Pivot S1</span>', P(pw.s1), stPct(pw.s1, price))}
         <div class="st-sec">Pivots du jour</div>
-        ${stRow("R1 / P / S1", `${P(pj.R1)} / ${P(pj.P)} / ${P(pj.S1)}`)}
+        ${stRow("R1 / P / S1", `${P(pj.r1)} / ${P(pj.p)} / ${P(pj.s1)}`)}
         <div class="st-sec">Plages</div>
-        ${rp.plage_20 ? stRow("Plage 20 séances", `${P(rp.plage_20[0])} – ${P(rp.plage_20[1])}`) : ""}
-        ${rp.plage_60 ? stRow("Plage 60 séances", `${P(rp.plage_60[0])} – ${P(rp.plage_60[1])}`) : ""}
-        ${rp.nwog ? stRow("Gap hebdo (NWOG)", `${P(rp.nwog[0])} – ${P(rp.nwog[1])}`) : ""}
-        ${prof ? `<div class="st-sec">Profil de marché</div>
-          ${stRow("Valeur sem. préc.", `${P(prof.val_prec[0])} – ${P(prof.val_prec[1])}`)}
-          ${stRow("POC sem. préc.", P(prof.poc_prec), stPct(prof.poc_prec, price))}
-          ${prof.val_cours ? stRow("Valeur en cours", `${P(prof.val_cours[0])} – ${P(prof.val_cours[1])}`) : ""}
-          ${prof.poc_nu ? stRow('<span class="amb">POC nu</span>', P(prof.poc_nu), stPct(prof.poc_nu, price)) : ""}
-          <div class="st-note">${esc(prof.lecture)}</div>` : ""}`;
+        ${rng.d20 ? stRow("Plage 20 séances", `${P(rng.d20.lo)} – ${P(rng.d20.hi)}`) : ""}
+        ${rng.d60 ? stRow("Plage 60 séances", `${P(rng.d60.lo)} – ${P(rng.d60.hi)}`) : ""}
+        ${nwog ? stRow("Gap hebdo (NWOG)", `${P(nwog.lo)} – ${P(nwog.hi)}`) : ""}`;
 
-      const TF_SHORT = { "Mensuel": "Mois", "Hebdomadaire": "Sem.", "Journalier": "Jour" };
-      const MA_SHORT = { "Au-dessus": "↑ dessus", "En dessous": "↓ dessous" };
-      const mtfHtml = (st.mtf || []).map((m) => `<tr><td><strong>${esc(TF_SHORT[m.tf] || m.tf)}</strong></td><td class="${stCls(m.structure)}">${esc(m.structure)}</td><td class="${stCls(m.elan)}">${esc(m.elan)}</td><td>${m.rsi ?? "—"}</td><td>${esc(m.volatilite)}</td><td>${esc(MA_SHORT[m.ma200] || "—")}</td></tr>`).join("");
+      const tfEntries = Object.entries(data.timeframes || {});
+      const mtfHtml = tfEntries.map(([tfName, m]) => `
+        <tr>
+          <td><strong>${esc(tfName)}</strong></td>
+          <td class="${stCls(m.structure)}">${esc(m.structure || "—")}</td>
+          <td class="${stCls(m.elan)}">${esc(m.elan || "—")}</td>
+          <td>${m.rsi ?? "—"}</td>
+          <td>${esc(m.volatilite || "—")}</td>
+          <td>${esc(m.ma200 || "—")}</td>
+        </tr>
+      `).join("");
+
+      const eqPrice = (Number(legLo) + Number(legHi)) / 2;
 
       body.innerHTML = `
         <div class="card">
           <div class="card-top">
             <div>
-              <div class="asset-header-line"><span class="asset-sym">${esc(sym)}</span><span class="asset-sub">${esc(ASSET_NAMES[sym] || "")}</span></div>
-              <div class="st-big ${bull ? "pos" : "neg"}" style="margin-top:4px;">${bull ? "Haussière" : "Baissière"} <span class="st-sub">· structure 4 h</span></div>
+              <div class="asset-header-line"><span class="asset-sym">${esc(sym)}</span><span class="asset-sub">${esc(data.name || ASSET_NAMES[sym] || "")}</span></div>
+              <div class="st-big ${bull ? "pos" : "neg"}" style="margin-top:4px;">${bull ? "Haussière" : "Baissière"}</div>
             </div>
-            <div style="text-align:right;"><div class="st-sub">${stPrefs.mt5 ? "Prix MT5 est." : "Prix Yahoo"}</div><div class="spot-price" style="margin-top:0;">${P(price)}</div></div>
+            <div style="text-align:right;"><div class="st-sub">${stPrefs.mt5 ? "Prix MT5 est." : "Prix spot"}</div><div class="spot-price" style="margin-top:0;">${P(price)}</div></div>
           </div>
           <div class="synthesis-box" style="margin-top:8px;">${esc(summary)}</div>
         </div>
 
         <div class="card">
           <div class="st-chart-head">
-            <div class="st-label" style="margin-bottom:0;">Graphique ${esc(activeTfLabel)} · calques</div>
-            <div class="st-tf-group">${ST_TFS.map(([k, lab]) => `<button class="st-tf-btn ${activeTf === k ? "on" : ""}" data-st-tf="${k}">${lab}</button>`).join("")}</div>
+            <div class="st-label" style="margin-bottom:0;">Graphique · calques</div>
+            <div class="st-tf-group">${ST_TFS.map(([k, lab]) => `<button class="st-tf-btn on" data-st-tf="${k}">${lab}</button>`).join("")}</div>
           </div>
           <div class="st-layers">${ST_LAYERS.map(([k, lab]) => `<button class="st-layer ${stPrefs.layers.includes(k) ? "on" : ""}" data-st-layer="${k}">${lab}</button>`).join("")}</div>
           ${stChart(sym, st, setup)}
-          <div class="st-note">Plan = niveaux de l'onglet Setups. Bougies Yahoo (${esc(activeTfLabel)}), décalées si « prix MT5 » est coché.</div>
+          <div class="st-note">Plan = niveaux de l'onglet Setups, décalés si « prix MT5 » est coché.</div>
         </div>
 
         <div class="card">
-          <div class="st-label">Structure 4 h</div>
+          <div class="st-label">Structure &amp; signal</div>
           <div class="st-sub">${sigTxt}</div>
           <div class="st-label" style="margin-top:12px;">Position dans la jambe</div>
           <div class="st-bar"><div class="ote" style="left:${left(oteArr[0])}%;width:${Math.max(2, left(oteArr[1]) - left(oteArr[0]))}%"></div><div class="dot" style="left:${posC}%"></div></div>
-          <div class="st-ends"><span>${P(leg.low)}</span><span class="st-sub">éq. ${P(leg.eq)}</span><span>${P(leg.high)}</span></div>
-          <div style="margin-top:8px;font-weight:700;" class="${disc === bull ? "pos" : "amb"}">${zoneTxt}${leg.in_ote ? " · dans l'OTE" : ""}</div>
-          <div class="st-sub">OTE (62–79 %) ${P(oteArr[0])} – ${P(oteArr[1])}</div>
+          <div class="st-ends"><span>${P(legLo)}</span><span class="st-sub">éq. ${P(eqPrice)}</span><span>${P(legHi)}</span></div>
+          <div style="margin-top:8px;font-weight:700;" class="${disc === bull ? "pos" : "amb"}">${zoneTxt}</div>
+          <div class="st-sub">OTE ${P(oteArr[0])} – ${P(oteArr[1])}</div>
         </div>
 
         <div class="card"><div class="st-label">Liquidité la plus proche</div>${liqHtml}</div>
@@ -1923,15 +1937,13 @@
 
         <div class="card"><div class="st-label">Repères</div>${repHtml}</div>
 
-        <div class="card"><div class="st-label">À venir · 7 jours</div>${stEvents(sym)}
-          <div class="st-note">Le mouvement habituel se mesure automatiquement à chaque publication : il faut 3 publications avant d'afficher une moyenne.</div></div>
+        <div class="card"><div class="st-label">À venir · calendrier</div>${stEvents(sym)}</div>
 
         <div class="card">
           <div class="st-label">Lecture multi-unités de temps</div>
-          <div class="st-sub" style="margin-bottom:6px;">${esc(st.mtf_text || "")}</div>
           <table class="st-mtf"><thead><tr><th>UT</th><th>Structure</th><th>Élan</th><th>RSI</th><th>Volat.</th><th>Moy. 200</th></tr></thead><tbody>${mtfHtml}</tbody></table>
         </div>
-        <div class="st-note">Calculs automatiques à partir des bougies Yahoo. Ne constitue pas un conseil en investissement.</div>`;
+        <div class="st-note">Calculs automatiques générés par le moteur v2. Ne constitue pas un conseil en investissement.</div>`;
       bindStructure();
     }
 
@@ -1939,13 +1951,6 @@
       document.querySelectorAll("[data-st-asset]").forEach((b) => {
         b.onclick = () => {
           stPrefs.asset = b.getAttribute("data-st-asset");
-          stSave();
-          renderStructure();
-        };
-      });
-      document.querySelectorAll("[data-st-tf]").forEach((b) => {
-        b.onclick = () => {
-          stPrefs.tf = b.getAttribute("data-st-tf");
           stSave();
           renderStructure();
         };
@@ -2035,7 +2040,6 @@
       loadData(true);
     });
 
-    // Rechargement immédiat dès que l'écran se rallume ou que Samsung Browser repasse au premier plan
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) loadData(true);
     });
@@ -2043,7 +2047,6 @@
     window.addEventListener("focus", () => loadData(true));
     window.addEventListener("online", () => loadData(true));
 
-    // Vérification horloge réelle toutes les 5s (résiste à la mise en veille mobile)
     setInterval(() => {
       if (stateData && stateData.updated_at) {
         updateFreshnessBadge(stateData.updated_at);
