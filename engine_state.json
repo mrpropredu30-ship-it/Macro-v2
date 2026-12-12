@@ -404,15 +404,15 @@
       "entry_confluences": [
         "OTE"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-12T19:42:14.982064+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": "2026-12-12T20:05:17.265031+00:00",
+      "closed_at": "2026-12-12T20:20:00+00:00",
+      "last_eval_at": "2026-12-12T21:02:17.633591+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 62,
