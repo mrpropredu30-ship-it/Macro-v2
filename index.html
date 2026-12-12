@@ -930,6 +930,7 @@
     const DEFAULT_OFFSETS = {
       XAUUSD: -34.11,
       NAS100: -94.36,
+      BTCUSD: 110,
       EURUSD: 0.00008,
       GBPUSD: 0.00036,
       USDJPY: -0.144
@@ -1720,6 +1721,14 @@
       return `${v >= 0 ? "+" : ""}${v.toFixed(2)} %`;
     }
 
+    function zoneMidPct(zLow, zHigh, price) {
+      const lo = toNum(zLow);
+      const hi = toNum(zHigh);
+      if (Number.isNaN(lo) && Number.isNaN(hi)) return "";
+      const mid = !Number.isNaN(lo) && !Number.isNaN(hi) ? (lo + hi) / 2 : (!Number.isNaN(lo) ? lo : hi);
+      return stPct(mid, price);
+    }
+
     function stAgo(iso) {
       const t = Date.parse(iso);
       if (Number.isNaN(t)) return "";
@@ -1890,8 +1899,16 @@
       const nearestSup = zonesArr.find((z) => z.kind === "support");
 
       let summary = `Structure ${bull ? "haussière" : "baissière"}. Le prix est dans la ${disc ? "moitié basse (discount)" : "moitié haute (premium)"} de la jambe en cours`;
-      if (nearestRes) summary += ` ; résistance ${stPx(sym, nearestRes.low ?? nearestRes.lo)} – ${stPx(sym, nearestRes.high ?? nearestRes.hi)} (${stPct(nearestRes.low ?? nearestRes.lo, price)})`;
-      if (nearestSup) summary += `, support ${stPx(sym, nearestSup.low ?? nearestSup.lo)} – ${stPx(sym, nearestSup.high ?? nearestSup.hi)} (${stPct(nearestSup.high ?? nearestSup.hi, price)})`;
+      if (nearestRes) {
+        const rLow = nearestRes.low ?? nearestRes.lo;
+        const rHigh = nearestRes.high ?? nearestRes.hi;
+        summary += ` ; résistance ${stPx(sym, rLow)} – ${stPx(sym, rHigh)} (${zoneMidPct(rLow, rHigh, price)})`;
+      }
+      if (nearestSup) {
+        const sLow = nearestSup.low ?? nearestSup.lo;
+        const sHigh = nearestSup.high ?? nearestSup.hi;
+        summary += `, support ${stPx(sym, sLow)} – ${stPx(sym, sHigh)} (${zoneMidPct(sLow, sHigh, price)})`;
+      }
       summary += ".";
 
       const liq = st.liquidity || { above: [], below: [] };
@@ -1905,7 +1922,7 @@
         const cls = z.kind === "support" ? "pos" : z.kind === "resistance" ? "neg" : "amb";
         const lab = z.kind === "support" ? "Support" : z.kind === "resistance" ? "Résistance" : "Zone en cours";
         const sub = `${z.n ? `${z.n} touches · ` : ""}${z.age != null ? `âge ${z.age}` : ""}`;
-        return stRow(`<span class="${cls}">${lab}</span><div class="st-sub">${esc(sub)}</div>`, `${P(zLow)} – ${P(zHigh)}`, stPct((toNum(zLow) + toNum(zHigh)) / 2, price));
+        return stRow(`<span class="${cls}">${lab}</span><div class="st-sub">${esc(sub)}</div>`, `${P(zLow)} – ${P(zHigh)}`, zoneMidPct(zLow, zHigh, price));
       }).join("") || `<div class="st-note">Aucune zone structurelle disponible.</div>`;
 
       const imbHtml = [
@@ -1913,13 +1930,13 @@
           const zLow = z.low ?? z.lo;
           const zHigh = z.high ?? z.hi;
           const isB = String(z.dir || "").includes("BULL");
-          return stRow(`<span class="${isB ? "pos" : "neg"}">Order block ${isB ? "haussier" : "baissier"}</span>`, `${P(zLow)} – ${P(zHigh)}`, stPct((toNum(zLow) + toNum(zHigh)) / 2, price));
+          return stRow(`<span class="${isB ? "pos" : "neg"}">Order block ${isB ? "haussier" : "baissier"}</span>`, `${P(zLow)} – ${P(zHigh)}`, zoneMidPct(zLow, zHigh, price));
         }),
         ...(st.fvg || []).slice(-6).map((z) => {
           const zLow = z.low ?? z.lo;
           const zHigh = z.high ?? z.hi;
           const isB = String(z.dir || "").includes("bull");
-          return stRow(`<span class="${isB ? "pos" : "neg"}">FVG ${isB ? "haussier" : "baissier"}</span><div class="st-sub">${esc(z.tf || "")} · âge ${esc(z.age ?? "—")}</div>`, `${P(zLow)} – ${P(zHigh)}`, stPct((toNum(zLow) + toNum(zHigh)) / 2, price));
+          return stRow(`<span class="${isB ? "pos" : "neg"}">FVG ${isB ? "haussier" : "baissier"}</span><div class="st-sub">${esc(z.tf || "")} · âge ${esc(z.age ?? "—")}</div>`, `${P(zLow)} – ${P(zHigh)}`, zoneMidPct(zLow, zHigh, price));
         }),
       ].join("");
 
