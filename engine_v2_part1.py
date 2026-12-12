@@ -110,8 +110,7 @@ def dl(ticker, period, interval):
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
     cols = [c for c in ["Open", "High", "Low", "Close", "Volume"] if c in df.columns]
-    out = df[cols].dropna(subset=["Open", "High", "Low", "Close"]).copy()
-    return out
+    return df[cols].dropna(subset=["Open", "High", "Low", "Close"]).copy()
 
 
 def get_macro_context():
@@ -269,11 +268,6 @@ def get_central_banks_context(events=None, headlines=None, now_utc=None):
             "recent_headlines": related_headlines[:3],
         }
     return summary
-import numpy as np
-import pandas as pd
-from engine_v2_part1 import _to_utc_ts
-
-
 def get_trend_from_df(df, lookback=30):
     if df is None or df.empty:
         return "BULLISH"
@@ -568,7 +562,6 @@ def build_structure(sym, decimals, df_h4, df_h1, df_m15, df_d, price):
     rng = max(leg_hi - leg_lo, 1e-9)
     bull = trend == "BULLISH"
     pos = (price - leg_lo) / rng
-    # OTE 0.618 - 0.786 avec 0.705 au centre
     ote = (leg_hi - 0.786 * rng, leg_hi - 0.618 * rng) if bull else (leg_lo + 0.618 * rng, leg_lo + 0.786 * rng)
 
     tol = max(atr4 * 0.5, price * 0.0008)
@@ -674,12 +667,6 @@ def build_structure(sym, decimals, df_h4, df_h1, df_m15, df_d, price):
         "naked": naked,
         "ohlc": ohlc_tail(df_m15, ts, r, 90),
     }
-from datetime import timedelta
-from engine_v2_part1 import ASSET_CCY, _kw_in, parse_event_date
-from engine_v2_part2 import compute_atr, find_liquidity_levels, find_order_block, get_trend_from_df, tf_read
-from engine_v2_part1 import dl
-
-
 def score_setup(sym, bias, htf_trend, ltf_trend, entry_ref, ob_low, ob_high, sl_ref, tp1_ref, macro, adaptive_delta=0):
     score = 0
     if htf_trend == ltf_trend == bias:
@@ -878,7 +865,6 @@ def _compute_zone_bounds(anchor, ob, decimals):
     ote_high = max(float(anchor["ote_618"]), float(anchor["ote_786"]))
     if ob and ob.get("low") is not None and ob.get("high") is not None:
         ob_low, ob_high = float(ob["low"]), float(ob["high"])
-        # Si l'OB est loin de l'OTE (> 2x la taille de l'OTE), on garde l'OTE pour éviter une zone aberrante
         ote_span = max(ote_high - ote_low, 1e-6)
         ob_mid = (ob_low + ob_high) / 2.0
         ote_mid = (ote_low + ote_high) / 2.0
@@ -1014,8 +1000,6 @@ def detect_market_regime(macro, technicals):
 
 
 def analyze_technicals(sym, asset_cfg, macro, adaptive_delta=0):
-    from engine_v2_part2 import build_structure
-
     ticker = asset_cfg["ticker"]
     decimals = asset_cfg["decimals"]
     df_h4 = dl(ticker, "60d", "4h")
@@ -1074,24 +1058,6 @@ def analyze_technicals(sym, asset_cfg, macro, adaptive_delta=0):
         "timeframes": tf_summary,
         "bars_5m": df_m5,
     }
-import json
-from datetime import datetime, timedelta, timezone
-import pandas as pd
-import requests
-from engine_v2_part1 import (
-    ASSETS,
-    GEMINI_API_KEY,
-    LOSS_RESULTS,
-    NON_TRIGGERED_RESULTS,
-    TELEGRAM_BOT_TOKEN,
-    TELEGRAM_CHAT_ID,
-    WIN_RESULTS,
-    _to_utc_ts,
-    parse_event_date,
-)
-from engine_v2_part3 import _build_macro_event_snapshot
-
-
 def _evaluate_trade_on_bars(trade, df_bars, now_utc):
     if df_bars is None or df_bars.empty:
         return trade
@@ -1129,7 +1095,6 @@ def _evaluate_trade_on_bars(trade, df_bars, now_utc):
         adv_px = bl if sign > 0 else bh
 
         if status == "pending":
-            # Si l'entrée n'est pas touchée et TP1 est atteint directement -> setup manqué
             if not (bl <= entry <= bh) and ((fav_px - tp1) * sign >= 0):
                 status, result, closed_at = "closed", "MANQUE", iso_t
                 break
@@ -1139,7 +1104,6 @@ def _evaluate_trade_on_bars(trade, df_bars, now_utc):
                 hit_tp2 = ((fav_px - tp2) * sign >= 0)
                 hit_tp1 = ((fav_px - tp1) * sign >= 0)
                 if hit_sl and hit_tp1:
-                    # En cas d'ambiguïté intra-bougie entre SL et TP1, on reste prudent côté SL
                     status, result, closed_at = "closed", "SL", iso_t
                     break
                 if hit_sl:
@@ -1232,12 +1196,10 @@ def update_trade_log(log, setups_by_sym, bars_5m_by_sym, macro, regime, headline
         log = {}
     now_iso = now_utc.isoformat()
 
-    # D'abord évaluer les trades actifs existants sur les dernières bougies
     for tr_id, tr in list(log.items()):
         if tr.get("status") != "closed":
             _evaluate_trade_on_bars(tr, (bars_5m_by_sym or {}).get(tr.get("sym")), now_utc)
 
-    # Ensuite enregistrer les nouveaux setups et clôturer proprement les setups remplacés
     for sym, s_info in (setups_by_sym or {}).items():
         if not isinstance(s_info, dict) or s_info.get("error"):
             continue
@@ -1723,30 +1685,6 @@ def send_telegram_alert(text):
     except Exception as e:
         print(f"[WARN] Telegram : {e}")
         return False
-import json
-import os
-from datetime import datetime, timezone
-import pandas as pd
-
-from engine_v2_part1 import ASSETS, get_central_banks_context, get_macro_context, get_news_and_calendar
-from engine_v2_part3 import analyze_technicals, detect_market_regime
-from engine_v2_part4 import (
-    build_correction_notes,
-    build_english_report,
-    build_html_dashboard,
-    build_improvement_alert_message,
-    compute_adaptive_deltas,
-    compute_confluence_stats,
-    compute_improvement_suggestions,
-    compute_macro_event_stats,
-    compute_trade_stats,
-    generate_ai_synthesis,
-    send_telegram_alert,
-    update_event_stats,
-    update_trade_log,
-)
-
-
 def run_engine(
     state_path="engine_state.json",
     report_path="engine_report.json",
