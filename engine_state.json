@@ -1,0 +1,395 @@
+{
+  "trade_log": {
+    "XAUUSD_BEARISH_3881.2_3662.3": {
+      "id": "XAUUSD_BEARISH_3881.2_3662.3",
+      "sym": "XAUUSD",
+      "setup_id": "BEARISH_3881.2_3662.3",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 3815.97,
+      "sl": 3881.2,
+      "tp1": 3734.8,
+      "tp2": 3676.4,
+      "rr_tp1": 1.24,
+      "confidence_score": 45,
+      "raw_confidence_score": 45,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-12T19:07:21.585695+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 45,
+        "raw_confidence_score": 45,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.24,
+        "macro": {
+          "DXY": {
+            "price": 105.493,
+            "change_24h": -0.18
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Bitcoin in the AI age: How real is the attack vector?",
+            "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?",
+            "Belgium in crisis as government collapses amid months-long budget spat",
+            "Trump signs bill to avert government shutdown"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
+    },
+    "NAS100_BEARISH_27058.0_25638.2": {
+      "id": "NAS100_BEARISH_27058.0_25638.2",
+      "sym": "NAS100",
+      "setup_id": "BEARISH_27058.0_25638.2",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 26635.0,
+      "sl": 27058.0,
+      "tp1": 26262.5,
+      "tp2": 25977.2,
+      "rr_tp1": 0.88,
+      "confidence_score": 39,
+      "raw_confidence_score": 39,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-12T19:07:21.585695+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 39,
+        "raw_confidence_score": 39,
+        "adaptive_delta": 0,
+        "rr_tp1": 0.88,
+        "macro": {
+          "DXY": {
+            "price": 105.493,
+            "change_24h": -0.18
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Bitcoin in the AI age: How real is the attack vector?",
+            "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?",
+            "Belgium in crisis as government collapses amid months-long budget spat",
+            "Trump signs bill to avert government shutdown"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
+    },
+    "BTCUSD_BULLISH_51013.0_46175.0": {
+      "id": "BTCUSD_BULLISH_51013.0_46175.0",
+      "sym": "BTCUSD",
+      "setup_id": "BULLISH_51013.0_46175.0",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 47616.0,
+      "sl": 46175.0,
+      "tp1": 47783.0,
+      "tp2": 48259.0,
+      "rr_tp1": 0.12,
+      "confidence_score": 62,
+      "raw_confidence_score": 62,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-12T19:07:21.585695+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 62,
+        "raw_confidence_score": 62,
+        "adaptive_delta": 0,
+        "rr_tp1": 0.12,
+        "macro": {
+          "DXY": {
+            "price": 105.493,
+            "change_24h": -0.18
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Bitcoin in the AI age: How real is the attack vector?",
+            "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?",
+            "Belgium in crisis as government collapses amid months-long budget spat",
+            "Trump signs bill to avert government shutdown"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
+    },
+    "EURUSD_BEARISH_1.09004_1.07585": {
+      "id": "EURUSD_BEARISH_1.09004_1.07585",
+      "sym": "EURUSD",
+      "setup_id": "BEARISH_1.09004_1.07585",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.08581,
+      "sl": 1.09004,
+      "tp1": 1.07898,
+      "tp2": 1.07689,
+      "rr_tp1": 1.61,
+      "confidence_score": 79,
+      "raw_confidence_score": 79,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-12T19:07:21.585695+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 79,
+        "raw_confidence_score": 79,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.61,
+        "macro": {
+          "DXY": {
+            "price": 105.493,
+            "change_24h": -0.18
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Bitcoin in the AI age: How real is the attack vector?",
+            "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?",
+            "Belgium in crisis as government collapses amid months-long budget spat",
+            "Trump signs bill to avert government shutdown"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
+    },
+    "GBPUSD_BEARISH_1.30564_1.28979": {
+      "id": "GBPUSD_BEARISH_1.30564_1.28979",
+      "sym": "GBPUSD",
+      "setup_id": "BEARISH_1.30564_1.28979",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.30091,
+      "sl": 1.30564,
+      "tp1": 1.29131,
+      "tp2": 1.29092,
+      "rr_tp1": 2.03,
+      "confidence_score": 85,
+      "raw_confidence_score": 85,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-12T19:07:21.585695+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 85,
+        "raw_confidence_score": 85,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.03,
+        "macro": {
+          "DXY": {
+            "price": 105.493,
+            "change_24h": -0.18
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Bitcoin in the AI age: How real is the attack vector?",
+            "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?",
+            "Belgium in crisis as government collapses amid months-long budget spat",
+            "Trump signs bill to avert government shutdown"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
+    },
+    "USDJPY_BULLISH_161.743_160.73": {
+      "id": "USDJPY_BULLISH_161.743_160.73",
+      "sym": "USDJPY",
+      "setup_id": "BULLISH_161.743_160.73",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 161.032,
+      "sl": 160.73,
+      "tp1": 161.682,
+      "tp2": 161.737,
+      "rr_tp1": 2.15,
+      "confidence_score": 63,
+      "raw_confidence_score": 63,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_BELOW"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-12T19:07:21.585695+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 63,
+        "raw_confidence_score": 63,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.15,
+        "macro": {
+          "DXY": {
+            "price": 105.493,
+            "change_24h": -0.18
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Bitcoin in the AI age: How real is the attack vector?",
+            "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?",
+            "Belgium in crisis as government collapses amid months-long budget spat",
+            "Trump signs bill to avert government shutdown"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
+    }
+  },
+  "event_stats": {
+    "events": {}
+  },
+  "improvement_history": []
+}

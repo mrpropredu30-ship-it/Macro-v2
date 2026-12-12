@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Terminal Macro-Technique v2 — Rapport & Améliorations</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #0f172a; color: #e2e8f0; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+    .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .tab-btn.active { background: #2563eb; color: #ffffff; border-color: #3b82f6; }
+    .tab-panel { display: none; background: #1e293b; padding: 16px; border-radius: 8px; border: 1px solid #334155; }
+    .tab-panel.active { display: block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid #334155; padding: 8px; text-align: left; }
+    th { background: #0f172a; }
+    pre { background: #0f172a; padding: 12px; border-radius: 6px; white-space: pre-wrap; font-size: 12px; }
+    .pill { background: #0f172a; padding: 6px 10px; border-radius: 6px; font-size: 12px; margin-right: 8px; display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h2 style="margin:0;">Terminal Macro-Technique v2</h2>
+      <small>Généré (UTC) : 2026-12-12T19:07:21.585695+00:00 — Régime : <strong>Transition / Mixte</strong></small>
+    </div>
+    <div>
+      <span class="pill">DXY: 105.493</span>
+      <span class="pill">US10Y: 4.883</span>
+      <span class="pill">VIX: 23.25</span>
+      <span class="pill">Winrate: None%</span>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('rapport', this)">Rapport</button>
+    <button class="tab-btn" onclick="openTab('ameliorations', this)">Améliorations (0)</button>
+    <button class="tab-btn" onclick="openTab('english', this)">English Report</button>
+  </div>
+  <div id="rapport" class="tab-panel active">
+    <h3>Setups actifs</h3>
+    <table>
+      <thead>
+        <tr><th>Actif</th><th>Biais</th><th>Entry</th><th>SL</th><th>TP1</th><th>RR1</th><th>Score</th><th>Confluences</th></tr>
+      </thead>
+      <tbody><tr><td><strong>XAUUSD</strong></td><td>BEARISH</td><td>3815.97</td><td>3881.2</td><td>3734.8</td><td>1.24</td><td>45 (+0)</td><td>OTE, FVG_H1</td></tr><tr><td><strong>NAS100</strong></td><td>BEARISH</td><td>26635.0</td><td>27058.0</td><td>26262.5</td><td>0.88</td><td>39 (+0)</td><td>OTE, FVG_H1, OB, LIQ_ABOVE</td></tr><tr><td><strong>BTCUSD</strong></td><td>BULLISH</td><td>47616.0</td><td>46175.0</td><td>47783.0</td><td>0.12</td><td>62 (+0)</td><td>OTE</td></tr><tr><td><strong>EURUSD</strong></td><td>BEARISH</td><td>1.08581</td><td>1.09004</td><td>1.07898</td><td>1.61</td><td>79 (+0)</td><td>OTE, FVG_H1</td></tr><tr><td><strong>GBPUSD</strong></td><td>BEARISH</td><td>1.30091</td><td>1.30564</td><td>1.29131</td><td>2.03</td><td>85 (+0)</td><td>OTE, FVG_H1</td></tr><tr><td><strong>USDJPY</strong></td><td>BULLISH</td><td>161.032</td><td>160.73</td><td>161.682</td><td>2.15</td><td>63 (+0)</td><td>OTE, FVG_H1, OB, LIQ_BELOW</td></tr></tbody>
+    </table>
+    <h3 style="margin-top:18px;">Notes de suivi</h3>
+    <ul><li>Aucune note d'alerte particulière.</li></ul>
+  </div>
+  <div id="ameliorations" class="tab-panel">
+    <div style="background:#0f172a;border-left:4px solid #f59e0b;padding:12px;border-radius:6px;margin-bottom:14px;">
+      <strong>Alertes pistes d'amélioration :</strong>
+       Aucune nouvelle alerte déclenchée sur ce run.
+    </div>
+    <h3>Alertes et pistes repérées sur ce run</h3>
+    <ul><li>Aucune nouvelle suggestion sur ce run.</li></ul>
+    <h3 style="margin-top:18px;">Carnet cumulé des améliorations notées</h3>
+    <table>
+      <thead>
+        <tr><th>Date (UTC)</th><th>Domaine</th><th>Constat chiffré</th><th>Proposition à discuter</th></tr>
+      </thead>
+      <tbody><tr><td colspan='4'>Aucune amélioration notée pour le moment.</td></tr></tbody>
+    </table>
+  </div>
+  <div id="english" class="tab-panel">
+    <h3>Structured English Report</h3>
+    <pre>=== QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
+Generated At (UTC): 2026-12-12T19:07:21.585695+00:00
+Market Regime: Transition / Mixte
+
+[Macro Context]
+  - DXY: price=105.493 | 24h=-0.18%
+  - US10Y: price=4.883 | 24h=-0.93%
+  - VIX: price=23.25 | 24h=-11.43%
+
+[Central Banks Next Meetings]
+  - FED (USD): next_meeting=2027-01-27
+  - ECB (EUR): next_meeting=2026-12-17
+  - BOE (GBP): next_meeting=2026-12-17
+  - BOJ (JPY): next_meeting=2026-12-18
+
+[Setups]
+  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3734.8 | tp2=3676.4 | RR1=1.24 | score=45 (delta=+0) | conf=[OTE, FVG_H1]
+  - NAS100 (BEARISH): entry=26635.0 | sl=27058.0 | tp1=26262.5 | tp2=25977.2 | RR1=0.88 | score=39 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE]
+  - BTCUSD (BULLISH): entry=47616.0 | sl=46175.0 | tp1=47783.0 | tp2=48259.0 | RR1=0.12 | score=62 (delta=+0) | conf=[OTE]
+  - EURUSD (BEARISH): entry=1.08581 | sl=1.09004 | tp1=1.07898 | tp2=1.07689 | RR1=1.61 | score=79 (delta=+0) | conf=[OTE, FVG_H1]
+  - GBPUSD (BEARISH): entry=1.30091 | sl=1.30564 | tp1=1.29131 | tp2=1.29092 | RR1=2.03 | score=85 (delta=+0) | conf=[OTE, FVG_H1]
+  - USDJPY (BULLISH): entry=161.032 | sl=160.73 | tp1=161.682 | tp2=161.737 | RR1=2.15 | score=63 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW]
+
+[Performance Summary]
+  - Logged=6 | Closed=0 | Wins=0 | Losses=0 | Winrate=None%
+
+[Correction Notes]
+  - None.
+
+[Improvement Suggestions — Review Before Any Code Change]
+  - No new suggestions at this stage.</pre>
+  </div>
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
