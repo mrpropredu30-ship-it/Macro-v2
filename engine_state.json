@@ -147,15 +147,15 @@
       "entry_confluences": [
         "OTE"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "REMPLACE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-12T19:07:21.585695+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": "2026-12-12T19:36:52.901379+00:00",
+      "closed_at": "2026-12-12T19:42:14.982064+00:00",
+      "last_eval_at": "2026-12-12T19:42:14.982064+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 62,
@@ -381,6 +381,69 @@
             "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?",
             "Belgium in crisis as government collapses amid months-long budget spat",
             "Trump signs bill to avert government shutdown"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
+    },
+    "BTCUSD_BULLISH_51015.0_46165.0": {
+      "id": "BTCUSD_BULLISH_51015.0_46165.0",
+      "sym": "BTCUSD",
+      "setup_id": "BULLISH_51015.0_46165.0",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 47610.0,
+      "sl": 46165.0,
+      "tp1": 47819.0,
+      "tp2": 48426.0,
+      "rr_tp1": 0.14,
+      "confidence_score": 62,
+      "raw_confidence_score": 62,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-12T19:42:14.982064+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 62,
+        "raw_confidence_score": 62,
+        "adaptive_delta": 0,
+        "rr_tp1": 0.14,
+        "macro": {
+          "DXY": {
+            "price": 105.493,
+            "change_24h": -0.18
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "ENERGIE_MATIERES",
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH"
+          ],
+          "headlines_sample": [
+            "Vår Energi (OB:VAR) Starts Balder Output As Undervalued Narrative Faces A Test",
+            "Why silver must wait until next summer to outshine gold: strategist",
+            "Bitcoin in the AI age: How real is the attack vector?",
+            "XRP’s Support at $0.73: What Could Break It and What Is Sustaining It?"
           ],
           "events_window": [],
           "central_banks": {}
