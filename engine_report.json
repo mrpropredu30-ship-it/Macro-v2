@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated_at": "2026-12-12T19:07:21.585695+00:00",
+  "generated_at": "2026-12-12T19:36:52.901379+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -1941,10 +1941,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 47689.0,
+      "price": 47745.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 47689.0,
+        "price": 47745.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -1956,7 +1956,7 @@
           "dir": "BULLISH",
           "lo": 46175.0,
           "hi": 51013.0,
-          "pos": 0.31,
+          "pos": 0.32,
           "ote": [
             47210.0,
             48023.0
@@ -2139,12 +2139,12 @@
         ],
         "liquidity": {
           "above": [
-            47691.0,
-            48259.0
+            47748.0,
+            48425.0
           ],
           "below": [
-            47687.0,
-            47104.0
+            47733.0,
+            47156.0
           ]
         },
         "pivots": {
@@ -2180,20 +2180,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-11T20:45:00+00:00",
-            46547.0,
-            46599.0,
-            46472.0,
-            46501.0
-          ],
-          [
-            "2026-12-11T21:00:00+00:00",
-            46489.0,
-            46779.0,
-            46388.0,
-            46713.0
-          ],
           [
             "2026-12-11T21:15:00+00:00",
             46718.0,
@@ -2806,18 +2792,32 @@
           [
             "2026-12-12T19:00:00+00:00",
             47659.0,
-            47696.0,
+            47754.0,
             47638.0,
-            47689.0
+            47727.0
+          ],
+          [
+            "2026-12-12T19:15:00+00:00",
+            47731.0,
+            47752.0,
+            47700.0,
+            47743.0
+          ],
+          [
+            "2026-12-12T19:30:00+00:00",
+            47740.0,
+            47776.0,
+            47724.0,
+            47745.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BULLISH_51013.0_46175.0",
         "pair": "H4/M15",
-        "price": 47689.0,
-        "rr_tp1": 0.12,
-        "distance_entry_pct": -0.15,
+        "price": 47745.0,
+        "rr_tp1": 0.15,
+        "distance_entry_pct": -0.27,
         "bias": "BULLISH",
         "confidence_score": 62,
         "raw_confidence_score": 62,
@@ -2830,47 +2830,47 @@
           "low": 48075.0,
           "high": 48130.0,
           "liq_above": [
-            47691.0,
-            47783.0,
-            47875.0
+            47748.0,
+            47837.0,
+            47935.0
           ],
           "liq_below": [
-            47687.0,
-            47598.0,
-            47502.0
+            47733.0,
+            47647.0,
+            47558.0
           ],
           "entry_ref": 47616.0,
           "sl_ref": 46175.0,
-          "tp1_ref": 47783.0,
-          "tp2_ref": 48259.0
+          "tp1_ref": 47837.0,
+          "tp2_ref": 48425.0
         }
       },
       "timeframes": {
         "Journalier": {
           "structure": "Baissière",
           "elan": "Neutre",
-          "rsi": 32.5,
+          "rsi": 32.6,
           "volatilite": "Élevée",
           "ma200": null
         },
         "4 h": {
           "structure": "Range",
-          "elan": "Haussier",
-          "rsi": 50.2,
+          "elan": "Haussier fort",
+          "rsi": 50.6,
           "volatilite": "Faible",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Haussière",
           "elan": "Baissier fort",
-          "rsi": 54.6,
+          "rsi": 55.9,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         },
         "15 min": {
           "structure": "Range",
-          "elan": "Baissier fort",
-          "rsi": 41.5,
+          "elan": "Haussier",
+          "rsi": 44.9,
           "volatilite": "Normale",
           "ma200": "Au-dessus"
         }
@@ -4029,33 +4029,33 @@
         },
         "pivots": {
           "w": {
-            "p": 1.29937,
-            "r1": 1.30675,
-            "s1": 1.2892,
-            "r2": 1.31691,
-            "s2": 1.28182
+            "p": 1.29555,
+            "r1": 1.30138,
+            "s1": 1.28494,
+            "r2": 1.312,
+            "s2": 1.27911
           },
           "d": {
-            "p": 1.30109,
-            "r1": 1.30894,
-            "s1": 1.29719,
-            "r2": 1.31284,
-            "s2": 1.28934
+            "p": 1.29259,
+            "r1": 1.29545,
+            "s1": 1.28791,
+            "r2": 1.30013,
+            "s2": 1.28504
           }
         },
         "ranges": {
           "d20": {
-            "hi": 1.32501,
-            "lo": 1.29199
+            "hi": 1.3224,
+            "lo": 1.28972
           },
           "d60": {
             "hi": 1.35024,
-            "lo": 1.29199
+            "lo": 1.28972
           }
         },
         "nwog": {
-          "lo": 1.29658,
-          "hi": 1.29845
+          "lo": 1.29077,
+          "hi": 1.29179
         },
         "vp": {
           "prev": null,
@@ -4731,7 +4731,7 @@
         "Journalier": {
           "structure": "Baissière",
           "elan": "Baissier, s'essouffle",
-          "rsi": 30.5,
+          "rsi": 31.8,
           "volatilite": "Normale",
           "ma200": null
         },
@@ -5777,9 +5777,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_51013.0_46175.0",
       "pair": "H4/M15",
-      "price": 47689.0,
-      "rr_tp1": 0.12,
-      "distance_entry_pct": -0.15,
+      "price": 47745.0,
+      "rr_tp1": 0.15,
+      "distance_entry_pct": -0.27,
       "bias": "BULLISH",
       "confidence_score": 62,
       "raw_confidence_score": 62,
@@ -5792,19 +5792,19 @@
         "low": 48075.0,
         "high": 48130.0,
         "liq_above": [
-          47691.0,
-          47783.0,
-          47875.0
+          47748.0,
+          47837.0,
+          47935.0
         ],
         "liq_below": [
-          47687.0,
-          47598.0,
-          47502.0
+          47733.0,
+          47647.0,
+          47558.0
         ],
         "entry_ref": 47616.0,
         "sl_ref": 46175.0,
-        "tp1_ref": 47783.0,
-        "tp2_ref": 48259.0
+        "tp1_ref": 47837.0,
+        "tp2_ref": 48425.0
       }
     },
     "EURUSD": {
@@ -5980,7 +5980,7 @@
   "improvement_suggestions": [],
   "headlines_count": 12,
   "high_impact_events_count": 0,
-  "english_report": "=== QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===\nGenerated At (UTC): 2026-12-12T19:07:21.585695+00:00\nMarket Regime: Transition / Mixte\n\n[Macro Context]\n  - DXY: price=105.493 | 24h=-0.18%\n  - US10Y: price=4.883 | 24h=-0.93%\n  - VIX: price=23.25 | 24h=-11.43%\n\n[Central Banks Next Meetings]\n  - FED (USD): next_meeting=2027-01-27\n  - ECB (EUR): next_meeting=2026-12-17\n  - BOE (GBP): next_meeting=2026-12-17\n  - BOJ (JPY): next_meeting=2026-12-18\n\n[Setups]\n  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3734.8 | tp2=3676.4 | RR1=1.24 | score=45 (delta=+0) | conf=[OTE, FVG_H1]\n  - NAS100 (BEARISH): entry=26635.0 | sl=27058.0 | tp1=26262.5 | tp2=25977.2 | RR1=0.88 | score=39 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE]\n  - BTCUSD (BULLISH): entry=47616.0 | sl=46175.0 | tp1=47783.0 | tp2=48259.0 | RR1=0.12 | score=62 (delta=+0) | conf=[OTE]\n  - EURUSD (BEARISH): entry=1.08581 | sl=1.09004 | tp1=1.07898 | tp2=1.07689 | RR1=1.61 | score=79 (delta=+0) | conf=[OTE, FVG_H1]\n  - GBPUSD (BEARISH): entry=1.30091 | sl=1.30564 | tp1=1.29131 | tp2=1.29092 | RR1=2.03 | score=85 (delta=+0) | conf=[OTE, FVG_H1]\n  - USDJPY (BULLISH): entry=161.032 | sl=160.73 | tp1=161.682 | tp2=161.737 | RR1=2.15 | score=63 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW]\n\n[Performance Summary]\n  - Logged=6 | Closed=0 | Wins=0 | Losses=0 | Winrate=None%\n\n[Correction Notes]\n  - None.\n\n[Improvement Suggestions — Review Before Any Code Change]\n  - No new suggestions at this stage.",
+  "english_report": "=== QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===\nGenerated At (UTC): 2026-12-12T19:36:52.901379+00:00\nMarket Regime: Transition / Mixte\n\n[Macro Context]\n  - DXY: price=105.493 | 24h=-0.18%\n  - US10Y: price=4.883 | 24h=-0.93%\n  - VIX: price=23.25 | 24h=-11.43%\n\n[Central Banks Next Meetings]\n  - FED (USD): next_meeting=2027-01-27\n  - ECB (EUR): next_meeting=2026-12-17\n  - BOE (GBP): next_meeting=2026-12-17\n  - BOJ (JPY): next_meeting=2026-12-18\n\n[Setups]\n  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3734.8 | tp2=3676.4 | RR1=1.24 | score=45 (delta=+0) | conf=[OTE, FVG_H1]\n  - NAS100 (BEARISH): entry=26635.0 | sl=27058.0 | tp1=26262.5 | tp2=25977.2 | RR1=0.88 | score=39 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE]\n  - BTCUSD (BULLISH): entry=47616.0 | sl=46175.0 | tp1=47837.0 | tp2=48425.0 | RR1=0.15 | score=62 (delta=+0) | conf=[OTE]\n  - EURUSD (BEARISH): entry=1.08581 | sl=1.09004 | tp1=1.07898 | tp2=1.07689 | RR1=1.61 | score=79 (delta=+0) | conf=[OTE, FVG_H1]\n  - GBPUSD (BEARISH): entry=1.30091 | sl=1.30564 | tp1=1.29131 | tp2=1.29092 | RR1=2.03 | score=85 (delta=+0) | conf=[OTE, FVG_H1]\n  - USDJPY (BULLISH): entry=161.032 | sl=160.73 | tp1=161.682 | tp2=161.737 | RR1=2.15 | score=63 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW]\n\n[Performance Summary]\n  - Logged=6 | Closed=0 | Wins=0 | Losses=0 | Winrate=None%\n\n[Correction Notes]\n  - None.\n\n[Improvement Suggestions — Review Before Any Code Change]\n  - No new suggestions at this stage.",
   "improvement_history": [],
   "new_improvement_suggestions": [],
   "has_new_improvement_alerts": false,
