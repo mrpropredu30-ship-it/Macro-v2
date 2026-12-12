@@ -1,0 +1,54 @@
+name: Update Macro-Tech Terminal v2
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: update-macro-terminal
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install feedparser numpy pandas requests yfinance
+
+      - name: Run engine v2
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLE_API_GEMINI: ${{ secrets.CLE_API_GEMINI }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python engine.py
+
+      - name: Validate and push outputs
+        run: |
+          python -m json.tool data.json > /dev/null
+          python -m json.tool engine_state.json > /dev/null
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data.json engine_state.json engine_report.json engine_report.html engine_report_en.txt
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(v2): update macro-tech terminal outputs"
+            git fetch origin main
+            git pull --rebase -X ours origin main
+            git push
+          fi
