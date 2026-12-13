@@ -1561,7 +1561,7 @@
         return;
       }
       badge.textContent = aiSynthesis.model || aiSynthesis.status || "IA";
-      box.textContent = formatCleanAiText(aiSynthesis.summary);
+        box.textContent = formatCleanAiText(aiSynthesis.summary || aiSynthesis);
     }
 
     function renderNews(headlines, events) {
