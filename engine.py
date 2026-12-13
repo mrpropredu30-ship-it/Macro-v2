@@ -1647,7 +1647,7 @@ def generate_ai_synthesis(payload):
             "les opportunités, risques, régimes de marché et statistiques clés à partir de ce JSON :\n"
             + json.dumps(compact_payload, ensure_ascii=False, default=str)[:12000]
         )
-        resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=20)
+        resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=90)
         if resp.status_code == 200:
             data = resp.json()
             parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
