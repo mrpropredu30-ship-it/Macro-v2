@@ -18,15 +18,15 @@
       "entry_confluences": [
         "OTE"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "REMPLACE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-13T01:55:49.631394+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": "2026-12-13T02:37:29.885308+00:00",
+      "closed_at": "2026-12-13T02:47:57.803088+00:00",
+      "last_eval_at": "2026-12-13T02:47:57.803088+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 60,
@@ -57,6 +57,68 @@
             "Bitcoin's Bear Market Could Bottom Between $18,930 and $31,550 if History Repeats",
             "Is IBIT ‘a Lazy Way’ to Own Bitcoin? Arca’s David Nage on Its Identity Issue",
             "Europe is winning on the things money can’t buy. Here is how?"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
+    },
+    "BTCUSD_BULLISH_51013.0_46175.0": {
+      "id": "BTCUSD_BULLISH_51013.0_46175.0",
+      "sym": "BTCUSD",
+      "setup_id": "BULLISH_51013.0_46175.0",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 47616.0,
+      "sl": 46175.0,
+      "tp1": 49778.0,
+      "tp2": 51218.0,
+      "rr_tp1": 1.5,
+      "confidence_score": 60,
+      "raw_confidence_score": 60,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-13T02:47:57.803088+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 60,
+        "raw_confidence_score": 60,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 105.493,
+            "change_24h": -0.18
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "GEOPOLITIQUE"
+          ],
+          "headlines_sample": [
+            "Britain’s Burnham to push for global AI safety agreement at G20 summit",
+            "Canada clinches India trade deal with farm tariff concessions, investment pledges",
+            "Bitcoin's Bear Market Could Bottom Between $18,930 and $31,550 if History Repeats",
+            "Is IBIT ‘a Lazy Way’ to Own Bitcoin? Arca’s David Nage on Its Identity Issue"
           ],
           "events_window": [],
           "central_banks": {}
