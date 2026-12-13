@@ -1102,10 +1102,11 @@ def _evaluate_trade_on_bars(trade, df_bars, now_utc):
         adv_px = bl if sign > 0 else bh
 
         if status == "pending":
-            if not (bl <= entry <= bh) and ((fav_px - tp1) * sign >= 0):
+            filled = (entry - adv_px) * sign >= 0
+            if not filled and ((fav_px - tp1) * sign >= 0):
                 status, result, closed_at = "closed", "MANQUE", iso_t
                 break
-            if bl <= entry <= bh:
+            if filled:
                 status, entered_at = "entered", iso_t
                 # Bougie d'entrée : l'ordre des prix est inconnu, seul le SL est compté.
                 if (sl - adv_px) * sign >= 0:
@@ -1132,11 +1133,11 @@ def _evaluate_trade_on_bars(trade, df_bars, now_utc):
         elif status == "tp1":
             hit_tp2 = ((fav_px - tp2) * sign >= 0)
             hit_sl = ((sl - adv_px) * sign >= 0)
-            if hit_tp2:
-                status, result, closed_at = "closed", "TP2", iso_t
-                break
             if hit_sl:
                 status, result, closed_at = "closed", "TP1_SL", iso_t
+                break
+            if hit_tp2:
+                status, result, closed_at = "closed", "TP2", iso_t
                 break
 
     try:
@@ -1263,9 +1264,9 @@ def update_trade_log(log, setups_by_sym, bars_5m_by_sym, macro, regime, headline
                 "entry_context": _build_entry_context(sym, s_info, macro, regime, headlines, events, now_utc, central_banks=central_banks),
             }
 
-    if len(log) > 250:
+    if len(log) > 600:
         sorted_items = sorted(log.items(), key=lambda kv: kv[1].get("created_at") or "")
-        log = dict(sorted_items[-250:])
+        log = dict(sorted_items[-600:])
     return log
 
 
@@ -1351,6 +1352,49 @@ def compute_adaptive_deltas(log):
         weight = min(1.0, done / 20.0)
         deltas[sym] = int(max(-10, min(10, round(raw_delta * weight))))
     return deltas
+
+
+BRAIN_MIN_TRADES = 20
+
+
+def compute_brain(log):
+    """Apprend de chaque confluence : son résultat moyen en R comparé à la moyenne générale."""
+    closed = [t for t in (log or {}).values()
+              if t.get("status") == "closed" and t.get("result") in (WIN_RESULTS | LOSS_RESULTS)]
+    if not closed:
+        return {}
+    overall = sum(trade_r(t) for t in closed) / len(closed)
+    groups = {}
+    for t in closed:
+        for c in t.get("entry_confluences") or []:
+            groups.setdefault(c, []).append(trade_r(t))
+    brain = {}
+    for c, rs in groups.items():
+        n, avg = len(rs), sum(rs) / len(rs)
+        points = 0
+        if n >= BRAIN_MIN_TRADES:
+            # Prudence : un petit échantillon pèse moins qu'un grand.
+            points = int(max(-5, min(5, round((avg - overall) * 10 * n / (n + 30)))))
+        brain[c] = {"trades": n, "avg_r": round(avg, 2), "points": points}
+    return brain
+
+
+def apply_brain(setup, brain):
+    extra = sum(brain.get(c, {}).get("points", 0) for c in setup.get("entry_confluences") or [])
+    total = max(-15, min(15, setup.get("adaptive_delta", 0) + extra))
+    raw = setup.get("raw_confidence_score", 0)
+    setup["confidence_score"] = max(0, min(100, raw + total))
+    setup["adaptive_delta"] = setup["confidence_score"] - raw
+
+
+def brain_notes(brain):
+    if not brain:
+        return ["Cerveau : aucun trade terminé pour le moment."]
+    notes = []
+    for c, b in sorted(brain.items(), key=lambda kv: -kv[1]["avg_r"]):
+        state = f"{b['points']:+d} pts" if b["trades"] >= BRAIN_MIN_TRADES else f"en observation {b['trades']}/{BRAIN_MIN_TRADES}"
+        notes.append(f"Cerveau · {c} : {b['avg_r']:+.2f} R par trade sur {b['trades']} ({state}).")
+    return notes
 
 
 def _finalize_pct_buckets(buckets_dict):
@@ -1723,7 +1767,7 @@ def run_engine(
             state = {}
 
     trade_log = state.get("trade_log") if isinstance(state.get("trade_log"), dict) else {}
-    if state.get("levels_version") != 2:
+    if state.get("levels_version") != 3:
         trade_log = {}  # anciens niveaux TP faussés : statistiques remises à zéro une seule fois
     event_stats = state.get("event_stats") if isinstance(state.get("event_stats"), dict) else {"events": {}}
     adaptive_deltas = compute_adaptive_deltas(trade_log)
@@ -1750,6 +1794,9 @@ def run_engine(
     if not setups_by_sym:
         raise RuntimeError("Aucun setup valide généré sur ce run : écriture annulée pour préserver les sorties existantes.")
 
+    brain = compute_brain(trade_log)
+    for setup in setups_by_sym.values():
+        apply_brain(setup, brain)
     regime = detect_market_regime(macro, technicals)
     trade_log = update_trade_log(
         log=trade_log,
@@ -1769,6 +1816,8 @@ def run_engine(
     conf_stats = compute_confluence_stats(trade_log)
     macro_stats = compute_macro_event_stats(trade_log)
     correction_notes = build_correction_notes(stats, conf_stats, macro_stats)
+    brain = compute_brain(trade_log)
+    correction_notes += brain_notes(brain)
     improvement_suggestions = compute_improvement_suggestions(trade_log, stats, conf_stats, macro_stats)
 
     payload = {
@@ -1783,6 +1832,7 @@ def run_engine(
         "stats": stats,
         "confluence_stats": conf_stats,
         "macro_event_stats": macro_stats,
+        "brain": brain,
         "correction_notes": correction_notes,
         "improvement_suggestions": improvement_suggestions,
         "headlines_count": len(headlines),
@@ -1826,7 +1876,7 @@ def run_engine(
     try:
         with open(state_path, "w", encoding="utf-8") as f:
             json.dump({
-                "levels_version": 2,
+                "levels_version": 3,
                 "trade_log": trade_log,
                 "event_stats": event_stats,
                 "improvement_history": improvement_history,
@@ -1860,6 +1910,7 @@ def run_engine(
             "confluence_stats": payload.get("confluence_stats"),
             "macro_event_stats": payload.get("macro_event_stats"),
             "correction_notes": payload.get("correction_notes"),
+            "brain": payload.get("brain"),
             "improvement_suggestions": payload.get("improvement_suggestions"),
             "improvement_history": payload.get("improvement_history"),
             "new_improvement_suggestions": payload.get("new_improvement_suggestions"),
