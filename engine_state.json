@@ -238,7 +238,7 @@
       "entered_at": "2026-12-13T10:30:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-13T22:06:18.856704+00:00",
+      "last_eval_at": "2026-12-13T23:11:30.321226+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 94,
@@ -295,6 +295,510 @@
           }
         }
       }
+    },
+    "XAUUSD_BEARISH_3881.2_3662.3": {
+      "id": "XAUUSD_BEARISH_3881.2_3662.3",
+      "sym": "XAUUSD",
+      "setup_id": "BEARISH_3881.2_3662.3",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 3815.97,
+      "sl": 3881.2,
+      "tp1": 3734.8,
+      "tp2": 3652.89,
+      "rr_tp1": 1.24,
+      "confidence_score": 50,
+      "raw_confidence_score": 50,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "RESISTANCE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-13T23:11:30.321226+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 50,
+        "raw_confidence_score": 50,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.24,
+        "macro": {
+          "DXY": {
+            "price": 105.479,
+            "change_24h": -0.01
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Crypto Market Today, Dec. 13: Bitcoin Hovers Near $48,000 as Historic 10-Week Losing Streak Looms",
+            "The days of BOJ’s ’magic’ guidance for markets may be numbered",
+            "Vitalik Could Lose 90% in an AI ‘Apocalypse,' but Takes a Hard Stance Like Michael Saylor",
+            "Prediction: Could 10,000 XRP Be Worth $100,000 by 2035?"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -38.31
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -38.31
+                }
+              ],
+              "headlines": [
+                "Fed Rate-Setter Defends the AI Boom He Links to Higher Rates, Slams Crypto Instead",
+                "Fed’s Kashkari says he is not seeing signs AI industry is a bubble"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "NAS100_BEARISH_27058.0_25638.2": {
+      "id": "NAS100_BEARISH_27058.0_25638.2",
+      "sym": "NAS100",
+      "setup_id": "BEARISH_27058.0_25638.2",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 26635.0,
+      "sl": 27058.0,
+      "tp1": 26000.5,
+      "tp2": 25577.5,
+      "rr_tp1": 1.5,
+      "confidence_score": 50,
+      "raw_confidence_score": 50,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-13T23:11:30.321226+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 50,
+        "raw_confidence_score": 50,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 105.479,
+            "change_24h": -0.01
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Crypto Market Today, Dec. 13: Bitcoin Hovers Near $48,000 as Historic 10-Week Losing Streak Looms",
+            "The days of BOJ’s ’magic’ guidance for markets may be numbered",
+            "Vitalik Could Lose 90% in an AI ‘Apocalypse,' but Takes a Hard Stance Like Michael Saylor",
+            "Prediction: Could 10,000 XRP Be Worth $100,000 by 2035?"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -38.31
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -38.31
+                }
+              ],
+              "headlines": [
+                "Fed Rate-Setter Defends the AI Boom He Links to Higher Rates, Slams Crypto Instead",
+                "Fed’s Kashkari says he is not seeing signs AI industry is a bubble"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "EURUSD_BEARISH_1.09004_1.07585": {
+      "id": "EURUSD_BEARISH_1.09004_1.07585",
+      "sym": "EURUSD",
+      "setup_id": "BEARISH_1.09004_1.07585",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.08581,
+      "sl": 1.09004,
+      "tp1": 1.07898,
+      "tp2": 1.07475,
+      "rr_tp1": 1.61,
+      "confidence_score": 84,
+      "raw_confidence_score": 84,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "RESISTANCE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-13T23:11:30.321226+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 84,
+        "raw_confidence_score": 84,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.61,
+        "macro": {
+          "DXY": {
+            "price": 105.479,
+            "change_24h": -0.01
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Crypto Market Today, Dec. 13: Bitcoin Hovers Near $48,000 as Historic 10-Week Losing Streak Looms",
+            "The days of BOJ’s ’magic’ guidance for markets may be numbered",
+            "Vitalik Could Lose 90% in an AI ‘Apocalypse,' but Takes a Hard Stance Like Michael Saylor",
+            "Prediction: Could 10,000 XRP Be Worth $100,000 by 2035?"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -38.31
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -38.31
+                }
+              ],
+              "headlines": [
+                "Fed Rate-Setter Defends the AI Boom He Links to Higher Rates, Slams Crypto Instead",
+                "Fed’s Kashkari says he is not seeing signs AI industry is a bubble"
+              ]
+            },
+            "ECB": {
+              "ccy": "EUR",
+              "next_meeting": "2026-12-17",
+              "events": [
+                {
+                  "title": "Main Refinancing Rate",
+                  "country": "EUR",
+                  "date": "2026-12-17T08:15:00-05:00",
+                  "hours_since_event": -86.06
+                },
+                {
+                  "title": "Monetary Policy Statement",
+                  "country": "EUR",
+                  "date": "2026-12-17T08:15:00-05:00",
+                  "hours_since_event": -86.06
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
+    },
+    "GBPUSD_BEARISH_1.30564_1.28979": {
+      "id": "GBPUSD_BEARISH_1.30564_1.28979",
+      "sym": "GBPUSD",
+      "setup_id": "BEARISH_1.30564_1.28979",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.30091,
+      "sl": 1.30564,
+      "tp1": 1.29156,
+      "tp2": 1.28683,
+      "rr_tp1": 1.98,
+      "confidence_score": 84,
+      "raw_confidence_score": 84,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "RESISTANCE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-13T23:11:30.321226+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 84,
+        "raw_confidence_score": 84,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.98,
+        "macro": {
+          "DXY": {
+            "price": 105.479,
+            "change_24h": -0.01
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Crypto Market Today, Dec. 13: Bitcoin Hovers Near $48,000 as Historic 10-Week Losing Streak Looms",
+            "The days of BOJ’s ’magic’ guidance for markets may be numbered",
+            "Vitalik Could Lose 90% in an AI ‘Apocalypse,' but Takes a Hard Stance Like Michael Saylor",
+            "Prediction: Could 10,000 XRP Be Worth $100,000 by 2035?"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -38.31
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -38.31
+                }
+              ],
+              "headlines": [
+                "Fed Rate-Setter Defends the AI Boom He Links to Higher Rates, Slams Crypto Instead",
+                "Fed’s Kashkari says he is not seeing signs AI industry is a bubble"
+              ]
+            },
+            "BOE": {
+              "ccy": "GBP",
+              "next_meeting": "2026-12-17",
+              "events": [
+                {
+                  "title": "Unemployment Rate",
+                  "country": "GBP",
+                  "date": "2026-12-15T02:00:00-05:00",
+                  "hours_since_event": -31.81
+                },
+                {
+                  "title": "CPI y/y",
+                  "country": "GBP",
+                  "date": "2026-12-16T02:00:00-05:00",
+                  "hours_since_event": -55.81
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
+    },
+    "USDJPY_BULLISH_161.743_160.73": {
+      "id": "USDJPY_BULLISH_161.743_160.73",
+      "sym": "USDJPY",
+      "setup_id": "BULLISH_161.743_160.73",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 161.032,
+      "sl": 160.73,
+      "tp1": 161.682,
+      "tp2": 161.984,
+      "rr_tp1": 2.15,
+      "confidence_score": 68,
+      "raw_confidence_score": 68,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "SUPPORT",
+        "LIQ_BELOW"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-13T23:11:30.321226+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 68,
+        "raw_confidence_score": 68,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.15,
+        "macro": {
+          "DXY": {
+            "price": 105.479,
+            "change_24h": -0.01
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 23.25,
+            "change_24h": -11.43
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Crypto Market Today, Dec. 13: Bitcoin Hovers Near $48,000 as Historic 10-Week Losing Streak Looms",
+            "The days of BOJ’s ’magic’ guidance for markets may be numbered",
+            "Vitalik Could Lose 90% in an AI ‘Apocalypse,' but Takes a Hard Stance Like Michael Saylor",
+            "Prediction: Could 10,000 XRP Be Worth $100,000 by 2035?"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -38.31
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -38.31
+                }
+              ],
+              "headlines": [
+                "Fed Rate-Setter Defends the AI Boom He Links to Higher Rates, Slams Crypto Instead",
+                "Fed’s Kashkari says he is not seeing signs AI industry is a bubble"
+              ]
+            },
+            "BOJ": {
+              "ccy": "JPY",
+              "next_meeting": "2026-12-18",
+              "events": [
+                {
+                  "title": "BOJ Policy Rate",
+                  "country": "JPY",
+                  "date": "2026-12-17T22:30:00-05:00",
+                  "hours_since_event": -100.31
+                },
+                {
+                  "title": "Monetary Policy Statement",
+                  "country": "JPY",
+                  "date": "2026-12-17T22:30:00-05:00",
+                  "hours_since_event": -100.31
+                }
+              ],
+              "headlines": [
+                "The days of BOJ’s ’magic’ guidance for markets may be numbered"
+              ]
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -306,8 +810,8 @@
         "forecast": "4.6%",
         "previous": "4.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -32.89
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -31.81
       },
       "USD_Core PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "Core PPI m/m",
@@ -316,8 +820,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -39.39
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -38.31
       },
       "USD_PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "PPI m/m",
@@ -326,8 +830,8 @@
         "forecast": "-0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -39.39
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -38.31
       },
       "GBP_CPI y/y_2026-12-16T02:00:00-05:00": {
         "title": "CPI y/y",
@@ -336,8 +840,8 @@
         "forecast": "3.7%",
         "previous": "3.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -56.89
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -55.81
       },
       "USD_Core Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Core Retail Sales m/m",
@@ -346,8 +850,8 @@
         "forecast": "-0.1%",
         "previous": "0.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -63.39
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -62.31
       },
       "USD_Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Retail Sales m/m",
@@ -356,8 +860,8 @@
         "forecast": "0.0%",
         "previous": "0.2%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -63.39
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -62.31
       },
       "GBP_Monetary Policy Summary_2026-12-17T07:00:00-05:00": {
         "title": "Monetary Policy Summary",
@@ -366,8 +870,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -85.89
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -84.81
       },
       "GBP_MPC Official Bank Rate Votes_2026-12-17T07:00:00-05:00": {
         "title": "MPC Official Bank Rate Votes",
@@ -376,8 +880,8 @@
         "forecast": "6-0-3",
         "previous": "9-0-0",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -85.89
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -84.81
       },
       "GBP_Official Bank Rate_2026-12-17T07:00:00-05:00": {
         "title": "Official Bank Rate",
@@ -386,8 +890,8 @@
         "forecast": "4.25%",
         "previous": "4.00%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -85.89
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -84.81
       },
       "EUR_Main Refinancing Rate_2026-12-17T08:15:00-05:00": {
         "title": "Main Refinancing Rate",
@@ -396,8 +900,8 @@
         "forecast": "2.90%",
         "previous": "2.65%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -87.14
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -86.06
       },
       "EUR_Monetary Policy Statement_2026-12-17T08:15:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -406,8 +910,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -87.14
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -86.06
       },
       "EUR_ECB Press Conference_2026-12-17T08:45:00-05:00": {
         "title": "ECB Press Conference",
@@ -416,8 +920,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -87.64
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -86.56
       },
       "JPY_BOJ Policy Rate_2026-12-17T22:30:00-05:00": {
         "title": "BOJ Policy Rate",
@@ -426,8 +930,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -101.39
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -100.31
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -436,8 +940,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -101.39
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -100.31
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -446,8 +950,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-13T22:06:18.856704+00:00",
-        "hours_since_event": -104.39
+        "last_seen_at": "2026-12-13T23:11:30.321226+00:00",
+        "hours_since_event": -103.31
       }
     }
   },
