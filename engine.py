@@ -1641,7 +1641,7 @@ def generate_ai_synthesis(payload):
         "correction_notes": payload.get("correction_notes"),
     }
     try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_API_KEY}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={GEMINI_API_KEY}"
         prompt = (
             "Tu es un analyste quantitatif et macro-technique. Résume en français de façon concise, structurée et factuelle "
             "les opportunités, risques, régimes de marché et statistiques clés à partir de ce JSON :\n"
