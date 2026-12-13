@@ -759,15 +759,11 @@ def _detect_price_confluences(price, structure_data, decimals=2):
             if tag not in confluences:
                 confluences.append(tag)
 
-    zones = structure_data.get("zones") if isinstance(structure_data.get("zones"), dict) else {}
-    for z in zones.get("supports") or []:
-        if isinstance(z, dict) and in_range(z.get("low", z.get("lo")), z.get("high", z.get("hi")), tol * 0.35):
-            if "SUPPORT" not in confluences:
-                confluences.append("SUPPORT")
-    for z in zones.get("resistances") or []:
-        if isinstance(z, dict) and in_range(z.get("low", z.get("lo")), z.get("high", z.get("hi")), tol * 0.35):
-            if "RESISTANCE" not in confluences:
-                confluences.append("RESISTANCE")
+    for z in structure_data.get("zones") or []:
+        if isinstance(z, dict) and in_range(z.get("lo"), z.get("hi"), tol * 0.35):
+            tag = {"support": "SUPPORT", "resistance": "RESISTANCE"}.get(z.get("kind"))
+            if tag and tag not in confluences:
+                confluences.append(tag)
 
     liq = structure_data.get("liquidity") if isinstance(structure_data.get("liquidity"), dict) else {}
     for item in liq.get("above") or []:
@@ -873,6 +869,24 @@ def _compute_zone_bounds(anchor, ob, decimals):
     return round(ote_low, decimals), round(ote_high, decimals)
 
 
+def compute_targets(sign, entry, sl, price, levels, min_step, decimals):
+    """TP1 >= 1R et TP2 >= 2R depuis l'entrée, toujours au-delà du prix actuel."""
+    risk = abs(entry - sl)
+
+    def dist(x):
+        return (x - entry) * sign
+
+    ahead = sorted((float(x) for x in levels if (float(x) - price) * sign > min_step), key=dist)
+    tp1 = next((x for x in ahead if dist(x) >= risk), None)
+    if tp1 is None:
+        tp1 = entry + sign * max(1.5 * risk, (price - entry) * sign + min_step * 2)
+    floor2 = max(2.0 * risk, dist(tp1) + 0.5 * risk)
+    tp2 = next((x for x in ahead if dist(x) >= floor2), None)
+    if tp2 is None:
+        tp2 = entry + sign * max(2.5 * risk, dist(tp1) + risk)
+    return round(tp1, decimals), round(tp2, decimals)
+
+
 def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro, anchor, adaptive_delta=0, structure_data=None):
     if df_htf is None or df_ltf is None or df_htf.empty or df_ltf.empty:
         return {"error": f"Données {htf_label}/{ltf_label} indisponibles"}
@@ -892,28 +906,21 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
     min_step = max(atr_ltf * 0.35, 10 ** (-decimals) * 3)
     low_clean, high_clean = _compute_zone_bounds(anchor, ob, decimals)
 
-    if direction == "BULLISH":
-        valid_above = [lvl for lvl in liq_above if lvl > current_price + min_step]
-        tp1_target = float(anchor["tp1_ref"]) if float(anchor["tp1_ref"]) > current_price + min_step else (valid_above[0] if valid_above else round(current_price + atr_ltf * 1.5, decimals))
-        tp2_target = float(anchor["tp2_ref"]) if float(anchor["tp2_ref"]) > tp1_target + min_step else (valid_above[1] if len(valid_above) > 1 else round(tp1_target + atr_ltf * 1.2, decimals))
-        entry_candidate = float(anchor["ote_705"]) if (min_step < tp1_target - float(anchor["ote_705"])) else min(high_clean, tp1_target - min_step)
-        entry_ref = round(min(entry_candidate, tp1_target - min_step), decimals)
-        if entry_ref <= 0:
-            entry_ref = round(min(current_price, tp1_target - min_step), decimals)
-        sl_candidate = float(anchor["sl_ref"]) if float(anchor["sl_ref"]) < entry_ref else round(min(low_clean, entry_ref) - atr_ltf * 1.2, decimals)
-        sl_ref = round(min(sl_candidate, entry_ref - min_step), decimals)
-        tp1_ref = round(max(tp1_target, entry_ref + min_step), decimals)
-        tp2_ref = round(max(tp2_target, tp1_ref + min_step), decimals)
+    bull = direction == "BULLISH"
+    sign = 1.0 if bull else -1.0
+    if bull:
+        entry_ref = float(anchor["ote_705"])
+        sl_ref = float(anchor["sl_ref"]) if float(anchor["sl_ref"]) < entry_ref else min(low_clean, entry_ref) - atr_ltf * 1.2
+        sl_ref = min(sl_ref, entry_ref - min_step)
     else:
-        valid_below = [lvl for lvl in liq_below if lvl < current_price - min_step]
-        tp1_target = float(anchor["tp1_ref"]) if float(anchor["tp1_ref"]) < current_price - min_step else (valid_below[0] if valid_below else round(current_price - atr_ltf * 1.5, decimals))
-        tp2_target = float(anchor["tp2_ref"]) if float(anchor["tp2_ref"]) < tp1_target - min_step else (valid_below[1] if len(valid_below) > 1 else round(tp1_target - atr_ltf * 1.2, decimals))
-        entry_candidate = float(anchor["ote_705"]) if (min_step < float(anchor["ote_705"]) - tp1_target) else max(low_clean, tp1_target + min_step)
-        entry_ref = round(max(entry_candidate, tp1_target + min_step), decimals)
-        sl_candidate = float(anchor["sl_ref"]) if float(anchor["sl_ref"]) > entry_ref else round(max(high_clean, entry_ref) + atr_ltf * 1.2, decimals)
-        sl_ref = round(max(sl_candidate, entry_ref + min_step), decimals)
-        tp1_ref = round(min(tp1_target, entry_ref - min_step), decimals)
-        tp2_ref = round(min(tp2_target, tp1_ref - min_step), decimals)
+        entry_ref = float(anchor["ote_705"])
+        sl_ref = float(anchor["sl_ref"]) if float(anchor["sl_ref"]) > entry_ref else max(high_clean, entry_ref) + atr_ltf * 1.2
+        sl_ref = max(sl_ref, entry_ref + min_step)
+    entry_ref, sl_ref = round(entry_ref, decimals), round(sl_ref, decimals)
+    tp1_ref, tp2_ref = compute_targets(
+        sign, entry_ref, sl_ref, current_price,
+        (liq_above if bull else liq_below), min_step, decimals,
+    )
 
     score_kwargs = dict(
         sym=sym,
@@ -1100,21 +1107,10 @@ def _evaluate_trade_on_bars(trade, df_bars, now_utc):
                 break
             if bl <= entry <= bh:
                 status, entered_at = "entered", iso_t
-                hit_sl = ((sl - adv_px) * sign >= 0)
-                hit_tp2 = ((fav_px - tp2) * sign >= 0)
-                hit_tp1 = ((fav_px - tp1) * sign >= 0)
-                if hit_sl and hit_tp1:
+                # Bougie d'entrée : l'ordre des prix est inconnu, seul le SL est compté.
+                if (sl - adv_px) * sign >= 0:
                     status, result, closed_at = "closed", "SL", iso_t
                     break
-                if hit_sl:
-                    status, result, closed_at = "closed", "SL", iso_t
-                    break
-                if hit_tp2:
-                    tp1_at = tp1_at or iso_t
-                    status, result, closed_at = "closed", "TP2", iso_t
-                    break
-                if hit_tp1:
-                    status, tp1_at = "tp1", iso_t
 
         elif status == "entered":
             hit_sl = ((sl - adv_px) * sign >= 0)
@@ -1145,12 +1141,9 @@ def _evaluate_trade_on_bars(trade, df_bars, now_utc):
 
     try:
         created_dt = _to_utc_ts(trade.get("created_at"))
-        if status in ("pending", "entered") and (now_utc - created_dt) > timedelta(hours=72):
-            closed_at = now_utc.isoformat()
-            if status == "pending":
-                status, result = "closed", "EXPIRE"
-            else:
-                status, result = "closed", "TP1" if tp1_at else "EXPIRE_ENTRE"
+        # Seuls les ordres non déclenchés expirent : une position ouverte va jusqu'au TP ou au SL.
+        if status == "pending" and (now_utc - created_dt) > timedelta(hours=72):
+            status, result, closed_at = "closed", "EXPIRE", now_utc.isoformat()
     except Exception:
         pass
 
@@ -1191,6 +1184,31 @@ def _build_entry_context(sym, setup, macro, regime, headlines, events, now_utc, 
     }
 
 
+def market_is_open(sym, now_utc):
+    if sym == "BTCUSD":
+        return True
+    d, h = now_utc.weekday(), now_utc.hour
+    return not (d == 5 or (d == 4 and h >= 21) or (d == 6 and h < 23))
+
+
+def trade_r(t):
+    """Résultat en R (moitié prise à TP1, moitié à TP2 ou au SL)."""
+    res = t.get("result")
+    if res == "SL":
+        return -1.0
+    try:
+        risk = abs(float(t["entry"]) - float(t["sl"]))
+        r1 = abs(float(t["tp1"]) - float(t["entry"])) / risk
+        r2 = abs(float(t["tp2"]) - float(t["entry"])) / risk
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return 0.0
+    if res == "TP2":
+        return 0.5 * r1 + 0.5 * r2
+    if res == "TP1_SL":
+        return 0.5 * r1 - 0.5
+    return 0.0
+
+
 def update_trade_log(log, setups_by_sym, bars_5m_by_sym, macro, regime, headlines, events, now_utc, central_banks=None):
     if not isinstance(log, dict):
         log = {}
@@ -1205,18 +1223,17 @@ def update_trade_log(log, setups_by_sym, bars_5m_by_sym, macro, regime, headline
             continue
         new_id = f"{sym}_{s_info.get('setup_id')}"
         ob = s_info.get("ob") or {}
+        # Une position ouverte reste suivie ; on n'en ouvre pas une deuxième sur le même actif.
+        if any(t.get("sym") == sym and t.get("status") in ("entered", "tp1") for t in log.values()):
+            continue
+        if not market_is_open(sym, now_utc):
+            continue
         for existing_id, existing_tr in list(log.items()):
-            if existing_tr.get("sym") == sym and existing_tr.get("status") in ("pending", "entered", "tp1") and existing_id != new_id:
-                if existing_tr.get("status") == "tp1" or existing_tr.get("tp1_at"):
-                    existing_tr["status"] = "closed"
-                    existing_tr["result"] = "TP1"
-                    existing_tr["outcome"] = "GAGNANT"
-                else:
-                    existing_tr["status"] = "closed"
-                    existing_tr["result"] = "REMPLACE"
-                    existing_tr["outcome"] = "NON_ABOUTI"
-                existing_tr["closed_at"] = now_iso
-                existing_tr["last_eval_at"] = now_iso
+            if existing_tr.get("sym") == sym and existing_tr.get("status") == "pending" and existing_id != new_id:
+                existing_tr.update({
+                    "status": "closed", "result": "REMPLACE", "outcome": "NON_ABOUTI",
+                    "closed_at": now_iso, "last_eval_at": now_iso,
+                })
 
         if new_id not in log:
             log[new_id] = {
@@ -1305,6 +1322,7 @@ def compute_trade_stats(log, score_band=70):
     hb_d = hb_w + hb_l
 
     return {
+        "total_r": round(sum(trade_r(t) for t in wins + losses), 2),
         "total_logged": len(trades),
         "closed_count": len(closed),
         "wins": len(wins),
@@ -1387,6 +1405,8 @@ def compute_macro_event_stats(log):
 
 def build_correction_notes(stats, conf_stats, macro_stats):
     notes = []
+    if stats.get("wins", 0) + stats.get("losses", 0) > 0:
+        notes.append(f"Résultat cumulé : {stats.get('total_r', 0):+} R (1 R = le risque d'un trade).")
     wr = stats.get("winrate_pct")
     if wr is not None and (stats.get("wins", 0) + stats.get("losses", 0)) >= 10:
         if wr < 45:
@@ -1703,6 +1723,8 @@ def run_engine(
             state = {}
 
     trade_log = state.get("trade_log") if isinstance(state.get("trade_log"), dict) else {}
+    if state.get("levels_version") != 2:
+        trade_log = {}  # anciens niveaux TP faussés : statistiques remises à zéro une seule fois
     event_stats = state.get("event_stats") if isinstance(state.get("event_stats"), dict) else {"events": {}}
     adaptive_deltas = compute_adaptive_deltas(trade_log)
 
@@ -1804,6 +1826,7 @@ def run_engine(
     try:
         with open(state_path, "w", encoding="utf-8") as f:
             json.dump({
+                "levels_version": 2,
                 "trade_log": trade_log,
                 "event_stats": event_stats,
                 "improvement_history": improvement_history,
@@ -1823,6 +1846,8 @@ def run_engine(
 
         existing_data.update({
             "version": "2.0",
+            "headlines": headlines,
+            "events": events,
             "updated_at": now_utc.isoformat(),
             "generated_at": payload.get("generated_at"),
             "regime": payload.get("regime"),
@@ -1843,6 +1868,8 @@ def run_engine(
         })
         if "ai_synthesis" in payload:
             existing_data["ai_synthesis"] = payload["ai_synthesis"]
+        else:
+            existing_data.pop("ai_synthesis", None)
 
         if data_json_path:
             with open(data_json_path, "w", encoding="utf-8") as df:
