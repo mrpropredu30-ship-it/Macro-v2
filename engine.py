@@ -1653,6 +1653,7 @@ def generate_ai_synthesis(payload):
             parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
             txt = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
             return txt or None
+        print(f"[WARN] Gemini HTTP {resp.status_code} : {resp.text[:300]}")
     except Exception as e:
         print(f"[WARN] Synthèse Gemini : {e}")
     return None
