@@ -1,19 +1,19 @@
 {
-  "levels_version": 2,
+  "levels_version": 3,
   "trade_log": {
-    "BTCUSD_BULLISH_51013.0_46175.0": {
-      "id": "BTCUSD_BULLISH_51013.0_46175.0",
+    "BTCUSD_BULLISH_51015.0_46165.0": {
+      "id": "BTCUSD_BULLISH_51015.0_46165.0",
       "sym": "BTCUSD",
-      "setup_id": "BULLISH_51013.0_46175.0",
+      "setup_id": "BULLISH_51015.0_46165.0",
       "pair": "H4/M15",
       "bias": "BULLISH",
-      "entry": 47616.0,
-      "sl": 46175.0,
+      "entry": 47610.0,
+      "sl": 46165.0,
       "tp1": 49778.0,
-      "tp2": 51218.0,
+      "tp2": 51222.0,
       "rr_tp1": 1.5,
-      "confidence_score": 70,
-      "raw_confidence_score": 70,
+      "confidence_score": 60,
+      "raw_confidence_score": 60,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE"
@@ -22,15 +22,15 @@
       "result": null,
       "triggered": false,
       "outcome": "EN_COURS",
-      "created_at": "2026-12-13T01:20:24.982540+00:00",
+      "created_at": "2026-12-13T01:55:49.631394+00:00",
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
       "last_eval_at": null,
       "entry_context": {
         "regime": "Transition / Mixte",
-        "confidence_score": 70,
-        "raw_confidence_score": 70,
+        "confidence_score": 60,
+        "raw_confidence_score": 60,
         "adaptive_delta": 0,
         "rr_tp1": 1.5,
         "macro": {
