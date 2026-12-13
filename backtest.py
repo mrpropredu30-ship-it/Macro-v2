@@ -1,7 +1,6 @@
-"""Comparaison de variantes sur des bougies H1. Aucune écriture dans le dépôt.
+"""Test de ta méthode : Fibo 61,8-78,6, prise de liquidité, confirmation, retour sur order block.
 
-À chaque heure, le moteur ne voit que les bougies déjà clôturées, puis le suivi
-normal (entrée, SL, TP) est appliqué aux bougies suivantes.
+Aucune écriture dans le dépôt. Aucune information future n'est utilisée.
 """
 import os
 
@@ -9,214 +8,164 @@ import pandas as pd
 
 import engine as e
 
-DAYS = int(os.environ.get("BACKTEST_DAYS", "670"))
-# Coût aller-retour supposé (spread), en prix. À ajuster selon ton courtier.
 SPREAD = {"XAUUSD": 0.30, "NAS100": 2.0, "BTCUSD": 30.0, "EURUSD": 0.00008,
           "GBPUSD": 0.00012, "USDJPY": 0.012}
-REAL_DL = e.dl
+SWEEP_LOOKBACK = 20   # la prise de liquidité casse le plus bas/haut des 20 bougies précédentes
+SWEEP_VALID = 12      # la confirmation doit suivre dans les 12 bougies
+ORDER_VALID = 24      # l'ordre sur l'order block expire après 24 bougies
+MA_FILTERS = {"Sans moyenne mobile": None, "EMA 50 / EMA 200": "cross", "Prix / EMA 200": "price"}
 
 
-VARIANTS = {
-    "A. Actuelle": {},
-    "B. Tendance journalière": {"trend": True},
-    "C. Un seul TP à 2 R": {"tp2r": True},
-    "D. Confirmation puis TP 2 R": {"confirm": True},
-    "E. Tendance + TP 2 R": {"trend": True, "tp2r": True},
-    "F. Tendance + confirmation": {"trend": True, "confirm": True},
-    "G. Filtre dollar + taux": {"macro": True},
-    "H. Dollar + taux + confirmation": {"macro": True, "confirm": True},
-    "I. Dollar + taux + tendance + confirmation + TP 2 R": {"macro": True, "trend": True, "confirm": True},
-}
-HOUR = pd.Timedelta(hours=1)
-CLOSED = e.WIN_RESULTS | e.LOSS_RESULTS
+def trend_context(high_tf, step):
+    """Pour chaque bougie de tendance clôturée : sens de structure, zone Fibo et moyennes."""
+    ema50 = high_tf["Close"].ewm(span=50, adjust=False).mean()
+    ema200 = high_tf["Close"].ewm(span=200, adjust=False).mean()
+    rows, times = [], []
+    for i in range(210, len(high_tf)):
+        sub = high_tf.iloc[max(0, i - 299):i + 1]
+        trend, events, _, _ = e.detect_structure(sub)
+        row = None
+        if events:
+            origin = events[-1]["origin_i"]
+            leg = sub.iloc[origin:]
+            if events[-1]["dir"] == "BULLISH":
+                lo, hi = float(sub["Low"].iloc[origin]), float(leg["High"].max())
+                g, zone = 1, (hi - 0.786 * (hi - lo), hi - 0.618 * (hi - lo))
+            else:
+                hi, lo = float(sub["High"].iloc[origin]), float(leg["Low"].min())
+                g, zone = -1, (lo + 0.618 * (hi - lo), lo + 0.786 * (hi - lo))
+            price = float(high_tf["Close"].iloc[i])
+            row = {"g": g, "zone": zone,
+                   "cross": 1 if ema50.iloc[i] > ema200.iloc[i] else -1,
+                   "price": 1 if price > ema200.iloc[i] else -1}
+        rows.append(row)
+        times.append(high_tf.index[i] + step)  # disponible seulement après la clôture
+    return times, rows
 
 
-def macro_history():
-    """Direction quotidienne du dollar et des taux, jour par jour."""
-    out = {}
-    for key, ticker in (("dollar", "DX-Y.NYB"), ("rates", "^TNX")):
-        close = REAL_DL(ticker, "5y", "1d")["Close"].dropna()
-        close.index = pd.to_datetime(close.index, utc=True)
-        if len(close) < 200:
-            raise SystemExit(f"Historique macro indisponible : {ticker}")
-        out[key] = (close > close.rolling(20).mean()).map({True: 1, False: -1})
-    return out
-
-
-def filtered(sym, bias, rules, trend, now, macro):
-    """Vrai si les règles de la variante interdisent ce setup."""
-    if rules.get("trend") and bias != trend:
-        return True
-    if not rules.get("macro"):
-        return False
-    # Uniquement les clôtures des jours précédents : aucune information future.
-    past = {k: v[v.index < now.normalize()] for k, v in macro.items()}
-    values = {k: int(v.iloc[-1]) if len(v) else 0 for k, v in past.items()}
-    return e.macro_vote(sym, bias, values["dollar"], values["rates"]) < 0
-
-
-def collect_signals(sym, cfg, h1):
-    """Calcule une seule fois, heure par heure, le setup que le moteur aurait affiché."""
-    start = max(h1.index[-1] - pd.Timedelta(days=DAYS), h1.index[0] + pd.Timedelta(days=45))
-    first = int(h1.index.searchsorted(start))
-    # Tendance : dernière clôture journalière terminée contre sa moyenne sur 50 jours.
-    daily = h1["Close"].resample("1D").last().dropna()
-    side = (daily > daily.rolling(50, min_periods=20).mean()).map({True: "BULLISH", False: "BEARISH"})
-    view, out, errors = {}, [], 0
-    e.dl = lambda ticker, period, interval: view.get(interval, view["1h"])
-    try:
-        for i in range(first, len(h1)):
-            past = h1.iloc[max(0, i - 4400):i + 1]
-            view["1h"] = past.tail(500)
-            view["15m"] = past.tail(240)
-            view["5m"] = past.tail(1)
-            view["4h"] = e.resample_ohlc(past.tail(1100), "4h").tail(360)
-            view["1d"] = e.resample_ohlc(past, "1D")
-            setup = None
-            try:
-                s = e.analyze_technicals(sym, cfg, {}).get("setup") or {}
-                if not s.get("error"):
-                    setup = s
-            except Exception as exc:
-                errors += 1
-                if errors <= 3:
-                    print(f"[WARN] {sym} {h1.index[i]} : {exc}")
-            before = side[side.index < h1.index[i].normalize()]
-            out.append((i, setup, before.iloc[-1] if len(before) else None))
-    finally:
-        e.dl = REAL_DL
-    if errors:
-        print(f"[WARN] {sym} : {errors} heures ignorées sur erreur")
-    return out
-
-
-def two_r(setup):
-    ob = dict(setup["ob"])
-    target = ob["entry_ref"] + 2 * (ob["entry_ref"] - ob["sl_ref"])
-    if (setup["price"] - target) * (ob["entry_ref"] - ob["sl_ref"]) >= 0:
-        return None  # objectif déjà dépassé : aucun ordre à poser
-    ob["tp1_ref"] = ob["tp2_ref"] = target
-    return dict(setup, ob=ob)
-
-
-def run_limit(sym, h1, signals, rules, macro):
-    """Ordre limite à l'entrée : même suivi que le moteur en direct."""
-    log, done, seen = {}, [], set()
-    for i, setup, trend in signals:
-        setups = {}
-        if setup and f"{sym}_{setup.get('setup_id')}" not in seen:
-            if not filtered(sym, setup["bias"], rules, trend, h1.index[i], macro):
-                chosen = two_r(setup) if rules.get("tp2r") else setup
-                if chosen:
-                    setups[sym] = chosen
-        now = (h1.index[i] + HOUR).to_pydatetime()
-        log = e.update_trade_log(log, setups, {sym: h1.iloc[i:i + 1]}, {}, "", [], [], now)
-        for key in [k for k, t in log.items() if t.get("status") == "closed"]:
-            seen.add(key)
-            done.append(log.pop(key))
-    return done
-
-
-def run_confirm(sym, h1, signals, rules, macro):
-    """Attend le retour à l'entrée puis une bougie H1 dans le bon sens ; entrée à sa clôture."""
-    done, used, watch, pos = [], set(), None, None
-    for i, setup, trend in signals:
-        bar, t = h1.iloc[i], h1.index[i]
-        o, h, l, c = (float(bar[k]) for k in ("Open", "High", "Low", "Close"))
+def run(sym, low_tf, context, ma):
+    """Rejoue les bougies d'entrée une par une."""
+    times, rows = context
+    o, h, l, c = (low_tf[k].to_numpy(dtype=float) for k in ("Open", "High", "Low", "Close"))
+    atr = e.atr_series(low_tf).to_numpy(dtype=float)
+    idx = low_tf.index
+    step = idx.to_series().diff().median()
+    where = pd.DatetimeIndex(times).searchsorted(idx + step, side="right") - 1
+    done, sweep, order, pos = [], None, None, None
+    for i in range(SWEEP_LOOKBACK + 1, len(low_tf)):
         if pos:
             g = pos["g"]
-            if ((l if g > 0 else h) - pos["sl"]) * g <= 0:
-                pos["result"] = "SL"
-            elif ((h if g > 0 else l) - pos["tp1"]) * g >= 0:
-                pos["result"] = "TP2"
-            if pos.get("result"):
-                done.append(pos)
+            if ((l[i] if g > 0 else h[i]) - pos["sl"]) * g <= 0:
+                done.append(dict(pos, result="SL"))
                 pos = None
-        elif watch:
-            g = watch["g"]
-            if ((l if g > 0 else h) - watch["sl"]) * g <= 0 or t - watch["since"] > pd.Timedelta(hours=72):
-                used.add(watch["id"])
-                watch = None
-            else:
-                watch["touched"] = watch["touched"] or ((l if g > 0 else h) - watch["entry"]) * g <= 0
-                if watch["touched"] and (c - o) * g > 0 and (c - watch["sl"]) * g > 0:
-                    used.add(watch["id"])
-                    if e.market_is_open(sym, (t + HOUR).to_pydatetime()):
-                        pos = {"sym": sym, "g": g, "entry": c, "sl": watch["sl"],
-                               "tp1": c + 2 * (c - watch["sl"]), "tp2": c + 2 * (c - watch["sl"]),
-                               "created_at": (t + HOUR).isoformat()}
-                    watch = None
-        # Le setup de cette heure ne sert qu'à partir de la bougie suivante.
-        if not pos and setup and setup.get("setup_id") not in used:
-            if not filtered(sym, setup["bias"], rules, trend, t, macro):
-                if not watch or watch["id"] != setup["setup_id"]:
-                    watch = {"id": setup["setup_id"], "g": 1 if setup["bias"] == "BULLISH" else -1,
-                             "entry": setup["ob"]["entry_ref"], "sl": setup["ob"]["sl_ref"],
-                             "since": t, "touched": False}
+            elif ((h[i] if g > 0 else l[i]) - pos["tp1"]) * g >= 0:
+                done.append(dict(pos, result="TP2"))
+                pos = None
+            continue
+        ctx = rows[where[i]] if where[i] >= 0 else None
+        if not ctx or (ma and ctx[ma] != ctx["g"]):
+            sweep = order = None
+            continue
+        g = ctx["g"]
+        adverse, favour = (l[i], h[i]) if g > 0 else (h[i], l[i])
+        if order:
+            if order["g"] != g or i - order["i"] > ORDER_VALID:
+                order = None
+            elif (adverse - order["entry"]) * g <= 0:
+                pos = dict(order, created_at=idx[i].isoformat())
+                order = None
+                if (adverse - pos["sl"]) * g <= 0:  # stop touché sur la bougie d'entrée
+                    done.append(dict(pos, result="SL"))
+                    pos = None
+                continue
+            elif (favour - order["tp1"]) * g >= 0:
+                order = None  # parti sans nous
+        zlo, zhi = ctx["zone"]
+        before = l[i - SWEEP_LOOKBACK:i].min() if g > 0 else h[i - SWEEP_LOOKBACK:i].max()
+        if l[i] <= zhi and h[i] >= zlo and (adverse - before) * g < 0:
+            sweep = {"g": g, "i": i}
+        if not sweep or sweep["g"] != g or i - sweep["i"] > SWEEP_VALID or i == sweep["i"]:
+            continue
+        # Confirmation : bougie dans le bon sens qui clôture au-delà de la précédente.
+        previous = h[i - 1] if g > 0 else l[i - 1]
+        if (c[i] - o[i]) * g <= 0 or (c[i] - previous) * g <= 0:
+            continue
+        # Order block : dernière bougie contraire avant la confirmation.
+        for j in range(i - 1, max(sweep["i"] - 4, 0), -1):
+            if (c[j] - o[j]) * g < 0:
+                entry = h[j] if g > 0 else l[j]
+                sl = l[j] if g > 0 else h[j]
+                floor = 0.5 * atr[i]  # évite un stop plus petit que le bruit
+                if pd.notna(floor) and abs(entry - sl) < floor:
+                    sl = entry - g * floor
+                if (c[i] - entry) * g > 0 and abs(entry - sl) > 0:
+                    order = {"sym": sym, "g": g, "i": i, "entry": entry, "sl": sl,
+                             "tp1": entry + 2 * (entry - sl), "tp2": entry + 2 * (entry - sl)}
+                    sweep = None
+                break
     return done
 
 
-def cost_r(t):
-    return SPREAD.get(t["sym"], 0.0) / abs(float(t["entry"]) - float(t["sl"]))
+def net(t):
+    return e.trade_r(t) - SPREAD.get(t["sym"], 0.0) / abs(t["entry"] - t["sl"])
 
 
-def summary(trades):
-    rs = [e.trade_r(t) - cost_r(t) for t in trades if t.get("result") in CLOSED]
-    if not rs:
-        return {"n": 0, "win": 0.0, "total": 0.0, "avg": 0.0, "margin": 0.0}
-    wins = sum(t.get("result") in e.WIN_RESULTS for t in trades)
-    margin = 2 * pd.Series(rs).std() / len(rs) ** 0.5 if len(rs) > 1 else 0.0
-    return {"n": len(rs), "win": 100 * wins / len(rs), "total": sum(rs), "avg": sum(rs) / len(rs),
-            "margin": margin}
+def line(label, trades):
+    if not trades:
+        return f"| {label} | 0 | - | - | - |"
+    rs = pd.Series([net(t) for t in trades])
+    wins = sum(t["result"] == "TP2" for t in trades)
+    margin = 2 * rs.std() / len(rs) ** 0.5 if len(rs) > 1 else 0.0
+    return (f"| {label} | {len(rs)} | {100 * wins / len(rs):.0f} % | {rs.sum():+.1f} R | "
+            f"{rs.mean():+.2f} R (±{margin:.2f}) |")
 
 
-def report(results, cut, periods):
-    older = {k: summary([t for t in v if pd.Timestamp(t["created_at"]) < cut]) for k, v in results.items()}
-    newer = {k: summary([t for t in v if pd.Timestamp(t["created_at"]) >= cut]) for k, v in results.items()}
-    out = ["## Comparaison des variantes (H1)", "",
-           f"Résultats après spread. La variante est choisie avant le {cut:%d/%m/%Y}, puis vérifiée après.", ""]
-    for title, data in (("Période de choix", older), ("Période de vérification", newer)):
-        out += [f"### {title}", "", "| Variante | Trades | Réussite | Total | Par trade |", "|---|---|---|---|---|"]
-        out += [f"| {k} | {s['n']} | {s['win']:.0f} % | {s['total']:+.1f} R | {s['avg']:+.2f} R |" for k, s in data.items()]
-        out += [""]
-    eligible = [k for k in older if older[k]["n"] >= 50] or list(older)
-    best = max(eligible, key=lambda k: older[k]["avg"])
-    a, b = older[best], newer[best]
-    if a["avg"] > 0 and b["avg"] - b["margin"] > 0:
-        verdict = "Encourageant : à tester maintenant en démo."
-    elif a["avg"] > 0 and b["avg"] > 0:
-        verdict = "Positif mais trop faible pour exclure le hasard."
-    else:
-        verdict = "Pas d'avantage démontré : ne pas trader avec de l'argent réel."
-    out += ["### Verdict", "", f"Variante choisie : **{best}**", "",
-            f"Vérification : {b['avg']:+.2f} R par trade (marge ±{b['margin']:.2f}) sur {b['n']} trades.", "",
-            f"**{verdict}**", "", "### Données utilisées", ""] + [f"- {p}" for p in periods]
-    return "\n".join(out)
+HEAD = ["| Groupe | Trades | Réussite | Total | Par trade (marge) |", "|---|---|---|---|---|"]
+
+
+def section(title, results):
+    out = [f"## {title}", ""] + HEAD + [line(k, v) for k, v in results.items()] + [""]
+    for name, trades in results.items():
+        trades = sorted(trades, key=lambda t: t["created_at"])
+        half = len(trades) // 2
+        out += [f"### {name}", ""] + HEAD
+        out += [line("1re moitié", trades[:half]), line("2e moitié", trades[half:])]
+        out += [line(s, [t for t in trades if t["sym"] == s]) for s in e.ASSETS] + [""]
+    return out
+
+
+def prepare(df):
+    df = df.copy()
+    df.index = pd.to_datetime(df.index, utc=True)
+    return df
 
 
 def main():
-    results = {k: [] for k in VARIANTS}
-    periods, starts, ends = [], [], []
-    macro = macro_history()
+    exact = {k: [] for k in MA_FILTERS}
+    long = {k: [] for k in MA_FILTERS}
+    notes = []
     for sym, cfg in e.ASSETS.items():
-        h1 = REAL_DL(cfg["ticker"], "730d", "1h")
-        if len(h1) < 2000:
-            periods.append(f"{sym} : données insuffisantes ({len(h1)} bougies)")
+        print(f"Test {sym}...", flush=True)
+        h1 = prepare(e.dl(cfg["ticker"], "730d", "1h"))
+        m15 = prepare(e.dl(cfg["ticker"], "60d", "15m"))
+        if len(h1) < 1000 or len(m15) < 500:
+            notes.append(f"{sym} : données insuffisantes ({len(h1)} H1, {len(m15)} M15)")
             continue
-        h1 = h1.copy()
-        h1.index = pd.to_datetime(h1.index, utc=True)
-        print(f"Calcul des setups {sym}...", flush=True)
-        signals = collect_signals(sym, cfg, h1)
-        starts.append(h1.index[signals[0][0]])
-        ends.append(h1.index[-1])
-        periods.append(f"{sym} : {starts[-1]:%d/%m/%Y} au {ends[-1]:%d/%m/%Y}")
-        for name, rules in VARIANTS.items():
-            run = run_confirm if rules.get("confirm") else run_limit
-            results[name] += run(sym, h1, signals, rules, macro)
-    if not any(results.values()):
-        raise SystemExit("Aucun trade : données indisponibles ?\n" + "\n".join(periods))
-    first, last = min(starts), max(ends)
-    text = report(results, first + (last - first) / 2, periods)
+        notes.append(f"{sym} : M15 depuis le {m15.index[0]:%d/%m/%Y}, H1 depuis le {h1.index[0]:%d/%m/%Y}")
+        ctx_h1 = trend_context(h1, pd.Timedelta(hours=1))
+        ctx_h4 = trend_context(e.resample_ohlc(h1, "4h"), pd.Timedelta(hours=4))
+        for name, ma in MA_FILTERS.items():
+            exact[name] += run(sym, m15, ctx_h1, ma)
+            long[name] += run(sym, h1, ctx_h4, ma)
+    if not any(exact.values()) and not any(long.values()):
+        raise SystemExit("Aucun trade : données indisponibles ?\n" + "\n".join(notes))
+    out = ["# Test de ta méthode", "",
+           "Zone Fibo, prise de liquidité, bougie de confirmation, retour sur order block, "
+           "SL sous l'OB, TP à 2 R. Résultats après spread.", ""]
+    out += section("Ta méthode : H1 puis M15 (environ 60 jours)", exact)
+    out += section("Contrôle sur 2 ans : H4 puis H1", long)
+    out += ["## Données utilisées", ""] + [f"- {n}" for n in notes]
+    text = "\n".join(out)
     print(text)
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if path:
