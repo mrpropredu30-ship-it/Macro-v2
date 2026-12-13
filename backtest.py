@@ -13,6 +13,7 @@ SPREAD = {"XAUUSD": 0.30, "NAS100": 2.0, "BTCUSD": 30.0, "EURUSD": 0.00008,
 SWEEP_LOOKBACK = 20   # la prise de liquidité casse le plus bas/haut des 20 bougies précédentes
 SWEEP_VALID = 12      # la confirmation doit suivre dans les 12 bougies
 ORDER_VALID = 24      # l'ordre sur l'order block expire après 24 bougies
+TARGETS = (2, 3, 4)
 MA_FILTERS = {"Sans moyenne mobile": None, "EMA 50 / EMA 200": "cross", "Prix / EMA 200": "price"}
 
 
@@ -43,7 +44,7 @@ def trend_context(high_tf, step):
     return times, rows
 
 
-def run(sym, low_tf, context, ma):
+def run(sym, low_tf, context, ma, target=2):
     """Rejoue les bougies d'entrée une par une."""
     times, rows = context
     o, h, l, c = (low_tf[k].to_numpy(dtype=float) for k in ("Open", "High", "Low", "Close"))
@@ -56,10 +57,10 @@ def run(sym, low_tf, context, ma):
         if pos:
             g = pos["g"]
             if ((l[i] if g > 0 else h[i]) - pos["sl"]) * g <= 0:
-                done.append(dict(pos, result="SL"))
+                done.append(dict(pos, result="SL", closed_at=idx[i].isoformat()))
                 pos = None
             elif ((h[i] if g > 0 else l[i]) - pos["tp1"]) * g >= 0:
-                done.append(dict(pos, result="TP2"))
+                done.append(dict(pos, result="TP2", closed_at=idx[i].isoformat()))
                 pos = None
             continue
         ctx = rows[where[i]] if where[i] >= 0 else None
@@ -75,7 +76,7 @@ def run(sym, low_tf, context, ma):
                 pos = dict(order, created_at=idx[i].isoformat())
                 order = None
                 if (adverse - pos["sl"]) * g <= 0:  # stop touché sur la bougie d'entrée
-                    done.append(dict(pos, result="SL"))
+                    done.append(dict(pos, result="SL", closed_at=idx[i].isoformat()))
                     pos = None
                 continue
             elif (favour - order["tp1"]) * g >= 0:
@@ -100,7 +101,7 @@ def run(sym, low_tf, context, ma):
                     sl = entry - g * floor
                 if (c[i] - entry) * g > 0 and abs(entry - sl) > 0:
                     order = {"sym": sym, "g": g, "i": i, "entry": entry, "sl": sl,
-                             "tp1": entry + 2 * (entry - sl), "tp2": entry + 2 * (entry - sl)}
+                             "tp1": entry + target * (entry - sl), "tp2": entry + target * (entry - sl)}
                     sweep = None
                 break
     return done
@@ -112,26 +113,46 @@ def net(t):
 
 def line(label, trades):
     if not trades:
-        return f"| {label} | 0 | - | - | - |"
+        return f"| {label} | 0 | - | - | - | - |"
     rs = pd.Series([net(t) for t in trades])
     wins = sum(t["result"] == "TP2" for t in trades)
     margin = 2 * rs.std() / len(rs) ** 0.5 if len(rs) > 1 else 0.0
+    hours = pd.Series([(pd.Timestamp(t["closed_at"]) - pd.Timestamp(t["created_at"])).total_seconds() / 3600
+                       for t in trades]).median()
     return (f"| {label} | {len(rs)} | {100 * wins / len(rs):.0f} % | {rs.sum():+.1f} R | "
-            f"{rs.mean():+.2f} R (±{margin:.2f}) |")
+            f"{rs.mean():+.2f} R (±{margin:.2f}) | {hours:.1f} h |")
 
 
-HEAD = ["| Groupe | Trades | Réussite | Total | Par trade (marge) |", "|---|---|---|---|---|"]
+HEAD = ["| Groupe | Trades | Réussite | Total | Par trade (marge) | Durée |", "|---|---|---|---|---|---|"]
 
 
-def section(title, results):
-    out = [f"## {title}", ""] + HEAD + [line(k, v) for k, v in results.items()] + [""]
-    for name, trades in results.items():
-        trades = sorted(trades, key=lambda t: t["created_at"])
-        half = len(trades) // 2
-        out += [f"### {name}", ""] + HEAD
-        out += [line("1re moitié", trades[:half]), line("2e moitié", trades[half:])]
-        out += [line(s, [t for t in trades if t["sym"] == s]) for s in e.ASSETS] + [""]
-    return out
+def overview(title, results):
+    out = [f"## {title}", ""] + HEAD
+    out += [line(f"TP {k} R · {ma}", trades) for (k, ma), trades in results.items()]
+    return out + [""]
+
+
+def gold(title, results):
+    """Détail de l'or : achats, ventes et années, sans moyenne mobile."""
+    out = [f"## Or en détail : {title}", ""] + HEAD
+    for (k, ma), trades in results.items():
+        if ma != "Sans moyenne mobile":
+            continue
+        xau = [t for t in trades if t["sym"] == "XAUUSD"]
+        out += [line(f"TP {k} R · tout", xau),
+                line(f"TP {k} R · achats", [t for t in xau if t["g"] > 0]),
+                line(f"TP {k} R · ventes", [t for t in xau if t["g"] < 0])]
+        for year in sorted({t["created_at"][:4] for t in xau}):
+            out.append(line(f"TP {k} R · {year}", [t for t in xau if t["created_at"][:4] == year]))
+    return out + [""]
+
+
+def by_asset(title, results):
+    out = [f"## Par actif : {title}, sans moyenne mobile", ""] + HEAD
+    for (k, ma), trades in results.items():
+        if ma == "Sans moyenne mobile":
+            out += [line(f"TP {k} R · {s}", [t for t in trades if t["sym"] == s]) for s in e.ASSETS]
+    return out + [""]
 
 
 def prepare(df):
@@ -141,8 +162,8 @@ def prepare(df):
 
 
 def main():
-    exact = {k: [] for k in MA_FILTERS}
-    long = {k: [] for k in MA_FILTERS}
+    exact = {(k, ma): [] for k in TARGETS for ma in MA_FILTERS}
+    long = {(k, ma): [] for k in TARGETS for ma in MA_FILTERS}
     notes = []
     for sym, cfg in e.ASSETS.items():
         print(f"Test {sym}...", flush=True)
@@ -154,16 +175,17 @@ def main():
         notes.append(f"{sym} : M15 depuis le {m15.index[0]:%d/%m/%Y}, H1 depuis le {h1.index[0]:%d/%m/%Y}")
         ctx_h1 = trend_context(h1, pd.Timedelta(hours=1))
         ctx_h4 = trend_context(e.resample_ohlc(h1, "4h"), pd.Timedelta(hours=4))
-        for name, ma in MA_FILTERS.items():
-            exact[name] += run(sym, m15, ctx_h1, ma)
-            long[name] += run(sym, h1, ctx_h4, ma)
+        for k in TARGETS:
+            for name, ma in MA_FILTERS.items():
+                exact[(k, name)] += run(sym, m15, ctx_h1, ma, k)
+                long[(k, name)] += run(sym, h1, ctx_h4, ma, k)
     if not any(exact.values()) and not any(long.values()):
         raise SystemExit("Aucun trade : données indisponibles ?\n" + "\n".join(notes))
     out = ["# Test de ta méthode", "",
            "Zone Fibo, prise de liquidité, bougie de confirmation, retour sur order block, "
-           "SL sous l'OB, TP à 2 R. Résultats après spread.", ""]
-    out += section("Ta méthode : H1 puis M15 (environ 60 jours)", exact)
-    out += section("Contrôle sur 2 ans : H4 puis H1", long)
+           "SL sous l'OB, TP à 2, 3 puis 4 R. Résultats après spread. Durée = durée médiane d'un trade.", ""]
+    for title, results in (("H1 puis M15 (60 jours)", exact), ("H4 puis H1 (2 ans)", long)):
+        out += overview(title, results) + gold(title, results) + by_asset(title, results)
     out += ["## Données utilisées", ""] + [f"- {n}" for n in notes]
     text = "\n".join(out)
     print(text)
