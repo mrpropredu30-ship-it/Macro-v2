@@ -1613,8 +1613,27 @@
       `;
     }
 
+    function renderBrain(brain) {
+      const anchor = document.getElementById("imp-alert-box");
+      if (!anchor) return;
+      let box = document.getElementById("brain-box");
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "brain-box";
+        box.className = "synthesis-box";
+        box.style.marginBottom = "12px";
+        anchor.parentNode.insertBefore(box, anchor);
+      }
+      const rows = Object.entries(brain || {}).sort((a, b) => b[1].avg_r - a[1].avg_r);
+      box.textContent = "🧠 Cerveau (ce que les trades terminés ont appris)\n" + (rows.length
+        ? rows.map(([name, b]) => `${name} : ${b.avg_r >= 0 ? "+" : ""}${b.avg_r} R par trade sur ${b.trades} • ` +
+            (b.trades >= 20 ? `${b.points >= 0 ? "+" : ""}${b.points} pts sur le score` : `en observation ${b.trades}/20`)).join("\n")
+        : "Aucun trade terminé pour le moment.");
+    }
+
     function renderImprovements(data) {
       const d = data || {};
+      renderBrain(d.brain);
       const activeList = Array.isArray(d.improvement_suggestions) ? d.improvement_suggestions : [];
       const historyList = Array.isArray(d.improvement_history) ? d.improvement_history : [];
       const newList = Array.isArray(d.new_improvement_suggestions) ? d.new_improvement_suggestions : [];
