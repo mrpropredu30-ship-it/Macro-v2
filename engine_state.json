@@ -80,15 +80,15 @@
       "entry_confluences": [
         "OTE"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "REMPLACE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-13T02:47:57.803088+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-13T02:56:39.607913+00:00",
+      "last_eval_at": "2026-12-13T02:56:39.607913+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 60,
