@@ -23,9 +23,35 @@ VARIANTS = {
     "D. Confirmation puis TP 2 R": {"confirm": True},
     "E. Tendance + TP 2 R": {"trend": True, "tp2r": True},
     "F. Tendance + confirmation": {"trend": True, "confirm": True},
+    "G. Filtre dollar + taux": {"macro": True},
+    "H. Dollar + taux + confirmation": {"macro": True, "confirm": True},
 }
 HOUR = pd.Timedelta(hours=1)
 CLOSED = e.WIN_RESULTS | e.LOSS_RESULTS
+
+
+def macro_history():
+    """Direction quotidienne du dollar et des taux, jour par jour."""
+    out = {}
+    for key, ticker in (("dollar", "DX-Y.NYB"), ("rates", "^TNX")):
+        close = REAL_DL(ticker, "5y", "1d")["Close"].dropna()
+        close.index = pd.to_datetime(close.index, utc=True)
+        if len(close) < 200:
+            raise SystemExit(f"Historique macro indisponible : {ticker}")
+        out[key] = (close > close.rolling(20).mean()).map({True: 1, False: -1})
+    return out
+
+
+def filtered(sym, bias, rules, trend, now, macro):
+    """Vrai si les règles de la variante interdisent ce setup."""
+    if rules.get("trend") and bias != trend:
+        return True
+    if not rules.get("macro"):
+        return False
+    # Uniquement les clôtures des jours précédents : aucune information future.
+    past = {k: v[v.index < now.normalize()] for k, v in macro.items()}
+    values = {k: int(v.iloc[-1]) if len(v) else 0 for k, v in past.items()}
+    return e.macro_vote(sym, bias, values["dollar"], values["rates"]) < 0
 
 
 def collect_signals(sym, cfg, h1):
@@ -72,13 +98,13 @@ def two_r(setup):
     return dict(setup, ob=ob)
 
 
-def run_limit(sym, h1, signals, rules):
+def run_limit(sym, h1, signals, rules, macro):
     """Ordre limite à l'entrée : même suivi que le moteur en direct."""
     log, done, seen = {}, [], set()
     for i, setup, trend in signals:
         setups = {}
         if setup and f"{sym}_{setup.get('setup_id')}" not in seen:
-            if not rules.get("trend") or setup["bias"] == trend:
+            if not filtered(sym, setup["bias"], rules, trend, h1.index[i], macro):
                 chosen = two_r(setup) if rules.get("tp2r") else setup
                 if chosen:
                     setups[sym] = chosen
@@ -90,7 +116,7 @@ def run_limit(sym, h1, signals, rules):
     return done
 
 
-def run_confirm(sym, h1, signals, rules):
+def run_confirm(sym, h1, signals, rules, macro):
     """Attend le retour à l'entrée puis une bougie H1 dans le bon sens ; entrée à sa clôture."""
     done, used, watch, pos = [], set(), None, None
     for i, setup, trend in signals:
@@ -121,7 +147,7 @@ def run_confirm(sym, h1, signals, rules):
                     watch = None
         # Le setup de cette heure ne sert qu'à partir de la bougie suivante.
         if not pos and setup and setup.get("setup_id") not in used:
-            if not rules.get("trend") or setup["bias"] == trend:
+            if not filtered(sym, setup["bias"], rules, trend, t, macro):
                 if not watch or watch["id"] != setup["setup_id"]:
                     watch = {"id": setup["setup_id"], "g": 1 if setup["bias"] == "BULLISH" else -1,
                              "entry": setup["ob"]["entry_ref"], "sl": setup["ob"]["sl_ref"],
@@ -170,6 +196,7 @@ def report(results, cut, periods):
 def main():
     results = {k: [] for k in VARIANTS}
     periods, starts, ends = [], [], []
+    macro = macro_history()
     for sym, cfg in e.ASSETS.items():
         h1 = REAL_DL(cfg["ticker"], "730d", "1h")
         if len(h1) < 2000:
@@ -184,7 +211,7 @@ def main():
         periods.append(f"{sym} : {starts[-1]:%d/%m/%Y} au {ends[-1]:%d/%m/%Y}")
         for name, rules in VARIANTS.items():
             run = run_confirm if rules.get("confirm") else run_limit
-            results[name] += run(sym, h1, signals, rules)
+            results[name] += run(sym, h1, signals, rules, macro)
     if not any(results.values()):
         raise SystemExit("Aucun trade : données indisponibles ?\n" + "\n".join(periods))
     first, last = min(starts), max(ends)
