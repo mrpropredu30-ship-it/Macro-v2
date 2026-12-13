@@ -108,7 +108,54 @@ def settle(t, m15):
         return
 
 
-def update(journal, m15, h1, now):
+def details(t, m15, h1, daily):
+    """Contexte connu au moment de l'entrée. Simple relevé : ne change aucun signal."""
+    start, g = pd.Timestamp(t["time"]), t["g"]
+    info = {"heure": start.tz_convert(PARIS).hour}
+    closes = h1["Close"][h1.index + pd.Timedelta(hours=1) <= start]
+    if len(closes) >= 200:
+        fast, slow = (closes.ewm(span=n, adjust=False).mean().iloc[-1] for n in (50, 200))
+        info["ema"] = 1 if (fast - slow) * g > 0 else -1
+    atr = e.atr_series(m15[m15.index < start]).dropna()
+    if len(atr) and atr.iloc[-1] > 0:
+        info["stop_atr"] = round(float(abs(t["entry"] - t["sl"]) / atr.iloc[-1]), 2)
+    if daily:
+        dollar, rates = (e.daily_direction(s[s.index.date < start.date()]) for s in daily)
+        if dollar and rates:
+            info["macro"] = e.macro_vote("XAUUSD", "BULLISH" if g > 0 else "BEARISH", dollar, rates)
+    return info
+
+
+def context_text(t):
+    info = t.get("info")
+    if not info:
+        return ""
+    parts = [f"{info['heure']} h"]
+    if "ema" in info:
+        parts.append("avec la tendance EMA" if info["ema"] > 0 else "contre la tendance EMA")
+    if "macro" in info:
+        parts.append({1: "dollar et taux pour", -1: "dollar et taux contre"}.get(info["macro"], "dollar et taux partagés"))
+    if "stop_atr" in info:
+        parts.append(f"stop {info['stop_atr']:.1f} ATR")
+    return f"<br><span class=n>{' · '.join(parts)}</span>"
+
+
+def comparison(closed):
+    """Affiché seulement à partir de 50 trades, pour ne pas conclure trop tôt."""
+    if len(closed) < 50:
+        return f"<p class=n>La comparaison par contexte s'affichera à 50 trades clos ({len(closed)} pour l'instant).</p>"
+    groups = [
+        ("9 h à 22 h", lambda i: 9 <= i["heure"] < 22), ("Nuit", lambda i: not 9 <= i["heure"] < 22),
+        ("Avec EMA", lambda i: i.get("ema") == 1), ("Contre EMA", lambda i: i.get("ema") == -1),
+        ("Dollar/taux pour", lambda i: i.get("macro") == 1), ("Dollar/taux contre", lambda i: i.get("macro") == -1),
+        ("Stop sous 1 ATR", lambda i: i.get("stop_atr", 1) < 1), ("Stop 1 ATR ou plus", lambda i: i.get("stop_atr", 0) >= 1),
+    ]
+    rows = "".join(stats(label, [t for t in closed if t.get("info") and keep(t["info"])]) for label, keep in groups)
+    return ("<h3>Par contexte</h3><p class=n>Une piste à tester dans une 2e démo, pas une preuve.</p>"
+            f"<table><tr><th></th><th>Trades</th><th>Gagnants</th><th>Par trade</th></tr>{rows}</table>")
+
+
+def update(journal, m15, h1, now, daily=None):
     journal.setdefault("start", now.isoformat())
     trades = journal.setdefault("trades", {})
     found, order = replay(m15, trend_context(h1))
@@ -116,6 +163,10 @@ def update(journal, m15, h1, now):
         busy = any("r" not in x for x in trades.values())
         if t["time"] >= journal["start"] and t["time"] not in trades and not busy:
             trades[t["time"]] = t
+            try:
+                t["info"] = details(t, m15, h1, daily)
+            except Exception as err:  # le relevé ne doit jamais bloquer le journal
+                print(f"Détails indisponibles : {err}")
             settle(t, m15)
     for t in trades.values():
         if "r" not in t:
@@ -152,7 +203,7 @@ def page(journal):
     if order:
         live.append(f"<p><b>Ordre en attente</b> : {describe(order)} (expire {when(order['expires'])})</p>")
     history = "".join(
-        f"<li>{when(t['time'])} · {describe(t)} · <b>{f'{t[chr(114)]:+.2f} R' if 'r' in t else 'en cours'}</b></li>"
+        f"<li>{when(t['time'])} · {describe(t)} · <b>{f'{t[chr(114)]:+.2f} R' if 'r' in t else 'en cours'}</b>{context_text(t)}</li>"
         for t in trades)
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -166,7 +217,7 @@ différents de MT5. Aucun ordre réel. Objectif : 50 trades avant de conclure.</
 {''.join(live) or '<p>Aucun ordre en cours.</p>'}
 <table><tr><th></th><th>Trades</th><th>Gagnants</th><th>Par trade</th></tr>
 {stats('Tous', closed)}{stats('Ventes', [t for t in closed if t['g'] < 0])}{stats('Achats', [t for t in closed if t['g'] > 0])}
-</table><h3>Historique</h3><ul>{history or '<li>Pas encore de trade.</li>'}</ul></body></html>"""
+</table>{comparison(closed)}<h3>Historique</h3><ul>{history or '<li>Pas encore de trade.</li>'}</ul></body></html>"""
 
 
 def completed(df, step, now):
@@ -186,7 +237,16 @@ def main():
             journal = json.load(f)
     except FileNotFoundError:
         journal = {}
-    journal = update(journal, m15, h1, now)
+    try:
+        daily = []
+        for ticker in ("DX-Y.NYB", "^TNX"):
+            closes = e.dl(ticker, "3mo", "1d")["Close"].dropna()
+            closes.index = pd.to_datetime(closes.index)
+            daily.append(closes)
+    except Exception as err:
+        print(f"Dollar/taux indisponibles : {err}")
+        daily = None
+    journal = update(journal, m15, h1, now, daily)
     with open("or_journal.json", "w", encoding="utf-8") as f:
         json.dump(journal, f, ensure_ascii=False, indent=1)
     with open("or.html", "w", encoding="utf-8") as f:
