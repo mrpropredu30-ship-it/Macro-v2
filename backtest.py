@@ -25,6 +25,7 @@ VARIANTS = {
     "F. Tendance + confirmation": {"trend": True, "confirm": True},
     "G. Filtre dollar + taux": {"macro": True},
     "H. Dollar + taux + confirmation": {"macro": True, "confirm": True},
+    "I. Dollar + taux + tendance + confirmation + TP 2 R": {"macro": True, "trend": True, "confirm": True},
 }
 HOUR = pd.Timedelta(hours=1)
 CLOSED = e.WIN_RESULTS | e.LOSS_RESULTS
