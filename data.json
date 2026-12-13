@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-13T00:39:03.927624+00:00",
-  "generated_at": "2026-12-13T00:39:03.927624+00:00",
+  "updated_at": "2026-12-13T00:48:00.869596+00:00",
+  "generated_at": "2026-12-13T00:48:00.869596+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -1942,10 +1942,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 47757.0,
+      "price": 47717.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 47757.0,
+        "price": 47717.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -1957,7 +1957,7 @@
           "dir": "BULLISH",
           "lo": 46165.0,
           "hi": 51015.0,
-          "pos": 0.33,
+          "pos": 0.32,
           "ote": [
             47203.0,
             48018.0
@@ -2140,12 +2140,12 @@
         ],
         "liquidity": {
           "above": [
-            47757.0,
-            48230.0
+            47717.0,
+            48185.0
           ],
           "below": [
-            47753.0,
-            47244.0
+            47715.0,
+            47184.0
           ]
         },
         "pivots": {
@@ -2181,13 +2181,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-11T23:15:00+00:00",
-            46855.0,
-            46893.0,
-            46816.0,
-            46862.0
-          ],
           [
             "2026-12-11T23:30:00+00:00",
             46861.0,
@@ -2808,17 +2801,24 @@
             "2026-12-13T00:30:00+00:00",
             47705.0,
             47757.0,
-            47677.0,
-            47757.0
+            47661.0,
+            47716.0
+          ],
+          [
+            "2026-12-13T00:45:00+00:00",
+            47715.0,
+            47746.0,
+            47715.0,
+            47717.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BULLISH_51015.0_46165.0",
         "pair": "H4/M15",
-        "price": 47757.0,
-        "rr_tp1": 0.16,
-        "distance_entry_pct": -0.31,
+        "price": 47717.0,
+        "rr_tp1": 0.13,
+        "distance_entry_pct": -0.22,
         "bias": "BULLISH",
         "confidence_score": 50,
         "raw_confidence_score": 50,
@@ -2831,48 +2831,48 @@
           "low": 48056.0,
           "high": 48205.0,
           "liq_above": [
-            47757.0,
-            47847.0,
-            47951.0
+            47717.0,
+            47803.0,
+            47892.0
           ],
           "liq_below": [
-            47753.0,
-            47661.0,
-            47575.0
+            47715.0,
+            47628.0,
+            47485.0
           ],
           "entry_ref": 47610.0,
           "sl_ref": 46165.0,
-          "tp1_ref": 47847.0,
-          "tp2_ref": 48230.0
+          "tp1_ref": 47803.0,
+          "tp2_ref": 48185.0
         }
       },
       "timeframes": {
         "Journalier": {
           "structure": "Baissière",
           "elan": "Neutre",
-          "rsi": 32.7,
+          "rsi": 32.6,
           "volatilite": "Élevée",
           "ma200": null
         },
         "4 h": {
           "structure": "Baissière",
           "elan": "Haussier, s'essouffle",
-          "rsi": 50.6,
+          "rsi": 50.3,
           "volatilite": "Faible",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Haussière",
-          "elan": "Baissier",
-          "rsi": 55.6,
+          "elan": "Baissier fort",
+          "rsi": 54.4,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         },
         "15 min": {
           "structure": "Baissière",
-          "elan": "Neutre",
-          "rsi": 47.9,
-          "volatilite": "Normale",
+          "elan": "Baissier",
+          "rsi": 45.3,
+          "volatilite": "Faible",
           "ma200": "Au-dessus"
         }
       }
@@ -5778,9 +5778,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_51015.0_46165.0",
       "pair": "H4/M15",
-      "price": 47757.0,
-      "rr_tp1": 0.16,
-      "distance_entry_pct": -0.31,
+      "price": 47717.0,
+      "rr_tp1": 0.13,
+      "distance_entry_pct": -0.22,
       "bias": "BULLISH",
       "confidence_score": 50,
       "raw_confidence_score": 50,
@@ -5793,19 +5793,19 @@
         "low": 48056.0,
         "high": 48205.0,
         "liq_above": [
-          47757.0,
-          47847.0,
-          47951.0
+          47717.0,
+          47803.0,
+          47892.0
         ],
         "liq_below": [
-          47753.0,
-          47661.0,
-          47575.0
+          47715.0,
+          47628.0,
+          47485.0
         ],
         "entry_ref": 47610.0,
         "sl_ref": 46165.0,
-        "tp1_ref": 47847.0,
-        "tp2_ref": 48230.0
+        "tp1_ref": 47803.0,
+        "tp2_ref": 48185.0
       }
     },
     "EURUSD": {
