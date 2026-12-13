@@ -1210,6 +1210,32 @@ def trade_r(t):
     return 0.0
 
 
+def daily_direction(closes):
+    """+1 si la dernière clôture est au-dessus de sa moyenne 20 jours, -1 sinon, 0 si inconnu."""
+    closes = closes.dropna()
+    if len(closes) < 20:
+        return 0
+    return 1 if float(closes.iloc[-1]) > float(closes.tail(20).mean()) else -1
+
+
+def macro_vote(sym, bias, dollar, rates):
+    """+1 : le dollar et les taux soutiennent le sens du setup, -1 : ils s'y opposent, 0 : neutre."""
+    net = {"XAUUSD": -dollar - rates, "NAS100": -dollar - rates, "BTCUSD": -dollar,
+           "EURUSD": -dollar, "GBPUSD": -dollar, "USDJPY": dollar + rates}.get(sym, 0)
+    if not net:
+        return 0
+    return 1 if (net > 0) == (bias == "BULLISH") else -1
+
+
+def news_block(sym, events, now_utc):
+    """Titre de l'annonce majeure qui bloque l'actif (2 h avant à 1 h après), sinon None."""
+    for ev in events or []:
+        when = parse_event_date(ev.get("date"))
+        if when and ev.get("country") in ASSET_CCY.get(sym, []) and -1 <= (when - now_utc).total_seconds() / 3600 <= 2:
+            return f"{ev.get('country')} {ev.get('title')}"
+    return None
+
+
 def update_trade_log(log, setups_by_sym, bars_5m_by_sym, macro, regime, headlines, events, now_utc, central_banks=None):
     if not isinstance(log, dict):
         log = {}
@@ -1227,7 +1253,7 @@ def update_trade_log(log, setups_by_sym, bars_5m_by_sym, macro, regime, headline
         # Une position ouverte reste suivie ; on n'en ouvre pas une deuxième sur le même actif.
         if any(t.get("sym") == sym and t.get("status") in ("entered", "tp1") for t in log.values()):
             continue
-        if not market_is_open(sym, now_utc):
+        if not market_is_open(sym, now_utc) or news_block(sym, events, now_utc):
             continue
         for existing_id, existing_tr in list(log.items()):
             if existing_tr.get("sym") == sym and existing_tr.get("status") == "pending" and existing_id != new_id:
@@ -1698,6 +1724,8 @@ def generate_ai_synthesis(payload):
     compact_payload = {
         "generated_at": payload.get("generated_at"),
         "regime": payload.get("regime"),
+        "news_titles": payload.get("news_titles"),
+        "upcoming_events": payload.get("upcoming_events"),
         "macro": payload.get("macro"),
         "central_banks": payload.get("central_banks"),
         "setups": payload.get("setups"),
@@ -1708,7 +1736,10 @@ def generate_ai_synthesis(payload):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={GEMINI_API_KEY}"
         prompt = (
             "Tu es un analyste quantitatif et macro-technique. Résume en français de façon concise, structurée et factuelle "
-            "les opportunités, risques, régimes de marché et statistiques clés à partir de ce JSON :\n"
+            "les opportunités, risques, régimes de marché et statistiques clés à partir de ce JSON. "
+            "Commence par les risques macro et géopolitiques tirés de news_titles et upcoming_events, en disant "
+            "quels setups ils menacent. N'invente aucun événement. Signale les setups marqués MACRO_CONTRE "
+            "et ne présente aucun trade comme sûr :\n"
             + json.dumps(compact_payload, ensure_ascii=False, default=str)[:12000]
         )
         resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=90)
@@ -1794,6 +1825,18 @@ def run_engine(
     if not setups_by_sym:
         raise RuntimeError("Aucun setup valide généré sur ce run : écriture annulée pour préserver les sorties existantes.")
 
+    trends = {}
+    for key, ticker in (("dollar", "DX-Y.NYB"), ("rates", "^TNX")):
+        try:
+            trends[key] = daily_direction(dl(ticker, "180d", "1d")["Close"])
+        except Exception as ex:
+            print(f"[WARN] Tendance {ticker} : {ex}")
+            trends[key] = 0
+    for sym, setup in setups_by_sym.items():
+        vote = macro_vote(sym, setup.get("bias"), trends["dollar"], trends["rates"])
+        if vote:
+            setup["entry_confluences"] = setup.get("entry_confluences", []) + ["MACRO_POUR" if vote > 0 else "MACRO_CONTRE"]
+
     brain = compute_brain(trade_log)
     for setup in setups_by_sym.values():
         apply_brain(setup, brain)
@@ -1818,6 +1861,8 @@ def run_engine(
     correction_notes = build_correction_notes(stats, conf_stats, macro_stats)
     brain = compute_brain(trade_log)
     correction_notes += brain_notes(brain)
+    blocked = {s: news_block(s, events, now_utc) for s in setups_by_sym}
+    correction_notes = [f"Annonce proche, pas de trade sur {s} : {t}." for s, t in blocked.items() if t] + correction_notes
     improvement_suggestions = compute_improvement_suggestions(trade_log, stats, conf_stats, macro_stats)
 
     payload = {
@@ -1838,6 +1883,8 @@ def run_engine(
         "headlines_count": len(headlines),
         "high_impact_events_count": len(events),
     }
+    payload["news_titles"] = [h.get("title") for h in headlines]
+    payload["upcoming_events"] = events
     english_report = build_english_report(payload)
     payload["english_report"] = english_report
 
