@@ -1083,6 +1083,9 @@ def _evaluate_trade_on_bars(trade, df_bars, now_utc):
 
     idx_utc = pd.to_datetime(df_bars.index, utc=True)
     mask = idx_utc >= (since_ts - timedelta(minutes=10))
+    born = trade.get("levels_at") or trade.get("created_at")
+    if trade.get("status", "pending") == "pending" and born:
+        mask &= idx_utc >= _to_utc_ts(born)
     sub = df_bars.loc[mask]
     sub_times = idx_utc[mask]
     if sub.empty:
@@ -1254,6 +1257,16 @@ def update_trade_log(log, setups_by_sym, bars_5m_by_sym, macro, regime, headline
         if any(t.get("sym") == sym and t.get("status") in ("entered", "tp1") for t in log.values()):
             continue
         if not market_is_open(sym, now_utc) or news_block(sym, events, now_utc):
+            continue
+        same = [t for t in log.values() if t.get("sym") == sym and t.get("bias") == s_info.get("bias")
+                and t.get("sl") == ob.get("sl_ref")]
+        waiting = next((t for t in same if t.get("status") == "pending"), None)
+        if waiting:
+            levels = {"entry": ob.get("entry_ref"), "tp1": ob.get("tp1_ref"), "tp2": ob.get("tp2_ref")}
+            if any(waiting.get(k) != v for k, v in levels.items()):
+                waiting.update(levels, levels_at=now_iso, rr_tp1=s_info.get("rr_tp1"))
+            continue
+        if any(t.get("result") == "MANQUE" for t in same):
             continue
         for existing_id, existing_tr in list(log.items()):
             if existing_tr.get("sym") == sym and existing_tr.get("status") == "pending" and existing_id != new_id:
@@ -1800,6 +1813,10 @@ def run_engine(
     trade_log = state.get("trade_log") if isinstance(state.get("trade_log"), dict) else {}
     if state.get("levels_version") != 3:
         trade_log = {}  # anciens niveaux TP faussés : statistiques remises à zéro une seule fois
+    if state.get("clean_version") != 1:
+        # Faux "sans entrée" (bougies antérieures au setup, doublons) : retirés une seule fois.
+        trade_log = {k: t for k, t in trade_log.items() if t.get("result") not in ("MANQUE", "REMPLACE")}
+        state["improvement_history"] = []
     event_stats = state.get("event_stats") if isinstance(state.get("event_stats"), dict) else {"events": {}}
     adaptive_deltas = compute_adaptive_deltas(trade_log)
 
@@ -1894,12 +1911,12 @@ def run_engine(
 
     improvement_history = state.get("improvement_history") if isinstance(state.get("improvement_history"), list) else []
     seen_sigs = {
-        f"{item.get('area')}|{item.get('observation')}|{item.get('proposal')}"
+        f"{item.get('area')}|{item.get('proposal')}"
         for item in improvement_history if isinstance(item, dict)
     }
     new_suggestions = []
     for sug in improvement_suggestions:
-        sig = f"{sug.get('area')}|{sug.get('observation')}|{sug.get('proposal')}"
+        sig = f"{sug.get('area')}|{sug.get('proposal')}"
         if sig not in seen_sigs:
             seen_sigs.add(sig)
             item_entry = {
@@ -1924,6 +1941,7 @@ def run_engine(
         with open(state_path, "w", encoding="utf-8") as f:
             json.dump({
                 "levels_version": 3,
+                "clean_version": 1,
                 "trade_log": trade_log,
                 "event_stats": event_stats,
                 "improvement_history": improvement_history,
