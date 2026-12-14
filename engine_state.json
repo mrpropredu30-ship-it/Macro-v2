@@ -404,15 +404,15 @@
         "OB",
         "LIQ_ABOVE"
       ],
-      "status": "pending",
+      "status": "entered",
       "result": null,
-      "triggered": false,
+      "triggered": true,
       "outcome": "EN_COURS",
       "created_at": "2026-12-13T23:11:30.321226+00:00",
-      "entered_at": null,
+      "entered_at": "2026-12-14T14:35:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-14T13:54:33.240600+00:00",
+      "last_eval_at": "2026-12-14T15:56:07.291383+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 50,
@@ -1499,15 +1499,15 @@
         "LIQ_ABOVE",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-14T11:57:11.952368+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": "2026-12-14T13:54:33.240600+00:00",
+      "closed_at": "2026-12-14T14:40:00+00:00",
+      "last_eval_at": "2026-12-14T15:56:07.291383+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 100,
@@ -1721,7 +1721,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-14T13:54:33.240600+00:00",
+      "last_eval_at": "2026-12-14T15:56:07.291383+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 100,
@@ -1820,15 +1820,15 @@
         "RESISTANCE",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-14T13:54:33.240600+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-14T13:45:00+00:00",
+      "last_eval_at": "2026-12-14T15:56:07.291383+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 94,
@@ -1910,15 +1910,15 @@
         "LIQ_ABOVE",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-14T13:54:33.240600+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-14T13:45:00+00:00",
+      "last_eval_at": "2026-12-14T15:56:07.291383+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 94,
@@ -1998,6 +1998,313 @@
           }
         }
       }
+    },
+    "BTCUSD_BEARISH_48665.0_46580.0": {
+      "id": "BTCUSD_BEARISH_48665.0_46580.0",
+      "sym": "BTCUSD",
+      "setup_id": "BEARISH_48665.0_46580.0",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 48044.0,
+      "sl": 48665.0,
+      "tp1": 46783.0,
+      "tp2": 46162.0,
+      "rr_tp1": 2.03,
+      "confidence_score": 88,
+      "raw_confidence_score": 88,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "RESISTANCE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T15:56:07.291383+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 88,
+        "raw_confidence_score": 88,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.03,
+        "macro": {
+          "DXY": {
+            "price": 105.9,
+            "change_24h": 0.39
+          },
+          "US10Y": {
+            "price": 4.893,
+            "change_24h": 0.41
+          },
+          "VIX": {
+            "price": 22.38,
+            "change_24h": -2.61
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Fed’s Cook not under Justice Department criminal investigation, White House aide says",
+            "S&P/TSX Composite Index Flat in Choppy Trade Mid-Morning, Base Metals Shares Post Biggest Losses",
+            "MSTY vs MSTU: 2 Ways to Play Strategy, 2 Different Ways to Lose",
+            "Bitcoin, XRP and Ethereum Eye 2.8M Italian Crypto Investors as Bitwise Eyes January Launch"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -21.56
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -21.56
+                }
+              ],
+              "headlines": [
+                "Fed’s Cook not under Justice Department criminal investigation, White House aide says",
+                "Bitcoin falls below $47,000 as traders price in more Fed rate hikes"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "EURUSD_BEARISH_1.07945_1.07446": {
+      "id": "EURUSD_BEARISH_1.07945_1.07446",
+      "sym": "EURUSD",
+      "setup_id": "BEARISH_1.07945_1.07446",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.07796,
+      "sl": 1.07945,
+      "tp1": 1.07408,
+      "tp2": 1.07259,
+      "rr_tp1": 2.6,
+      "confidence_score": 78,
+      "raw_confidence_score": 78,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T15:56:07.291383+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 78,
+        "raw_confidence_score": 78,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.6,
+        "macro": {
+          "DXY": {
+            "price": 105.9,
+            "change_24h": 0.39
+          },
+          "US10Y": {
+            "price": 4.893,
+            "change_24h": 0.41
+          },
+          "VIX": {
+            "price": 22.38,
+            "change_24h": -2.61
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Fed’s Cook not under Justice Department criminal investigation, White House aide says",
+            "S&P/TSX Composite Index Flat in Choppy Trade Mid-Morning, Base Metals Shares Post Biggest Losses",
+            "MSTY vs MSTU: 2 Ways to Play Strategy, 2 Different Ways to Lose",
+            "Bitcoin, XRP and Ethereum Eye 2.8M Italian Crypto Investors as Bitwise Eyes January Launch"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -21.56
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -21.56
+                }
+              ],
+              "headlines": [
+                "Fed’s Cook not under Justice Department criminal investigation, White House aide says",
+                "Bitcoin falls below $47,000 as traders price in more Fed rate hikes"
+              ]
+            },
+            "ECB": {
+              "ccy": "EUR",
+              "next_meeting": "2026-12-17",
+              "events": [
+                {
+                  "title": "Main Refinancing Rate",
+                  "country": "EUR",
+                  "date": "2026-12-17T08:15:00-05:00",
+                  "hours_since_event": -69.31
+                },
+                {
+                  "title": "Monetary Policy Statement",
+                  "country": "EUR",
+                  "date": "2026-12-17T08:15:00-05:00",
+                  "hours_since_event": -69.31
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
+    },
+    "GBPUSD_BEARISH_1.29281_1.28571": {
+      "id": "GBPUSD_BEARISH_1.29281_1.28571",
+      "sym": "GBPUSD",
+      "setup_id": "BEARISH_1.29281_1.28571",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.29069,
+      "sl": 1.29281,
+      "tp1": 1.28528,
+      "tp2": 1.28316,
+      "rr_tp1": 2.55,
+      "confidence_score": 100,
+      "raw_confidence_score": 100,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "RESISTANCE",
+        "LIQ_ABOVE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T15:56:07.291383+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 100,
+        "raw_confidence_score": 100,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.55,
+        "macro": {
+          "DXY": {
+            "price": 105.9,
+            "change_24h": 0.39
+          },
+          "US10Y": {
+            "price": 4.893,
+            "change_24h": 0.41
+          },
+          "VIX": {
+            "price": 22.38,
+            "change_24h": -2.61
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Fed’s Cook not under Justice Department criminal investigation, White House aide says",
+            "S&P/TSX Composite Index Flat in Choppy Trade Mid-Morning, Base Metals Shares Post Biggest Losses",
+            "MSTY vs MSTU: 2 Ways to Play Strategy, 2 Different Ways to Lose",
+            "Bitcoin, XRP and Ethereum Eye 2.8M Italian Crypto Investors as Bitwise Eyes January Launch"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -21.56
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -21.56
+                }
+              ],
+              "headlines": [
+                "Fed’s Cook not under Justice Department criminal investigation, White House aide says",
+                "Bitcoin falls below $47,000 as traders price in more Fed rate hikes"
+              ]
+            },
+            "BOE": {
+              "ccy": "GBP",
+              "next_meeting": "2026-12-17",
+              "events": [
+                {
+                  "title": "Unemployment Rate",
+                  "country": "GBP",
+                  "date": "2026-12-15T02:00:00-05:00",
+                  "hours_since_event": -15.06
+                },
+                {
+                  "title": "CPI y/y",
+                  "country": "GBP",
+                  "date": "2026-12-16T02:00:00-05:00",
+                  "hours_since_event": -39.06
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -2009,8 +2316,8 @@
         "forecast": "4.6%",
         "previous": "4.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -17.09
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -15.06
       },
       "USD_Core PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "Core PPI m/m",
@@ -2019,8 +2326,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -23.59
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -21.56
       },
       "USD_PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "PPI m/m",
@@ -2029,8 +2336,8 @@
         "forecast": "-0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -23.59
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -21.56
       },
       "GBP_CPI y/y_2026-12-16T02:00:00-05:00": {
         "title": "CPI y/y",
@@ -2039,8 +2346,8 @@
         "forecast": "3.7%",
         "previous": "3.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -41.09
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -39.06
       },
       "USD_Core Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Core Retail Sales m/m",
@@ -2049,8 +2356,8 @@
         "forecast": "-0.1%",
         "previous": "0.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -47.59
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -45.56
       },
       "USD_Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Retail Sales m/m",
@@ -2059,8 +2366,8 @@
         "forecast": "0.0%",
         "previous": "0.2%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -47.59
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -45.56
       },
       "GBP_Monetary Policy Summary_2026-12-17T07:00:00-05:00": {
         "title": "Monetary Policy Summary",
@@ -2069,8 +2376,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -70.09
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -68.06
       },
       "GBP_MPC Official Bank Rate Votes_2026-12-17T07:00:00-05:00": {
         "title": "MPC Official Bank Rate Votes",
@@ -2079,8 +2386,8 @@
         "forecast": "6-0-3",
         "previous": "9-0-0",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -70.09
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -68.06
       },
       "GBP_Official Bank Rate_2026-12-17T07:00:00-05:00": {
         "title": "Official Bank Rate",
@@ -2089,8 +2396,8 @@
         "forecast": "4.25%",
         "previous": "4.00%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -70.09
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -68.06
       },
       "EUR_Main Refinancing Rate_2026-12-17T08:15:00-05:00": {
         "title": "Main Refinancing Rate",
@@ -2099,8 +2406,8 @@
         "forecast": "2.90%",
         "previous": "2.65%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -71.34
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -69.31
       },
       "EUR_Monetary Policy Statement_2026-12-17T08:15:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -2109,8 +2416,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -71.34
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -69.31
       },
       "EUR_ECB Press Conference_2026-12-17T08:45:00-05:00": {
         "title": "ECB Press Conference",
@@ -2119,8 +2426,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -71.84
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -69.81
       },
       "JPY_BOJ Policy Rate_2026-12-17T22:30:00-05:00": {
         "title": "BOJ Policy Rate",
@@ -2129,8 +2436,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -85.59
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -83.56
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -2139,8 +2446,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -85.59
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -83.56
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -2149,8 +2456,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T13:54:33.240600+00:00",
-        "hours_since_event": -88.59
+        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
+        "hours_since_event": -86.56
       }
     }
   },
@@ -2171,6 +2478,12 @@
       "noted_at": "2026-12-14T13:54:33.240600+00:00",
       "area": "execution_levels",
       "observation": "15/16 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE).",
+      "proposal": "À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement."
+    },
+    {
+      "noted_at": "2026-12-14T15:56:07.291383+00:00",
+      "area": "execution_levels",
+      "observation": "18/19 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE).",
       "proposal": "À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement."
     }
   ]
