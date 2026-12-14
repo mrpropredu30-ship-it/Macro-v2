@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-14T01:48:14.353149+00:00
+Generated At (UTC): 2026-12-14T02:27:54.306354+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
-  - DXY: price=105.534 | 24h=0.04%
+  - DXY: price=105.54 | 24h=0.04%
   - US10Y: price=4.883 | 24h=-0.93%
   - VIX: price=23.25 | 24h=-11.43%
 
@@ -14,18 +14,21 @@ Market Regime: Consolidation / Range
   - BOJ (JPY): next_meeting=2026-12-18
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3734.8 | tp2=3652.89 | RR1=1.24 | score=50 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE]
-  - NAS100 (BEARISH): entry=26635.0 | sl=27058.0 | tp1=26000.5 | tp2=25577.5 | RR1=1.5 | score=50 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE]
+  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3729.3 | tp2=3652.89 | RR1=1.33 | score=62 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE]
+  - NAS100 (BEARISH): entry=26635.0 | sl=27058.0 | tp1=26000.5 | tp2=25577.5 | RR1=1.5 | score=50 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, LIQ_ABOVE]
   - BTCUSD (BULLISH): entry=47774.0 | sl=47398.0 | tp1=48338.0 | tp2=48714.0 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_CONTRE]
-  - EURUSD (BEARISH): entry=1.08581 | sl=1.09004 | tp1=1.07782 | tp2=1.07359 | RR1=1.89 | score=84 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.30091 | sl=1.30564 | tp1=1.29061 | tp2=1.28588 | RR1=2.18 | score=78 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=161.032 | sl=160.73 | tp1=161.532 | tp2=161.834 | RR1=1.66 | score=62 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT, LIQ_BELOW]
+  - EURUSD (BEARISH): entry=1.08581 | sl=1.09004 | tp1=1.07631 | tp2=1.07208 | RR1=2.25 | score=78 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.30091 | sl=1.30564 | tp1=1.29097 | tp2=1.28624 | RR1=2.1 | score=78 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
+  - USDJPY (BULLISH): entry=161.032 | sl=160.73 | tp1=161.709 | tp2=162.011 | RR1=2.24 | score=68 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT, LIQ_BELOW]
 
 [Performance Summary]
-  - Logged=10 | Closed=7 | Wins=0 | Losses=0 | Winrate=None%
+  - Logged=10 | Closed=8 | Wins=0 | Losses=1 | Winrate=0.0%
 
 [Correction Notes]
-  - Cerveau : aucun trade terminé pour le moment.
+  - Résultat cumulé : -1.0 R (1 R = le risque d'un trade).
+  - Cerveau · OTE : -1.00 R par trade sur 1 (en observation 1/20).
+  - Cerveau · OB : -1.00 R par trade sur 1 (en observation 1/20).
+  - Cerveau · MACRO_CONTRE : -1.00 R par trade sur 1 (en observation 1/20).
 
 [Improvement Suggestions — Review Before Any Code Change]
   - No new suggestions at this stage.
