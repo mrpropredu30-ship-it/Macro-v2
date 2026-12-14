@@ -412,7 +412,7 @@
       "entered_at": "2026-12-14T14:35:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-14T15:56:07.291383+00:00",
+      "last_eval_at": "2026-12-14T17:39:00.391307+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 50,
@@ -1721,7 +1721,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-14T15:56:07.291383+00:00",
+      "last_eval_at": "2026-12-14T17:39:00.391307+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 100,
@@ -2020,15 +2020,15 @@
         "RESISTANCE",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-14T15:56:07.291383+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-14T16:40:00+00:00",
+      "last_eval_at": "2026-12-14T17:39:00.391307+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 88,
@@ -2110,15 +2110,15 @@
         "LIQ_ABOVE",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-14T15:56:07.291383+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-14T17:00:00+00:00",
+      "last_eval_at": "2026-12-14T17:39:00.391307+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 78,
@@ -2218,15 +2218,15 @@
         "LIQ_ABOVE",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-14T15:56:07.291383+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-14T17:00:00+00:00",
+      "last_eval_at": "2026-12-14T17:39:00.391307+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 100,
@@ -2305,6 +2305,300 @@
           }
         }
       }
+    },
+    "BTCUSD_BEARISH_48665.0_46485.0": {
+      "id": "BTCUSD_BEARISH_48665.0_46485.0",
+      "sym": "BTCUSD",
+      "setup_id": "BEARISH_48665.0_46485.0",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 48016.0,
+      "sl": 48665.0,
+      "tp1": 46663.0,
+      "tp2": 46014.0,
+      "rr_tp1": 2.08,
+      "confidence_score": 100,
+      "raw_confidence_score": 100,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T17:39:00.391307+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 100,
+        "raw_confidence_score": 100,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.08,
+        "macro": {
+          "DXY": {
+            "price": 105.918,
+            "change_24h": 0.4
+          },
+          "US10Y": {
+            "price": 4.851,
+            "change_24h": -0.45
+          },
+          "VIX": {
+            "price": 24.08,
+            "change_24h": 4.79
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "IREN Has a $20.3 Billion Backlog. Could Its Stock Have More Room to Run?",
+            "Hive becomes a Russell 2000 company for the first time",
+            "With markets reeling and investors in limbo over Nvidia, uncertainty shrouds AI buildout",
+            "Kazakhstan pares back bullion sales as gold recovery looms, Bloomberg reports"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -19.85
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -19.85
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
+    },
+    "EURUSD_BEARISH_1.07945_1.074": {
+      "id": "EURUSD_BEARISH_1.07945_1.074",
+      "sym": "EURUSD",
+      "setup_id": "BEARISH_1.07945_1.074",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.07782,
+      "sl": 1.07945,
+      "tp1": 1.07466,
+      "tp2": 1.07303,
+      "rr_tp1": 1.94,
+      "confidence_score": 72,
+      "raw_confidence_score": 72,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T17:39:00.391307+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 72,
+        "raw_confidence_score": 72,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.94,
+        "macro": {
+          "DXY": {
+            "price": 105.918,
+            "change_24h": 0.4
+          },
+          "US10Y": {
+            "price": 4.851,
+            "change_24h": -0.45
+          },
+          "VIX": {
+            "price": 24.08,
+            "change_24h": 4.79
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "IREN Has a $20.3 Billion Backlog. Could Its Stock Have More Room to Run?",
+            "Hive becomes a Russell 2000 company for the first time",
+            "With markets reeling and investors in limbo over Nvidia, uncertainty shrouds AI buildout",
+            "Kazakhstan pares back bullion sales as gold recovery looms, Bloomberg reports"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -19.85
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -19.85
+                }
+              ],
+              "headlines": []
+            },
+            "ECB": {
+              "ccy": "EUR",
+              "next_meeting": "2026-12-17",
+              "events": [
+                {
+                  "title": "Main Refinancing Rate",
+                  "country": "EUR",
+                  "date": "2026-12-17T08:15:00-05:00",
+                  "hours_since_event": -67.6
+                },
+                {
+                  "title": "Monetary Policy Statement",
+                  "country": "EUR",
+                  "date": "2026-12-17T08:15:00-05:00",
+                  "hours_since_event": -67.6
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
+    },
+    "GBPUSD_BEARISH_1.29281_1.28439": {
+      "id": "GBPUSD_BEARISH_1.29281_1.28439",
+      "sym": "GBPUSD",
+      "setup_id": "BEARISH_1.29281_1.28439",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.2903,
+      "sl": 1.29281,
+      "tp1": 1.28435,
+      "tp2": 1.28184,
+      "rr_tp1": 2.37,
+      "confidence_score": 100,
+      "raw_confidence_score": 100,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "RESISTANCE",
+        "LIQ_ABOVE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T17:39:00.391307+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 100,
+        "raw_confidence_score": 100,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.37,
+        "macro": {
+          "DXY": {
+            "price": 105.918,
+            "change_24h": 0.4
+          },
+          "US10Y": {
+            "price": 4.851,
+            "change_24h": -0.45
+          },
+          "VIX": {
+            "price": 24.08,
+            "change_24h": 4.79
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "IREN Has a $20.3 Billion Backlog. Could Its Stock Have More Room to Run?",
+            "Hive becomes a Russell 2000 company for the first time",
+            "With markets reeling and investors in limbo over Nvidia, uncertainty shrouds AI buildout",
+            "Kazakhstan pares back bullion sales as gold recovery looms, Bloomberg reports"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -19.85
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -19.85
+                }
+              ],
+              "headlines": []
+            },
+            "BOE": {
+              "ccy": "GBP",
+              "next_meeting": "2026-12-17",
+              "events": [
+                {
+                  "title": "Unemployment Rate",
+                  "country": "GBP",
+                  "date": "2026-12-15T02:00:00-05:00",
+                  "hours_since_event": -13.35
+                },
+                {
+                  "title": "CPI y/y",
+                  "country": "GBP",
+                  "date": "2026-12-16T02:00:00-05:00",
+                  "hours_since_event": -37.35
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -2316,8 +2610,8 @@
         "forecast": "4.6%",
         "previous": "4.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -15.06
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -13.35
       },
       "USD_Core PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "Core PPI m/m",
@@ -2326,8 +2620,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -21.56
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -19.85
       },
       "USD_PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "PPI m/m",
@@ -2336,8 +2630,8 @@
         "forecast": "-0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -21.56
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -19.85
       },
       "GBP_CPI y/y_2026-12-16T02:00:00-05:00": {
         "title": "CPI y/y",
@@ -2346,8 +2640,8 @@
         "forecast": "3.7%",
         "previous": "3.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -39.06
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -37.35
       },
       "USD_Core Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Core Retail Sales m/m",
@@ -2356,8 +2650,8 @@
         "forecast": "-0.1%",
         "previous": "0.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -45.56
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -43.85
       },
       "USD_Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Retail Sales m/m",
@@ -2366,8 +2660,8 @@
         "forecast": "0.0%",
         "previous": "0.2%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -45.56
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -43.85
       },
       "GBP_Monetary Policy Summary_2026-12-17T07:00:00-05:00": {
         "title": "Monetary Policy Summary",
@@ -2376,8 +2670,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -68.06
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -66.35
       },
       "GBP_MPC Official Bank Rate Votes_2026-12-17T07:00:00-05:00": {
         "title": "MPC Official Bank Rate Votes",
@@ -2386,8 +2680,8 @@
         "forecast": "6-0-3",
         "previous": "9-0-0",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -68.06
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -66.35
       },
       "GBP_Official Bank Rate_2026-12-17T07:00:00-05:00": {
         "title": "Official Bank Rate",
@@ -2396,8 +2690,8 @@
         "forecast": "4.25%",
         "previous": "4.00%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -68.06
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -66.35
       },
       "EUR_Main Refinancing Rate_2026-12-17T08:15:00-05:00": {
         "title": "Main Refinancing Rate",
@@ -2406,8 +2700,8 @@
         "forecast": "2.90%",
         "previous": "2.65%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -69.31
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -67.6
       },
       "EUR_Monetary Policy Statement_2026-12-17T08:15:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -2416,8 +2710,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -69.31
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -67.6
       },
       "EUR_ECB Press Conference_2026-12-17T08:45:00-05:00": {
         "title": "ECB Press Conference",
@@ -2426,8 +2720,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -69.81
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -68.1
       },
       "JPY_BOJ Policy Rate_2026-12-17T22:30:00-05:00": {
         "title": "BOJ Policy Rate",
@@ -2436,8 +2730,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -83.56
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -81.85
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -2446,8 +2740,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -83.56
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -81.85
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -2456,8 +2750,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T15:56:07.291383+00:00",
-        "hours_since_event": -86.56
+        "last_seen_at": "2026-12-14T17:39:00.391307+00:00",
+        "hours_since_event": -84.85
       }
     }
   },
@@ -2484,6 +2778,12 @@
       "noted_at": "2026-12-14T15:56:07.291383+00:00",
       "area": "execution_levels",
       "observation": "18/19 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE).",
+      "proposal": "À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement."
+    },
+    {
+      "noted_at": "2026-12-14T17:39:00.391307+00:00",
+      "area": "execution_levels",
+      "observation": "21/22 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE).",
       "proposal": "À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement."
     }
   ]
