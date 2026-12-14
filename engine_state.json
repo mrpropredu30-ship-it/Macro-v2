@@ -412,7 +412,7 @@
       "entered_at": "2026-12-14T14:35:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-14T19:27:31.636720+00:00",
+      "last_eval_at": "2026-12-14T20:55:15.489034+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 50,
@@ -1721,7 +1721,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-14T19:27:31.636720+00:00",
+      "last_eval_at": "2026-12-14T20:55:15.489034+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 100,
@@ -2620,15 +2620,15 @@
         "OB",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-14T19:27:31.636720+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-14T20:10:00+00:00",
+      "last_eval_at": "2026-12-14T20:55:15.489034+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 100,
@@ -2715,7 +2715,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": null,
+      "last_eval_at": "2026-12-14T20:55:15.489034+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 100,
@@ -2810,8 +2810,8 @@
         "forecast": "4.6%",
         "previous": "4.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -11.54
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -10.08
       },
       "USD_Core PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "Core PPI m/m",
@@ -2820,8 +2820,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -18.04
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -16.58
       },
       "USD_PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "PPI m/m",
@@ -2830,8 +2830,8 @@
         "forecast": "-0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -18.04
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -16.58
       },
       "GBP_CPI y/y_2026-12-16T02:00:00-05:00": {
         "title": "CPI y/y",
@@ -2840,8 +2840,8 @@
         "forecast": "3.7%",
         "previous": "3.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -35.54
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -34.08
       },
       "USD_Core Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Core Retail Sales m/m",
@@ -2850,8 +2850,8 @@
         "forecast": "-0.1%",
         "previous": "0.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -42.04
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -40.58
       },
       "USD_Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Retail Sales m/m",
@@ -2860,8 +2860,8 @@
         "forecast": "0.0%",
         "previous": "0.2%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -42.04
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -40.58
       },
       "GBP_Monetary Policy Summary_2026-12-17T07:00:00-05:00": {
         "title": "Monetary Policy Summary",
@@ -2870,8 +2870,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -64.54
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -63.08
       },
       "GBP_MPC Official Bank Rate Votes_2026-12-17T07:00:00-05:00": {
         "title": "MPC Official Bank Rate Votes",
@@ -2880,8 +2880,8 @@
         "forecast": "6-0-3",
         "previous": "9-0-0",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -64.54
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -63.08
       },
       "GBP_Official Bank Rate_2026-12-17T07:00:00-05:00": {
         "title": "Official Bank Rate",
@@ -2890,8 +2890,8 @@
         "forecast": "4.25%",
         "previous": "4.00%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -64.54
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -63.08
       },
       "EUR_Main Refinancing Rate_2026-12-17T08:15:00-05:00": {
         "title": "Main Refinancing Rate",
@@ -2900,8 +2900,8 @@
         "forecast": "2.90%",
         "previous": "2.65%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -65.79
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -64.33
       },
       "EUR_Monetary Policy Statement_2026-12-17T08:15:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -2910,8 +2910,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -65.79
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -64.33
       },
       "EUR_ECB Press Conference_2026-12-17T08:45:00-05:00": {
         "title": "ECB Press Conference",
@@ -2920,8 +2920,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -66.29
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -64.83
       },
       "JPY_BOJ Policy Rate_2026-12-17T22:30:00-05:00": {
         "title": "BOJ Policy Rate",
@@ -2930,8 +2930,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -80.04
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -78.58
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -2940,8 +2940,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -80.04
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -78.58
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -2950,8 +2950,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T19:27:31.636720+00:00",
-        "hours_since_event": -83.04
+        "last_seen_at": "2026-12-14T20:55:15.489034+00:00",
+        "hours_since_event": -81.58
       }
     }
   },
@@ -2990,6 +2990,12 @@
       "noted_at": "2026-12-14T19:27:31.636720+00:00",
       "area": "execution_levels",
       "observation": "24/25 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE).",
+      "proposal": "À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement."
+    },
+    {
+      "noted_at": "2026-12-14T20:55:15.489034+00:00",
+      "area": "execution_levels",
+      "observation": "25/26 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE).",
       "proposal": "À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement."
     }
   ]
