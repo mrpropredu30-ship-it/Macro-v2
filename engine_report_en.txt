@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-14T06:37:36.233900+00:00
+Generated At (UTC): 2026-12-14T09:38:52.594834+00:00
 Market Regime: Transition / Mixte
 
 [Macro Context]
-  - DXY: price=105.558 | 24h=0.06%
+  - DXY: price=105.718 | 24h=0.21%
   - US10Y: price=4.883 | 24h=-0.93%
-  - VIX: price=23.25 | 24h=-11.43%
+  - VIX: price=22.78 | 24h=-0.87%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -14,15 +14,15 @@ Market Regime: Transition / Mixte
   - BOJ (JPY): next_meeting=2026-12-18
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3717.2 | tp2=3651.97 | RR1=1.51 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE]
+  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3704.3 | tp2=3639.07 | RR1=1.71 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE]
   - NAS100 (BEARISH): entry=26635.0 | sl=27058.0 | tp1=26000.5 | tp2=25577.5 | RR1=1.5 | score=60 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, LIQ_ABOVE]
-  - BTCUSD (BEARISH): entry=48195.0 | sl=48659.0 | tp1=47398.0 | tp2=46934.0 | RR1=1.72 | score=72 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.08581 | sl=1.09004 | tp1=1.07828 | tp2=1.07405 | RR1=1.78 | score=82 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.30091 | sl=1.30564 | tp1=1.29101 | tp2=1.28628 | RR1=2.09 | score=88 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=161.032 | sl=160.73 | tp1=161.623 | tp2=161.925 | RR1=1.96 | score=72 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW]
+  - BTCUSD (BEARISH): entry=48093.0 | sl=48665.0 | tp1=46660.0 | tp2=46088.0 | RR1=2.51 | score=78 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07858 | sl=1.07945 | tp1=1.07631 | tp2=1.07544 | RR1=2.61 | score=88 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.29134 | sl=1.29281 | tp1=1.28779 | tp2=1.28632 | RR1=2.41 | score=88 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
+  - USDJPY (BULLISH): entry=161.233 | sl=160.956 | tp1=161.894 | tp2=162.171 | RR1=2.39 | score=88 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW]
 
 [Performance Summary]
-  - Logged=11 | Closed=8 | Wins=0 | Losses=1 | Winrate=0.0%
+  - Logged=15 | Closed=10 | Wins=0 | Losses=1 | Winrate=0.0%
 
 [Correction Notes]
   - Résultat cumulé : -1.0 R (1 R = le risque d'un trade).
@@ -31,4 +31,4 @@ Market Regime: Transition / Mixte
   - Cerveau · MACRO_CONTRE : -1.00 R par trade sur 1 (en observation 1/20).
 
 [Improvement Suggestions — Review Before Any Code Change]
-  - No new suggestions at this stage.
+  - [execution_levels] 9/10 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.

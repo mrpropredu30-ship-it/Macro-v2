@@ -412,7 +412,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-14T06:37:36.233900+00:00",
+      "last_eval_at": "2026-12-14T09:38:52.594834+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 50,
@@ -710,15 +710,15 @@
         "SUPPORT",
         "LIQ_BELOW"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-13T23:11:30.321226+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": "2026-12-14T06:37:36.233900+00:00",
+      "closed_at": "2026-12-14T08:00:00+00:00",
+      "last_eval_at": "2026-12-14T09:38:52.594834+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 68,
@@ -907,15 +907,15 @@
         "RESISTANCE",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-14T04:17:49.705631+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": "2026-12-14T06:37:36.233900+00:00",
+      "closed_at": "2026-12-14T08:25:00+00:00",
+      "last_eval_at": "2026-12-14T09:38:52.594834+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 68,
@@ -975,6 +975,420 @@
           }
         }
       }
+    },
+    "BTCUSD_BEARISH_48665.0_46745.0": {
+      "id": "BTCUSD_BEARISH_48665.0_46745.0",
+      "sym": "BTCUSD",
+      "setup_id": "BEARISH_48665.0_46745.0",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 48093.0,
+      "sl": 48665.0,
+      "tp1": 46660.0,
+      "tp2": 46088.0,
+      "rr_tp1": 2.51,
+      "confidence_score": 78,
+      "raw_confidence_score": 78,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "RESISTANCE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T09:38:52.594834+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 78,
+        "raw_confidence_score": 78,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.51,
+        "macro": {
+          "DXY": {
+            "price": 105.718,
+            "change_24h": 0.21
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 22.78,
+            "change_24h": -0.87
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES",
+            "CRYPTO_TECH"
+          ],
+          "headlines_sample": [
+            "Bitcoin and Gold Took the Same Fed Hit, but Only Gold Is Up for December",
+            "Oracle to report; G20 summit to begin - what’s moving markets",
+            "Dynacor Group And 2 Canadian Penny Stocks To Own",
+            "Japan passes two-year food tax cut in win for PM Takaichi"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -27.85
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -27.85
+                }
+              ],
+              "headlines": [
+                "Bitcoin and Gold Took the Same Fed Hit, but Only Gold Is Up for December"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "EURUSD_BEARISH_1.07945_1.07654": {
+      "id": "EURUSD_BEARISH_1.07945_1.07654",
+      "sym": "EURUSD",
+      "setup_id": "BEARISH_1.07945_1.07654",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.07858,
+      "sl": 1.07945,
+      "tp1": 1.07631,
+      "tp2": 1.07544,
+      "rr_tp1": 2.61,
+      "confidence_score": 88,
+      "raw_confidence_score": 88,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T09:38:52.594834+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 88,
+        "raw_confidence_score": 88,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.61,
+        "macro": {
+          "DXY": {
+            "price": 105.718,
+            "change_24h": 0.21
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 22.78,
+            "change_24h": -0.87
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES",
+            "CRYPTO_TECH"
+          ],
+          "headlines_sample": [
+            "Bitcoin and Gold Took the Same Fed Hit, but Only Gold Is Up for December",
+            "Oracle to report; G20 summit to begin - what’s moving markets",
+            "Dynacor Group And 2 Canadian Penny Stocks To Own",
+            "Japan passes two-year food tax cut in win for PM Takaichi"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -27.85
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -27.85
+                }
+              ],
+              "headlines": [
+                "Bitcoin and Gold Took the Same Fed Hit, but Only Gold Is Up for December"
+              ]
+            },
+            "ECB": {
+              "ccy": "EUR",
+              "next_meeting": "2026-12-17",
+              "events": [
+                {
+                  "title": "Main Refinancing Rate",
+                  "country": "EUR",
+                  "date": "2026-12-17T08:15:00-05:00",
+                  "hours_since_event": -75.6
+                },
+                {
+                  "title": "Monetary Policy Statement",
+                  "country": "EUR",
+                  "date": "2026-12-17T08:15:00-05:00",
+                  "hours_since_event": -75.6
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
+    },
+    "GBPUSD_BEARISH_1.29281_1.2879": {
+      "id": "GBPUSD_BEARISH_1.29281_1.2879",
+      "sym": "GBPUSD",
+      "setup_id": "BEARISH_1.29281_1.2879",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.29134,
+      "sl": 1.29281,
+      "tp1": 1.28779,
+      "tp2": 1.28632,
+      "rr_tp1": 2.41,
+      "confidence_score": 88,
+      "raw_confidence_score": 88,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T09:38:52.594834+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 88,
+        "raw_confidence_score": 88,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.41,
+        "macro": {
+          "DXY": {
+            "price": 105.718,
+            "change_24h": 0.21
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 22.78,
+            "change_24h": -0.87
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES",
+            "CRYPTO_TECH"
+          ],
+          "headlines_sample": [
+            "Bitcoin and Gold Took the Same Fed Hit, but Only Gold Is Up for December",
+            "Oracle to report; G20 summit to begin - what’s moving markets",
+            "Dynacor Group And 2 Canadian Penny Stocks To Own",
+            "Japan passes two-year food tax cut in win for PM Takaichi"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -27.85
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -27.85
+                }
+              ],
+              "headlines": [
+                "Bitcoin and Gold Took the Same Fed Hit, but Only Gold Is Up for December"
+              ]
+            },
+            "BOE": {
+              "ccy": "GBP",
+              "next_meeting": "2026-12-17",
+              "events": [
+                {
+                  "title": "Unemployment Rate",
+                  "country": "GBP",
+                  "date": "2026-12-15T02:00:00-05:00",
+                  "hours_since_event": -21.35
+                },
+                {
+                  "title": "CPI y/y",
+                  "country": "GBP",
+                  "date": "2026-12-16T02:00:00-05:00",
+                  "hours_since_event": -45.35
+                }
+              ],
+              "headlines": [
+                "BoE preview: Economists expect a December hike but split on 2027 path"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "USDJPY_BULLISH_161.886_160.956": {
+      "id": "USDJPY_BULLISH_161.886_160.956",
+      "sym": "USDJPY",
+      "setup_id": "BULLISH_161.886_160.956",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 161.233,
+      "sl": 160.956,
+      "tp1": 161.894,
+      "tp2": 162.171,
+      "rr_tp1": 2.39,
+      "confidence_score": 88,
+      "raw_confidence_score": 88,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "SUPPORT",
+        "LIQ_BELOW"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T09:38:52.594834+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 88,
+        "raw_confidence_score": 88,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.39,
+        "macro": {
+          "DXY": {
+            "price": 105.718,
+            "change_24h": 0.21
+          },
+          "US10Y": {
+            "price": 4.883,
+            "change_24h": -0.93
+          },
+          "VIX": {
+            "price": 22.78,
+            "change_24h": -0.87
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES",
+            "CRYPTO_TECH"
+          ],
+          "headlines_sample": [
+            "Bitcoin and Gold Took the Same Fed Hit, but Only Gold Is Up for December",
+            "Oracle to report; G20 summit to begin - what’s moving markets",
+            "Dynacor Group And 2 Canadian Penny Stocks To Own",
+            "Japan passes two-year food tax cut in win for PM Takaichi"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -27.85
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -27.85
+                }
+              ],
+              "headlines": [
+                "Bitcoin and Gold Took the Same Fed Hit, but Only Gold Is Up for December"
+              ]
+            },
+            "BOJ": {
+              "ccy": "JPY",
+              "next_meeting": "2026-12-18",
+              "events": [
+                {
+                  "title": "BOJ Policy Rate",
+                  "country": "JPY",
+                  "date": "2026-12-17T22:30:00-05:00",
+                  "hours_since_event": -89.85
+                },
+                {
+                  "title": "Monetary Policy Statement",
+                  "country": "JPY",
+                  "date": "2026-12-17T22:30:00-05:00",
+                  "hours_since_event": -89.85
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -986,8 +1400,8 @@
         "forecast": "4.6%",
         "previous": "4.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -24.37
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -21.35
       },
       "USD_Core PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "Core PPI m/m",
@@ -996,8 +1410,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -30.87
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -27.85
       },
       "USD_PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "PPI m/m",
@@ -1006,8 +1420,8 @@
         "forecast": "-0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -30.87
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -27.85
       },
       "GBP_CPI y/y_2026-12-16T02:00:00-05:00": {
         "title": "CPI y/y",
@@ -1016,8 +1430,8 @@
         "forecast": "3.7%",
         "previous": "3.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -48.37
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -45.35
       },
       "USD_Core Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Core Retail Sales m/m",
@@ -1026,8 +1440,8 @@
         "forecast": "-0.1%",
         "previous": "0.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -54.87
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -51.85
       },
       "USD_Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Retail Sales m/m",
@@ -1036,8 +1450,8 @@
         "forecast": "0.0%",
         "previous": "0.2%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -54.87
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -51.85
       },
       "GBP_Monetary Policy Summary_2026-12-17T07:00:00-05:00": {
         "title": "Monetary Policy Summary",
@@ -1046,8 +1460,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -77.37
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -74.35
       },
       "GBP_MPC Official Bank Rate Votes_2026-12-17T07:00:00-05:00": {
         "title": "MPC Official Bank Rate Votes",
@@ -1056,8 +1470,8 @@
         "forecast": "6-0-3",
         "previous": "9-0-0",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -77.37
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -74.35
       },
       "GBP_Official Bank Rate_2026-12-17T07:00:00-05:00": {
         "title": "Official Bank Rate",
@@ -1066,8 +1480,8 @@
         "forecast": "4.25%",
         "previous": "4.00%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -77.37
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -74.35
       },
       "EUR_Main Refinancing Rate_2026-12-17T08:15:00-05:00": {
         "title": "Main Refinancing Rate",
@@ -1076,8 +1490,8 @@
         "forecast": "2.90%",
         "previous": "2.65%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -78.62
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -75.6
       },
       "EUR_Monetary Policy Statement_2026-12-17T08:15:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1086,8 +1500,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -78.62
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -75.6
       },
       "EUR_ECB Press Conference_2026-12-17T08:45:00-05:00": {
         "title": "ECB Press Conference",
@@ -1096,8 +1510,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -79.12
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -76.1
       },
       "JPY_BOJ Policy Rate_2026-12-17T22:30:00-05:00": {
         "title": "BOJ Policy Rate",
@@ -1106,8 +1520,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -92.87
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -89.85
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1116,8 +1530,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -92.87
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -89.85
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -1126,10 +1540,17 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T06:37:36.233900+00:00",
-        "hours_since_event": -95.87
+        "last_seen_at": "2026-12-14T09:38:52.594834+00:00",
+        "hours_since_event": -92.85
       }
     }
   },
-  "improvement_history": []
+  "improvement_history": [
+    {
+      "noted_at": "2026-12-14T09:38:52.594834+00:00",
+      "area": "execution_levels",
+      "observation": "9/10 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE).",
+      "proposal": "À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement."
+    }
+  ]
 }
