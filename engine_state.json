@@ -115,7 +115,7 @@
       "entered_at": "2026-12-14T14:35:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-14T21:59:24.777763+00:00",
+      "last_eval_at": "2026-12-14T22:04:28.111713+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 50,
@@ -184,9 +184,9 @@
       "bias": "BULLISH",
       "entry": 161.262,
       "sl": 160.956,
-      "tp1": 161.845,
-      "tp2": 162.151,
-      "rr_tp1": 1.91,
+      "tp1": 161.779,
+      "tp2": 162.085,
+      "rr_tp1": 1.69,
       "confidence_score": 100,
       "raw_confidence_score": 100,
       "adaptive_delta": 0,
@@ -204,7 +204,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-14T21:59:24.777763+00:00",
+      "last_eval_at": "2026-12-14T22:04:28.111713+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 100,
@@ -281,7 +281,7 @@
           }
         }
       },
-      "levels_at": "2026-12-14T21:59:24.777763+00:00"
+      "levels_at": "2026-12-14T22:04:28.111713+00:00"
     },
     "GBPUSD_BEARISH_1.29281_1.28422": {
       "id": "GBPUSD_BEARISH_1.29281_1.28422",
@@ -404,9 +404,9 @@
       "bias": "BEARISH",
       "entry": 3815.97,
       "sl": 3881.2,
-      "tp1": 3679.0,
-      "tp2": 3613.77,
-      "rr_tp1": 2.1,
+      "tp1": 3679.4,
+      "tp2": 3614.17,
+      "rr_tp1": 2.09,
       "confidence_score": 100,
       "raw_confidence_score": 100,
       "adaptive_delta": 0,
@@ -479,7 +479,8 @@
             }
           }
         }
-      }
+      },
+      "levels_at": "2026-12-14T22:04:28.111713+00:00"
     },
     "BTCUSD_BEARISH_48665.0_46123.0": {
       "id": "BTCUSD_BEARISH_48665.0_46123.0",
@@ -500,15 +501,15 @@
         "FVG_H1",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "REMPLACE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-14T21:59:24.777763+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-14T22:04:28.111713+00:00",
+      "last_eval_at": "2026-12-14T22:04:28.111713+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 100,
@@ -587,15 +588,15 @@
         "LIQ_ABOVE",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-14T21:59:24.777763+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-14T22:00:00+00:00",
+      "last_eval_at": "2026-12-14T22:04:28.111713+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 100,
@@ -671,6 +672,91 @@
           }
         }
       }
+    },
+    "BTCUSD_BEARISH_48659.0_46123.0": {
+      "id": "BTCUSD_BEARISH_48659.0_46123.0",
+      "sym": "BTCUSD",
+      "setup_id": "BEARISH_48659.0_46123.0",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 47904.0,
+      "sl": 48659.0,
+      "tp1": 46285.0,
+      "tp2": 45530.0,
+      "rr_tp1": 2.14,
+      "confidence_score": 100,
+      "raw_confidence_score": 100,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-14T22:04:28.111713+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 100,
+        "raw_confidence_score": 100,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.14,
+        "macro": {
+          "DXY": {
+            "price": 105.921,
+            "change_24h": 0.41
+          },
+          "US10Y": {
+            "price": 4.859,
+            "change_24h": -0.29
+          },
+          "VIX": {
+            "price": 24.58,
+            "change_24h": 6.96
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "GEOPOLITIQUE",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Eric Trump Loses $1 Billion, 80 Percent of His Fortune, Due to Struggling Cryptocurrency Venture",
+            "SpaceX shares donated to 2 million Trump accounts",
+            "Here's what buying $1,000 of Bitcoin can cost you, and why you never see the fee",
+            "Explainer-Five questions US lawmakers are likely to ask Lutnick involving Nvidia"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -15.43
+                },
+                {
+                  "title": "PPI m/m",
+                  "country": "USD",
+                  "date": "2026-12-15T08:30:00-05:00",
+                  "hours_since_event": -15.43
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -682,8 +768,8 @@
         "forecast": "4.6%",
         "previous": "4.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -9.01
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -8.93
       },
       "USD_Core PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "Core PPI m/m",
@@ -692,8 +778,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -15.51
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -15.43
       },
       "USD_PPI m/m_2026-12-15T08:30:00-05:00": {
         "title": "PPI m/m",
@@ -702,8 +788,8 @@
         "forecast": "-0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -15.51
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -15.43
       },
       "GBP_CPI y/y_2026-12-16T02:00:00-05:00": {
         "title": "CPI y/y",
@@ -712,8 +798,8 @@
         "forecast": "3.7%",
         "previous": "3.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -33.01
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -32.93
       },
       "USD_Core Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Core Retail Sales m/m",
@@ -722,8 +808,8 @@
         "forecast": "-0.1%",
         "previous": "0.6%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -39.51
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -39.43
       },
       "USD_Retail Sales m/m_2026-12-16T08:30:00-05:00": {
         "title": "Retail Sales m/m",
@@ -732,8 +818,8 @@
         "forecast": "0.0%",
         "previous": "0.2%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -39.51
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -39.43
       },
       "GBP_Monetary Policy Summary_2026-12-17T07:00:00-05:00": {
         "title": "Monetary Policy Summary",
@@ -742,8 +828,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -62.01
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -61.93
       },
       "GBP_MPC Official Bank Rate Votes_2026-12-17T07:00:00-05:00": {
         "title": "MPC Official Bank Rate Votes",
@@ -752,8 +838,8 @@
         "forecast": "6-0-3",
         "previous": "9-0-0",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -62.01
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -61.93
       },
       "GBP_Official Bank Rate_2026-12-17T07:00:00-05:00": {
         "title": "Official Bank Rate",
@@ -762,8 +848,8 @@
         "forecast": "4.25%",
         "previous": "4.00%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -62.01
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -61.93
       },
       "EUR_Main Refinancing Rate_2026-12-17T08:15:00-05:00": {
         "title": "Main Refinancing Rate",
@@ -772,8 +858,8 @@
         "forecast": "2.90%",
         "previous": "2.65%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -63.26
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -63.18
       },
       "EUR_Monetary Policy Statement_2026-12-17T08:15:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -782,8 +868,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -63.26
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -63.18
       },
       "EUR_ECB Press Conference_2026-12-17T08:45:00-05:00": {
         "title": "ECB Press Conference",
@@ -792,8 +878,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -63.76
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -63.68
       },
       "JPY_BOJ Policy Rate_2026-12-17T22:30:00-05:00": {
         "title": "BOJ Policy Rate",
@@ -802,8 +888,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -77.51
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -77.43
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -812,8 +898,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -77.51
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -77.43
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -822,8 +908,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-14T21:59:24.777763+00:00",
-        "hours_since_event": -80.51
+        "last_seen_at": "2026-12-14T22:04:28.111713+00:00",
+        "hours_since_event": -80.43
       }
     }
   },
