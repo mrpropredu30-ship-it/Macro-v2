@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-15T10:44:44.095447+00:00
+Generated At (UTC): 2026-12-15T12:31:27.608961+00:00
 Market Regime: Transition / Mixte
 
 [Macro Context]
-  - DXY: price=105.971 | 24h=0.23%
+  - DXY: price=106.094 | 24h=0.3%
   - US10Y: price=4.859 | 24h=-0.29%
-  - VIX: price=23.92 | 24h=0.89%
+  - VIX: price=23.82 | 24h=1.06%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -14,17 +14,23 @@ Market Regime: Transition / Mixte
   - BOJ (JPY): next_meeting=2026-12-18
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3717.7 | tp2=3652.47 | RR1=1.51 | score=82 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE]
-  - NAS100 (BULLISH): entry=26202.2 | sl=25961.0 | tp1=26459.2 | tp2=26805.2 | RR1=1.07 | score=51 (delta=+0) | conf=[OTE, FVG_H1, LIQ_BELOW]
-  - BTCUSD (BEARISH): entry=47166.0 | sl=48665.0 | tp1=45142.0 | tp2=43418.0 | RR1=1.35 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07748 | sl=1.07945 | tp1=1.07433 | tp2=1.07236 | RR1=1.6 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.28947 | sl=1.29281 | tp1=1.28312 | tp2=1.27978 | RR1=1.9 | score=82 (delta=+0) | conf=[OTE, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=161.272 | sl=160.956 | tp1=161.892 | tp2=162.208 | RR1=1.96 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW]
+  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3714.4 | tp2=3649.17 | RR1=1.56 | score=82 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE]
+  - NAS100 (BULLISH): entry=26202.2 | sl=25961.0 | tp1=26483.0 | tp2=26805.2 | RR1=1.16 | score=39 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT]
+  - BTCUSD (BEARISH): entry=47166.0 | sl=48665.0 | tp1=45407.0 | tp2=43418.0 | RR1=1.17 | score=76 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07748 | sl=1.07945 | tp1=1.07319 | tp2=1.07122 | RR1=2.18 | score=88 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.28941 | sl=1.29281 | tp1=1.28176 | tp2=1.27836 | RR1=2.25 | score=100 (delta=+0) | conf=[OTE, RESISTANCE, MACRO_POUR]
+  - USDJPY (BULLISH): entry=161.773 | sl=161.637 | tp1=162.017 | tp2=162.153 | RR1=1.79 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW]
 
 [Performance Summary]
   - Logged=9 | Closed=8 | Wins=0 | Losses=1 | Winrate=0.0%
 
 [Correction Notes]
+  - Annonce proche, pas de trade sur XAUUSD : USD Core PPI m/m.
+  - Annonce proche, pas de trade sur NAS100 : USD Core PPI m/m.
+  - Annonce proche, pas de trade sur BTCUSD : USD Core PPI m/m.
+  - Annonce proche, pas de trade sur EURUSD : USD Core PPI m/m.
+  - Annonce proche, pas de trade sur GBPUSD : USD Core PPI m/m.
+  - Annonce proche, pas de trade sur USDJPY : USD Core PPI m/m.
   - Résultat cumulé : -1.0 R (1 R = le risque d'un trade).
   - Cerveau · OTE : -1.00 R par trade sur 1 (en observation 1/20).
   - Cerveau · OB : -1.00 R par trade sur 1 (en observation 1/20).
