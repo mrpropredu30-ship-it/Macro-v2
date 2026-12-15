@@ -1757,7 +1757,13 @@ def generate_ai_synthesis(payload):
             + json.dumps(compact_payload, ensure_ascii=False, default=str)[:12000]
         )
         for attempt in range(4):
-            resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=90)
+            try:
+                resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=45)
+            except requests.exceptions.Timeout:
+                print(f"[WARN] Gemini sans réponse (essai {attempt + 1}/4)")
+                if attempt < 3:
+                    time.sleep(10)
+                continue
             if resp.status_code == 200:
                 data = resp.json()
                 parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
