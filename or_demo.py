@@ -11,6 +11,7 @@ import pandas as pd
 import engine as e
 
 TICKER, SPREAD, TARGET = "GC=F", 0.30, 2
+MT5_OFFSET = 26.3  # écart affiché seulement (contrat à terme - MT5), à régler à la main
 SWEEP_LOOKBACK, SWEEP_VALID, ORDER_VALID = 20, 12, 24
 M15 = pd.Timedelta(minutes=15)
 PARIS = ZoneInfo("Europe/Paris")
@@ -191,7 +192,9 @@ def stats(label, trades):
 
 def describe(t):
     side = "ACHAT" if t["g"] > 0 else "VENTE"
-    return f"{side} {t['entry']:.2f} · SL {t['sl']:.2f} · TP {t['tp']:.2f}"
+    mt5 = " · ".join(f"{k} {t[x] - MT5_OFFSET:.2f}" for k, x in (("entrée", "entry"), ("SL", "sl"), ("TP", "tp")))
+    return (f"{side} {t['entry']:.2f} · SL {t['sl']:.2f} · TP {t['tp']:.2f}"
+            f"<br><span class=n>≈ MT5 : {mt5}</span>")
 
 
 def page(journal):
@@ -212,8 +215,8 @@ body{{font-family:sans-serif;background:#0b0e14;color:#e8ecf4;margin:16px;font-s
 table{{width:100%;border-collapse:collapse}}td,th{{border:1px solid #2a3242;padding:6px;text-align:left}}
 li{{margin-bottom:8px}}.n{{color:#8b95a9;font-size:13px}}</style></head><body>
 <h2>Démo or · H1/M15 · TP 2 R</h2>
-<p class="n">Mesure depuis le {when(journal['start'])} · vérifié vers {when(journal['checked'])}. Prix du contrat à terme (GC=F) :
-différents de MT5. Aucun ordre réel. Objectif : 50 trades avant de conclure.</p>
+<p class="n">Mesure depuis le {when(journal['start'])} · vérifié vers {when(journal['checked'])}. Prix du contrat à terme (GC=F) ;
+la ligne « ≈ MT5 » retire un écart de {MT5_OFFSET:g} points (réglage manuel). Aucun ordre réel. Objectif : 50 trades avant de conclure.</p>
 {''.join(live) or '<p>Aucun ordre en cours.</p>'}
 <table><tr><th></th><th>Trades</th><th>Gagnants</th><th>Par trade</th></tr>
 {stats('Tous', closed)}{stats('Ventes', [t for t in closed if t['g'] < 0])}{stats('Achats', [t for t in closed if t['g'] > 0])}
