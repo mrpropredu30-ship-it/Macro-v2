@@ -1747,7 +1747,8 @@ def generate_ai_synthesis(payload):
         "correction_notes": payload.get("correction_notes"),
     }
     try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={GEMINI_API_KEY}"
+        # Si le premier modèle est surchargé, on bascule sur le second (celui de l'ancien terminal), puis on alterne.
+        models = ["gemini-3.8-flash", "gemini-2.5-flash"]
         prompt = (
             "Tu es un analyste quantitatif et macro-technique. Résume en français de façon concise, structurée et factuelle "
             "les opportunités, risques, régimes de marché et statistiques clés à partir de ce JSON. "
@@ -1757,6 +1758,7 @@ def generate_ai_synthesis(payload):
             + json.dumps(compact_payload, ensure_ascii=False, default=str)[:12000]
         )
         for attempt in range(4):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{models[attempt % 2]}:generateContent?key={GEMINI_API_KEY}"
             try:
                 resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=45)
             except requests.exceptions.Timeout:
@@ -1769,10 +1771,10 @@ def generate_ai_synthesis(payload):
                 parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
                 txt = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
                 return txt or None
-            print(f"[WARN] Gemini HTTP {resp.status_code} (essai {attempt + 1}/4) : {resp.text[:300]}")
-            if resp.status_code not in (429, 500, 502, 503, 504) or attempt == 3:
+            print(f"[WARN] Gemini HTTP {resp.status_code} ({models[attempt % 2]}, essai {attempt + 1}/4) : {resp.text[:300]}")
+            if resp.status_code not in (404, 429, 500, 502, 503, 504) or attempt == 3:
                 break
-            time.sleep(15 * (attempt + 1))  # service surchargé : on patiente puis on réessaie
+            time.sleep(5 if attempt == 0 else 15 * attempt)  # service surchargé : on patiente puis on réessaie
     except Exception as e:
         print(f"[WARN] Synthèse Gemini : {e}")
     return None
