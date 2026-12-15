@@ -2,6 +2,7 @@ import calendar
 import json
 import os
 import re
+import time
 from datetime import datetime, timedelta, timezone
 
 try:
@@ -1755,13 +1756,17 @@ def generate_ai_synthesis(payload):
             "et ne présente aucun trade comme sûr :\n"
             + json.dumps(compact_payload, ensure_ascii=False, default=str)[:12000]
         )
-        resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=90)
-        if resp.status_code == 200:
-            data = resp.json()
-            parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-            txt = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
-            return txt or None
-        print(f"[WARN] Gemini HTTP {resp.status_code} : {resp.text[:300]}")
+        for attempt in range(4):
+            resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=90)
+            if resp.status_code == 200:
+                data = resp.json()
+                parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                txt = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
+                return txt or None
+            print(f"[WARN] Gemini HTTP {resp.status_code} (essai {attempt + 1}/4) : {resp.text[:300]}")
+            if resp.status_code not in (429, 500, 502, 503, 504) or attempt == 3:
+                break
+            time.sleep(15 * (attempt + 1))  # service surchargé : on patiente puis on réessaie
     except Exception as e:
         print(f"[WARN] Synthèse Gemini : {e}")
     return None
