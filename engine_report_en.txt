@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-15T09:12:52.631839+00:00
+Generated At (UTC): 2026-12-15T10:44:44.095447+00:00
 Market Regime: Transition / Mixte
 
 [Macro Context]
-  - DXY: price=105.964 | 24h=0.23%
+  - DXY: price=105.971 | 24h=0.23%
   - US10Y: price=4.859 | 24h=-0.29%
-  - VIX: price=23.76 | 24h=3.39%
+  - VIX: price=23.92 | 24h=0.89%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -14,12 +14,12 @@ Market Regime: Transition / Mixte
   - BOJ (JPY): next_meeting=2026-12-18
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3715.0 | tp2=3649.77 | RR1=1.55 | score=82 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE]
-  - NAS100 (BULLISH): entry=26201.3 | sl=25961.0 | tp1=26491.0 | tp2=26802.0 | RR1=1.21 | score=57 (delta=+0) | conf=[OTE, FVG_H1]
-  - BTCUSD (BEARISH): entry=47163.0 | sl=48659.0 | tp1=44517.0 | tp2=43021.0 | RR1=1.77 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07748 | sl=1.07945 | tp1=1.07399 | tp2=1.07202 | RR1=1.77 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.28947 | sl=1.29281 | tp1=1.28324 | tp2=1.2799 | RR1=1.87 | score=82 (delta=+0) | conf=[OTE, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=161.272 | sl=160.956 | tp1=161.853 | tp2=162.169 | RR1=1.84 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW]
+  - XAUUSD (BEARISH): entry=3815.97 | sl=3881.2 | tp1=3717.7 | tp2=3652.47 | RR1=1.51 | score=82 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE]
+  - NAS100 (BULLISH): entry=26202.2 | sl=25961.0 | tp1=26459.2 | tp2=26805.2 | RR1=1.07 | score=51 (delta=+0) | conf=[OTE, FVG_H1, LIQ_BELOW]
+  - BTCUSD (BEARISH): entry=47166.0 | sl=48665.0 | tp1=45142.0 | tp2=43418.0 | RR1=1.35 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07748 | sl=1.07945 | tp1=1.07433 | tp2=1.07236 | RR1=1.6 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.28947 | sl=1.29281 | tp1=1.28312 | tp2=1.27978 | RR1=1.9 | score=82 (delta=+0) | conf=[OTE, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
+  - USDJPY (BULLISH): entry=161.272 | sl=160.956 | tp1=161.892 | tp2=162.208 | RR1=1.96 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW]
 
 [Performance Summary]
   - Logged=9 | Closed=8 | Wins=0 | Losses=1 | Winrate=0.0%
