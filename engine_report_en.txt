@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-16T21:39:39.159113+00:00
+Generated At (UTC): 2026-12-16T22:36:32.914381+00:00
 Market Regime: Tendance baissière dominante
 
 [Macro Context]
-  - DXY: price=106.585 | 24h=0.73%
+  - DXY: price=106.556 | 24h=0.72%
   - US10Y: price=4.895 | 24h=1.16%
   - VIX: price=23.75 | 24h=-6.42%
 
@@ -14,15 +14,15 @@ Market Regime: Tendance baissière dominante
   - BOJ (JPY): next_meeting=2026-12-18
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3713.78 | sl=3748.2 | tp1=3669.8 | tp2=3627.73 | RR1=1.28 | score=82 (delta=+0) | conf=[OTE, FVG_H1]
+  - XAUUSD (BEARISH): entry=3713.78 | sl=3748.2 | tp1=3669.6 | tp2=3627.73 | RR1=1.28 | score=82 (delta=+0) | conf=[OTE, FVG_H1]
   - NAS100 (BEARISH): entry=26350.3 | sl=26579.0 | tp1=26007.2 | tp2=25778.5 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, OB, LIQ_BELOW]
-  - BTCUSD (BEARISH): entry=45018.0 | sl=46093.0 | tp1=43783.0 | tp2=42330.0 | RR1=1.15 | score=76 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06712 | tp2=1.06366 | RR1=2.19 | score=100 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_POUR]
+  - BTCUSD (BEARISH): entry=45018.0 | sl=46093.0 | tp1=43918.0 | tp2=42330.0 | RR1=1.02 | score=76 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06722 | tp2=1.06376 | RR1=2.16 | score=100 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_POUR]
   - GBPUSD (BEARISH): entry=1.28235 | sl=1.28637 | tp1=1.27338 | tp2=1.26936 | RR1=2.23 | score=100 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=161.84 | sl=161.661 | tp1=162.206 | tp2=162.385 | RR1=2.04 | score=100 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW]
+  - USDJPY (BULLISH): entry=161.84 | sl=161.661 | tp1=162.17 | tp2=162.349 | RR1=1.84 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW]
 
 [Performance Summary]
-  - Logged=15 | Closed=13 | Wins=0 | Losses=1 | Winrate=0.0%
+  - Logged=15 | Closed=14 | Wins=0 | Losses=1 | Winrate=0.0%
 
 [Correction Notes]
   - Résultat cumulé : -1.0 R (1 R = le risque d'un trade).
@@ -31,4 +31,4 @@ Market Regime: Tendance baissière dominante
   - Cerveau · MACRO_CONTRE : -1.00 R par trade sur 1 (en observation 1/20).
 
 [Improvement Suggestions — Review Before Any Code Change]
-  - [execution_levels] 12/13 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.
+  - [execution_levels] 13/14 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.
