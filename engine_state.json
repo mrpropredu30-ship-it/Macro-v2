@@ -115,7 +115,7 @@
       "entered_at": "2026-12-14T14:35:00+00:00",
       "tp1_at": "2026-12-15T23:30:00+00:00",
       "closed_at": null,
-      "last_eval_at": "2026-12-16T20:05:41.020419+00:00",
+      "last_eval_at": "2026-12-16T20:45:14.936204+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 50,
@@ -1346,9 +1346,9 @@
       "bias": "BULLISH",
       "entry": 161.84,
       "sl": 161.661,
-      "tp1": 162.259,
-      "tp2": 162.438,
-      "rr_tp1": 2.34,
+      "tp1": 162.236,
+      "tp2": 162.415,
+      "rr_tp1": 2.21,
       "confidence_score": 100,
       "raw_confidence_score": 100,
       "adaptive_delta": 0,
@@ -1366,7 +1366,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-16T20:05:41.020419+00:00",
+      "last_eval_at": "2026-12-16T20:45:14.936204+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 100,
@@ -1432,7 +1432,7 @@
           }
         }
       },
-      "levels_at": "2026-12-16T20:05:41.020419+00:00"
+      "levels_at": "2026-12-16T20:45:14.936204+00:00"
     }
   },
   "event_stats": {
@@ -1504,8 +1504,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T20:05:41.020419+00:00",
-        "hours_since_event": -15.91
+        "last_seen_at": "2026-12-16T20:45:14.936204+00:00",
+        "hours_since_event": -15.25
       },
       "GBP_MPC Official Bank Rate Votes_2026-12-17T07:00:00-05:00": {
         "title": "MPC Official Bank Rate Votes",
@@ -1514,8 +1514,8 @@
         "forecast": "6-0-3",
         "previous": "9-0-0",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T20:05:41.020419+00:00",
-        "hours_since_event": -15.91
+        "last_seen_at": "2026-12-16T20:45:14.936204+00:00",
+        "hours_since_event": -15.25
       },
       "GBP_Official Bank Rate_2026-12-17T07:00:00-05:00": {
         "title": "Official Bank Rate",
@@ -1524,8 +1524,8 @@
         "forecast": "4.25%",
         "previous": "4.00%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T20:05:41.020419+00:00",
-        "hours_since_event": -15.91
+        "last_seen_at": "2026-12-16T20:45:14.936204+00:00",
+        "hours_since_event": -15.25
       },
       "EUR_Main Refinancing Rate_2026-12-17T08:15:00-05:00": {
         "title": "Main Refinancing Rate",
@@ -1534,8 +1534,8 @@
         "forecast": "2.90%",
         "previous": "2.65%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T20:05:41.020419+00:00",
-        "hours_since_event": -17.16
+        "last_seen_at": "2026-12-16T20:45:14.936204+00:00",
+        "hours_since_event": -16.5
       },
       "EUR_Monetary Policy Statement_2026-12-17T08:15:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1544,8 +1544,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T20:05:41.020419+00:00",
-        "hours_since_event": -17.16
+        "last_seen_at": "2026-12-16T20:45:14.936204+00:00",
+        "hours_since_event": -16.5
       },
       "EUR_ECB Press Conference_2026-12-17T08:45:00-05:00": {
         "title": "ECB Press Conference",
@@ -1554,8 +1554,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T20:05:41.020419+00:00",
-        "hours_since_event": -17.66
+        "last_seen_at": "2026-12-16T20:45:14.936204+00:00",
+        "hours_since_event": -17.0
       },
       "JPY_BOJ Policy Rate_2026-12-17T22:30:00-05:00": {
         "title": "BOJ Policy Rate",
@@ -1564,8 +1564,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T20:05:41.020419+00:00",
-        "hours_since_event": -31.41
+        "last_seen_at": "2026-12-16T20:45:14.936204+00:00",
+        "hours_since_event": -30.75
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1574,8 +1574,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T20:05:41.020419+00:00",
-        "hours_since_event": -31.41
+        "last_seen_at": "2026-12-16T20:45:14.936204+00:00",
+        "hours_since_event": -30.75
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -1584,8 +1584,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T20:05:41.020419+00:00",
-        "hours_since_event": -34.41
+        "last_seen_at": "2026-12-16T20:45:14.936204+00:00",
+        "hours_since_event": -33.75
       }
     }
   },
