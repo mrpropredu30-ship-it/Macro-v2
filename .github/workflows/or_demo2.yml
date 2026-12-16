@@ -1,0 +1,28 @@
+name: Demo or 2
+on:
+  schedule:
+    - cron: "9,24,39,54 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: demo-or2
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pandas requests yfinance
+      - run: python or_demo2.py
+      - run: |
+          git config user.email "action@github.com"
+          git config user.name "GitHub Action"
+          git add or2_journal.json or2.html
+          git diff --staged --quiet && exit 0
+          git commit -m "demo or 2"
+          git pull --rebase origin main
+          git push
