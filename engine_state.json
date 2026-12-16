@@ -115,7 +115,7 @@
       "entered_at": "2026-12-14T14:35:00+00:00",
       "tp1_at": "2026-12-15T23:30:00+00:00",
       "closed_at": null,
-      "last_eval_at": "2026-12-16T13:56:45.505036+00:00",
+      "last_eval_at": "2026-12-16T14:51:08.689157+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 50,
@@ -1184,6 +1184,82 @@
         }
       },
       "levels_at": "2026-12-16T09:52:35.456871+00:00"
+    },
+    "BTCUSD_BEARISH_46093.0_43234.0": {
+      "id": "BTCUSD_BEARISH_46093.0_43234.0",
+      "sym": "BTCUSD",
+      "setup_id": "BEARISH_46093.0_43234.0",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 45241.0,
+      "sl": 46093.0,
+      "tp1": 43137.0,
+      "tp2": 42285.0,
+      "rr_tp1": 2.47,
+      "confidence_score": 100,
+      "raw_confidence_score": 100,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-16T14:51:08.689157+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 100,
+        "raw_confidence_score": 100,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.47,
+        "macro": {
+          "DXY": {
+            "price": 106.325,
+            "change_24h": 0.42
+          },
+          "US10Y": {
+            "price": 4.871,
+            "change_24h": 0.33
+          },
+          "VIX": {
+            "price": 24.47,
+            "change_24h": 0.16
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES",
+            "GEOPOLITIQUE",
+            "BANQUES_CENTRALES",
+            "INFLATION_EMPLOI"
+          ],
+          "headlines_sample": [
+            "Stock Market Today: Dow Falls As Salesforce, UnitedHealth Slide; Anthropic, Nvidia Shares Rally (Live Coverage)",
+            "MicroStrategy Moves $1.18B in Bitcoin as Its Loss Grows Bigger Than the Company. Is It Selling?",
+            "Gold vs silver 2027 outlook: Two different bets on the rebound",
+            "Cartier Reports a Landmark 2026, a Year of Strategic Achievements Creating New Growth Opportunities for Shareholders in 2027"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [],
+              "headlines": [
+                "Fed’s Bowman says closely watching inflation for clues for next rate move"
+              ]
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -1255,8 +1331,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T13:56:45.505036+00:00",
-        "hours_since_event": -22.05
+        "last_seen_at": "2026-12-16T14:51:08.689157+00:00",
+        "hours_since_event": -21.15
       },
       "GBP_MPC Official Bank Rate Votes_2026-12-17T07:00:00-05:00": {
         "title": "MPC Official Bank Rate Votes",
@@ -1265,8 +1341,8 @@
         "forecast": "6-0-3",
         "previous": "9-0-0",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T13:56:45.505036+00:00",
-        "hours_since_event": -22.05
+        "last_seen_at": "2026-12-16T14:51:08.689157+00:00",
+        "hours_since_event": -21.15
       },
       "GBP_Official Bank Rate_2026-12-17T07:00:00-05:00": {
         "title": "Official Bank Rate",
@@ -1275,8 +1351,8 @@
         "forecast": "4.25%",
         "previous": "4.00%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T13:56:45.505036+00:00",
-        "hours_since_event": -22.05
+        "last_seen_at": "2026-12-16T14:51:08.689157+00:00",
+        "hours_since_event": -21.15
       },
       "EUR_Main Refinancing Rate_2026-12-17T08:15:00-05:00": {
         "title": "Main Refinancing Rate",
@@ -1285,8 +1361,8 @@
         "forecast": "2.90%",
         "previous": "2.65%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T13:56:45.505036+00:00",
-        "hours_since_event": -23.3
+        "last_seen_at": "2026-12-16T14:51:08.689157+00:00",
+        "hours_since_event": -22.4
       },
       "EUR_Monetary Policy Statement_2026-12-17T08:15:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1295,8 +1371,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T13:56:45.505036+00:00",
-        "hours_since_event": -23.3
+        "last_seen_at": "2026-12-16T14:51:08.689157+00:00",
+        "hours_since_event": -22.4
       },
       "EUR_ECB Press Conference_2026-12-17T08:45:00-05:00": {
         "title": "ECB Press Conference",
@@ -1305,8 +1381,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T13:56:45.505036+00:00",
-        "hours_since_event": -23.8
+        "last_seen_at": "2026-12-16T14:51:08.689157+00:00",
+        "hours_since_event": -22.9
       },
       "JPY_BOJ Policy Rate_2026-12-17T22:30:00-05:00": {
         "title": "BOJ Policy Rate",
@@ -1315,8 +1391,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T13:56:45.505036+00:00",
-        "hours_since_event": -37.55
+        "last_seen_at": "2026-12-16T14:51:08.689157+00:00",
+        "hours_since_event": -36.65
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1325,8 +1401,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T13:56:45.505036+00:00",
-        "hours_since_event": -37.55
+        "last_seen_at": "2026-12-16T14:51:08.689157+00:00",
+        "hours_since_event": -36.65
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -1335,8 +1411,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-16T13:56:45.505036+00:00",
-        "hours_since_event": -40.55
+        "last_seen_at": "2026-12-16T14:51:08.689157+00:00",
+        "hours_since_event": -39.65
       }
     }
   },

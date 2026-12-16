@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-16T13:56:45.505036+00:00
+Generated At (UTC): 2026-12-16T14:51:08.689157+00:00
 Market Regime: Transition / Mixte
 
 [Macro Context]
-  - DXY: price=106.267 | 24h=0.22%
-  - US10Y: price=4.871 | 24h=0.0%
-  - VIX: price=24.49 | 24h=4.21%
+  - DXY: price=106.325 | 24h=0.42%
+  - US10Y: price=4.871 | 24h=0.33%
+  - VIX: price=24.47 | 24h=0.16%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -15,22 +15,16 @@ Market Regime: Transition / Mixte
 
 [Setups]
   - XAUUSD (BEARISH): entry=3717.32 | sl=3748.2 | tp1=3644.6 | tp2=3613.72 | RR1=2.35 | score=100 (delta=+0) | conf=[OTE, FVG_H1]
-  - NAS100 (BEARISH): entry=26350.3 | sl=26579.0 | tp1=26007.2 | tp2=25778.5 | RR1=1.5 | score=60 (delta=+0) | conf=[OTE, OB, LIQ_ABOVE, LIQ_BELOW]
-  - BTCUSD (BEARISH): entry=47094.0 | sl=48659.0 | tp1=43668.0 | tp2=42103.0 | RR1=2.19 | score=100 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07566 | sl=1.07817 | tp1=1.07113 | tp2=1.06862 | RR1=1.8 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
+  - NAS100 (BEARISH): entry=26350.3 | sl=26579.0 | tp1=26007.2 | tp2=25778.5 | RR1=1.5 | score=60 (delta=+0) | conf=[OTE, OB, LIQ_BELOW]
+  - BTCUSD (BEARISH): entry=45241.0 | sl=46093.0 | tp1=43137.0 | tp2=42285.0 | RR1=2.47 | score=100 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07566 | sl=1.07817 | tp1=1.07033 | tp2=1.06782 | RR1=2.12 | score=100 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
   - GBPUSD (BEARISH): entry=1.28265 | sl=1.28637 | tp1=1.27465 | tp2=1.27093 | RR1=2.15 | score=100 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=161.328 | sl=160.956 | tp1=162.096 | tp2=162.468 | RR1=2.06 | score=88 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW]
+  - USDJPY (BULLISH): entry=161.328 | sl=160.956 | tp1=162.154 | tp2=162.526 | RR1=2.22 | score=88 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW]
 
 [Performance Summary]
-  - Logged=12 | Closed=11 | Wins=0 | Losses=1 | Winrate=0.0%
+  - Logged=13 | Closed=11 | Wins=0 | Losses=1 | Winrate=0.0%
 
 [Correction Notes]
-  - Annonce proche, pas de trade sur XAUUSD : USD Core Retail Sales m/m.
-  - Annonce proche, pas de trade sur NAS100 : USD Core Retail Sales m/m.
-  - Annonce proche, pas de trade sur BTCUSD : USD Core Retail Sales m/m.
-  - Annonce proche, pas de trade sur EURUSD : USD Core Retail Sales m/m.
-  - Annonce proche, pas de trade sur GBPUSD : USD Core Retail Sales m/m.
-  - Annonce proche, pas de trade sur USDJPY : USD Core Retail Sales m/m.
   - Résultat cumulé : -1.0 R (1 R = le risque d'un trade).
   - Cerveau · OTE : -1.00 R par trade sur 1 (en observation 1/20).
   - Cerveau · OB : -1.00 R par trade sur 1 (en observation 1/20).
