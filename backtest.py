@@ -1,8 +1,9 @@
-"""Combinaison des filtres à 50 % et plus (or, ventes, M15, EMA 50/200), puis quelques modifications.
+"""Stop plus large : stop x1, x1,5 et x2 sur les mêmes règles d'entrée (or_demo.py).
 
-L'or en M15 a servi à choisir ces filtres : seuls les autres tableaux peuvent les confirmer.
-Utilise les règles d'entrée de or_demo.py. Aucune écriture dans le dépôt.
+Le stop est éloigné de l'entrée ; le TP est soit à 2 R du nouveau stop, soit au même prix qu'avant.
+Aucune écriture dans le dépôt, or_demo.py n'est pas modifié (la fonction est copiée en mémoire).
 """
+import inspect
 import os
 
 import pandas as pd
@@ -11,16 +12,22 @@ import engine as e
 import or_demo as d
 
 ASSETS = {"Or": ("GC=F", 0.30), "Argent": ("SI=F", 0.03), "Platine": ("PL=F", 1.5)}
-# nom : (TP en R, filtre EMA, ventes seules, heures 9h-22h de Paris)
+
+_LINE = "                if (c[i] - entry) * g > 0 and abs(entry - sl) > 0:\n"
+_SRC = inspect.getsource(d.replay)
+assert _SRC.count(_LINE) == 1, "or_demo.py a changé : le test doit être adapté"
+d.SL_MULT = 1.0
+exec(_SRC.replace(_LINE, "                sl = entry - g * abs(entry - sl) * SL_MULT\n" + _LINE), d.__dict__)
+# nom : (TP en R, filtre EMA, ventes seules, heures 9h-22h, stop x, TP au même prix qu'avec le stop normal)
 VARIANTS = {
-    "A. Ventes, TP 2 R": (2, False, True, False),
-    "B. Ventes, EMA, TP 2 R": (2, True, True, False),
-    "C. Ventes, TP 3 R": (3, False, True, False),
-    "D. Ventes, EMA, TP 3 R": (3, True, True, False),
-    "E. Ventes, TP 4 R": (4, False, True, False),
-    "F. Ventes, EMA, TP 4 R": (4, True, True, False),
-    "G. Ventes, TP 2 R, 9h-22h": (2, False, True, True),
-    "H. Témoin : achats et ventes, TP 2 R": (2, False, False, False),
+    "A. Ventes, stop normal, TP 2 R (témoin)": (2, False, True, False, 1.0, False),
+    "B. Ventes, stop x1,5, TP 2 R": (2, False, True, False, 1.5, False),
+    "C. Ventes, stop x2, TP 2 R": (2, False, True, False, 2.0, False),
+    "D. Ventes, stop x1,5, même prix de TP": (2, False, True, False, 1.5, True),
+    "E. Ventes, stop x2, même prix de TP": (2, False, True, False, 2.0, True),
+    "F. Tout, stop normal, TP 2 R (témoin)": (2, False, False, False, 1.0, False),
+    "G. Tout, stop x1,5, TP 2 R": (2, False, False, False, 1.5, False),
+    "H. Tout, stop x2, TP 2 R": (2, False, False, False, 2.0, False),
 }
 
 
@@ -35,7 +42,7 @@ def context(high_tf, hours):
 
 
 def run(entry_tf, ctx, spread, rules):
-    target, ema, sells, hours = rules
+    target, ema, sells, hours, mult, same_price = rules
     times, rows, down = ctx
     kept = []
     for row, is_down in zip(rows, down):
@@ -44,7 +51,7 @@ def run(entry_tf, ctx, spread, rules):
         if row and ema and (row[0] < 0) != is_down:
             row = None
         kept.append(row)
-    d.TARGET, d.SPREAD = target, spread
+    d.TARGET, d.SPREAD, d.SL_MULT = (target / mult if same_price else target), spread, mult
     found, _ = d.replay(entry_tf, (times, kept))
     out = []
     for t in found:
@@ -71,7 +78,7 @@ def prepare(df):
 
 
 def main():
-    sets = {"1. Or M15, 60 jours (a servi à choisir)": {},
+    sets = {"1. Or M15, 60 jours (a servi à choisir les ventes)": {},
             "2. Or H1, 2 ans (déjà vu en partie)": {},
             "3. Argent + platine M15 (jamais testé)": {},
             "4. Argent + platine H1, 2 ans (jamais testé)": {}}
@@ -92,8 +99,8 @@ def main():
             sets[long].setdefault(name, []).extend(run(h1, slow, spread, rules))
     if not any(any(v.values()) for v in sets.values()):
         raise SystemExit("Aucun trade : données indisponibles ?\n" + "\n".join(notes))
-    out = ["# Combinaison des meilleurs filtres", "",
-           "Une modification n'est à garder que si elle reste positive dans les tableaux 3 et 4.", ""]
+    out = ["# Stop plus large", "",
+           "Un stop plus large n'est à garder que s'il bat le témoin dans les tableaux 3 et 4 (jamais utilisés pour choisir).", ""]
     for title, results in sets.items():
         out += [f"## {title}", "", "| Variante | Trades | Gagnants | Par trade |", "|---|---|---|---|"]
         out += [line(k, results.get(k, [])) for k in VARIANTS] + [""]
