@@ -1442,9 +1442,9 @@
       "bias": "BULLISH",
       "entry": 26184.8,
       "sl": 25811.5,
-      "tp1": 27065.4,
-      "tp2": 27438.7,
-      "rr_tp1": 2.36,
+      "tp1": 26979.8,
+      "tp2": 27353.1,
+      "rr_tp1": 2.13,
       "confidence_score": 90,
       "raw_confidence_score": 90,
       "adaptive_delta": 0,
@@ -1461,7 +1461,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": null,
+      "last_eval_at": "2026-12-17T13:56:56.686198+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 90,
@@ -1497,7 +1497,8 @@
           "events_window": [],
           "central_banks": {}
         }
-      }
+      },
+      "levels_at": "2026-12-17T13:56:56.686198+00:00"
     },
     "USDJPY_BEARISH_162.264_161.499": {
       "id": "USDJPY_BEARISH_162.264_161.499",
@@ -1519,15 +1520,15 @@
         "OB",
         "LIQ_ABOVE"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-17T12:50:32.711717+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-17T12:55:00+00:00",
+      "last_eval_at": "2026-12-17T13:56:56.686198+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 78,
@@ -1685,8 +1686,8 @@
         "forecast": "2.90%",
         "previous": "2.65%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
-        "hours_since_event": -0.41
+        "last_seen_at": "2026-12-17T13:56:56.686198+00:00",
+        "hours_since_event": 0.7
       },
       "EUR_Monetary Policy Statement_2026-12-17T08:15:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1695,8 +1696,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
-        "hours_since_event": -0.41
+        "last_seen_at": "2026-12-17T13:56:56.686198+00:00",
+        "hours_since_event": 0.7
       },
       "EUR_ECB Press Conference_2026-12-17T08:45:00-05:00": {
         "title": "ECB Press Conference",
@@ -1705,8 +1706,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
-        "hours_since_event": -0.91
+        "last_seen_at": "2026-12-17T13:56:56.686198+00:00",
+        "hours_since_event": 0.2
       },
       "JPY_BOJ Policy Rate_2026-12-17T22:30:00-05:00": {
         "title": "BOJ Policy Rate",
@@ -1715,8 +1716,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
-        "hours_since_event": -14.66
+        "last_seen_at": "2026-12-17T13:56:56.686198+00:00",
+        "hours_since_event": -13.55
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1725,8 +1726,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
-        "hours_since_event": -14.66
+        "last_seen_at": "2026-12-17T13:56:56.686198+00:00",
+        "hours_since_event": -13.55
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -1735,8 +1736,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
-        "hours_since_event": -17.66
+        "last_seen_at": "2026-12-17T13:56:56.686198+00:00",
+        "hours_since_event": -16.55
       }
     }
   },
