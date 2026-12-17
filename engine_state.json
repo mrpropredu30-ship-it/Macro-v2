@@ -1614,7 +1614,7 @@
       "entered_at": "2026-12-17T16:20:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-17T16:41:55.959026+00:00",
+      "last_eval_at": "2026-12-17T17:35:14.461063+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 78,
@@ -1659,6 +1659,74 @@
               ]
             }
           }
+        }
+      }
+    },
+    "BTCUSD_BULLISH_46346.0_42485.0": {
+      "id": "BTCUSD_BULLISH_46346.0_42485.0",
+      "sym": "BTCUSD",
+      "setup_id": "BULLISH_46346.0_42485.0",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 43636.0,
+      "sl": 42485.0,
+      "tp1": 46346.0,
+      "tp2": 47497.0,
+      "rr_tp1": 2.35,
+      "confidence_score": 100,
+      "raw_confidence_score": 100,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "MACRO_CONTRE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-17T17:35:14.461063+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 100,
+        "raw_confidence_score": 100,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.35,
+        "macro": {
+          "DXY": {
+            "price": 106.181,
+            "change_24h": -0.43
+          },
+          "US10Y": {
+            "price": 4.975,
+            "change_24h": 1.76
+          },
+          "VIX": {
+            "price": 20.9,
+            "change_24h": -12.88
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES",
+            "CRYPTO_TECH",
+            "INFLATION_EMPLOI",
+            "GEOPOLITIQUE"
+          ],
+          "headlines_sample": [
+            "Bank of England wrong-foots investors by holding rates but could move in February",
+            "Tartisan Reports Silver, Lead and Gold Results and Updates Proposed Drill Program at Sill Lake near Sault Ste. Marie, Ontario",
+            "Why Wheaton Precious Metals Risks Could Look Different In ETFs",
+            "What Does Strategy (MSTR) Moving $1.18 Billion In Bitcoin Mean Now?"
+          ],
+          "events_window": [],
+          "central_banks": {}
         }
       }
     }
@@ -1792,8 +1860,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T16:41:55.959026+00:00",
-        "hours_since_event": -10.8
+        "last_seen_at": "2026-12-17T17:35:14.461063+00:00",
+        "hours_since_event": -9.91
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1802,8 +1870,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T16:41:55.959026+00:00",
-        "hours_since_event": -10.8
+        "last_seen_at": "2026-12-17T17:35:14.461063+00:00",
+        "hours_since_event": -9.91
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -1812,8 +1880,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T16:41:55.959026+00:00",
-        "hours_since_event": -13.8
+        "last_seen_at": "2026-12-17T17:35:14.461063+00:00",
+        "hours_since_event": -12.91
       }
     }
   },
