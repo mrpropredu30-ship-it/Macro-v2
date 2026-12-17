@@ -107,15 +107,15 @@
         "OB",
         "LIQ_ABOVE"
       ],
-      "status": "tp1",
-      "result": null,
+      "status": "closed",
+      "result": "TP1_SL",
       "triggered": true,
-      "outcome": "EN_COURS",
+      "outcome": "GAGNANT",
       "created_at": "2026-12-13T23:11:30.321226+00:00",
       "entered_at": "2026-12-14T14:35:00+00:00",
       "tp1_at": "2026-12-15T23:30:00+00:00",
-      "closed_at": null,
-      "last_eval_at": "2026-12-17T11:39:33.628849+00:00",
+      "closed_at": "2026-12-17T12:20:00+00:00",
+      "last_eval_at": "2026-12-17T12:50:32.711717+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 50,
@@ -1433,6 +1433,157 @@
         }
       },
       "levels_at": "2026-12-16T21:39:39.159113+00:00"
+    },
+    "NAS100_BULLISH_27064.5_25811.5": {
+      "id": "NAS100_BULLISH_27064.5_25811.5",
+      "sym": "NAS100",
+      "setup_id": "BULLISH_27064.5_25811.5",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 26184.8,
+      "sl": 25811.5,
+      "tp1": 27065.4,
+      "tp2": 27438.7,
+      "rr_tp1": 2.36,
+      "confidence_score": 90,
+      "raw_confidence_score": 90,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-17T12:50:32.711717+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 90,
+        "raw_confidence_score": 90,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.36,
+        "macro": {
+          "DXY": {
+            "price": 106.265,
+            "change_24h": -0.02
+          },
+          "US10Y": {
+            "price": 4.895,
+            "change_24h": 1.16
+          },
+          "VIX": {
+            "price": 21.97,
+            "change_24h": -9.36
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES",
+            "INFLATION_EMPLOI"
+          ],
+          "headlines_sample": [
+            "Bank of England wrong-foots investors by holding rates but could move in February",
+            "Bank of England holds rates steady at 4% in narrow vote",
+            "Gold prices today, Thursday, December 17, 2026: Gold prices move lower on a host of economic pressures",
+            "Bank of England surprises with decision to leave rates on hold"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
+    },
+    "USDJPY_BEARISH_162.264_161.499": {
+      "id": "USDJPY_BEARISH_162.264_161.499",
+      "sym": "USDJPY",
+      "setup_id": "BEARISH_162.264_161.499",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 162.036,
+      "sl": 162.264,
+      "tp1": 161.366,
+      "tp2": 160.992,
+      "rr_tp1": 2.94,
+      "confidence_score": 78,
+      "raw_confidence_score": 78,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-17T12:50:32.711717+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 78,
+        "raw_confidence_score": 78,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.94,
+        "macro": {
+          "DXY": {
+            "price": 106.265,
+            "change_24h": -0.02
+          },
+          "US10Y": {
+            "price": 4.895,
+            "change_24h": 1.16
+          },
+          "VIX": {
+            "price": 21.97,
+            "change_24h": -9.36
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES",
+            "INFLATION_EMPLOI"
+          ],
+          "headlines_sample": [
+            "Bank of England wrong-foots investors by holding rates but could move in February",
+            "Bank of England holds rates steady at 4% in narrow vote",
+            "Gold prices today, Thursday, December 17, 2026: Gold prices move lower on a host of economic pressures",
+            "Bank of England surprises with decision to leave rates on hold"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "BOJ": {
+              "ccy": "JPY",
+              "next_meeting": "2026-12-18",
+              "events": [
+                {
+                  "title": "BOJ Policy Rate",
+                  "country": "JPY",
+                  "date": "2026-12-17T22:30:00-05:00",
+                  "hours_since_event": -14.66
+                },
+                {
+                  "title": "Monetary Policy Statement",
+                  "country": "JPY",
+                  "date": "2026-12-17T22:30:00-05:00",
+                  "hours_since_event": -14.66
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -1504,8 +1655,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T11:39:33.628849+00:00",
-        "hours_since_event": -0.34
+        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
+        "hours_since_event": 0.84
       },
       "GBP_MPC Official Bank Rate Votes_2026-12-17T07:00:00-05:00": {
         "title": "MPC Official Bank Rate Votes",
@@ -1514,8 +1665,8 @@
         "forecast": "6-0-3",
         "previous": "9-0-0",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T11:39:33.628849+00:00",
-        "hours_since_event": -0.34
+        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
+        "hours_since_event": 0.84
       },
       "GBP_Official Bank Rate_2026-12-17T07:00:00-05:00": {
         "title": "Official Bank Rate",
@@ -1524,8 +1675,8 @@
         "forecast": "4.25%",
         "previous": "4.00%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T11:39:33.628849+00:00",
-        "hours_since_event": -0.34
+        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
+        "hours_since_event": 0.84
       },
       "EUR_Main Refinancing Rate_2026-12-17T08:15:00-05:00": {
         "title": "Main Refinancing Rate",
@@ -1534,8 +1685,8 @@
         "forecast": "2.90%",
         "previous": "2.65%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T11:39:33.628849+00:00",
-        "hours_since_event": -1.59
+        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
+        "hours_since_event": -0.41
       },
       "EUR_Monetary Policy Statement_2026-12-17T08:15:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1544,8 +1695,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T11:39:33.628849+00:00",
-        "hours_since_event": -1.59
+        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
+        "hours_since_event": -0.41
       },
       "EUR_ECB Press Conference_2026-12-17T08:45:00-05:00": {
         "title": "ECB Press Conference",
@@ -1554,8 +1705,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T11:39:33.628849+00:00",
-        "hours_since_event": -2.09
+        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
+        "hours_since_event": -0.91
       },
       "JPY_BOJ Policy Rate_2026-12-17T22:30:00-05:00": {
         "title": "BOJ Policy Rate",
@@ -1564,8 +1715,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T11:39:33.628849+00:00",
-        "hours_since_event": -15.84
+        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
+        "hours_since_event": -14.66
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1574,8 +1725,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T11:39:33.628849+00:00",
-        "hours_since_event": -15.84
+        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
+        "hours_since_event": -14.66
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -1584,8 +1735,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T11:39:33.628849+00:00",
-        "hours_since_event": -18.84
+        "last_seen_at": "2026-12-17T12:50:32.711717+00:00",
+        "hours_since_event": -17.66
       }
     }
   },
