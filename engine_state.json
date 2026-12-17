@@ -1690,7 +1690,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-17T23:07:24.843559+00:00",
+      "last_eval_at": "2026-12-17T23:37:35.194342+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 100,
@@ -1861,8 +1861,8 @@
         "forecast": "<1.50%",
         "previous": "<1.25%",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T23:07:24.843559+00:00",
-        "hours_since_event": -4.38
+        "last_seen_at": "2026-12-17T23:37:35.194342+00:00",
+        "hours_since_event": -3.87
       },
       "JPY_Monetary Policy Statement_2026-12-17T22:30:00-05:00": {
         "title": "Monetary Policy Statement",
@@ -1871,8 +1871,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T23:07:24.843559+00:00",
-        "hours_since_event": -4.38
+        "last_seen_at": "2026-12-17T23:37:35.194342+00:00",
+        "hours_since_event": -3.87
       },
       "JPY_BOJ Press Conference_2026-12-18T01:30:00-05:00": {
         "title": "BOJ Press Conference",
@@ -1881,8 +1881,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-17T23:07:24.843559+00:00",
-        "hours_since_event": -7.38
+        "last_seen_at": "2026-12-17T23:37:35.194342+00:00",
+        "hours_since_event": -6.87
       }
     }
   },
