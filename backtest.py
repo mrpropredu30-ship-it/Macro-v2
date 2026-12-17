@@ -1,187 +1,212 @@
-"""Entrer plus près du prix : le moteur propose le même setup, seule l'entrée change. Aucune écriture dans le dépôt.
+"""Deux nouvelles idées, sans indicateur de structure : cassure d'ouverture de New York et retour à la moyenne.
 
-À chaque heure, le moteur ne voit que les bougies déjà clôturées, puis le suivi
-normal (entrée, SL, TP) est appliqué aux bougies suivantes. Le SL du moteur reste le même.
+Règles fixées à l'avance (aucun réglage sur les résultats). Coûts : spread aller-retour à chaque trade.
+Aucune information future : un signal ne sert qu'après la clôture de sa bougie. Aucune écriture dans le dépôt.
 """
 import os
 
+import numpy as np
 import pandas as pd
 
 import engine as e
 
-DAYS = int(os.environ.get("BACKTEST_DAYS", "670"))
-# Coût aller-retour supposé (spread), en prix. À ajuster selon ton courtier.
-SPREAD = {"XAUUSD": 0.30, "NAS100": 2.0, "BTCUSD": 30.0, "EURUSD": 0.00008,
-          "GBPUSD": 0.00012, "USDJPY": 0.012}
-REAL_DL = e.dl
-
-
-VARIANTS = {
-    "A. Actuelle (entrée sur l'OTE, TP du moteur)": {},
-    "B. Entrée sur l'OTE, TP 2 R": {"near": 1.0},
-    "C. Entrée à mi-chemin, TP 2 R": {"near": 0.5},
-    "D. Entrée au prix du marché, TP 2 R": {"near": 0.0},
-    "E. Marché + tendance journalière": {"near": 0.0, "trend": True},
-    "F. Marché + dollar et taux": {"near": 0.0, "macro": True},
+NY = "America/New_York"
+# nom : (ticker Yahoo, spread aller-retour en prix)
+ASSETS = {
+    "Or": ("GC=F", 0.30), "Argent": ("SI=F", 0.03), "Platine": ("PL=F", 1.5),
+    "Nasdaq": ("NQ=F", 2.0), "S&P 500": ("ES=F", 0.5), "Pétrole": ("CL=F", 0.03),
+    "EURUSD": ("EURUSD=X", 0.00008), "GBPUSD": ("GBPUSD=X", 0.00012), "USDJPY": ("USDJPY=X", 0.012),
+    "Bitcoin": ("BTC-USD", 30.0),
 }
-HOUR = pd.Timedelta(hours=1)
-CLOSED = e.WIN_RESULTS | e.LOSS_RESULTS
+ORB_ASSETS = ["Or", "Argent", "Nasdaq", "S&P 500", "Pétrole", "EURUSD"]
+# nom : (objectif en R, stop au milieu de la zone au lieu du côté opposé)
+ORB_VARIANTS = {
+    "A. Stop côté opposé, TP 1 R": (1.0, False),
+    "B. Stop côté opposé, TP 2 R": (2.0, False),
+    "C. Stop au milieu, TP 2 R": (2.0, True),
+}
+# nom : (écart-type des bandes, ADX maximum, stop en ATR, heures UTC autorisées)
+MR_VARIANTS = {
+    "A. Bandes 2σ": (2.0, None, 1.0, None),
+    "B. Bandes 2σ, ADX < 20": (2.0, 20, 1.0, None),
+    "C. Bandes 2,5σ, ADX < 20": (2.5, 20, 1.0, None),
+    "D. Bandes 2σ, ADX < 20, stop 1,5 ATR": (2.0, 20, 1.5, None),
+    "E. Bandes 2σ, ADX < 20, 0 h-7 h UTC": (2.0, 20, 1.0, range(0, 7)),
+}
 
 
-def macro_history():
-    """Direction quotidienne du dollar et des taux, jour par jour."""
-    out = {}
-    for key, ticker in (("dollar", "DX-Y.NYB"), ("rates", "^TNX")):
-        close = REAL_DL(ticker, "5y", "1d")["Close"].dropna()
-        close.index = pd.to_datetime(close.index, utc=True)
-        if len(close) < 200:
-            raise SystemExit(f"Historique macro indisponible : {ticker}")
-        out[key] = (close > close.rolling(20).mean()).map({True: 1, False: -1})
+def prepare(df):
+    df = df[["Open", "High", "Low", "Close"]].dropna().copy()
+    df.index = pd.to_datetime(df.index, utc=True)
+    return df.iloc[:-1]  # la dernière bougie peut être incomplète
+
+
+# ---------------------------------------------------------------- cassure d'ouverture
+def orb_day(day, open_time, n_range, rule, spread):
+    """Un jour : zone d'ouverture, première cassure en clôture, sortie sur stop, objectif ou à 16 h."""
+    mult, middle = rule
+    end = (pd.Timestamp(f"2000-01-01 {open_time}") + n_range * day.attrs["step"]).strftime("%H:%M")
+    zone = day.between_time(open_time, end, inclusive="left")
+    after = day.between_time(end, "16:00", inclusive="left")
+    if len(zone) < n_range or len(after) < 2:
+        return None
+    high, low = zone["High"].max(), zone["Low"].min()
+    arr = after[["High", "Low", "Close"]].to_numpy()
+    times = after.index
+    for k in range(len(after) - 1):
+        if times[k].strftime("%H:%M") >= "15:00":
+            break
+        close = arr[k, 2]
+        g = 1 if close > high else -1 if close < low else 0
+        if not g:
+            continue
+        stop = (high + low) / 2 if middle else (low if g > 0 else high)
+        risk = (close - stop) * g
+        if risk < 3 * spread:
+            return None  # zone trop étroite : le spread mangerait le trade
+        target = close + g * mult * risk
+        exit_price = arr[-1, 2]
+        for h, l, c in arr[k + 1:]:
+            if ((l if g > 0 else h) - stop) * g <= 0:
+                exit_price = stop
+                break
+            if ((h if g > 0 else l) - target) * g >= 0:
+                exit_price = target
+                break
+        return times[k], (exit_price - close) * g / risk - spread / risk
+    return None
+
+
+def run_orb(df, spread, rule, open_time, n_range, step):
+    local = df.copy()
+    local.index = local.index.tz_convert(NY)
+    out = []
+    for _, day in local.groupby(local.index.date):
+        if day.index[0].weekday() > 4:
+            continue
+        day.attrs["step"] = step
+        res = orb_day(day, open_time, n_range, rule, spread)
+        if res:
+            out.append(res)
     return out
 
 
-def filtered(sym, bias, rules, trend, now, macro):
-    """Vrai si les règles de la variante interdisent ce setup."""
-    if rules.get("trend") and bias != trend:
-        return True
-    if not rules.get("macro"):
-        return False
-    # Uniquement les clôtures des jours précédents : aucune information future.
-    past = {k: v[v.index < now.normalize()] for k, v in macro.items()}
-    values = {k: int(v.iloc[-1]) if len(v) else 0 for k, v in past.items()}
-    return e.macro_vote(sym, bias, values["dollar"], values["rates"]) < 0
+# ---------------------------------------------------------------- retour à la moyenne
+def adx_series(df, n=14):
+    up, down = df["High"].diff(), -df["Low"].diff()
+    plus = np.where((up > down) & (up > 0), up, 0.0)
+    minus = np.where((down > up) & (down > 0), down, 0.0)
+    tr = pd.concat([df["High"] - df["Low"], (df["High"] - df["Close"].shift()).abs(),
+                    (df["Low"] - df["Close"].shift()).abs()], axis=1).max(axis=1)
+    atr = tr.ewm(alpha=1 / n, adjust=False).mean()
+    pdi = 100 * pd.Series(plus, index=df.index).ewm(alpha=1 / n, adjust=False).mean() / atr
+    mdi = 100 * pd.Series(minus, index=df.index).ewm(alpha=1 / n, adjust=False).mean() / atr
+    adx = (100 * (pdi - mdi).abs() / (pdi + mdi)).ewm(alpha=1 / n, adjust=False).mean()
+    return atr, adx
 
 
-def collect_signals(sym, cfg, h1):
-    """Calcule une seule fois, heure par heure, le setup que le moteur aurait affiché."""
-    start = max(h1.index[-1] - pd.Timedelta(days=DAYS), h1.index[0] + pd.Timedelta(days=45))
-    first = int(h1.index.searchsorted(start))
-    # Tendance : dernière clôture journalière terminée contre sa moyenne sur 50 jours.
-    daily = h1["Close"].resample("1D").last().dropna()
-    side = (daily > daily.rolling(50, min_periods=20).mean()).map({True: "BULLISH", False: "BEARISH"})
-    view, out, errors = {}, [], 0
-    e.dl = lambda ticker, period, interval: view.get(interval, view["1h"])
-    try:
-        for i in range(first, len(h1)):
-            past = h1.iloc[max(0, i - 4400):i + 1]
-            view["1h"] = past.tail(500)
-            view["15m"] = past.tail(240)
-            view["5m"] = past.tail(1)
-            view["4h"] = e.resample_ohlc(past.tail(1100), "4h").tail(360)
-            view["1d"] = e.resample_ohlc(past, "1D")
-            setup = None
-            try:
-                s = e.analyze_technicals(sym, cfg, {}).get("setup") or {}
-                if not s.get("error"):
-                    setup = s
-            except Exception as exc:
-                errors += 1
-                if errors <= 3:
-                    print(f"[WARN] {sym} {h1.index[i]} : {exc}")
-            before = side[side.index < h1.index[i].normalize()]
-            out.append((i, setup, before.iloc[-1] if len(before) else None))
-    finally:
-        e.dl = REAL_DL
-    if errors:
-        print(f"[WARN] {sym} : {errors} heures ignorées sur erreur")
+def run_mr(df, spread, rule, hold=12):
+    sigma, adx_max, stop_atr, hours = rule
+    close = df["Close"]
+    ma, sd = close.rolling(20).mean(), close.rolling(20).std()
+    atr, adx = adx_series(df)
+    o, h, l, c = (df[k].to_numpy() for k in ("Open", "High", "Low", "Close"))
+    ma_a, sd_a, atr_a, adx_a = ma.to_numpy(), sd.to_numpy(), atr.to_numpy(), adx.to_numpy()
+    hour = df.index.hour
+    out, busy = [], -1
+    for i in range(60, len(df) - 2):
+        if i <= busy or np.isnan(sd_a[i]) or np.isnan(adx_a[i]):
+            continue
+        g = -1 if c[i] > ma_a[i] + sigma * sd_a[i] else 1 if c[i] < ma_a[i] - sigma * sd_a[i] else 0
+        if not g or (adx_max is not None and adx_a[i] >= adx_max):
+            continue
+        if hours is not None and hour[i + 1] not in hours:
+            continue
+        entry, risk = o[i + 1], stop_atr * atr_a[i]
+        target, stop = ma_a[i], o[i + 1] - g * risk
+        if risk < 3 * spread or (target - entry) * g <= 0:
+            continue
+        last = min(i + hold, len(df) - 1)
+        exit_price, busy = c[last], last
+        for j in range(i + 1, last + 1):
+            if ((l[j] if g > 0 else h[j]) - stop) * g <= 0:
+                exit_price, busy = stop, j
+                break
+            if ((h[j] if g > 0 else l[j]) - target) * g >= 0:
+                exit_price, busy = target, j
+                break
+        out.append((df.index[i + 1], (exit_price - entry) * g / risk - spread / risk))
     return out
 
 
-def nearer(setup, share):
-    """Entrée déplacée entre le prix (0) et l'OTE (1) ; SL inchangé ; TP à 2 R de la nouvelle entrée."""
-    ob = dict(setup["ob"])
-    price, sl = float(setup["price"]), float(ob["sl_ref"])
-    entry = price + share * (float(ob["entry_ref"]) - price)
-    risk = entry - sl
-    if risk == 0 or (price - sl) * risk <= 0:
-        return None  # le SL n'est plus du bon côté
-    target = entry + 2 * risk
-    if (price - target) * risk >= 0:
-        return None  # objectif déjà dépassé : aucun ordre à poser
-    ob["entry_ref"], ob["tp1_ref"], ob["tp2_ref"] = entry, target, target
-    return dict(setup, ob=ob)
-
-
-def run_limit(sym, h1, signals, rules, macro):
-    """Ordre limite à l'entrée : même suivi que le moteur en direct."""
-    log, done, seen = {}, [], set()
-    for i, setup, trend in signals:
-        setups = {}
-        if setup and f"{sym}_{setup.get('setup_id')}" not in seen:
-            if not filtered(sym, setup["bias"], rules, trend, h1.index[i], macro):
-                chosen = nearer(setup, rules["near"]) if "near" in rules else setup
-                if chosen:
-                    setups[sym] = chosen
-        now = (h1.index[i] + HOUR).to_pydatetime()
-        log = e.update_trade_log(log, setups, {sym: h1.iloc[i:i + 1]}, {}, "", [], [], now)
-        for key in [k for k, t in log.items() if t.get("status") == "closed"]:
-            seen.add(key)
-            done.append(log.pop(key))
-    return done
-
-
-def cost_r(t):
-    return SPREAD.get(t["sym"], 0.0) / abs(float(t["entry"]) - float(t["sl"]))
-
-
-def summary(trades):
-    proposed = len(trades)
-    rs = [e.trade_r(t) - cost_r(t) for t in trades if t.get("result") in CLOSED]
+# ---------------------------------------------------------------- présentation
+def fmt(rs):
     if not rs:
-        return {"n": 0, "win": 0.0, "total": 0.0, "avg": 0.0, "margin": 0.0, "fill": 0.0, "setups": proposed}
-    wins = sum(t.get("result") in e.WIN_RESULTS for t in trades)
-    margin = 2 * pd.Series(rs).std() / len(rs) ** 0.5 if len(rs) > 1 else 0.0
-    return {"n": len(rs), "win": 100 * wins / len(rs), "total": sum(rs), "avg": sum(rs) / len(rs),
-            "margin": margin, "fill": 100 * len(rs) / proposed, "setups": proposed}
+        return "-"
+    s = pd.Series(rs)
+    return f"{s.mean():+.2f}"
 
 
-def report(results, cut, periods):
-    older = {k: summary([t for t in v if pd.Timestamp(t["created_at"]) < cut]) for k, v in results.items()}
-    newer = {k: summary([t for t in v if pd.Timestamp(t["created_at"]) >= cut]) for k, v in results.items()}
-    out = ["## Entrer plus près du prix (H1)", "",
-           f"Résultats après spread. La variante est choisie avant le {cut:%d/%m/%Y}, puis vérifiée après.", ""]
-    for title, data in (("Période de choix", older), ("Période de vérification", newer)):
-        out += [f"### {title}", "", "| Variante | Setups | Entrés | Réussite | Par trade |", "|---|---|---|---|---|"]
-        out += [f"| {k} | {s['setups']} | {s['fill']:.0f} % | {s['win']:.0f} % | {s['avg']:+.2f} R (±{s['margin']:.2f}) |"
-                for k, s in data.items()]
-        out += [""]
-    eligible = [k for k in older if older[k]["n"] >= 50] or list(older)
-    best = max(eligible, key=lambda k: older[k]["avg"])
-    a, b = older[best], newer[best]
-    if a["avg"] > 0 and b["avg"] - b["margin"] > 0:
-        verdict = "Encourageant : à tester maintenant en démo."
-    elif a["avg"] > 0 and b["avg"] > 0:
-        verdict = "Positif mais trop faible pour exclure le hasard."
-    else:
-        verdict = "Pas d'avantage démontré : ne pas trader avec de l'argent réel."
-    out += ["### Verdict", "", f"Variante choisie : **{best}**", "",
-            f"Vérification : {b['avg']:+.2f} R par trade (marge ±{b['margin']:.2f}) sur {b['n']} trades.", "",
-            f"**{verdict}**", "", "### Données utilisées", ""] + [f"- {p}" for p in periods]
-    return "\n".join(out)
+def line(label, trades, cut=None):
+    rs = [r for _, r in trades]
+    if not rs:
+        return f"| {label} | 0 | - | - | - | - |"
+    s = pd.Series(rs)
+    margin = f" (±{2 * s.std() / len(s) ** 0.5:.2f})" if len(s) > 1 else ""
+    halves = ("- | -" if cut is None else
+              f"{fmt([r for t, r in trades if t < cut])} | {fmt([r for t, r in trades if t >= cut])}")
+    return f"| {label} | {len(s)} | {100 * (s > 0).mean():.0f} % | {s.mean():+.2f} R{margin} | {halves} |"
+
+
+HEAD = ["| Variante | Trades | Gagnants | Par trade | 1re moitié | 2e moitié |", "|---|---|---|---|---|---|"]
 
 
 def main():
-    results = {k: [] for k in VARIANTS}
-    periods, starts, ends = [], [], []
-    macro = macro_history()
-    for sym, cfg in e.ASSETS.items():
-        h1 = REAL_DL(cfg["ticker"], "730d", "1h")
-        if len(h1) < 2000:
-            periods.append(f"{sym} : données insuffisantes ({len(h1)} bougies)")
+    data, notes = {}, []
+    for name, (ticker, spread) in ASSETS.items():
+        try:
+            h1, m15 = prepare(e.dl(ticker, "730d", "1h")), prepare(e.dl(ticker, "60d", "15m"))
+        except Exception as exc:
+            notes.append(f"{name} : données indisponibles ({exc})")
             continue
-        h1 = h1.copy()
-        h1.index = pd.to_datetime(h1.index, utc=True)
-        print(f"Calcul des setups {sym}...", flush=True)
-        signals = collect_signals(sym, cfg, h1)
-        starts.append(h1.index[signals[0][0]])
-        ends.append(h1.index[-1])
-        periods.append(f"{sym} : {starts[-1]:%d/%m/%Y} au {ends[-1]:%d/%m/%Y}")
-        for name, rules in VARIANTS.items():
-            results[name] += run_limit(sym, h1, signals, rules, macro)
-    if not any(results.values()):
-        raise SystemExit("Aucun trade : données indisponibles ?\n" + "\n".join(periods))
-    first, last = min(starts), max(ends)
-    text = report(results, first + (last - first) / 2, periods)
+        if len(h1) < 2000:
+            notes.append(f"{name} : trop peu de bougies H1 ({len(h1)})")
+            continue
+        data[name] = (h1, m15, spread)
+        notes.append(f"{name} : H1 depuis le {h1.index[0]:%d/%m/%Y}, M15 depuis le {m15.index[0]:%d/%m/%Y}")
+    if not data:
+        raise SystemExit("Aucune donnée disponible")
+    orb_m15, orb_h1, mr = {}, {}, {}
+    for name, (h1, m15, spread) in data.items():
+        print(f"Test {name}...", flush=True)
+        for var, rule in ORB_VARIANTS.items():
+            if name in ORB_ASSETS:
+                orb_m15.setdefault(var, {})[name] = run_orb(m15, spread, rule, "09:30", 4, pd.Timedelta(minutes=15))
+                orb_h1.setdefault(var, {})[name] = run_orb(h1, spread, rule, "09:00", 1, pd.Timedelta(hours=1))
+        for var, rule in MR_VARIANTS.items():
+            mr.setdefault(var, {})[name] = run_mr(h1, spread, rule)
+    start = min(h1.index[0] for h1, _, _ in data.values())
+    end = max(h1.index[-1] for h1, _, _ in data.values())
+    cut = start + (end - start) / 2
+    flat = lambda d: [t for v in d.values() for t in v]
+    out = ["# Cassure d'ouverture et retour à la moyenne", "",
+           "Une piste n'est intéressante que si elle est positive dans **les deux moitiés** de la période "
+           "et sur la **majorité des actifs**. Résultats après spread.", ""]
+    out += ["## 1. Cassure d'ouverture NY, M15, 60 jours (9 h 30 exact)", ""] + HEAD
+    out += [line(v, flat(orb_m15[v])) for v in ORB_VARIANTS] + [""]
+    out += ["## 2. Cassure d'ouverture NY, H1, 2 ans (1re heure autour de 9 h)", ""] + HEAD
+    out += [line(v, flat(orb_h1[v]), cut) for v in ORB_VARIANTS] + [""]
+    out += ["## 3. Retour à la moyenne, H1, 2 ans, 10 actifs", ""] + HEAD
+    out += [line(v, flat(mr[v]), cut) for v in MR_VARIANTS] + [""]
+    best_orb, best_mr = "B. Stop côté opposé, TP 2 R", "B. Bandes 2σ, ADX < 20"
+    out += ["## 4. Par actif (cassure B en H1, retour à la moyenne B)", "",
+            "| Actif | Cassure : trades | Cassure : par trade | Moyenne : trades | Moyenne : par trade |",
+            "|---|---|---|---|---|"]
+    for name in data:
+        a, b = orb_h1[best_orb].get(name, []), mr[best_mr].get(name, [])
+        out.append(f"| {name} | {len(a)} | {fmt([r for _, r in a])} | {len(b)} | {fmt([r for _, r in b])} |")
+    out += ["", "## Données utilisées", ""] + [f"- {n}" for n in notes]
+    text = "\n".join(out)
     print(text)
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if path:
