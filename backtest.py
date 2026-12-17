@@ -1,144 +1,157 @@
-"""Contrôle de solidité de la tendance journalière (momentum 12 mois, moyennes, cassure).
+"""Cassure de la zone d'ouverture sur plusieurs bourses : Londres, Francfort, Tokyo, avec New York comme repère.
 
-Mêmes règles que le test précédent. Ici on ne cherche pas de meilleur réglage : on regarde si le résultat tient
-année par année, combien il perd au pire, s'il résiste à des réglages voisins et à des coûts plus élevés.
-Les rendements sont mis à l'échelle d'un risque de 10 % par an sur toute la période (comparaison simple).
-Aucune information future. Aucune écriture dans le dépôt.
+Règles fixées à l'avance (identiques à la démo 3), aucun réglage sur les résultats :
+- Zone d'ouverture = la première heure de la séance (4 bougies M15, ou la bougie H1 d'ouverture).
+- Entrée à la première clôture hors de la zone, avant l'heure limite. Un seul trade par jour et par actif.
+- Sortie sur stop, objectif ou à l'heure de fin de séance. Spread déduit. Si la zone est trop étroite (risque < 3 x spread), pas de trade.
+- Variantes : A stop côté opposé, TP 1 R ; B stop côté opposé, TP 2 R ; C stop au milieu de la zone, TP 2 R.
+Aucune écriture dans le dépôt.
 """
 import os
 
-import numpy as np
 import pandas as pd
 
 import engine as e
 
+# nom : (ticker Yahoo, spread aller-retour en prix)
 ASSETS = {
-    "Or": ("GC=F", 0.30), "Argent": ("SI=F", 0.03), "Platine": ("PL=F", 1.5),
-    "Nasdaq": ("NQ=F", 2.0), "S&P 500": ("ES=F", 0.5), "Pétrole": ("CL=F", 0.03),
-    "EURUSD": ("EURUSD=X", 0.00008), "GBPUSD": ("GBPUSD=X", 0.00012), "USDJPY": ("USDJPY=X", 0.012),
-    "Bitcoin": ("BTC-USD", 30.0),
+    "Or": ("GC=F", 0.30), "Argent": ("SI=F", 0.03), "Nasdaq": ("NQ=F", 2.0), "S&P 500": ("ES=F", 0.5),
+    "Pétrole": ("CL=F", 0.03), "EURUSD": ("EURUSD=X", 0.00008), "GBPUSD": ("GBPUSD=X", 0.00012),
+    "USDJPY": ("USDJPY=X", 0.012), "DAX": ("^GDAXI", 1.0), "CAC 40": ("^FCHI", 1.0),
+    "FTSE 100": ("^FTSE", 1.0), "Nikkei": ("^N225", 10.0),
+}
+# séance : (fuseau, ouverture M15, ouverture H1, dernière entrée, sortie, actifs)
+SESSIONS = {
+    "Londres": ("Europe/London", "08:00", "08:00", "14:00", "16:00", ["Or", "EURUSD", "GBPUSD", "DAX", "FTSE 100"]),
+    "Francfort": ("Europe/Berlin", "09:00", "09:00", "15:00", "17:00", ["DAX", "CAC 40", "EURUSD", "Or"]),
+    "Tokyo": ("Asia/Tokyo", "09:00", "09:00", "13:00", "15:00", ["Nikkei", "USDJPY", "Or"]),
+    "New York (repère)": ("America/New_York", "09:30", "09:00", "15:00", "16:00", ["Or", "Nasdaq", "S&P 500", "EURUSD"]),
+}
+VARIANTS = {
+    "A. Stop opposé, TP 1 R": (1.0, False),
+    "B. Stop opposé, TP 2 R": (2.0, False),
+    "C. Stop au milieu, TP 2 R": (2.0, True),
 }
 
 
-def positions(c, kind, lookback=252):
-    if kind == "A":
-        return np.sign(c.rolling(50).mean() - c.rolling(200).mean())
-    if kind == "C":
-        return np.sign(c - c.shift(lookback))
-    hi, lo = c.rolling(55).max().shift(1), c.rolling(55).min().shift(1)
-    ex_hi, ex_lo = c.rolling(20).max().shift(1), c.rolling(20).min().shift(1)
-    pos, p = [], 0.0
-    for i in range(len(c)):
-        v = c.iloc[i]
-        if p <= 0 and v > hi.iloc[i]:
-            p = 1.0
-        elif p >= 0 and v < lo.iloc[i]:
-            p = -1.0
-        elif p > 0 and v < ex_lo.iloc[i]:
-            p = 0.0
-        elif p < 0 and v > ex_hi.iloc[i]:
-            p = 0.0
-        pos.append(p)
-    return pd.Series(pos, index=c.index)
+def prepare(df):
+    df = df[["Open", "High", "Low", "Close"]].dropna().copy()
+    df.index = pd.to_datetime(df.index, utc=True)
+    return df.iloc[:-1]  # la dernière bougie peut être incomplète
 
 
-def asset_returns(df, spread, kind, lookback=252, cost_mult=1.0, side=0):
-    """Rendement journalier d'un actif (1 % de risque par jour). side : 0 tout, 1 achats seuls, -1 ventes seules."""
-    c = df["Close"].astype(float)
-    ret = c.pct_change()
-    vol = ret.rolling(20).std().shift(1)
-    pos = positions(c, kind, lookback).shift(1).fillna(0)
-    if side:
-        pos = pos.where(pos == side, 0.0)
-    gross = pos * ret / vol * 0.01
-    cost = pos.diff().abs().fillna(0) / 2 * spread * cost_mult / c.shift(1) / vol * 0.01
-    return (gross - cost).dropna()
+def orb_day(day, open_time, n_range, step, last_entry, end_time, rule, spread):
+    mult, middle = rule
+    zone_end = (pd.Timestamp(f"2000-01-01 {open_time}") + n_range * step).strftime("%H:%M")
+    zone = day.between_time(open_time, zone_end, inclusive="left")
+    after = day.between_time(zone_end, end_time, inclusive="left")
+    if len(zone) < n_range or len(after) < 2:
+        return None
+    high, low = zone["High"].max(), zone["Low"].min()
+    arr = after[["High", "Low", "Close"]].to_numpy()
+    times = after.index
+    for k in range(len(after) - 1):
+        if times[k].strftime("%H:%M") >= last_entry:
+            break
+        close = arr[k, 2]
+        g = 1 if close > high else -1 if close < low else 0
+        if not g:
+            continue
+        stop = (high + low) / 2 if middle else (low if g > 0 else high)
+        risk = (close - stop) * g
+        if risk < 3 * spread:
+            return None
+        target = close + g * mult * risk
+        exit_price = arr[-1, 2]
+        for h, l, c in arr[k + 1:]:
+            if ((l if g > 0 else h) - stop) * g <= 0:
+                exit_price = stop
+                break
+            if ((h if g > 0 else l) - target) * g >= 0:
+                exit_price = target
+                break
+        return times[k], (exit_price - close) * g / risk - spread / risk
+    return None
 
 
-def portfolio(daily, kind, **kw):
-    cols = {n: asset_returns(df, ASSETS[n][1], kind, **kw) for n, df in daily.items()}
-    return pd.concat(cols, axis=1).mean(axis=1, skipna=True).dropna(), cols
+def run(df, spread, rule, session, n_range, step, use_h1):
+    tz, open_m15, open_h1, last_entry, end_time, _ = SESSIONS[session]
+    open_time = open_h1 if use_h1 else open_m15
+    local = df.copy()
+    local.index = local.index.tz_convert(tz)
+    out = []
+    for _, day in local.groupby(local.index.date):
+        if day.index[0].weekday() > 4:
+            continue
+        res = orb_day(day, open_time, n_range, step, last_entry, end_time, rule, spread)
+        if res:
+            out.append((res[0].tz_convert("UTC"), res[1]))
+    return out
 
 
-def scale(p):
-    return p * (0.10 / 252 ** 0.5) / p.std()  # risque de 10 % par an sur toute la période
+def fmt(rs):
+    return "-" if not rs else f"{pd.Series(rs).mean():+.2f}"
 
 
-def sharpe(s):
-    return float("nan") if len(s) < 50 or s.std() == 0 else s.mean() / s.std() * 252 ** 0.5
+def line(label, trades, cut=None):
+    rs = [r for _, r in trades]
+    if not rs:
+        return f"| {label} | 0 | - | - | - | - |"
+    s = pd.Series(rs)
+    margin = f" (±{2 * s.std() / len(s) ** 0.5:.2f})" if len(s) > 1 else ""
+    halves = ("- | -" if cut is None else
+              f"{fmt([r for t, r in trades if t < cut])} | {fmt([r for t, r in trades if t >= cut])}")
+    return f"| {label} | {len(s)} | {100 * (s > 0).mean():.0f} % | {s.mean():+.2f} R{margin} | {halves} |"
 
 
-def drawdown(p):
-    cum = p.cumsum()
-    dd = cum - cum.cummax()
-    under = (dd < -1e-12).astype(int)
-    run = under.groupby((under == 0).cumsum()).cumsum()
-    return dd.min(), int(run.max())
+HEAD = ["| Séance, variante | Trades | Gagnants | Par trade | 1re moitié | 2e moitié |", "|---|---|---|---|---|---|"]
 
 
 def main():
-    daily, notes = {}, []
-    for name, (ticker, _) in ASSETS.items():
+    data, notes = {}, []
+    for name, (ticker, spread) in ASSETS.items():
         try:
-            dd = e.dl(ticker, "10y", "1d")[["Open", "High", "Low", "Close"]].dropna()
-            dd.index = pd.to_datetime(dd.index, utc=True)
+            h1, m15 = prepare(e.dl(ticker, "730d", "1h")), prepare(e.dl(ticker, "60d", "15m"))
         except Exception as exc:
             notes.append(f"{name} : données indisponibles ({exc})")
             continue
-        if len(dd) < 800:
-            notes.append(f"{name} : trop peu de bougies ({len(dd)})")
+        if len(h1) < 1500:
+            notes.append(f"{name} : trop peu de bougies H1 ({len(h1)})")
             continue
-        daily[name] = dd
-        notes.append(f"{name} : depuis le {dd.index[0]:%d/%m/%Y}")
-    if not daily:
+        data[name] = (h1, m15, spread)
+        notes.append(f"{name} : H1 depuis le {h1.index[0]:%d/%m/%Y} ({len(h1)}), M15 depuis le {m15.index[0]:%d/%m/%Y} ({len(m15)})")
+    if not data:
         raise SystemExit("Aucune donnée disponible")
-    base = {k: portfolio(daily, k)[0] for k in "ABC"}
-    base["M"] = pd.concat(base, axis=1).mean(axis=1).dropna()
-    names = {"A": "A. Moyennes 50 / 200", "B": "B. Cassure 55 jours", "C": "C. Momentum 12 mois", "M": "Mélange A + B + C"}
-    scaled = {k: scale(v) for k, v in base.items()}
-    out = ["# Solidité de la tendance journalière", "",
-           "Rendements ramenés à un risque de 10 % par an. Un bon résultat : positif presque chaque année, "
-           "pertes au pire supportables, et stable quand on change un peu les réglages.", ""]
-
-    years = sorted(set(scaled["C"].index.year))
-    out += ["## 1. Année par année (rendement en % sur l'année)", "",
-            "| Année | " + " | ".join(names.values()) + " |", "|---|" + "---|" * len(names)]
-    for y in years:
-        out.append(f"| {y} | " + " | ".join(f"{100 * scaled[k][scaled[k].index.year == y].sum():+.1f}" for k in names) + " |")
-    pos_years = {k: sum(1 for y in years if scaled[k][scaled[k].index.year == y].sum() > 0) for k in names}
-    out.append("| **Années positives** | " + " | ".join(f"{pos_years[k]} sur {len(years)}" for k in names) + " |")
-    out.append("")
-
-    out += ["## 2. Pire perte et pire période sans nouveau sommet", "",
-            "| Variante | Sharpe | Pire perte | Plus longue période sous l'eau |", "|---|---|---|---|"]
-    for k, label in names.items():
-        worst, days = drawdown(scaled[k])
-        out.append(f"| {label} | {sharpe(scaled[k]):+.2f} | {100 * worst:.0f} % | {days / 21:.0f} mois |")
-    out.append("")
-
-    out += ["## 3. Réglages voisins (momentum, Sharpe)", "", "| Fenêtre | Sharpe | 1re moitié | 2e moitié |", "|---|---|---|---|"]
-    for lb in (126, 189, 252, 378):
-        p = portfolio(daily, "C", lookback=lb)[0]
-        cut = p.index[len(p) // 2]
-        out.append(f"| {lb} jours | {sharpe(p):+.2f} | {sharpe(p[p.index < cut]):+.2f} | {sharpe(p[p.index >= cut]):+.2f} |")
-    out.append("")
-
-    out += ["## 4. Coûts plus élevés (momentum)", "", "| Spread | Sharpe |", "|---|---|"]
-    for m in (1, 3, 5):
-        out.append(f"| ×{m} | {sharpe(portfolio(daily, 'C', cost_mult=m)[0]):+.2f} |")
-    out.append("")
-
-    out += ["## 5. Achats seuls et ventes seules (momentum)", "", "| Sens | Sharpe |", "|---|---|"]
-    for lab, s in (("Achats seuls", 1), ("Ventes seules", -1)):
-        out.append(f"| {lab} | {sharpe(portfolio(daily, 'C', side=s)[0]):+.2f} |")
-    out.append("")
-
-    _, per = portfolio(daily, "C")
-    out += ["## 6. Par actif (momentum)", "", "| Actif | Sharpe | Années positives |", "|---|---|---|"]
-    for n, s in per.items():
-        ys = sorted(set(s.index.year))
-        pos = sum(1 for y in ys if s[s.index.year == y].sum() > 0)
-        out.append(f"| {n} | {sharpe(s):+.2f} | {pos} sur {len(ys)} |")
+    m15_res, h1_res = {}, {}
+    for session, spec in SESSIONS.items():
+        for name in spec[5]:
+            if name not in data:
+                continue
+            h1, m15, spread = data[name]
+            print(f"{session} / {name}...", flush=True)
+            for var, rule in VARIANTS.items():
+                key = (session, var)
+                m15_res.setdefault(key, {})[name] = run(m15, spread, rule, session, 4, pd.Timedelta(minutes=15), False)
+                h1_res.setdefault(key, {})[name] = run(h1, spread, rule, session, 1, pd.Timedelta(hours=1), True)
+    start = min(h1.index[0] for h1, _, _ in data.values())
+    end = max(h1.index[-1] for h1, _, _ in data.values())
+    cut = start + (end - start) / 2
+    flat = lambda d: [t for v in d.values() for t in v]
+    out = ["# Cassure d'ouverture : Londres, Francfort, Tokyo", "",
+           "Une piste n'est intéressante que si elle est positive dans **les deux moitiés** de la période "
+           "et sur la **majorité des actifs**. New York sert de repère. Résultats après spread.", ""]
+    out += ["## 1. M15, 60 jours (ouverture exacte)", ""] + HEAD
+    for key in m15_res:
+        out.append(line(f"{key[0]} · {key[1]}", flat(m15_res[key])))
+    out += ["", "## 2. H1, 2 ans (1re heure de la séance)", ""] + HEAD
+    for key in h1_res:
+        out.append(line(f"{key[0]} · {key[1]}", flat(h1_res[key]), cut))
+    out += ["", "## 3. Par actif (variante B, H1, 2 ans)", "", "| Séance · actif | Trades | Par trade |", "|---|---|---|"]
+    for session, spec in SESSIONS.items():
+        for name in spec[5]:
+            r = [x for _, x in h1_res.get((session, list(VARIANTS)[1]), {}).get(name, [])]
+            if r:
+                out.append(f"| {session} · {name} | {len(r)} | {fmt(r)} |")
     out += ["", "## Données utilisées", ""] + [f"- {n}" for n in notes]
     text = "\n".join(out)
     print(text)
