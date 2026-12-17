@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-17T06:56:07.928315+00:00
+Generated At (UTC): 2026-12-17T07:58:08.807343+00:00
 Market Regime: Transition / Mixte
 
 [Macro Context]
-  - DXY: price=106.472 | 24h=0.41%
+  - DXY: price=106.474 | 24h=0.37%
   - US10Y: price=4.895 | 24h=1.16%
   - VIX: price=23.75 | 24h=-6.42%
 
@@ -15,11 +15,11 @@ Market Regime: Transition / Mixte
 
 [Setups]
   - XAUUSD (BEARISH): entry=3713.78 | sl=3748.2 | tp1=3662.15 | tp2=3627.73 | RR1=1.5 | score=60 (delta=+0) | conf=[OTE, FVG_H1]
-  - NAS100 (BULLISH): entry=26131.4 | sl=25811.5 | tp1=27030.8 | tp2=27350.7 | RR1=2.81 | score=85 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT]
-  - BTCUSD (BEARISH): entry=45016.0 | sl=46089.0 | tp1=43406.0 | tp2=42334.0 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06746 | tp2=1.064 | RR1=2.1 | score=88 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.28235 | sl=1.28637 | tp1=1.27442 | tp2=1.2704 | RR1=1.97 | score=82 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=161.84 | sl=161.661 | tp1=162.169 | tp2=162.348 | RR1=1.84 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW]
+  - NAS100 (BULLISH): entry=26131.4 | sl=25811.5 | tp1=26872.2 | tp2=27192.1 | RR1=2.32 | score=85 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT]
+  - BTCUSD (BEARISH): entry=45018.0 | sl=46093.0 | tp1=43406.0 | tp2=42330.0 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06826 | tp2=1.0648 | RR1=1.86 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.28235 | sl=1.28637 | tp1=1.27387 | tp2=1.26985 | RR1=2.11 | score=88 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, MACRO_POUR]
+  - USDJPY (BULLISH): entry=161.84 | sl=161.661 | tp1=162.193 | tp2=162.372 | RR1=1.97 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW]
 
 [Performance Summary]
   - Logged=15 | Closed=14 | Wins=0 | Losses=1 | Winrate=0.0%
