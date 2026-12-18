@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-18T01:53:20.854853+00:00
+Generated At (UTC): 2026-12-18T02:46:49.073248+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
-  - DXY: price=105.956 | 24h=-0.52%
+  - DXY: price=105.95 | 24h=-0.51%
   - US10Y: price=4.971 | 24h=1.55%
   - VIX: price=20.39 | 24h=-14.15%
 
@@ -14,12 +14,12 @@ Market Regime: Consolidation / Range
   - BOJ (JPY): next_meeting=2026-12-18
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3713.78 | sl=3748.2 | tp1=3662.15 | tp2=3627.73 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
-  - NAS100 (BULLISH): entry=26381.5 | sl=25811.5 | tp1=27504.0 | tp2=28074.0 | RR1=1.97 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_CONTRE]
-  - BTCUSD (BEARISH): entry=45016.0 | sl=46089.0 | tp1=43406.0 | tp2=42334.0 | RR1=1.5 | score=57 (delta=+0) | conf=[OTE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06998 | tp2=1.06606 | RR1=1.37 | score=67 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.28215 | sl=1.28637 | tp1=1.27748 | tp2=1.2716 | RR1=1.11 | score=61 (delta=+0) | conf=[OTE, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BEARISH): entry=161.899 | sl=162.264 | tp1=161.156 | tp2=160.791 | RR1=2.04 | score=100 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, MACRO_CONTRE]
+  - XAUUSD (BEARISH): entry=3713.78 | sl=3748.2 | tp1=3662.15 | tp2=3627.73 | RR1=1.5 | score=57 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
+  - NAS100 (BULLISH): entry=26381.5 | sl=25811.5 | tp1=27444.5 | tp2=28014.5 | RR1=1.86 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_CONTRE]
+  - BTCUSD (BEARISH): entry=45016.0 | sl=46089.0 | tp1=43864.0 | tp2=42334.0 | RR1=1.07 | score=61 (delta=+0) | conf=[OTE, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06975 | tp2=1.06606 | RR1=1.43 | score=55 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.28215 | sl=1.28637 | tp1=1.27748 | tp2=1.2716 | RR1=1.11 | score=39 (delta=+0) | conf=[OTE, LIQ_ABOVE, MACRO_POUR]
+  - USDJPY (BEARISH): entry=161.68 | sl=161.955 | tp1=160.952 | tp2=160.677 | RR1=2.65 | score=100 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, MACRO_CONTRE]
 
 [Performance Summary]
   - Logged=19 | Closed=18 | Wins=1 | Losses=2 | Winrate=33.3%
