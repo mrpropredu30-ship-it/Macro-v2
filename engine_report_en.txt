@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-18T15:38:53.314754+00:00
-Market Regime: Transition / Mixte
+Generated At (UTC): 2026-12-18T16:38:07.472993+00:00
+Market Regime: Tendance baissière dominante
 
 [Macro Context]
-  - DXY: price=106.389 | 24h=0.09%
-  - US10Y: price=4.985 | 24h=0.32%
-  - VIX: price=19.04 | 24h=-10.1%
+  - DXY: price=106.306 | 24h=0.12%
+  - US10Y: price=4.975 | 24h=0.0%
+  - VIX: price=18.23 | 24h=-12.44%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -14,15 +14,15 @@ Market Regime: Transition / Mixte
   - BOJ (JPY): next_meeting=2026-12-18
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3710.82 | sl=3739.1 | tp1=3647.3 | tp2=3619.02 | RR1=2.25 | score=100 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
-  - NAS100 (BULLISH): entry=27498.3 | sl=27371.0 | tp1=27812.3 | tp2=27939.6 | RR1=2.47 | score=85 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_CONTRE]
-  - BTCUSD (BEARISH): entry=45016.0 | sl=46089.0 | tp1=43406.0 | tp2=42334.0 | RR1=1.5 | score=60 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06707 | tp2=1.06361 | RR1=2.21 | score=78 (delta=+0) | conf=[OTE, OB, RESISTANCE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.28215 | sl=1.28637 | tp1=1.27387 | tp2=1.26965 | RR1=1.96 | score=94 (delta=+0) | conf=[OTE, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BEARISH): entry=161.82 | sl=162.264 | tp1=161.121 | tp2=160.677 | RR1=1.57 | score=45 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, LIQ_BELOW, MACRO_CONTRE]
+  - XAUUSD (BEARISH): entry=3710.82 | sl=3739.1 | tp1=3659.4 | tp2=3631.12 | RR1=1.82 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
+  - NAS100 (BULLISH): entry=27551.9 | sl=27371.0 | tp1=28025.0 | tp2=28205.9 | RR1=2.62 | score=73 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
+  - BTCUSD (BEARISH): entry=45018.0 | sl=46093.0 | tp1=43406.0 | tp2=42330.0 | RR1=1.5 | score=60 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06667 | tp2=1.06321 | RR1=2.32 | score=78 (delta=+0) | conf=[OTE, OB, RESISTANCE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.28215 | sl=1.28637 | tp1=1.2759 | tp2=1.27288 | RR1=1.48 | score=94 (delta=+0) | conf=[OTE, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
+  - USDJPY (BEARISH): entry=161.82 | sl=162.264 | tp1=161.344 | tp2=160.71 | RR1=1.07 | score=49 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, LIQ_BELOW, MACRO_CONTRE]
 
 [Performance Summary]
-  - Logged=21 | Closed=19 | Wins=1 | Losses=2 | Winrate=33.3%
+  - Logged=21 | Closed=20 | Wins=1 | Losses=2 | Winrate=33.3%
 
 [Correction Notes]
   - Résultat cumulé : -1.75 R (1 R = le risque d'un trade).
@@ -34,4 +34,4 @@ Market Regime: Transition / Mixte
   - Cerveau · MACRO_POUR : -1.00 R par trade sur 1 (en observation 1/20).
 
 [Improvement Suggestions — Review Before Any Code Change]
-  - [execution_levels] 16/19 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.
+  - [execution_levels] 17/20 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.
