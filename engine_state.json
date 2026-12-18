@@ -1690,7 +1690,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-18T02:46:49.073248+00:00",
+      "last_eval_at": "2026-12-18T03:45:45.588081+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 100,
@@ -1881,8 +1881,28 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-18T02:46:49.073248+00:00",
-        "hours_since_event": -3.72
+        "last_seen_at": "2026-12-18T03:45:45.588081+00:00",
+        "hours_since_event": -2.74
+      },
+      "JPY_BOJ Policy Rate_2026-12-17T21:53:00-05:00": {
+        "title": "BOJ Policy Rate",
+        "country": "JPY",
+        "date": "2026-12-17T21:53:00-05:00",
+        "forecast": "<1.50%",
+        "previous": "<1.25%",
+        "first_seen_at": "2026-12-18T03:45:45.588081+00:00",
+        "last_seen_at": "2026-12-18T03:45:45.588081+00:00",
+        "hours_since_event": 0.88
+      },
+      "JPY_Monetary Policy Statement_2026-12-17T21:53:00-05:00": {
+        "title": "Monetary Policy Statement",
+        "country": "JPY",
+        "date": "2026-12-17T21:53:00-05:00",
+        "forecast": "",
+        "previous": "",
+        "first_seen_at": "2026-12-18T03:45:45.588081+00:00",
+        "last_seen_at": "2026-12-18T03:45:45.588081+00:00",
+        "hours_since_event": 0.88
       }
     }
   },
