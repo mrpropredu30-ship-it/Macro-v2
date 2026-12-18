@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-18T22:11:40.302782+00:00",
-  "generated_at": "2026-12-18T22:11:40.302782+00:00",
+  "updated_at": "2026-12-18T22:39:04.052407+00:00",
+  "generated_at": "2026-12-18T22:39:04.052407+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -23,7 +23,9 @@
       "ccy": "USD",
       "next_meeting": "2027-01-27",
       "recent_or_upcoming_events": [],
-      "recent_headlines": []
+      "recent_headlines": [
+        "Trump says he wants Fed’s Cook out, as Hassett prepares report"
+      ]
     },
     "ECB": {
       "name": "Banque centrale européenne",
@@ -44,7 +46,9 @@
       "ccy": "JPY",
       "next_meeting": "2026-12-18",
       "recent_or_upcoming_events": [],
-      "recent_headlines": []
+      "recent_headlines": [
+        "Stocks jump more than 1%; yen briefly strengthens after BOJ hike"
+      ]
     }
   },
   "adaptive_deltas": {
@@ -1202,7 +1206,7 @@
         ],
         "liquidity": {
           "above": [
-            28136.2
+            28128.8
           ],
           "below": [
             28111.5,
@@ -1871,7 +1875,7 @@
           [
             "2026-12-18T21:45:00+00:00",
             28115.8,
-            28126.0,
+            28128.8,
             28103.0,
             28126.0
           ]
@@ -1897,7 +1901,7 @@
           "low": 27538.4,
           "high": 27669.8,
           "liq_above": [
-            28136.2
+            28128.8
           ],
           "liq_below": [
             28111.5,
@@ -1906,8 +1910,8 @@
           ],
           "entry_ref": 27604.1,
           "sl_ref": 27371.0,
-          "tp1_ref": 28156.0,
-          "tp2_ref": 28389.1
+          "tp1_ref": 28156.2,
+          "tp2_ref": 28389.3
         }
       },
       "timeframes": {
@@ -1944,10 +1948,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 45948.0,
+      "price": 45687.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 45948.0,
+        "price": 45687.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "BOS",
@@ -1959,7 +1963,7 @@
           "dir": "BEARISH",
           "lo": 42485.0,
           "hi": 46093.0,
-          "pos": 0.96,
+          "pos": 0.89,
           "ote": [
             44715.0,
             45321.0
@@ -2142,12 +2146,12 @@
         ],
         "liquidity": {
           "above": [
-            46058.0,
+            45699.0,
             46820.0
           ],
           "below": [
-            45866.0,
-            45112.0
+            45682.0,
+            44872.0
           ]
         },
         "pivots": {
@@ -2183,20 +2187,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-17T23:45:00+00:00",
-            44749.0,
-            44847.0,
-            44604.0,
-            44771.0
-          ],
-          [
-            "2026-12-18T00:00:00+00:00",
-            44764.0,
-            45267.0,
-            44755.0,
-            45241.0
-          ],
           [
             "2026-12-18T00:15:00+00:00",
             45236.0,
@@ -2810,17 +2800,31 @@
             "2026-12-18T22:00:00+00:00",
             45977.0,
             46058.0,
-            45866.0,
-            45948.0
+            45842.0,
+            45896.0
+          ],
+          [
+            "2026-12-18T22:15:00+00:00",
+            45908.0,
+            46015.0,
+            45660.0,
+            45761.0
+          ],
+          [
+            "2026-12-18T22:30:00+00:00",
+            45752.0,
+            45755.0,
+            45532.0,
+            45687.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_46093.0_42485.0",
         "pair": "H4/M15",
-        "price": 45948.0,
+        "price": 45687.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": -2.02,
+        "distance_entry_pct": -1.46,
         "bias": "BEARISH",
         "confidence_score": 60,
         "raw_confidence_score": 60,
@@ -2835,14 +2839,14 @@
           "low": 45583.0,
           "high": 45640.0,
           "liq_above": [
-            46058.0,
-            46180.0,
-            46439.0
+            45699.0,
+            45787.0,
+            45898.0
           ],
           "liq_below": [
-            45866.0,
-            45732.0,
-            45643.0
+            45682.0,
+            45583.0,
+            45482.0
           ],
           "entry_ref": 45018.0,
           "sl_ref": 46093.0,
@@ -2854,28 +2858,28 @@
         "Journalier": {
           "structure": "Baissière",
           "elan": "Baissier",
-          "rsi": 34.2,
+          "rsi": 33.3,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Haussière",
-          "elan": "Haussier fort",
-          "rsi": 54.4,
+          "elan": "Haussier",
+          "rsi": 52.6,
           "volatilite": "Faible",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Haussière",
-          "elan": "Haussier, s'essouffle",
-          "rsi": 62.5,
+          "elan": "Neutre",
+          "rsi": 57.7,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "15 min": {
           "structure": "Range",
-          "elan": "Haussier fort",
-          "rsi": 63.1,
+          "elan": "Haussier",
+          "rsi": 54.6,
           "volatilite": "Normale",
           "ma200": "Au-dessus"
         }
@@ -3126,13 +3130,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-17T23:45:00+00:00",
-            1.07331,
-            1.07342,
-            1.07331,
-            1.07331
-          ],
           [
             "2026-12-18T00:00:00+00:00",
             1.07331,
@@ -3755,6 +3752,13 @@
             1.06712,
             1.06712,
             1.06712
+          ],
+          [
+            "2026-12-18T22:15:00+00:00",
+            1.06712,
+            1.06712,
+            1.06712,
+            1.06712
           ]
         ]
       },
@@ -3788,8 +3792,8 @@
           ],
           "entry_ref": 1.07471,
           "sl_ref": 1.07817,
-          "tp1_ref": 1.06685,
-          "tp2_ref": 1.06339
+          "tp1_ref": 1.06686,
+          "tp2_ref": 1.0634
         }
       },
       "timeframes": {
@@ -3816,7 +3820,7 @@
         },
         "15 min": {
           "structure": "Baissière",
-          "elan": "Haussier fort",
+          "elan": "Baissier, s'essouffle",
           "rsi": 35.6,
           "volatilite": "Faible",
           "ma200": "En dessous"
@@ -4025,7 +4029,7 @@
         "liquidity": {
           "above": [
             1.27704,
-            1.27938,
+            1.27943,
             1.28174
           ],
           "below": [
@@ -4070,13 +4074,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-17T23:45:00+00:00",
-            1.2793,
-            1.27941,
-            1.27921,
-            1.27921
-          ],
           [
             "2026-12-18T00:00:00+00:00",
             1.27917,
@@ -4699,6 +4696,13 @@
             1.27701,
             1.27701,
             1.27701
+          ],
+          [
+            "2026-12-18T22:15:00+00:00",
+            1.27701,
+            1.27701,
+            1.27701,
+            1.27701
           ]
         ]
       },
@@ -4724,7 +4728,7 @@
           "high": 1.27856,
           "liq_above": [
             1.27704,
-            1.27938,
+            1.27943,
             1.28174
           ],
           "liq_below": [
@@ -4761,8 +4765,8 @@
           "ma200": "En dessous"
         },
         "15 min": {
-          "structure": "Range",
-          "elan": "Haussier fort",
+          "structure": "Compression",
+          "elan": "Baissier, s'essouffle",
           "rsi": 41.5,
           "volatilite": "Faible",
           "ma200": "En dessous"
@@ -5773,7 +5777,7 @@
         "low": 27538.4,
         "high": 27669.8,
         "liq_above": [
-          28136.2
+          28128.8
         ],
         "liq_below": [
           28111.5,
@@ -5782,16 +5786,16 @@
         ],
         "entry_ref": 27604.1,
         "sl_ref": 27371.0,
-        "tp1_ref": 28156.0,
-        "tp2_ref": 28389.1
+        "tp1_ref": 28156.2,
+        "tp2_ref": 28389.3
       }
     },
     "BTCUSD": {
       "setup_id": "BEARISH_46093.0_42485.0",
       "pair": "H4/M15",
-      "price": 45948.0,
+      "price": 45687.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": -2.02,
+      "distance_entry_pct": -1.46,
       "bias": "BEARISH",
       "confidence_score": 60,
       "raw_confidence_score": 60,
@@ -5806,14 +5810,14 @@
         "low": 45583.0,
         "high": 45640.0,
         "liq_above": [
-          46058.0,
-          46180.0,
-          46439.0
+          45699.0,
+          45787.0,
+          45898.0
         ],
         "liq_below": [
-          45866.0,
-          45732.0,
-          45643.0
+          45682.0,
+          45583.0,
+          45482.0
         ],
         "entry_ref": 45018.0,
         "sl_ref": 46093.0,
@@ -5851,8 +5855,8 @@
         ],
         "entry_ref": 1.07471,
         "sl_ref": 1.07817,
-        "tp1_ref": 1.06685,
-        "tp2_ref": 1.06339
+        "tp1_ref": 1.06686,
+        "tp2_ref": 1.0634
       }
     },
     "GBPUSD": {
@@ -5877,7 +5881,7 @@
         "high": 1.27856,
         "liq_above": [
           1.27704,
-          1.27938,
+          1.27943,
           1.28174
         ],
         "liq_below": [
@@ -6094,6 +6098,21 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "Trump says he wants Fed’s Cook out, as Hassett prepares report",
+      "published": "18/12 22:30 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Why Bitcoin Holders May Escape Quantum and AI Risk Without a Protocol Upgrade",
+      "published": "18/12 22:15 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Stocks jump more than 1%; yen briefly strengthens after BOJ hike",
+      "published": "18/12 22:12 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "Arizona Gold & Silver hits high-grade gold as drilling expands – ICYMI",
       "published": "18/12 21:49 UTC",
       "source": "Macro/Market"
@@ -6101,6 +6120,11 @@
     {
       "title": "Inflation data headlines holiday-shortened week as investors hope for Santa rally",
       "published": "18/12 21:49 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Bitcoin Paper Losses Top $400 Billion After Painful Rout",
+      "published": "18/12 21:45 UTC",
       "source": "Macro/Market"
     },
     {
@@ -6131,26 +6155,6 @@
     {
       "title": "OpenAI says its researchers often can’t tell what their AI tools decided, even on key choices",
       "published": "18/12 21:18 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "US Justice Department watchdog to probe whether it can police its lawyers",
-      "published": "18/12 21:18 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Binance to accept USDC for its 24/7 traditional asset contracts",
-      "published": "18/12 21:06 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Canadian yields rise, set for weekly gains as traders move into stocks from bonds",
-      "published": "18/12 21:02 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Sector Update: Financial Stocks Advance Late Afternoon",
-      "published": "18/12 21:00 UTC",
       "source": "Macro/Market"
     }
   ],
