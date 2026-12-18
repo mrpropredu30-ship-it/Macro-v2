@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-18T06:56:27.787529+00:00
-Market Regime: Consolidation / Range
+Generated At (UTC): 2026-12-18T08:00:31.256896+00:00
+Market Regime: Transition / Mixte
 
 [Macro Context]
-  - DXY: price=105.852 | 24h=-0.63%
+  - DXY: price=106.075 | 24h=-0.39%
   - US10Y: price=4.971 | 24h=1.55%
   - VIX: price=20.39 | 24h=-14.15%
 
@@ -15,17 +15,16 @@ Market Regime: Consolidation / Range
 
 [Setups]
   - XAUUSD (BEARISH): entry=3713.78 | sl=3748.2 | tp1=3675.8 | tp2=3627.73 | RR1=1.1 | score=51 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
-  - NAS100 (BULLISH): entry=26381.5 | sl=25811.5 | tp1=27464.0 | tp2=28034.0 | RR1=1.9 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_CONTRE]
-  - BTCUSD (BEARISH): entry=45018.0 | sl=46093.0 | tp1=43406.0 | tp2=42330.0 | RR1=1.5 | score=57 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06883 | tp2=1.06537 | RR1=1.7 | score=67 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.28215 | sl=1.28637 | tp1=1.2759 | tp2=1.2716 | RR1=1.48 | score=45 (delta=+0) | conf=[OTE, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]
+  - NAS100 (BULLISH): entry=26381.5 | sl=25811.5 | tp1=27511.8 | tp2=28081.8 | RR1=1.98 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_CONTRE]
+  - BTCUSD (BEARISH): entry=45016.0 | sl=46089.0 | tp1=43406.0 | tp2=42334.0 | RR1=1.5 | score=57 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06883 | tp2=1.06667 | RR1=1.7 | score=79 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.28215 | sl=1.28637 | tp1=1.27636 | tp2=1.2716 | RR1=1.37 | score=57 (delta=+0) | conf=[OTE, LIQ_ABOVE, MACRO_POUR]
   - USDJPY (BEARISH): entry=161.82 | sl=162.264 | tp1=160.82 | tp2=160.376 | RR1=2.25 | score=100 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, MACRO_CONTRE]
 
 [Performance Summary]
   - Logged=19 | Closed=18 | Wins=1 | Losses=2 | Winrate=33.3%
 
 [Correction Notes]
-  - Annonce proche, pas de trade sur USDJPY : JPY BOJ Press Conference.
   - Résultat cumulé : -1.75 R (1 R = le risque d'un trade).
   - Cerveau · OB : -0.38 R par trade sur 2 (en observation 2/20).
   - Cerveau · FVG_H1 : -0.38 R par trade sur 2 (en observation 2/20).
