@@ -1690,7 +1690,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-18T04:47:52.743064+00:00",
+      "last_eval_at": "2026-12-18T05:42:12.166904+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 100,
@@ -1881,8 +1881,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-13T07:04:23.050086+00:00",
-        "last_seen_at": "2026-12-18T04:47:52.743064+00:00",
-        "hours_since_event": -1.7
+        "last_seen_at": "2026-12-18T05:42:12.166904+00:00",
+        "hours_since_event": -0.8
       },
       "JPY_BOJ Policy Rate_2026-12-17T21:53:00-05:00": {
         "title": "BOJ Policy Rate",
