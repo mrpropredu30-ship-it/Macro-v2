@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-18T00:55:48.146229+00:00
+Generated At (UTC): 2026-12-18T01:53:20.854853+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
-  - DXY: price=106.047 | 24h=-0.45%
+  - DXY: price=105.956 | 24h=-0.52%
   - US10Y: price=4.971 | 24h=1.55%
   - VIX: price=20.39 | 24h=-14.15%
 
@@ -14,17 +14,18 @@ Market Regime: Consolidation / Range
   - BOJ (JPY): next_meeting=2026-12-18
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3713.78 | sl=3748.2 | tp1=3662.15 | tp2=3627.73 | RR1=1.5 | score=67 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
-  - NAS100 (BULLISH): entry=26381.5 | sl=25811.5 | tp1=27553.8 | tp2=28123.8 | RR1=2.06 | score=88 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT, MACRO_CONTRE]
+  - XAUUSD (BEARISH): entry=3713.78 | sl=3748.2 | tp1=3662.15 | tp2=3627.73 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
+  - NAS100 (BULLISH): entry=26381.5 | sl=25811.5 | tp1=27504.0 | tp2=28074.0 | RR1=1.97 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_CONTRE]
   - BTCUSD (BEARISH): entry=45016.0 | sl=46089.0 | tp1=43406.0 | tp2=42334.0 | RR1=1.5 | score=57 (delta=+0) | conf=[OTE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.07112 | tp2=1.06606 | RR1=1.04 | score=61 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.28215 | sl=1.28637 | tp1=1.27693 | tp2=1.2716 | RR1=1.24 | score=67 (delta=+0) | conf=[OTE, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BEARISH): entry=161.899 | sl=162.264 | tp1=160.957 | tp2=160.592 | RR1=2.58 | score=78 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, MACRO_CONTRE]
+  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06998 | tp2=1.06606 | RR1=1.37 | score=67 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.28215 | sl=1.28637 | tp1=1.27748 | tp2=1.2716 | RR1=1.11 | score=61 (delta=+0) | conf=[OTE, LIQ_ABOVE, MACRO_POUR]
+  - USDJPY (BEARISH): entry=161.899 | sl=162.264 | tp1=161.156 | tp2=160.791 | RR1=2.04 | score=100 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, MACRO_CONTRE]
 
 [Performance Summary]
   - Logged=19 | Closed=18 | Wins=1 | Losses=2 | Winrate=33.3%
 
 [Correction Notes]
+  - Annonce proche, pas de trade sur USDJPY : JPY BOJ Policy Rate.
   - Résultat cumulé : -1.75 R (1 R = le risque d'un trade).
   - Cerveau · OB : -0.38 R par trade sur 2 (en observation 2/20).
   - Cerveau · FVG_H1 : -0.38 R par trade sur 2 (en observation 2/20).
