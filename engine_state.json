@@ -1690,7 +1690,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-18T14:46:54.818096+00:00",
+      "last_eval_at": "2026-12-18T15:38:53.314754+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 100,
@@ -1796,6 +1796,82 @@
         }
       },
       "levels_at": "2026-12-18T12:51:03.380990+00:00"
+    },
+    "NAS100_BULLISH_27798.2_27371.0": {
+      "id": "NAS100_BULLISH_27798.2_27371.0",
+      "sym": "NAS100",
+      "setup_id": "BULLISH_27798.2_27371.0",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 27498.3,
+      "sl": 27371.0,
+      "tp1": 27812.3,
+      "tp2": 27939.6,
+      "rr_tp1": 2.47,
+      "confidence_score": 85,
+      "raw_confidence_score": 85,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "MACRO_CONTRE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-18T15:38:53.314754+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 85,
+        "raw_confidence_score": 85,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.47,
+        "macro": {
+          "DXY": {
+            "price": 106.389,
+            "change_24h": 0.09
+          },
+          "US10Y": {
+            "price": 4.985,
+            "change_24h": 0.32
+          },
+          "VIX": {
+            "price": 19.04,
+            "change_24h": -10.1
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "BANQUES_CENTRALES",
+            "INFLATION_EMPLOI",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Fed’s Williams says demand-driven inflation calls for tighter monetary policy - CNBC",
+            "Yen wavers after BOJ delivers expected hike, dollar on best run since 2023",
+            "Bitcoin Open Interest Hits Record High Near 800,000 BTC as Derivatives Market Expands",
+            "The Gold Coin That Can Go in Your IRA and the Nearly Identical One That Can’t"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [],
+              "headlines": [
+                "Fed’s Williams says demand-driven inflation calls for tighter monetary policy - CNBC"
+              ]
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
