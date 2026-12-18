@@ -1690,7 +1690,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-18T09:46:55.923017+00:00",
+      "last_eval_at": "2026-12-18T10:43:43.691936+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 100,
@@ -1737,11 +1737,11 @@
       "setup_id": "BEARISH_3739.1_3665.6",
       "pair": "H4/M15",
       "bias": "BEARISH",
-      "entry": 3717.19,
+      "entry": 3715.83,
       "sl": 3739.1,
       "tp1": 3634.2,
-      "tp2": 3612.29,
-      "rr_tp1": 3.79,
+      "tp2": 3610.93,
+      "rr_tp1": 3.51,
       "confidence_score": 85,
       "raw_confidence_score": 85,
       "adaptive_delta": 0,
@@ -1759,7 +1759,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": null,
+      "last_eval_at": "2026-12-18T10:43:43.691936+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 85,
@@ -1794,7 +1794,8 @@
           "events_window": [],
           "central_banks": {}
         }
-      }
+      },
+      "levels_at": "2026-12-18T10:43:43.691936+00:00"
     }
   },
   "event_stats": {
