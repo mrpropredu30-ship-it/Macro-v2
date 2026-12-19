@@ -1872,6 +1872,82 @@
           }
         }
       }
+    },
+    "BTCUSD_BULLISH_47235.0_43809.0": {
+      "id": "BTCUSD_BULLISH_47235.0_43809.0",
+      "sym": "BTCUSD",
+      "setup_id": "BULLISH_47235.0_43809.0",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 44830.0,
+      "sl": 43809.0,
+      "tp1": 47164.0,
+      "tp2": 48185.0,
+      "rr_tp1": 2.29,
+      "confidence_score": 63,
+      "raw_confidence_score": 63,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "MACRO_CONTRE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-19T01:53:25.259920+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 63,
+        "raw_confidence_score": 63,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.29,
+        "macro": {
+          "DXY": {
+            "price": 106.441,
+            "change_24h": 0.35
+          },
+          "US10Y": {
+            "price": 4.979,
+            "change_24h": 0.16
+          },
+          "VIX": {
+            "price": 17.39,
+            "change_24h": -14.71
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES",
+            "INFLATION_EMPLOI",
+            "BANQUES_CENTRALES"
+          ],
+          "headlines_sample": [
+            "Does November Production Results Change The Bull Case For Parex Resources Stock?",
+            "Why the Faster Ethereum Timeline Applies to One Elliptic Curve, Not Every Asset",
+            "WESCAN GOLDFIELDS ANNOUNCES GRANT OF OPTIONS",
+            "Weekly Wrap: Bitcoin Posts Another Losing Week"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [],
+              "headlines": [
+                "Trump says he wants Fed’s Cook out, as Hassett prepares report"
+              ]
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
