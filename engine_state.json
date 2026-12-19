@@ -1879,10 +1879,10 @@
       "setup_id": "BULLISH_47235.0_43809.0",
       "pair": "H4/M15",
       "bias": "BULLISH",
-      "entry": 44827.0,
+      "entry": 44830.0,
       "sl": 43809.0,
-      "tp1": 47139.0,
-      "tp2": 48157.0,
+      "tp1": 47144.0,
+      "tp2": 48165.0,
       "rr_tp1": 2.27,
       "confidence_score": 63,
       "raw_confidence_score": 63,
@@ -1901,7 +1901,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-19T02:44:08.106702+00:00",
+      "last_eval_at": "2026-12-19T03:40:23.926438+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 63,
@@ -1948,7 +1948,7 @@
           }
         }
       },
-      "levels_at": "2026-12-19T02:44:08.106702+00:00"
+      "levels_at": "2026-12-19T03:40:23.926438+00:00"
     }
   },
   "event_stats": {
