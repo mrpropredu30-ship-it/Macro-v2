@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-19T22:59:39.564761+00:00",
-  "generated_at": "2026-12-19T22:59:39.564761+00:00",
+  "updated_at": "2026-12-19T23:28:32.543366+00:00",
+  "generated_at": "2026-12-19T23:28:32.543366+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -1944,10 +1944,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 47140.0,
+      "price": 47142.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 47140.0,
+        "price": 47142.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -2029,7 +2029,7 @@
             "hi": 43296.0,
             "low": 43055.0,
             "high": 43296.0,
-            "age": 76
+            "age": 77
           },
           {
             "tf": "H1",
@@ -2038,7 +2038,7 @@
             "hi": 43648.0,
             "low": 43501.0,
             "high": 43648.0,
-            "age": 75
+            "age": 76
           },
           {
             "tf": "H1",
@@ -2047,7 +2047,7 @@
             "hi": 44256.0,
             "low": 44129.0,
             "high": 44256.0,
-            "age": 70
+            "age": 71
           },
           {
             "tf": "H1",
@@ -2056,7 +2056,7 @@
             "hi": 44659.0,
             "low": 44523.0,
             "high": 44659.0,
-            "age": 69
+            "age": 70
           },
           {
             "tf": "H1",
@@ -2065,7 +2065,7 @@
             "hi": 45373.0,
             "low": 45094.0,
             "high": 45373.0,
-            "age": 60
+            "age": 61
           },
           {
             "tf": "H1",
@@ -2074,7 +2074,7 @@
             "hi": 46023.0,
             "low": 45826.0,
             "high": 46023.0,
-            "age": 53
+            "age": 54
           },
           {
             "tf": "H1",
@@ -2083,7 +2083,7 @@
             "hi": 45791.0,
             "low": 45670.0,
             "high": 45791.0,
-            "age": 48
+            "age": 49
           },
           {
             "tf": "H1",
@@ -2092,7 +2092,7 @@
             "hi": 45506.0,
             "low": 45371.0,
             "high": 45506.0,
-            "age": 47
+            "age": 48
           },
           {
             "tf": "H1",
@@ -2101,7 +2101,7 @@
             "hi": 45094.0,
             "low": 44748.0,
             "high": 45094.0,
-            "age": 44
+            "age": 45
           },
           {
             "tf": "H1",
@@ -2110,7 +2110,7 @@
             "hi": 44668.0,
             "low": 44297.0,
             "high": 44668.0,
-            "age": 32
+            "age": 33
           },
           {
             "tf": "H1",
@@ -2119,7 +2119,7 @@
             "hi": 46159.0,
             "low": 45837.0,
             "high": 46159.0,
-            "age": 22
+            "age": 23
           },
           {
             "tf": "H1",
@@ -2128,7 +2128,7 @@
             "hi": 46691.0,
             "low": 46332.0,
             "high": 46691.0,
-            "age": 21
+            "age": 22
           }
         ],
         "ob": [
@@ -2142,11 +2142,11 @@
         ],
         "liquidity": {
           "above": [
-            47141.0,
+            47146.0,
             47630.0
           ],
           "below": [
-            47140.0,
+            47142.0,
             46425.0
           ]
         },
@@ -2183,20 +2183,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-19T00:30:00+00:00",
-            45750.0,
-            46332.0,
-            45750.0,
-            46186.0
-          ],
-          [
-            "2026-12-19T00:45:00+00:00",
-            46171.0,
-            46268.0,
-            46054.0,
-            46216.0
-          ],
           [
             "2026-12-19T01:00:00+00:00",
             46225.0,
@@ -2812,18 +2798,32 @@
             47207.0,
             47106.0,
             47140.0
+          ],
+          [
+            "2026-12-19T23:00:00+00:00",
+            47128.0,
+            47173.0,
+            47071.0,
+            47089.0
+          ],
+          [
+            "2026-12-19T23:15:00+00:00",
+            47088.0,
+            47142.0,
+            47027.0,
+            47142.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BULLISH_47420.0_43809.0",
         "pair": "H4/M15",
-        "price": 47140.0,
+        "price": 47142.0,
         "rr_tp1": 2.18,
-        "distance_entry_pct": -4.78,
+        "distance_entry_pct": -4.79,
         "bias": "BULLISH",
-        "confidence_score": 73,
-        "raw_confidence_score": 73,
+        "confidence_score": 85,
+        "raw_confidence_score": 85,
         "adaptive_delta": 0,
         "entry_confluences": [
           "OTE",
@@ -2835,12 +2835,12 @@
           "low": 44582.0,
           "high": 45188.0,
           "liq_above": [
-            47141.0,
+            47146.0,
             47231.0,
             47319.0
           ],
           "liq_below": [
-            47140.0,
+            47142.0,
             47035.0,
             46950.0
           ],
@@ -2854,27 +2854,27 @@
         "Journalier": {
           "structure": "Baissière",
           "elan": "Haussier",
-          "rsi": 38.1,
+          "rsi": 38.0,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Haussière",
           "elan": "Neutre",
-          "rsi": 60.5,
+          "rsi": 60.3,
           "volatilite": "Faible",
           "ma200": "En dessous"
         },
         "1 h": {
-          "structure": "Range",
-          "elan": "Neutre",
-          "rsi": 61.4,
+          "structure": "Baissière",
+          "elan": "Haussier fort",
+          "rsi": 61.5,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         },
         "15 min": {
           "structure": "Range",
-          "elan": "Baissier",
+          "elan": "Haussier",
           "rsi": 53.7,
           "volatilite": "Normale",
           "ma200": "Au-dessus"
@@ -5789,12 +5789,12 @@
     "BTCUSD": {
       "setup_id": "BULLISH_47420.0_43809.0",
       "pair": "H4/M15",
-      "price": 47140.0,
+      "price": 47142.0,
       "rr_tp1": 2.18,
-      "distance_entry_pct": -4.78,
+      "distance_entry_pct": -4.79,
       "bias": "BULLISH",
-      "confidence_score": 73,
-      "raw_confidence_score": 73,
+      "confidence_score": 85,
+      "raw_confidence_score": 85,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE",
@@ -5806,12 +5806,12 @@
         "low": 44582.0,
         "high": 45188.0,
         "liq_above": [
-          47141.0,
+          47146.0,
           47231.0,
           47319.0
         ],
         "liq_below": [
-          47140.0,
+          47142.0,
           47035.0,
           46950.0
         ],
@@ -6099,6 +6099,16 @@
       "source": "Macro/Market"
     },
     {
+      "title": "France Drops Controversial Crypto Tax Plans From Its 2027 Budget",
+      "published": "19/12 22:38 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Prediction: Could Stellar (XLM) Reach $10 Before XRP (Ripple)?",
+      "published": "19/12 21:57 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "Israel’s biggest protest yet erupts since Eisenkot took office",
       "published": "19/12 21:54 UTC",
       "source": "Macro/Market"
@@ -6109,8 +6119,18 @@
       "source": "Macro/Market"
     },
     {
+      "title": "Bitcoin Has Fallen in the Last Week of the Year 5 Years in a Row. Could 2026 Be Different?",
+      "published": "19/12 20:49 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "Melania Trump hits back at Massie over Epstein files claims, demands proof",
       "published": "19/12 20:33 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Should Fourmile Project Filing Require Action From Barrick Stock Investors?",
+      "published": "19/12 19:06 UTC",
       "source": "Macro/Market"
     },
     {
@@ -6119,28 +6139,18 @@
       "source": "Macro/Market"
     },
     {
+      "title": "Grant Cardone says he'll sell Bitcoin if it hits $1 million. His own forecast doesn't get it halfway there. So what now?",
+      "published": "19/12 17:30 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Circle Is Down 15% in a Month. What Will It Take to Get CRCL Stock Back to $50?",
+      "published": "19/12 17:22 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "Why BCA says we are seeing the end of the real asset bull market",
       "published": "19/12 17:21 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Andy Burnham pushes to replace House of Lords with senate",
-      "published": "19/12 16:10 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Colombia’s Congress passes watered-down tax reform bill",
-      "published": "19/12 15:06 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "2027 outlook: Why economic resilience could once again surprise investors",
-      "published": "19/12 12:34 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Taiwan to investigate U.S.-blacklisted firms over alleged AI chip smuggling",
-      "published": "19/12 10:59 UTC",
       "source": "Macro/Market"
     }
   ],
