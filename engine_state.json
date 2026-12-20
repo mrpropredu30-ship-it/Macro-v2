@@ -2122,6 +2122,36 @@
         "first_seen_at": "2026-12-18T03:45:45.588081+00:00",
         "last_seen_at": "2026-12-18T03:45:45.588081+00:00",
         "hours_since_event": 0.88
+      },
+      "USD_Core PCE Price Index m/m_2026-12-23T08:30:00-05:00": {
+        "title": "Core PCE Price Index m/m",
+        "country": "USD",
+        "date": "2026-12-23T08:30:00-05:00",
+        "forecast": "0.2%",
+        "previous": "0.3%",
+        "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
+        "last_seen_at": "2026-12-20T06:09:27.702445+00:00",
+        "hours_since_event": -79.34
+      },
+      "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
+        "title": "Final GDP q/q",
+        "country": "USD",
+        "date": "2026-12-23T08:30:00-05:00",
+        "forecast": "4.3%",
+        "previous": "4.3%",
+        "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
+        "last_seen_at": "2026-12-20T06:09:27.702445+00:00",
+        "hours_since_event": -79.34
+      },
+      "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
+        "title": "BOJ Gov Ueda Speaks",
+        "country": "JPY",
+        "date": "2026-12-23T20:05:00-05:00",
+        "forecast": "",
+        "previous": "",
+        "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
+        "last_seen_at": "2026-12-20T06:09:27.702445+00:00",
+        "hours_since_event": -90.93
       }
     }
   },
