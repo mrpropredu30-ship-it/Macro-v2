@@ -1,12 +1,12 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-20T17:29:15.498675+00:00",
-  "generated_at": "2026-12-20T17:29:15.498675+00:00",
+  "updated_at": "2026-12-20T18:15:35.522852+00:00",
+  "generated_at": "2026-12-20T18:15:35.522852+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
-      "price": 106.441,
-      "change_24h": 0.35
+      "price": 106.292,
+      "change_24h": 0.21
     },
     "US10Y": {
       "price": 4.979,
@@ -27,13 +27,13 @@
           "title": "Core PCE Price Index m/m",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -68.01
+          "hours_since_event": -67.24
         },
         {
           "title": "Final GDP q/q",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -68.01
+          "hours_since_event": -67.24
         }
       ],
       "recent_headlines": []
@@ -61,7 +61,7 @@
           "title": "BOJ Gov Ueda Speaks",
           "country": "JPY",
           "date": "2026-12-23T20:05:00-05:00",
-          "hours_since_event": -79.6
+          "hours_since_event": -78.82
         }
       ],
       "recent_headlines": []
@@ -1964,10 +1964,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 46802.0,
+      "price": 46730.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 46802.0,
+        "price": 46730.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -1979,7 +1979,7 @@
           "dir": "BULLISH",
           "lo": 43809.0,
           "hi": 47420.0,
-          "pos": 0.83,
+          "pos": 0.81,
           "ote": [
             44582.0,
             45188.0
@@ -2049,7 +2049,7 @@
             "hi": 44256.0,
             "low": 44129.0,
             "high": 44256.0,
-            "age": 89
+            "age": 90
           },
           {
             "tf": "H1",
@@ -2058,7 +2058,7 @@
             "hi": 44659.0,
             "low": 44523.0,
             "high": 44659.0,
-            "age": 88
+            "age": 89
           },
           {
             "tf": "H1",
@@ -2067,7 +2067,7 @@
             "hi": 45373.0,
             "low": 45094.0,
             "high": 45373.0,
-            "age": 79
+            "age": 80
           },
           {
             "tf": "H1",
@@ -2076,7 +2076,7 @@
             "hi": 46023.0,
             "low": 45826.0,
             "high": 46023.0,
-            "age": 72
+            "age": 73
           },
           {
             "tf": "H1",
@@ -2085,7 +2085,7 @@
             "hi": 45791.0,
             "low": 45670.0,
             "high": 45791.0,
-            "age": 67
+            "age": 68
           },
           {
             "tf": "H1",
@@ -2094,7 +2094,7 @@
             "hi": 45506.0,
             "low": 45371.0,
             "high": 45506.0,
-            "age": 66
+            "age": 67
           },
           {
             "tf": "H1",
@@ -2103,7 +2103,7 @@
             "hi": 45094.0,
             "low": 44748.0,
             "high": 45094.0,
-            "age": 63
+            "age": 64
           },
           {
             "tf": "H1",
@@ -2112,7 +2112,7 @@
             "hi": 44668.0,
             "low": 44297.0,
             "high": 44668.0,
-            "age": 51
+            "age": 52
           },
           {
             "tf": "H1",
@@ -2121,7 +2121,7 @@
             "hi": 46159.0,
             "low": 45837.0,
             "high": 46159.0,
-            "age": 41
+            "age": 42
           },
           {
             "tf": "H1",
@@ -2130,7 +2130,7 @@
             "hi": 46691.0,
             "low": 46332.0,
             "high": 46691.0,
-            "age": 40
+            "age": 41
           },
           {
             "tf": "H1",
@@ -2139,16 +2139,16 @@
             "hi": 46879.0,
             "low": 46631.0,
             "high": 46879.0,
-            "age": 15
+            "age": 16
           },
           {
             "tf": "H1",
             "dir": "bull",
             "lo": 46420.0,
-            "hi": 46698.0,
+            "hi": 46626.0,
             "low": 46420.0,
-            "high": 46698.0,
-            "age": 1
+            "high": 46626.0,
+            "age": 2
           }
         ],
         "ob": [
@@ -2162,12 +2162,12 @@
         ],
         "liquidity": {
           "above": [
-            46820.0,
-            47231.0
+            46742.0,
+            47375.0
           ],
           "below": [
-            46764.0,
-            46205.0
+            46716.0,
+            46153.0
           ]
         },
         "pivots": {
@@ -2203,34 +2203,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-19T19:00:00+00:00",
-            46828.0,
-            46930.0,
-            46828.0,
-            46904.0
-          ],
-          [
-            "2026-12-19T19:15:00+00:00",
-            46905.0,
-            47040.0,
-            46876.0,
-            46996.0
-          ],
-          [
-            "2026-12-19T19:30:00+00:00",
-            47000.0,
-            47078.0,
-            46982.0,
-            47027.0
-          ],
-          [
-            "2026-12-19T19:45:00+00:00",
-            47013.0,
-            47022.0,
-            46871.0,
-            46894.0
-          ],
           [
             "2026-12-19T20:00:00+00:00",
             46900.0,
@@ -2831,19 +2803,47 @@
             46794.0,
             46820.0,
             46698.0,
-            46802.0
+            46784.0
+          ],
+          [
+            "2026-12-20T17:30:00+00:00",
+            46788.0,
+            46834.0,
+            46692.0,
+            46770.0
+          ],
+          [
+            "2026-12-20T17:45:00+00:00",
+            46777.0,
+            46780.0,
+            46626.0,
+            46679.0
+          ],
+          [
+            "2026-12-20T18:00:00+00:00",
+            46678.0,
+            46761.0,
+            46648.0,
+            46755.0
+          ],
+          [
+            "2026-12-20T18:15:00+00:00",
+            46730.0,
+            46730.0,
+            46730.0,
+            46730.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BULLISH_47420.0_43809.0",
         "pair": "H4/M15",
-        "price": 46802.0,
-        "rr_tp1": 2.0,
-        "distance_entry_pct": -4.1,
+        "price": 46730.0,
+        "rr_tp1": 1.81,
+        "distance_entry_pct": -3.95,
         "bias": "BULLISH",
-        "confidence_score": 73,
-        "raw_confidence_score": 73,
+        "confidence_score": 67,
+        "raw_confidence_score": 67,
         "adaptive_delta": 0,
         "entry_confluences": [
           "OTE",
@@ -2855,48 +2855,48 @@
           "low": 44582.0,
           "high": 45188.0,
           "liq_above": [
-            46820.0,
-            47042.0,
-            47231.0
+            46742.0,
+            46834.0,
+            47042.0
           ],
           "liq_below": [
-            46764.0,
-            46644.0,
-            46557.0
+            46716.0,
+            46626.0,
+            46524.0
           ],
           "entry_ref": 44885.0,
           "sl_ref": 43809.0,
-          "tp1_ref": 47042.0,
-          "tp2_ref": 48118.0
+          "tp1_ref": 46834.0,
+          "tp2_ref": 47910.0
         }
       },
       "timeframes": {
         "Journalier": {
           "structure": "Baissière",
           "elan": "Haussier fort",
-          "rsi": 37.4,
+          "rsi": 37.2,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Haussière",
           "elan": "Baissier",
-          "rsi": 56.9,
+          "rsi": 56.3,
           "volatilite": "Faible",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Range",
-          "elan": "Haussier",
-          "rsi": 53.7,
+          "elan": "Baissier",
+          "rsi": 52.5,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         },
         "15 min": {
           "structure": "Range",
-          "elan": "Haussier, s'essouffle",
-          "rsi": 59.5,
-          "volatilite": "Élevée",
+          "elan": "Baissier",
+          "rsi": 55.7,
+          "volatilite": "Normale",
           "ma200": "Au-dessus"
         }
       }
@@ -5809,12 +5809,12 @@
     "BTCUSD": {
       "setup_id": "BULLISH_47420.0_43809.0",
       "pair": "H4/M15",
-      "price": 46802.0,
-      "rr_tp1": 2.0,
-      "distance_entry_pct": -4.1,
+      "price": 46730.0,
+      "rr_tp1": 1.81,
+      "distance_entry_pct": -3.95,
       "bias": "BULLISH",
-      "confidence_score": 73,
-      "raw_confidence_score": 73,
+      "confidence_score": 67,
+      "raw_confidence_score": 67,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE",
@@ -5826,19 +5826,19 @@
         "low": 44582.0,
         "high": 45188.0,
         "liq_above": [
-          46820.0,
-          47042.0,
-          47231.0
+          46742.0,
+          46834.0,
+          47042.0
         ],
         "liq_below": [
-          46764.0,
-          46644.0,
-          46557.0
+          46716.0,
+          46626.0,
+          46524.0
         ],
         "entry_ref": 44885.0,
         "sl_ref": 43809.0,
-        "tp1_ref": 47042.0,
-        "tp2_ref": 48118.0
+        "tp1_ref": 46834.0,
+        "tp2_ref": 47910.0
       }
     },
     "EURUSD": {
@@ -6114,6 +6114,21 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "How a Ledger Bug Let Attackers Derive Bitcoin Private Keys From Reused Addresses",
+      "published": "20/12 18:00 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "US Senate bans sexual relations between members and staff",
+      "published": "20/12 17:48 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?",
+      "published": "20/12 17:29 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "XRP Can Now Back Yen Loans in Japan. Does That Create a New Use for the Token?",
       "published": "20/12 16:35 UTC",
       "source": "Macro/Market"
@@ -6139,11 +6154,6 @@
       "source": "Macro/Market"
     },
     {
-      "title": "US Senate bans sexual relations between members and staff",
-      "published": "20/12 14:30 UTC",
-      "source": "Macro/Market"
-    },
-    {
       "title": "Jake Paul thought Bitcoin was the safest asset, then he sold it all",
       "published": "20/12 14:25 UTC",
       "source": "Macro/Market"
@@ -6161,16 +6171,6 @@
     {
       "title": "What Could $10,000 in Ethereum Be Worth by 2030?",
       "published": "20/12 14:00 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "More people are ‘relying on mom and dad’ for their retirement plan — banking on an inheritance that may never come",
-      "published": "20/12 13:05 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Kevin O’Leary reveals how average Americans can live off $500,000 while doing ‘nothing else’ — Ready to retire in 2027?",
-      "published": "20/12 12:30 UTC",
       "source": "Macro/Market"
     }
   ],
