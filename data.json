@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-20T13:52:34.434973+00:00",
-  "generated_at": "2026-12-20T13:52:34.434973+00:00",
+  "updated_at": "2026-12-20T14:47:58.525730+00:00",
+  "generated_at": "2026-12-20T14:47:58.525730+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -27,13 +27,13 @@
           "title": "Core PCE Price Index m/m",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -71.62
+          "hours_since_event": -70.7
         },
         {
           "title": "Final GDP q/q",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -71.62
+          "hours_since_event": -70.7
         }
       ],
       "recent_headlines": []
@@ -61,7 +61,7 @@
           "title": "BOJ Gov Ueda Speaks",
           "country": "JPY",
           "date": "2026-12-23T20:05:00-05:00",
-          "hours_since_event": -83.21
+          "hours_since_event": -82.28
         }
       ],
       "recent_headlines": []
@@ -1964,10 +1964,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 47190.0,
+      "price": 46201.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 47190.0,
+        "price": 46201.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -1979,7 +1979,7 @@
           "dir": "BULLISH",
           "lo": 43809.0,
           "hi": 47420.0,
-          "pos": 0.94,
+          "pos": 0.66,
           "ote": [
             44582.0,
             45188.0
@@ -1988,55 +1988,55 @@
         "zones": [
           {
             "kind": "en_cours",
-            "lo": 47154.0,
-            "hi": 47516.0,
-            "low": 47154.0,
-            "high": 47516.0,
-            "n": 3,
-            "age": 6
-          },
-          {
-            "kind": "support",
-            "lo": 45974.0,
-            "hi": 46616.0,
-            "low": 45974.0,
-            "high": 46616.0,
+            "lo": 45972.0,
+            "hi": 46619.0,
+            "low": 45972.0,
+            "high": 46619.0,
             "n": 6,
             "age": 3
           },
           {
             "kind": "resistance",
-            "lo": 48028.0,
-            "hi": 48338.0,
-            "low": 48028.0,
-            "high": 48338.0,
+            "lo": 47151.0,
+            "hi": 47519.0,
+            "low": 47151.0,
+            "high": 47519.0,
+            "n": 3,
+            "age": 6
+          },
+          {
+            "kind": "resistance",
+            "lo": 48025.0,
+            "hi": 48341.0,
+            "low": 48025.0,
+            "high": 48341.0,
             "n": 2,
             "age": 47
           },
           {
-            "kind": "resistance",
-            "lo": 48569.0,
-            "hi": 48823.0,
-            "low": 48569.0,
-            "high": 48823.0,
-            "n": 2,
-            "age": 44
-          },
-          {
             "kind": "support",
-            "lo": 43537.0,
-            "hi": 43905.0,
-            "low": 43537.0,
-            "high": 43905.0,
+            "lo": 43534.0,
+            "hi": 43908.0,
+            "low": 43534.0,
+            "high": 43908.0,
             "n": 2,
             "age": 12
           },
           {
             "kind": "resistance",
-            "lo": 50666.0,
-            "hi": 51111.0,
-            "low": 50666.0,
-            "high": 51111.0,
+            "lo": 48566.0,
+            "hi": 48826.0,
+            "low": 48566.0,
+            "high": 48826.0,
+            "n": 2,
+            "age": 44
+          },
+          {
+            "kind": "resistance",
+            "lo": 50663.0,
+            "hi": 51114.0,
+            "low": 50663.0,
+            "high": 51114.0,
             "n": 2,
             "age": 65
           }
@@ -2049,7 +2049,7 @@
             "hi": 43648.0,
             "low": 43501.0,
             "high": 43648.0,
-            "age": 90
+            "age": 91
           },
           {
             "tf": "H1",
@@ -2058,7 +2058,7 @@
             "hi": 44256.0,
             "low": 44129.0,
             "high": 44256.0,
-            "age": 85
+            "age": 86
           },
           {
             "tf": "H1",
@@ -2067,7 +2067,7 @@
             "hi": 44659.0,
             "low": 44523.0,
             "high": 44659.0,
-            "age": 84
+            "age": 85
           },
           {
             "tf": "H1",
@@ -2076,7 +2076,7 @@
             "hi": 45373.0,
             "low": 45094.0,
             "high": 45373.0,
-            "age": 75
+            "age": 76
           },
           {
             "tf": "H1",
@@ -2085,7 +2085,7 @@
             "hi": 46023.0,
             "low": 45826.0,
             "high": 46023.0,
-            "age": 68
+            "age": 69
           },
           {
             "tf": "H1",
@@ -2094,7 +2094,7 @@
             "hi": 45791.0,
             "low": 45670.0,
             "high": 45791.0,
-            "age": 63
+            "age": 64
           },
           {
             "tf": "H1",
@@ -2103,7 +2103,7 @@
             "hi": 45506.0,
             "low": 45371.0,
             "high": 45506.0,
-            "age": 62
+            "age": 63
           },
           {
             "tf": "H1",
@@ -2112,7 +2112,7 @@
             "hi": 45094.0,
             "low": 44748.0,
             "high": 45094.0,
-            "age": 59
+            "age": 60
           },
           {
             "tf": "H1",
@@ -2121,7 +2121,7 @@
             "hi": 44668.0,
             "low": 44297.0,
             "high": 44668.0,
-            "age": 47
+            "age": 48
           },
           {
             "tf": "H1",
@@ -2130,7 +2130,7 @@
             "hi": 46159.0,
             "low": 45837.0,
             "high": 46159.0,
-            "age": 37
+            "age": 38
           },
           {
             "tf": "H1",
@@ -2139,7 +2139,7 @@
             "hi": 46691.0,
             "low": 46332.0,
             "high": 46691.0,
-            "age": 36
+            "age": 37
           },
           {
             "tf": "H1",
@@ -2148,7 +2148,7 @@
             "hi": 46879.0,
             "low": 46631.0,
             "high": 46879.0,
-            "age": 11
+            "age": 12
           }
         ],
         "ob": [
@@ -2162,11 +2162,13 @@
         ],
         "liquidity": {
           "above": [
-            47231.0
+            46217.0,
+            46820.0
           ],
           "below": [
-            47101.0,
-            46524.0
+            46173.0,
+            45667.0,
+            45087.0
           ]
         },
         "pivots": {
@@ -2202,34 +2204,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-19T15:30:00+00:00",
-            47374.0,
-            47420.0,
-            47332.0,
-            47380.0
-          ],
-          [
-            "2026-12-19T15:45:00+00:00",
-            47362.0,
-            47387.0,
-            47214.0,
-            47214.0
-          ],
-          [
-            "2026-12-19T16:00:00+00:00",
-            47190.0,
-            47231.0,
-            47150.0,
-            47160.0
-          ],
-          [
-            "2026-12-19T16:15:00+00:00",
-            47160.0,
-            47160.0,
-            47160.0,
-            47160.0
-          ],
           [
             "2026-12-19T16:30:00+00:00",
             47160.0,
@@ -2829,20 +2803,48 @@
             "2026-12-20T13:45:00+00:00",
             47134.0,
             47235.0,
-            47101.0,
-            47190.0
+            47056.0,
+            47056.0
+          ],
+          [
+            "2026-12-20T14:00:00+00:00",
+            47049.0,
+            47049.0,
+            46079.0,
+            46484.0
+          ],
+          [
+            "2026-12-20T14:15:00+00:00",
+            46477.0,
+            46564.0,
+            46420.0,
+            46420.0
+          ],
+          [
+            "2026-12-20T14:30:00+00:00",
+            46422.0,
+            46422.0,
+            46153.0,
+            46257.0
+          ],
+          [
+            "2026-12-20T14:45:00+00:00",
+            46256.0,
+            46313.0,
+            46201.0,
+            46201.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BULLISH_47420.0_43809.0",
         "pair": "H4/M15",
-        "price": 47190.0,
-        "rr_tp1": 2.31,
-        "distance_entry_pct": -4.88,
+        "price": 46201.0,
+        "rr_tp1": 1.33,
+        "distance_entry_pct": -2.85,
         "bias": "BULLISH",
-        "confidence_score": 85,
-        "raw_confidence_score": 85,
+        "confidence_score": 67,
+        "raw_confidence_score": 67,
         "adaptive_delta": 0,
         "entry_confluences": [
           "OTE",
@@ -2854,48 +2856,49 @@
           "low": 44582.0,
           "high": 45188.0,
           "liq_above": [
-            47231.0,
-            47375.0
+            46217.0,
+            46313.0,
+            46412.0
           ],
           "liq_below": [
-            47101.0,
-            47006.0,
-            46908.0
+            46173.0,
+            46079.0,
+            45667.0
           ],
           "entry_ref": 44885.0,
           "sl_ref": 43809.0,
-          "tp1_ref": 47375.0,
-          "tp2_ref": 48451.0
+          "tp1_ref": 46313.0,
+          "tp2_ref": 47575.0
         }
       },
       "timeframes": {
         "Journalier": {
           "structure": "Baissière",
-          "elan": "Haussier fort",
-          "rsi": 38.3,
+          "elan": "Haussier",
+          "rsi": 36.2,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Haussière",
-          "elan": "Haussier, s'essouffle",
-          "rsi": 59.9,
+          "elan": "Baissier",
+          "rsi": 51.2,
           "volatilite": "Faible",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Range",
-          "elan": "Haussier fort",
-          "rsi": 64.0,
+          "elan": "Baissier",
+          "rsi": 41.8,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         },
         "15 min": {
-          "structure": "Haussière",
-          "elan": "Haussier fort",
-          "rsi": 71.6,
+          "structure": "Range",
+          "elan": "Baissier fort",
+          "rsi": 38.7,
           "volatilite": "Élevée",
-          "ma200": "Au-dessus"
+          "ma200": "En dessous"
         }
       }
     },
@@ -5807,12 +5810,12 @@
     "BTCUSD": {
       "setup_id": "BULLISH_47420.0_43809.0",
       "pair": "H4/M15",
-      "price": 47190.0,
-      "rr_tp1": 2.31,
-      "distance_entry_pct": -4.88,
+      "price": 46201.0,
+      "rr_tp1": 1.33,
+      "distance_entry_pct": -2.85,
       "bias": "BULLISH",
-      "confidence_score": 85,
-      "raw_confidence_score": 85,
+      "confidence_score": 67,
+      "raw_confidence_score": 67,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE",
@@ -5824,18 +5827,19 @@
         "low": 44582.0,
         "high": 45188.0,
         "liq_above": [
-          47231.0,
-          47375.0
+          46217.0,
+          46313.0,
+          46412.0
         ],
         "liq_below": [
-          47101.0,
-          47006.0,
-          46908.0
+          46173.0,
+          46079.0,
+          45667.0
         ],
         "entry_ref": 44885.0,
         "sl_ref": 43809.0,
-        "tp1_ref": 47375.0,
-        "tp2_ref": 48451.0
+        "tp1_ref": 46313.0,
+        "tp2_ref": 47575.0
       }
     },
     "EURUSD": {
@@ -6111,6 +6115,26 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "US Senate bans sexual relations between members and staff",
+      "published": "20/12 14:30 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Jake Paul thought Bitcoin was the safest asset, then he sold it all",
+      "published": "20/12 14:25 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "US Senate Republicans cap judge approvals race with Trump’s appeals court nominee",
+      "published": "20/12 14:06 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Inflation data headlines holiday-shortened week as investors hope for Santa rally",
+      "published": "20/12 14:00 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "More people are ‘relying on mom and dad’ for their retirement plan — banking on an inheritance that may never come",
       "published": "20/12 13:05 UTC",
       "source": "Macro/Market"
@@ -6148,26 +6172,6 @@
     {
       "title": "Bitcoin Records Biggest Quantum Migration, Exposure Falls Below 30%",
       "published": "20/12 10:16 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Jack Dorsey's Block Agrees To Nearly $1B DOJ Settlement Over Cash App's Anti-Money Laundering Failures",
-      "published": "20/12 10:05 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Billionaires and Long-Time Bitcoin Investors Are Selling. Should You?",
-      "published": "20/12 09:50 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "China resumes gallium shipments to U.S. after more than three years",
-      "published": "20/12 09:39 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Don't Buy Dogecoin Without Understanding Its 5-Billion-Coins-a-Year Problem",
-      "published": "20/12 09:20 UTC",
       "source": "Macro/Market"
     }
   ],
