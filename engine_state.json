@@ -2130,8 +2130,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-20T16:26:54.423765+00:00",
-        "hours_since_event": -69.05
+        "last_seen_at": "2026-12-20T17:29:15.498675+00:00",
+        "hours_since_event": -68.01
       },
       "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
         "title": "Final GDP q/q",
@@ -2140,8 +2140,8 @@
         "forecast": "4.3%",
         "previous": "4.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-20T16:26:54.423765+00:00",
-        "hours_since_event": -69.05
+        "last_seen_at": "2026-12-20T17:29:15.498675+00:00",
+        "hours_since_event": -68.01
       },
       "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
         "title": "BOJ Gov Ueda Speaks",
@@ -2150,8 +2150,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-20T16:26:54.423765+00:00",
-        "hours_since_event": -80.63
+        "last_seen_at": "2026-12-20T17:29:15.498675+00:00",
+        "hours_since_event": -79.6
       }
     }
   },
