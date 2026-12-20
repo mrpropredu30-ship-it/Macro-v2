@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-20T12:00:42.404996+00:00",
-  "generated_at": "2026-12-20T12:00:42.404996+00:00",
+  "updated_at": "2026-12-20T12:47:13.826922+00:00",
+  "generated_at": "2026-12-20T12:47:13.826922+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -27,13 +27,13 @@
           "title": "Core PCE Price Index m/m",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -73.49
+          "hours_since_event": -72.71
         },
         {
           "title": "Final GDP q/q",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -73.49
+          "hours_since_event": -72.71
         }
       ],
       "recent_headlines": []
@@ -61,7 +61,7 @@
           "title": "BOJ Gov Ueda Speaks",
           "country": "JPY",
           "date": "2026-12-23T20:05:00-05:00",
-          "hours_since_event": -85.07
+          "hours_since_event": -84.3
         }
       ],
       "recent_headlines": []
@@ -1964,10 +1964,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 46444.0,
+      "price": 46462.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 46444.0,
+        "price": 46462.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -1988,55 +1988,55 @@
         "zones": [
           {
             "kind": "en_cours",
-            "lo": 45983.0,
-            "hi": 46607.0,
-            "low": 45983.0,
-            "high": 46607.0,
+            "lo": 45982.0,
+            "hi": 46609.0,
+            "low": 45982.0,
+            "high": 46609.0,
             "n": 6,
             "age": 3
           },
           {
             "kind": "resistance",
-            "lo": 47163.0,
-            "hi": 47507.0,
-            "low": 47163.0,
-            "high": 47507.0,
+            "lo": 47161.0,
+            "hi": 47509.0,
+            "low": 47161.0,
+            "high": 47509.0,
             "n": 3,
             "age": 6
           },
           {
             "kind": "resistance",
-            "lo": 48037.0,
-            "hi": 48329.0,
-            "low": 48037.0,
-            "high": 48329.0,
+            "lo": 48035.0,
+            "hi": 48331.0,
+            "low": 48035.0,
+            "high": 48331.0,
             "n": 2,
             "age": 47
           },
           {
             "kind": "resistance",
-            "lo": 48578.0,
-            "hi": 48815.0,
-            "low": 48578.0,
-            "high": 48815.0,
+            "lo": 48576.0,
+            "hi": 48816.0,
+            "low": 48576.0,
+            "high": 48816.0,
             "n": 2,
             "age": 44
           },
           {
             "kind": "support",
-            "lo": 43546.0,
-            "hi": 43896.0,
-            "low": 43546.0,
-            "high": 43896.0,
+            "lo": 43544.0,
+            "hi": 43898.0,
+            "low": 43544.0,
+            "high": 43898.0,
             "n": 2,
             "age": 12
           },
           {
             "kind": "resistance",
-            "lo": 50674.0,
-            "hi": 51103.0,
-            "low": 50674.0,
-            "high": 51103.0,
+            "lo": 50673.0,
+            "hi": 51104.0,
+            "low": 50673.0,
+            "high": 51104.0,
             "n": 2,
             "age": 65
           }
@@ -2162,11 +2162,11 @@
         ],
         "liquidity": {
           "above": [
-            46452.0,
+            46480.0,
             46988.0
           ],
           "below": [
-            46438.0,
+            46458.0,
             45667.0
           ]
         },
@@ -2203,27 +2203,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-19T13:45:00+00:00",
-            47195.0,
-            47319.0,
-            47193.0,
-            47266.0
-          ],
-          [
-            "2026-12-19T14:00:00+00:00",
-            47261.0,
-            47313.0,
-            47194.0,
-            47256.0
-          ],
-          [
-            "2026-12-19T14:15:00+00:00",
-            47249.0,
-            47306.0,
-            47215.0,
-            47231.0
-          ],
           [
             "2026-12-19T14:30:00+00:00",
             47231.0,
@@ -2828,19 +2807,40 @@
           ],
           [
             "2026-12-20T12:00:00+00:00",
-            46444.0,
-            46444.0,
-            46444.0,
-            46444.0
+            46475.0,
+            46507.0,
+            46385.0,
+            46410.0
+          ],
+          [
+            "2026-12-20T12:15:00+00:00",
+            46408.0,
+            46556.0,
+            46401.0,
+            46516.0
+          ],
+          [
+            "2026-12-20T12:30:00+00:00",
+            46525.0,
+            46560.0,
+            46453.0,
+            46479.0
+          ],
+          [
+            "2026-12-20T12:45:00+00:00",
+            46476.0,
+            46487.0,
+            46462.0,
+            46462.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BULLISH_47420.0_43809.0",
         "pair": "H4/M15",
-        "price": 46444.0,
+        "price": 46462.0,
         "rr_tp1": 1.56,
-        "distance_entry_pct": -3.36,
+        "distance_entry_pct": -3.4,
         "bias": "BULLISH",
         "confidence_score": 67,
         "raw_confidence_score": 67,
@@ -2855,13 +2855,13 @@
           "low": 44582.0,
           "high": 45188.0,
           "liq_above": [
-            46452.0,
+            46480.0,
             46566.0,
             46651.0
           ],
           "liq_below": [
-            46438.0,
-            46350.0,
+            46458.0,
+            46370.0,
             46262.0
           ],
           "entry_ref": 44885.0,
@@ -2881,21 +2881,21 @@
         "4 h": {
           "structure": "Haussière",
           "elan": "Baissier",
-          "rsi": 53.7,
+          "rsi": 53.9,
           "volatilite": "Faible",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Range",
-          "elan": "Baissier, s'essouffle",
-          "rsi": 44.2,
+          "elan": "Neutre",
+          "rsi": 44.7,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         },
         "15 min": {
-          "structure": "Baissière",
-          "elan": "Haussier",
-          "rsi": 47.3,
+          "structure": "Range",
+          "elan": "Baissier",
+          "rsi": 48.7,
           "volatilite": "Normale",
           "ma200": "Au-dessus"
         }
@@ -5809,9 +5809,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_47420.0_43809.0",
       "pair": "H4/M15",
-      "price": 46444.0,
+      "price": 46462.0,
       "rr_tp1": 1.56,
-      "distance_entry_pct": -3.36,
+      "distance_entry_pct": -3.4,
       "bias": "BULLISH",
       "confidence_score": 67,
       "raw_confidence_score": 67,
@@ -5826,13 +5826,13 @@
         "low": 44582.0,
         "high": 45188.0,
         "liq_above": [
-          46452.0,
+          46480.0,
           46566.0,
           46651.0
         ],
         "liq_below": [
-          46438.0,
-          46350.0,
+          46458.0,
+          46370.0,
           46262.0
         ],
         "entry_ref": 44885.0,
@@ -6114,6 +6114,21 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "Kevin O’Leary reveals how average Americans can live off $500,000 while doing ‘nothing else’ — Ready to retire in 2027?",
+      "published": "20/12 12:30 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "‘Completely shattered’: Tom Lee sees a rally as stocks near a losing streak not seen since 1941. Buy now or wait?",
+      "published": "20/12 12:15 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Bitcoin Miners Turned AI Builders: IREN, CLSK, GLXY Lock In Texas Power As CLSK Sells BTC And WULF Borrows Billions",
+      "published": "20/12 12:07 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "‘You can’t do it’: Trump questioned funding for Medicare and Medicaid. What Americans need to prepare for in 2027",
       "published": "20/12 11:45 UTC",
       "source": "Macro/Market"
@@ -6156,21 +6171,6 @@
     {
       "title": "Russia reports fresh attack on Crimea bridge ahead of holiday ceasefire",
       "published": "20/12 08:19 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Citi weighs Bitcoin’s four-year cycle: Historical pattern or predictive tool?",
-      "published": "20/12 08:07 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "U.S. Senate confirms Trump’s CFPB pick as major workforce cuts loom",
-      "published": "20/12 07:01 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Bitcoin is Flashing a Rare Signal That Preceded a 26% Christmas Rally",
-      "published": "20/12 06:30 UTC",
       "source": "Macro/Market"
     }
   ],
@@ -6228,5 +6228,6 @@
       "avg_r": -1.0,
       "points": 0
     }
-  }
+  },
+  "ai_synthesis": "### 1. Risques macroéconomiques et géopolitiques\n\n* **Tensions géopolitiques (Russie / Crimée) :** L'annonce d'une nouvelle frappe sur le pont de Crimée juste avant une trêve menace directement le setup baissier sur **XAUUSD** (risque d'afflux refuge vers l'or).\n* **Flux et régulation sur les crypto-actifs :** Ventes signalées de Bitcoin par des mineurs (CLSK) et des détenteurs historiques, couplées à l'accord transactionnel DOJ de près d'un milliard de dollars visant Block/Cash App pour défaillances anti-blanchiment. Ces flux vendeurs et pressions réglementaires menacent le setup haussier sur **BTCUSD**.\n* **Blocage budgétaire US :** Le rejet par le Sénat américain du projet de loi de défense de 1 150 milliards de dollars introduit une incertitude fiscale susceptible de peser sur le sentiment actions (**NAS100**).\n* **Catalyseurs à venir (23/12/2026) :**\n  * **USD :** Publication du *Core PCE Price Index* (consensus 0,2 % vs 0,3 % précédant) et du *PIB final T3* (attendu stable à 4,3 %). Tout écart d'inflation ou de croissance présente un risque de volatilité binaire pour l'ensemble des paires en USD (**EURUSD**, **GBPUSD**, **USDJPY**, **XAUUSD**, **NAS100**).\n  * **JPY :** Prise de parole du gouverneur Ueda (BoJ), facteur de risque direct d'invalidation sur **USDJPY**.\n\n---\n\n### 2. Régime de marché et statistiques macroéconomiques\n\n* **Régime global :** **Transition / Mixte**.\n* **DXY :** 106,44 (+0,35 % sur 24h), signalant une fermeté persistante du dollar.\n* **US 10Y :** 4,979 % (+0,16 % sur 24h), maintenant les conditions financières sous tension près du seuil des 5,00 %.\n* **VIX :** 17,39 (-14,71 % sur 24h), marquant une détente temporaire de la prime de risque implicite sur actions.\n\n---\n\n### 3. Analyse des configurations techniques\n\n*Aucun trade n'est garanti ; chaque scénario dépend de la tenue stricte des niveaux d'invalidation (SL).*\n\n#### A. Setups en divergence macro (**MACRO_CONTRE** – Risque accru d'invalidation)\n* **NAS100 (BULLISH) — `MACRO_CONTRE` :**\n  * *Entrée réf. :* 27 604,1 | *SL :* 27 371,0 | *TP1 :* 28 148,4 (R/R : 2,34).\n  * *Score :* 85/100 (OTE, Support). Le prix actuel (28 118,2) est déjà proche du TP1 (-1,83 % de l'entrée optimale).\n* **BTCUSD (BULLISH) — `MACRO_CONTRE` :**\n  * *Entrée réf. :* 44 885,0 | *SL :* 43 809,0 | *TP1 :* 46 566,0 (R/R : 1,56).\n  * *Score :* 67/100 (OTE, FVG H1). Prix actuel à 46 462,0, en contradiction avec les flux vendeurs récents.\n* **USDJPY (BEARISH) — `MACRO_CONTRE` :**\n  * *Entrée réf. :* 161,82 | *SL :* 162,264 | *TP1 :* 161,182 (R/R : 1,44).\n  * *Score faible :* 55/100 (OTE, FVG H1, liquidités). Contre-tendance par rapport à la hausse du DXY et des taux US.\n\n#### B. Setups alignés (**MACRO_POUR**)\n* **EURUSD (BEARISH) :**\n  * *Entrée réf. :* 1,07471 | *SL :* 1,07817 | *TP1 :* 1,06686 (R/R : 2,27).\n  * *Score :* 100/100 (OTE, OB baissier 1,07373–1,07568, Résistance). Distance à l'entrée : +0,71 %.\n* **XAUUSD (BEARISH) :**\n  * *Entrée réf. :* 3 710,82 | *SL :* 3 739,10 | *TP1 :* 3 675,80 (R/R : 1,24).\n  * *Score :* 82/100 (OTE, FVG H1, OB baissier). Menacé par la prime géopolitique potentielle.\n* **GBPUSD (BEARISH) :**\n  * *Entrée réf. :* 1,28215 | *SL :* 1,28637 | *TP1 :* 1,27465 (R/R : 1,78).\n  * *Score :* 72/100 (OTE, Résistance, Liquidités supérieures).\n\n---\n\n### 4. Statistiques de performance et métriques quantitatives\n\n* **Performance globale :** -1,75 R cumulé sur l'échantillon évalué.\n* **Taux de succès :** 33,3 % (1 gain, 2 pertes sur les positions cloturées analysées).\n  * *NAS100 :* 100 % (1/1).\n  * *BTCUSD :* 0 % (0/1).\n  * *GBPUSD :* 0 % (0/1).\n* **Filtre score $\\ge$ 70 :** 0 % de réussite (0 gain, 2 pertes).\n* **Constat d'apprentissage du modèle :** Les confluences techniques (OTE à -0,58 R/trade, OB et FVG à -0,38 R/trade) ainsi que les filtres macro (`MACRO_CONTRE` et `MACRO_POUR` affichant chacun -1,00 R/trade sur les premiers échantillons) restent en phase de recalibrage et requièrent une gestion prudente de l'exposition."
 }
