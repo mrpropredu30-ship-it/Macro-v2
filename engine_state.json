@@ -2033,6 +2033,92 @@
           }
         }
       }
+    },
+    "BTCUSD_BEARISH_47315.0_45752.0": {
+      "id": "BTCUSD_BEARISH_47315.0_45752.0",
+      "sym": "BTCUSD",
+      "setup_id": "BEARISH_47315.0_45752.0",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 46850.0,
+      "sl": 47315.0,
+      "tp1": 45671.0,
+      "tp2": 45423.0,
+      "rr_tp1": 2.54,
+      "confidence_score": 85,
+      "raw_confidence_score": 85,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-21T01:24:50.996897+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 85,
+        "raw_confidence_score": 85,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.54,
+        "macro": {
+          "DXY": {
+            "price": 106.272,
+            "change_24h": -0.16
+          },
+          "US10Y": {
+            "price": 4.979,
+            "change_24h": 0.16
+          },
+          "VIX": {
+            "price": 17.39,
+            "change_24h": -14.71
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "INFLATION_EMPLOI",
+            "ENERGIE_MATIERES",
+            "CRYPTO_TECH"
+          ],
+          "headlines_sample": [
+            "Shares rise in Asia, inflation and Nvidia remain a risk",
+            "Dollar off highs but supported as traders prepare to stand down for holidays",
+            "Horizon Gold targets Q2 investment decision at Gum Creek - ICYMI",
+            "Year in review: Lightning Minerals targets maiden gold resource in 2027"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PCE Price Index m/m",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -60.09
+                },
+                {
+                  "title": "Final GDP q/q",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -60.09
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -2214,8 +2300,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-20T23:40:31.286872+00:00",
-        "hours_since_event": -61.82
+        "last_seen_at": "2026-12-21T01:24:50.996897+00:00",
+        "hours_since_event": -60.09
       },
       "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
         "title": "Final GDP q/q",
@@ -2224,8 +2310,8 @@
         "forecast": "4.3%",
         "previous": "4.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-20T23:40:31.286872+00:00",
-        "hours_since_event": -61.82
+        "last_seen_at": "2026-12-21T01:24:50.996897+00:00",
+        "hours_since_event": -60.09
       },
       "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
         "title": "BOJ Gov Ueda Speaks",
@@ -2234,8 +2320,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-20T23:40:31.286872+00:00",
-        "hours_since_event": -73.41
+        "last_seen_at": "2026-12-21T01:24:50.996897+00:00",
+        "hours_since_event": -71.67
       }
     }
   },
