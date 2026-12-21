@@ -2141,15 +2141,15 @@
         "RESISTANCE",
         "MACRO_POUR"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "MANQUE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-21T14:00:11.830292+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-21T14:30:00+00:00",
+      "last_eval_at": "2026-12-21T14:53:03.616731+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 85,
@@ -2387,8 +2387,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-21T14:00:11.830292+00:00",
-        "hours_since_event": -47.5
+        "last_seen_at": "2026-12-21T14:53:03.616731+00:00",
+        "hours_since_event": -46.62
       },
       "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
         "title": "Final GDP q/q",
@@ -2397,8 +2397,8 @@
         "forecast": "4.3%",
         "previous": "4.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-21T14:00:11.830292+00:00",
-        "hours_since_event": -47.5
+        "last_seen_at": "2026-12-21T14:53:03.616731+00:00",
+        "hours_since_event": -46.62
       },
       "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
         "title": "BOJ Gov Ueda Speaks",
@@ -2407,8 +2407,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-21T14:00:11.830292+00:00",
-        "hours_since_event": -59.08
+        "last_seen_at": "2026-12-21T14:53:03.616731+00:00",
+        "hours_since_event": -58.2
       }
     }
   },
