@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-21T04:32:33.188810+00:00
+Generated At (UTC): 2026-12-21T05:33:42.261011+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
-  - DXY: price=106.33 | 24h=-0.1%
+  - DXY: price=106.333 | 24h=-0.1%
   - US10Y: price=4.979 | 24h=0.16%
   - VIX: price=17.39 | 24h=-14.71%
 
@@ -14,11 +14,11 @@ Market Regime: Consolidation / Range
   - BOJ (JPY): next_meeting=2027-01-22
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3710.82 | sl=3739.1 | tp1=3662.6 | tp2=3634.32 | RR1=1.71 | score=57 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
-  - NAS100 (BULLISH): entry=27636.6 | sl=27371.0 | tp1=28275.4 | tp2=28541.0 | RR1=2.41 | score=100 (delta=+0) | conf=[OTE, SUPPORT, MACRO_CONTRE]
-  - BTCUSD (BEARISH): entry=46747.0 | sl=47315.0 | tp1=45423.0 | tp2=45059.0 | RR1=2.33 | score=85 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06838 | tp2=1.06492 | RR1=1.83 | score=67 (delta=+0) | conf=[OTE, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.28215 | sl=1.28637 | tp1=1.27515 | tp2=1.2722 | RR1=1.66 | score=45 (delta=+0) | conf=[OTE, RESISTANCE, MACRO_POUR]
+  - XAUUSD (BEARISH): entry=3710.82 | sl=3739.1 | tp1=3671.0 | tp2=3640.12 | RR1=1.41 | score=57 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
+  - NAS100 (BULLISH): entry=27645.0 | sl=27371.0 | tp1=28286.8 | tp2=28560.8 | RR1=2.34 | score=100 (delta=+0) | conf=[OTE, SUPPORT, MACRO_CONTRE]
+  - BTCUSD (BEARISH): entry=46784.0 | sl=47375.0 | tp1=45424.0 | tp2=45070.0 | RR1=2.3 | score=85 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06655 | tp2=1.06309 | RR1=2.36 | score=73 (delta=+0) | conf=[OTE, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.28215 | sl=1.28637 | tp1=1.27515 | tp2=1.2722 | RR1=1.66 | score=45 (delta=+0) | conf=[OTE, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
   - USDJPY (BEARISH): entry=161.82 | sl=162.264 | tp1=161.121 | tp2=160.677 | RR1=1.57 | score=82 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, LIQ_BELOW, MACRO_CONTRE]
 
 [Performance Summary]
