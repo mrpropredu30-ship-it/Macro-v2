@@ -2206,6 +2206,96 @@
           }
         }
       }
+    },
+    "GBPUSD_BEARISH_1.28026_1.27528": {
+      "id": "GBPUSD_BEARISH_1.28026_1.27528",
+      "sym": "GBPUSD",
+      "setup_id": "BEARISH_1.28026_1.27528",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.27878,
+      "sl": 1.28026,
+      "tp1": 1.2722,
+      "tp2": 1.27072,
+      "rr_tp1": 4.45,
+      "confidence_score": 85,
+      "raw_confidence_score": 85,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-22T02:52:12.011392+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 85,
+        "raw_confidence_score": 85,
+        "adaptive_delta": 0,
+        "rr_tp1": 4.45,
+        "macro": {
+          "DXY": {
+            "price": 106.262,
+            "change_24h": -0.07
+          },
+          "US10Y": {
+            "price": 5.01,
+            "change_24h": -0.36
+          },
+          "VIX": {
+            "price": 17.01,
+            "change_24h": -4.44
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES",
+            "BANQUES_CENTRALES",
+            "INFLATION_EMPLOI"
+          ],
+          "headlines_sample": [
+            "3 Things Investors Should Know About OR Royalties",
+            "South Korea upgrades 2027 growth outlook as AI chip demand surges",
+            "Resolution Minerals builds on transformational year with US critical minerals push - ICYMI",
+            "South Korea sees stronger economic growth next year, aims to target inequality"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PCE Price Index m/m",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -34.63
+                },
+                {
+                  "title": "Final GDP q/q",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -34.63
+                }
+              ],
+              "headlines": [
+                "Gold prices hold losses as rising oil prices fuel inflation, Fed rate hike concern"
+              ]
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -2387,8 +2477,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T01:42:22.053051+00:00",
-        "hours_since_event": -35.79
+        "last_seen_at": "2026-12-22T02:52:12.011392+00:00",
+        "hours_since_event": -34.63
       },
       "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
         "title": "Final GDP q/q",
@@ -2397,8 +2487,8 @@
         "forecast": "4.3%",
         "previous": "4.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T01:42:22.053051+00:00",
-        "hours_since_event": -35.79
+        "last_seen_at": "2026-12-22T02:52:12.011392+00:00",
+        "hours_since_event": -34.63
       },
       "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
         "title": "BOJ Gov Ueda Speaks",
@@ -2407,8 +2497,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T01:42:22.053051+00:00",
-        "hours_since_event": -47.38
+        "last_seen_at": "2026-12-22T02:52:12.011392+00:00",
+        "hours_since_event": -46.21
       }
     }
   },
