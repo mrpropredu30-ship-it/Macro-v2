@@ -2213,11 +2213,11 @@
       "setup_id": "BEARISH_1.28026_1.27528",
       "pair": "H4/M15",
       "bias": "BEARISH",
-      "entry": 1.27875,
+      "entry": 1.27852,
       "sl": 1.28026,
-      "tp1": 1.27288,
-      "tp2": 1.27137,
-      "rr_tp1": 3.89,
+      "tp1": 1.2722,
+      "tp2": 1.27046,
+      "rr_tp1": 3.63,
       "confidence_score": 85,
       "raw_confidence_score": 85,
       "adaptive_delta": 0,
@@ -2236,7 +2236,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-22T05:49:54.958599+00:00",
+      "last_eval_at": "2026-12-22T06:59:39.018944+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 85,
@@ -2296,7 +2296,7 @@
           }
         }
       },
-      "levels_at": "2026-12-22T03:50:05.757028+00:00"
+      "levels_at": "2026-12-22T06:59:39.018944+00:00"
     }
   },
   "event_stats": {
@@ -2478,8 +2478,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T05:49:54.958599+00:00",
-        "hours_since_event": -31.67
+        "last_seen_at": "2026-12-22T06:59:39.018944+00:00",
+        "hours_since_event": -30.51
       },
       "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
         "title": "Final GDP q/q",
@@ -2488,8 +2488,8 @@
         "forecast": "4.3%",
         "previous": "4.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T05:49:54.958599+00:00",
-        "hours_since_event": -31.67
+        "last_seen_at": "2026-12-22T06:59:39.018944+00:00",
+        "hours_since_event": -30.51
       },
       "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
         "title": "BOJ Gov Ueda Speaks",
@@ -2498,8 +2498,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T05:49:54.958599+00:00",
-        "hours_since_event": -43.25
+        "last_seen_at": "2026-12-22T06:59:39.018944+00:00",
+        "hours_since_event": -42.09
       }
     }
   },
