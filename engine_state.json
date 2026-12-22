@@ -2215,9 +2215,9 @@
       "bias": "BEARISH",
       "entry": 1.27852,
       "sl": 1.28026,
-      "tp1": 1.2722,
-      "tp2": 1.27046,
-      "rr_tp1": 3.63,
+      "tp1": 1.27387,
+      "tp2": 1.27213,
+      "rr_tp1": 2.67,
       "confidence_score": 85,
       "raw_confidence_score": 85,
       "adaptive_delta": 0,
@@ -2236,7 +2236,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-22T06:59:39.018944+00:00",
+      "last_eval_at": "2026-12-22T08:06:31.095729+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 85,
@@ -2296,7 +2296,93 @@
           }
         }
       },
-      "levels_at": "2026-12-22T06:59:39.018944+00:00"
+      "levels_at": "2026-12-22T08:06:31.095729+00:00"
+    },
+    "NAS100_BEARISH_28332.5_27923.8": {
+      "id": "NAS100_BEARISH_28332.5_27923.8",
+      "sym": "NAS100",
+      "setup_id": "BEARISH_28332.5_27923.8",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 28210.7,
+      "sl": 28332.5,
+      "tp1": 27934.8,
+      "tp2": 27494.5,
+      "rr_tp1": 2.27,
+      "confidence_score": 85,
+      "raw_confidence_score": 85,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "RESISTANCE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-22T08:06:31.095729+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 85,
+        "raw_confidence_score": 85,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.27,
+        "macro": {
+          "DXY": {
+            "price": 106.289,
+            "change_24h": -0.09
+          },
+          "US10Y": {
+            "price": 5.01,
+            "change_24h": -0.36
+          },
+          "VIX": {
+            "price": 17.01,
+            "change_24h": -4.17
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "INFLATION_EMPLOI",
+            "CRYPTO_TECH",
+            "GEOPOLITIQUE",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Inflation, AI and debt will test central bankers’ mettle in 2027",
+            "UK economic growth revised down in Q3 as slowdown signs mount",
+            "UK GDP Q3 grows slower than expected as living standards stall",
+            "3 Things Investors Should Know About Integra's Q3"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PCE Price Index m/m",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -29.39
+                },
+                {
+                  "title": "Final GDP q/q",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -29.39
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -2478,8 +2564,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T06:59:39.018944+00:00",
-        "hours_since_event": -30.51
+        "last_seen_at": "2026-12-22T08:06:31.095729+00:00",
+        "hours_since_event": -29.39
       },
       "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
         "title": "Final GDP q/q",
@@ -2488,8 +2574,8 @@
         "forecast": "4.3%",
         "previous": "4.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T06:59:39.018944+00:00",
-        "hours_since_event": -30.51
+        "last_seen_at": "2026-12-22T08:06:31.095729+00:00",
+        "hours_since_event": -29.39
       },
       "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
         "title": "BOJ Gov Ueda Speaks",
@@ -2498,8 +2584,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T06:59:39.018944+00:00",
-        "hours_since_event": -42.09
+        "last_seen_at": "2026-12-22T08:06:31.095729+00:00",
+        "hours_since_event": -40.97
       }
     }
   },
