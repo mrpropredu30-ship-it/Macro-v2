@@ -2594,15 +2594,15 @@
         "LIQ_BELOW",
         "MACRO_POUR"
       ],
-      "status": "pending",
+      "status": "entered",
       "result": null,
-      "triggered": false,
+      "triggered": true,
       "outcome": "EN_COURS",
       "created_at": "2026-12-22T22:42:06.856162+00:00",
-      "entered_at": null,
+      "entered_at": "2026-12-22T22:45:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": null,
+      "last_eval_at": "2026-12-22T23:08:21.038509+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 72,
@@ -2691,7 +2691,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": null,
+      "last_eval_at": "2026-12-22T23:08:21.038509+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 60,
@@ -2943,8 +2943,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T22:42:06.856162+00:00",
-        "hours_since_event": -14.8
+        "last_seen_at": "2026-12-22T23:08:21.038509+00:00",
+        "hours_since_event": -14.36
       },
       "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
         "title": "Final GDP q/q",
@@ -2953,8 +2953,8 @@
         "forecast": "4.3%",
         "previous": "4.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T22:42:06.856162+00:00",
-        "hours_since_event": -14.8
+        "last_seen_at": "2026-12-22T23:08:21.038509+00:00",
+        "hours_since_event": -14.36
       },
       "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
         "title": "BOJ Gov Ueda Speaks",
@@ -2963,8 +2963,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T22:42:06.856162+00:00",
-        "hours_since_event": -26.38
+        "last_seen_at": "2026-12-22T23:08:21.038509+00:00",
+        "hours_since_event": -25.94
       }
     }
   },
