@@ -75,6 +75,9 @@ ASSET_CCY = {
 WIN_RESULTS = {"TP1", "TP2", "TP1_SL"}
 LOSS_RESULTS = {"SL"}
 NON_TRIGGERED_RESULTS = {"MANQUE", "EXPIRE", "REMPLACE"}
+LEVELS_VERSION = 4  # changer ce numéro remet le compteur à zéro (l'ancien suivi est archivé)
+TP1_R, TP2_R = 1.5, 2.5
+MAX_TP1_PROGRESS = 0.5  # pas de nouveau setup si le prix a déjà fait plus de la moitié du chemin vers TP1
 NEWS_MAX_AGE_HOURS = 48
 
 
@@ -870,22 +873,20 @@ def _compute_zone_bounds(anchor, ob, decimals):
     return round(ote_low, decimals), round(ote_high, decimals)
 
 
-def compute_targets(sign, entry, sl, price, levels, min_step, decimals):
-    """TP1 >= 1R et TP2 >= 2R depuis l'entrée, toujours au-delà du prix actuel."""
+def compute_targets(sign, entry, sl, decimals):
+    """TP1 = 1,5 R et TP2 = 2,5 R, calculés depuis l'entrée et le SL seuls (jamais le prix actuel)."""
     risk = abs(entry - sl)
+    return round(entry + sign * TP1_R * risk, decimals), round(entry + sign * TP2_R * risk, decimals)
 
-    def dist(x):
-        return (x - entry) * sign
 
-    ahead = sorted((float(x) for x in levels if (float(x) - price) * sign > min_step), key=dist)
-    tp1 = next((x for x in ahead if dist(x) >= risk), None)
-    if tp1 is None:
-        tp1 = entry + sign * max(1.5 * risk, (price - entry) * sign + min_step * 2)
-    floor2 = max(2.0 * risk, dist(tp1) + 0.5 * risk)
-    tp2 = next((x for x in ahead if dist(x) >= floor2), None)
-    if tp2 is None:
-        tp2 = entry + sign * max(2.5 * risk, dist(tp1) + risk)
-    return round(tp1, decimals), round(tp2, decimals)
+def setup_too_late(bias, price, entry, sl, tp1):
+    """Vrai si le prix a déjà fait une trop grande partie du chemin vers TP1, ou a déjà dépassé le SL."""
+    try:
+        price, entry, sl, tp1 = float(price), float(entry), float(sl), float(tp1)
+    except (TypeError, ValueError):
+        return False
+    sign = 1.0 if bias == "BULLISH" else -1.0
+    return (price - entry) * sign > MAX_TP1_PROGRESS * abs(tp1 - entry) or (sl - price) * sign >= 0
 
 
 def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro, anchor, adaptive_delta=0, structure_data=None):
@@ -918,10 +919,7 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
         sl_ref = float(anchor["sl_ref"]) if float(anchor["sl_ref"]) > entry_ref else max(high_clean, entry_ref) + atr_ltf * 1.2
         sl_ref = max(sl_ref, entry_ref + min_step)
     entry_ref, sl_ref = round(entry_ref, decimals), round(sl_ref, decimals)
-    tp1_ref, tp2_ref = compute_targets(
-        sign, entry_ref, sl_ref, current_price,
-        (liq_above if bull else liq_below), min_step, decimals,
-    )
+    tp1_ref, tp2_ref = compute_targets(sign, entry_ref, sl_ref, decimals)
 
     score_kwargs = dict(
         sym=sym,
@@ -1267,7 +1265,11 @@ def update_trade_log(log, setups_by_sym, bars_5m_by_sym, macro, regime, headline
             if any(waiting.get(k) != v for k, v in levels.items()):
                 waiting.update(levels, levels_at=now_iso, rr_tp1=s_info.get("rr_tp1"))
             continue
-        if any(t.get("result") == "MANQUE" for t in same):
+        # Un niveau déjà manqué ou déjà stoppé n'est pas repris.
+        if any(t.get("result") in ("MANQUE", "SL") for t in same):
+            continue
+        if setup_too_late(s_info.get("bias"), s_info.get("price"), ob.get("entry_ref"),
+                          ob.get("sl_ref"), ob.get("tp1_ref")):
             continue
         for existing_id, existing_tr in list(log.items()):
             if existing_tr.get("sym") == sym and existing_tr.get("status") == "pending" and existing_id != new_id:
@@ -1824,11 +1826,11 @@ def run_engine(
             state = {}
 
     trade_log = state.get("trade_log") if isinstance(state.get("trade_log"), dict) else {}
-    if state.get("levels_version") != 3:
-        trade_log = {}  # anciens niveaux TP faussés : statistiques remises à zéro une seule fois
-    if state.get("clean_version") != 1:
-        # Faux "sans entrée" (bougies antérieures au setup, doublons) : retirés une seule fois.
-        trade_log = {k: t for k, t in trade_log.items() if t.get("result") not in ("MANQUE", "REMPLACE")}
+    archive = state.get("archive") if isinstance(state.get("archive"), dict) else {}
+    if state.get("levels_version") != LEVELS_VERSION:
+        if trade_log:
+            archive[f"v{state.get('levels_version')}"] = trade_log
+        trade_log = {}  # nouvelles règles : les anciens trades ne sont plus comparables
         state["improvement_history"] = []
     event_stats = state.get("event_stats") if isinstance(state.get("event_stats"), dict) else {"events": {}}
     adaptive_deltas = compute_adaptive_deltas(trade_log)
@@ -1953,8 +1955,8 @@ def run_engine(
     try:
         with open(state_path, "w", encoding="utf-8") as f:
             json.dump({
-                "levels_version": 3,
-                "clean_version": 1,
+                "levels_version": LEVELS_VERSION,
+                "archive": archive,
                 "trade_log": trade_log,
                 "event_stats": event_stats,
                 "improvement_history": improvement_history,
