@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-22T22:16:53.993362+00:00",
-  "generated_at": "2026-12-22T22:16:53.993362+00:00",
+  "updated_at": "2026-12-22T22:42:06.856162+00:00",
+  "generated_at": "2026-12-22T22:42:06.856162+00:00",
   "regime": "Consolidation / Range",
   "macro": {
     "DXY": {
@@ -27,13 +27,13 @@
           "title": "Core PCE Price Index m/m",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -15.22
+          "hours_since_event": -14.8
         },
         {
           "title": "Final GDP q/q",
           "country": "USD",
           "date": "2026-12-23T08:30:00-05:00",
-          "hours_since_event": -15.22
+          "hours_since_event": -14.8
         }
       ],
       "recent_headlines": []
@@ -61,7 +61,7 @@
           "title": "BOJ Gov Ueda Speaks",
           "country": "JPY",
           "date": "2026-12-23T20:05:00-05:00",
-          "hours_since_event": -26.8
+          "hours_since_event": -26.38
         }
       ],
       "recent_headlines": []
@@ -954,7 +954,7 @@
         "setup_id": "BEARISH_3708.0_3583.9",
         "pair": "H4/M15",
         "price": 3615.8,
-        "rr_tp1": 1.69,
+        "rr_tp1": 1.5,
         "distance_entry_pct": 1.53,
         "bias": "BEARISH",
         "confidence_score": 84,
@@ -982,8 +982,8 @@
           ],
           "entry_ref": 3671.02,
           "sl_ref": 3708.0,
-          "tp1_ref": 3608.5,
-          "tp2_ref": 3571.52
+          "tp1_ref": 3615.55,
+          "tp2_ref": 3578.57
         }
       },
       "timeframes": {
@@ -1898,7 +1898,7 @@
         "setup_id": "BEARISH_28332.5_27577.8",
         "pair": "H4/M15",
         "price": 27882.2,
-        "rr_tp1": 1.27,
+        "rr_tp1": 1.5,
         "distance_entry_pct": 0.81,
         "bias": "BEARISH",
         "confidence_score": 72,
@@ -1926,7 +1926,7 @@
           ],
           "entry_ref": 28107.6,
           "sl_ref": 28332.5,
-          "tp1_ref": 27822.0,
+          "tp1_ref": 27770.2,
           "tp2_ref": 27545.3
         }
       },
@@ -1964,10 +1964,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 48541.0,
+      "price": 48421.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 48541.0,
+        "price": 48421.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -1978,65 +1978,65 @@
         "leg": {
           "dir": "BULLISH",
           "lo": 44594.0,
-          "hi": 48688.0,
-          "pos": 0.96,
+          "hi": 49473.0,
+          "pos": 0.78,
           "ote": [
-            45470.0,
-            46158.0
+            45639.0,
+            46458.0
           ]
         },
         "zones": [
           {
             "kind": "en_cours",
-            "lo": 47996.0,
-            "hi": 48856.0,
-            "low": 47996.0,
-            "high": 48856.0,
+            "lo": 47988.0,
+            "hi": 48863.0,
+            "low": 47988.0,
+            "high": 48863.0,
             "n": 4,
             "age": 58
           },
           {
             "kind": "support",
-            "lo": 47122.0,
-            "hi": 47549.0,
-            "low": 47122.0,
-            "high": 47549.0,
+            "lo": 47114.0,
+            "hi": 47556.0,
+            "low": 47114.0,
+            "high": 47556.0,
             "n": 4,
             "age": 14
           },
           {
+            "kind": "support",
+            "lo": 45503.0,
+            "hi": 46656.0,
+            "low": 45503.0,
+            "high": 46656.0,
+            "n": 8,
+            "age": 4
+          },
+          {
             "kind": "resistance",
-            "lo": 50633.0,
-            "hi": 51144.0,
-            "low": 50633.0,
-            "high": 51144.0,
+            "lo": 50626.0,
+            "hi": 51151.0,
+            "low": 50626.0,
+            "high": 51151.0,
             "n": 2,
             "age": 79
           },
           {
             "kind": "support",
-            "lo": 45510.0,
-            "hi": 46649.0,
-            "low": 45510.0,
-            "high": 46649.0,
-            "n": 8,
-            "age": 4
-          },
-          {
-            "kind": "support",
-            "lo": 43504.0,
-            "hi": 43938.0,
-            "low": 43504.0,
-            "high": 43938.0,
+            "lo": 43497.0,
+            "hi": 43945.0,
+            "low": 43497.0,
+            "high": 43945.0,
             "n": 2,
             "age": 26
           },
           {
             "kind": "resistance",
-            "lo": 57659.0,
-            "hi": 58853.0,
-            "low": 57659.0,
-            "high": 58853.0,
+            "lo": 57652.0,
+            "hi": 58860.0,
+            "low": 57652.0,
+            "high": 58860.0,
             "n": 4,
             "age": 132
           }
@@ -2162,11 +2162,12 @@
         ],
         "liquidity": {
           "above": [
-            48566.0
+            48688.0,
+            49473.0
           ],
           "below": [
-            48508.0,
-            47912.0,
+            48227.0,
+            47660.0,
             47085.0
           ]
         },
@@ -2203,13 +2204,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-22T00:00:00+00:00",
-            44990.0,
-            44997.0,
-            44916.0,
-            44916.0
-          ],
           [
             "2026-12-22T00:15:00+00:00",
             44915.0,
@@ -2829,21 +2823,28 @@
           [
             "2026-12-22T22:15:00+00:00",
             48551.0,
-            48566.0,
-            48508.0,
-            48541.0
+            49473.0,
+            48499.0,
+            48555.0
+          ],
+          [
+            "2026-12-22T22:30:00+00:00",
+            48525.0,
+            48863.0,
+            48227.0,
+            48421.0
           ]
         ]
       },
       "setup": {
-        "setup_id": "BULLISH_48688.0_44594.0",
+        "setup_id": "BULLISH_49473.0_44594.0",
         "pair": "H4/M15",
-        "price": 48541.0,
-        "rr_tp1": 2.49,
-        "distance_entry_pct": -5.62,
+        "price": 48421.0,
+        "rr_tp1": 1.5,
+        "distance_entry_pct": -4.9,
         "bias": "BULLISH",
-        "confidence_score": 90,
-        "raw_confidence_score": 90,
+        "confidence_score": 84,
+        "raw_confidence_score": 84,
         "adaptive_delta": 0,
         "entry_confluences": [
           "OTE",
@@ -2853,48 +2854,49 @@
         ],
         "ob": {
           "type": "OB Haussier",
-          "low": 45470.0,
-          "high": 46158.0,
+          "low": 45639.0,
+          "high": 46458.0,
           "liq_above": [
-            48566.0
+            48688.0,
+            49473.0
           ],
           "liq_below": [
-            48508.0,
+            48227.0,
             47912.0,
             47660.0
           ],
-          "entry_ref": 45814.0,
+          "entry_ref": 46048.0,
           "sl_ref": 44594.0,
-          "tp1_ref": 48851.0,
-          "tp2_ref": 50071.0
+          "tp1_ref": 48229.0,
+          "tp2_ref": 49683.0
         }
       },
       "timeframes": {
         "Journalier": {
           "structure": "Baissière",
           "elan": "Haussier fort",
-          "rsi": 44.9,
+          "rsi": 44.6,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Baissière",
           "elan": "Haussier fort",
-          "rsi": 67.0,
+          "rsi": 66.5,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Baissière",
           "elan": "Haussier fort",
-          "rsi": 78.2,
+          "rsi": 77.7,
           "volatilite": "Élevée",
           "ma200": "Au-dessus"
         },
         "15 min": {
           "structure": "Haussière",
           "elan": "Haussier, s'essouffle",
-          "rsi": 87.5,
+          "rsi": 83.9,
           "volatilite": "Élevée",
           "ma200": "Au-dessus"
         }
@@ -2903,10 +2905,10 @@
     "EURUSD": {
       "sym": "EURUSD",
       "name": "Euro / Dollar",
-      "price": 1.07009,
+      "price": 1.07043,
       "structure": {
         "sym": "EURUSD",
-        "price": 1.07009,
+        "price": 1.07043,
         "trend": "BEARISH",
         "signal": {
           "kind": "BOS",
@@ -2918,7 +2920,7 @@
           "dir": "BEARISH",
           "lo": 1.06655,
           "hi": 1.07817,
-          "pos": 0.3,
+          "pos": 0.33,
           "ote": [
             1.07373,
             1.07568
@@ -3101,12 +3103,12 @@
         ],
         "liquidity": {
           "above": [
-            1.07021,
-            1.07216,
-            1.07411
+            1.07055,
+            1.07296,
+            1.07492
           ],
           "below": [
-            1.06998,
+            1.07032,
             1.06803
           ]
         },
@@ -3146,13 +3148,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-22T00:00:00+00:00",
-            1.07078,
-            1.07078,
-            1.07032,
-            1.07043
-          ],
           [
             "2026-12-22T00:15:00+00:00",
             1.07043,
@@ -3773,17 +3768,24 @@
             "2026-12-22T22:15:00+00:00",
             1.07032,
             1.07032,
-            1.07009,
-            1.07009
+            1.06998,
+            1.07032
+          ],
+          [
+            "2026-12-22T22:30:00+00:00",
+            1.07055,
+            1.07055,
+            1.07032,
+            1.07043
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_1.07817_1.06655",
         "pair": "H4/M15",
-        "price": 1.07009,
-        "rr_tp1": 1.37,
-        "distance_entry_pct": 0.43,
+        "price": 1.07043,
+        "rr_tp1": 1.5,
+        "distance_entry_pct": 0.4,
         "bias": "BEARISH",
         "confidence_score": 84,
         "raw_confidence_score": 84,
@@ -3798,17 +3800,17 @@
           "low": 1.07373,
           "high": 1.07568,
           "liq_above": [
-            1.07021,
-            1.07216,
-            1.07411
+            1.07055,
+            1.07296,
+            1.07492
           ],
           "liq_below": [
-            1.06998,
+            1.07032,
             1.06803
           ],
           "entry_ref": 1.07471,
           "sl_ref": 1.07817,
-          "tp1_ref": 1.06998,
+          "tp1_ref": 1.06952,
           "tp2_ref": 1.06606
         }
       },
@@ -3816,28 +3818,28 @@
         "Journalier": {
           "structure": "Baissière",
           "elan": "Baissier, s'essouffle",
-          "rsi": 33.5,
+          "rsi": 34.0,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Range",
-          "elan": "Haussier, s'essouffle",
-          "rsi": 46.7,
+          "elan": "Haussier",
+          "rsi": 47.9,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Compression",
-          "elan": "Baissier",
-          "rsi": 49.1,
+          "elan": "Neutre",
+          "rsi": 51.7,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "15 min": {
-          "structure": "Range",
-          "elan": "Baissier fort",
-          "rsi": 43.3,
+          "structure": "Baissière",
+          "elan": "Haussier",
+          "rsi": 50.0,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         }
@@ -4090,13 +4092,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-22T00:00:00+00:00",
-            1.27774,
-            1.27774,
-            1.27724,
-            1.27729
-          ],
           [
             "2026-12-22T00:15:00+00:00",
             1.27743,
@@ -4716,8 +4711,15 @@
           [
             "2026-12-22T22:15:00+00:00",
             1.27897,
-            1.2791,
-            1.27897,
+            1.27913,
+            1.27879,
+            1.27879
+          ],
+          [
+            "2026-12-22T22:30:00+00:00",
+            1.27871,
+            1.27926,
+            1.27871,
             1.2791
           ]
         ]
@@ -4726,11 +4728,11 @@
         "setup_id": "BEARISH_1.28026_1.27439",
         "pair": "H4/M15",
         "price": 1.2791,
-        "rr_tp1": 1.13,
+        "rr_tp1": 1.5,
         "distance_entry_pct": -0.05,
         "bias": "BEARISH",
-        "confidence_score": 66,
-        "raw_confidence_score": 66,
+        "confidence_score": 72,
+        "raw_confidence_score": 72,
         "adaptive_delta": 0,
         "entry_confluences": [
           "OTE",
@@ -4756,8 +4758,8 @@
           ],
           "entry_ref": 1.27852,
           "sl_ref": 1.28026,
-          "tp1_ref": 1.27655,
-          "tp2_ref": 1.27387
+          "tp1_ref": 1.27591,
+          "tp2_ref": 1.27417
         }
       },
       "timeframes": {
@@ -4783,9 +4785,9 @@
           "ma200": "En dessous"
         },
         "15 min": {
-          "structure": "Baissière",
+          "structure": "Range",
           "elan": "Baissier",
-          "rsi": 48.4,
+          "rsi": 48.7,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         }
@@ -4794,10 +4796,10 @@
     "USDJPY": {
       "sym": "USDJPY",
       "name": "Dollar / Yen",
-      "price": 161.618,
+      "price": 161.622,
       "structure": {
         "sym": "USDJPY",
-        "price": 161.618,
+        "price": 161.622,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -4992,12 +4994,12 @@
         ],
         "liquidity": {
           "above": [
-            161.619,
+            161.629,
             161.934,
             162.25
           ],
           "below": [
-            161.617,
+            161.62,
             161.121,
             160.774
           ]
@@ -5038,13 +5040,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-22T00:00:00+00:00",
-            161.697,
-            161.763,
-            161.692,
-            161.704
-          ],
           [
             "2026-12-22T00:15:00+00:00",
             161.712,
@@ -5664,17 +5659,24 @@
           [
             "2026-12-22T22:15:00+00:00",
             161.615,
-            161.619,
-            161.614,
-            161.618
+            161.632,
+            161.609,
+            161.622
+          ],
+          [
+            "2026-12-22T22:30:00+00:00",
+            161.624,
+            161.629,
+            161.612,
+            161.622
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_162.264_160.774",
         "pair": "H4/M15",
-        "price": 161.618,
-        "rr_tp1": 1.57,
+        "price": 161.622,
+        "rr_tp1": 1.5,
         "distance_entry_pct": 0.12,
         "bias": "BEARISH",
         "confidence_score": 60,
@@ -5693,19 +5695,19 @@
           "low": 161.658,
           "high": 161.683,
           "liq_above": [
-            161.619,
+            161.629,
             161.934,
             162.25
           ],
           "liq_below": [
-            161.617,
+            161.62,
             161.121,
             160.774
           ],
           "entry_ref": 161.82,
           "sl_ref": 162.264,
-          "tp1_ref": 161.121,
-          "tp2_ref": 160.774
+          "tp1_ref": 161.154,
+          "tp2_ref": 160.71
         }
       },
       "timeframes": {
@@ -5719,21 +5721,21 @@
         "4 h": {
           "structure": "Baissière",
           "elan": "Baissier",
-          "rsi": 48.8,
+          "rsi": 49.0,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         },
         "1 h": {
           "structure": "Haussière",
           "elan": "Neutre",
-          "rsi": 48.6,
+          "rsi": 48.9,
           "volatilite": "Faible",
           "ma200": "En dessous"
         },
         "15 min": {
-          "structure": "Range",
+          "structure": "Baissière",
           "elan": "Baissier fort",
-          "rsi": 41.0,
+          "rsi": 41.8,
           "volatilite": "Faible",
           "ma200": "En dessous"
         }
@@ -5745,7 +5747,7 @@
       "setup_id": "BEARISH_3708.0_3583.9",
       "pair": "H4/M15",
       "price": 3615.8,
-      "rr_tp1": 1.69,
+      "rr_tp1": 1.5,
       "distance_entry_pct": 1.53,
       "bias": "BEARISH",
       "confidence_score": 84,
@@ -5773,15 +5775,15 @@
         ],
         "entry_ref": 3671.02,
         "sl_ref": 3708.0,
-        "tp1_ref": 3608.5,
-        "tp2_ref": 3571.52
+        "tp1_ref": 3615.55,
+        "tp2_ref": 3578.57
       }
     },
     "NAS100": {
       "setup_id": "BEARISH_28332.5_27577.8",
       "pair": "H4/M15",
       "price": 27882.2,
-      "rr_tp1": 1.27,
+      "rr_tp1": 1.5,
       "distance_entry_pct": 0.81,
       "bias": "BEARISH",
       "confidence_score": 72,
@@ -5809,19 +5811,19 @@
         ],
         "entry_ref": 28107.6,
         "sl_ref": 28332.5,
-        "tp1_ref": 27822.0,
+        "tp1_ref": 27770.2,
         "tp2_ref": 27545.3
       }
     },
     "BTCUSD": {
-      "setup_id": "BULLISH_48688.0_44594.0",
+      "setup_id": "BULLISH_49473.0_44594.0",
       "pair": "H4/M15",
-      "price": 48541.0,
-      "rr_tp1": 2.49,
-      "distance_entry_pct": -5.62,
+      "price": 48421.0,
+      "rr_tp1": 1.5,
+      "distance_entry_pct": -4.9,
       "bias": "BULLISH",
-      "confidence_score": 90,
-      "raw_confidence_score": 90,
+      "confidence_score": 84,
+      "raw_confidence_score": 84,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE",
@@ -5831,28 +5833,29 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 45470.0,
-        "high": 46158.0,
+        "low": 45639.0,
+        "high": 46458.0,
         "liq_above": [
-          48566.0
+          48688.0,
+          49473.0
         ],
         "liq_below": [
-          48508.0,
+          48227.0,
           47912.0,
           47660.0
         ],
-        "entry_ref": 45814.0,
+        "entry_ref": 46048.0,
         "sl_ref": 44594.0,
-        "tp1_ref": 48851.0,
-        "tp2_ref": 50071.0
+        "tp1_ref": 48229.0,
+        "tp2_ref": 49683.0
       }
     },
     "EURUSD": {
       "setup_id": "BEARISH_1.07817_1.06655",
       "pair": "H4/M15",
-      "price": 1.07009,
-      "rr_tp1": 1.37,
-      "distance_entry_pct": 0.43,
+      "price": 1.07043,
+      "rr_tp1": 1.5,
+      "distance_entry_pct": 0.4,
       "bias": "BEARISH",
       "confidence_score": 84,
       "raw_confidence_score": 84,
@@ -5867,17 +5870,17 @@
         "low": 1.07373,
         "high": 1.07568,
         "liq_above": [
-          1.07021,
-          1.07216,
-          1.07411
+          1.07055,
+          1.07296,
+          1.07492
         ],
         "liq_below": [
-          1.06998,
+          1.07032,
           1.06803
         ],
         "entry_ref": 1.07471,
         "sl_ref": 1.07817,
-        "tp1_ref": 1.06998,
+        "tp1_ref": 1.06952,
         "tp2_ref": 1.06606
       }
     },
@@ -5885,11 +5888,11 @@
       "setup_id": "BEARISH_1.28026_1.27439",
       "pair": "H4/M15",
       "price": 1.2791,
-      "rr_tp1": 1.13,
+      "rr_tp1": 1.5,
       "distance_entry_pct": -0.05,
       "bias": "BEARISH",
-      "confidence_score": 66,
-      "raw_confidence_score": 66,
+      "confidence_score": 72,
+      "raw_confidence_score": 72,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE",
@@ -5915,15 +5918,15 @@
         ],
         "entry_ref": 1.27852,
         "sl_ref": 1.28026,
-        "tp1_ref": 1.27655,
-        "tp2_ref": 1.27387
+        "tp1_ref": 1.27591,
+        "tp2_ref": 1.27417
       }
     },
     "USDJPY": {
       "setup_id": "BEARISH_162.264_160.774",
       "pair": "H4/M15",
-      "price": 161.618,
-      "rr_tp1": 1.57,
+      "price": 161.622,
+      "rr_tp1": 1.5,
       "distance_entry_pct": 0.12,
       "bias": "BEARISH",
       "confidence_score": 60,
@@ -5942,29 +5945,29 @@
         "low": 161.658,
         "high": 161.683,
         "liq_above": [
-          161.619,
+          161.629,
           161.934,
           162.25
         ],
         "liq_below": [
-          161.617,
+          161.62,
           161.121,
           160.774
         ],
         "entry_ref": 161.82,
         "sl_ref": 162.264,
-        "tp1_ref": 161.121,
-        "tp2_ref": 160.774
+        "tp1_ref": 161.154,
+        "tp2_ref": 160.71
       }
     }
   },
   "stats": {
-    "total_r": -2.75,
-    "total_logged": 29,
-    "closed_count": 28,
-    "wins": 1,
-    "losses": 3,
-    "winrate_pct": 25.0,
+    "total_r": 0,
+    "total_logged": 2,
+    "closed_count": 0,
+    "wins": 0,
+    "losses": 0,
+    "winrate_pct": null,
     "by_symbol": {
       "XAUUSD": {
         "wins": 0,
@@ -5973,16 +5976,16 @@
         "pct": null
       },
       "NAS100": {
-        "wins": 1,
+        "wins": 0,
         "losses": 0,
-        "done": 1,
-        "pct": 100.0
+        "done": 0,
+        "pct": null
       },
       "BTCUSD": {
         "wins": 0,
-        "losses": 1,
-        "done": 1,
-        "pct": 0.0
+        "losses": 0,
+        "done": 0,
+        "pct": null
       },
       "EURUSD": {
         "wins": 0,
@@ -5992,9 +5995,9 @@
       },
       "GBPUSD": {
         "wins": 0,
-        "losses": 2,
-        "done": 2,
-        "pct": 0.0
+        "losses": 0,
+        "done": 0,
+        "pct": null
       },
       "USDJPY": {
         "wins": 0,
@@ -6005,83 +6008,15 @@
     },
     "score_gte_70": {
       "wins": 0,
-      "losses": 3,
-      "done": 3,
-      "pct": 0.0
+      "losses": 0,
+      "done": 0,
+      "pct": null
     }
   },
-  "confluence_stats": {
-    "OTE": {
-      "wins": 1,
-      "losses": 3,
-      "pct": 25
-    },
-    "OB": {
-      "wins": 1,
-      "losses": 2,
-      "pct": 33
-    },
-    "MACRO_CONTRE": {
-      "wins": 0,
-      "losses": 1,
-      "pct": 0
-    },
-    "FVG_H1": {
-      "wins": 1,
-      "losses": 2,
-      "pct": 33
-    },
-    "LIQ_ABOVE": {
-      "wins": 1,
-      "losses": 2,
-      "pct": 33
-    },
-    "MACRO_POUR": {
-      "wins": 0,
-      "losses": 2,
-      "pct": 0
-    }
-  },
+  "confluence_stats": {},
   "macro_event_stats": {
-    "by_theme": {
-      "GEOPOLITIQUE": {
-        "wins": 0,
-        "losses": 1,
-        "pct": 0
-      },
-      "ENERGIE_MATIERES": {
-        "wins": 1,
-        "losses": 3,
-        "pct": 25
-      },
-      "CRYPTO_TECH": {
-        "wins": 1,
-        "losses": 3,
-        "pct": 25
-      },
-      "BANQUES_CENTRALES": {
-        "wins": 1,
-        "losses": 2,
-        "pct": 33
-      },
-      "INFLATION_EMPLOI": {
-        "wins": 0,
-        "losses": 2,
-        "pct": 0
-      }
-    },
-    "by_central_bank": {
-      "FED": {
-        "wins": 1,
-        "losses": 2,
-        "pct": 33
-      },
-      "BOE": {
-        "wins": 0,
-        "losses": 1,
-        "pct": 0
-      }
-    },
+    "by_theme": {},
+    "by_central_bank": {},
     "by_event_window": {
       "PROCHE_EVENT_12H": {
         "wins": 0,
@@ -6089,42 +6024,33 @@
         "pct": null
       },
       "HORS_FENETRE_EVENT": {
-        "wins": 1,
-        "losses": 3,
-        "pct": 25
+        "wins": 0,
+        "losses": 0,
+        "pct": null
       }
     }
   },
   "correction_notes": [
-    "Résultat cumulé : -2.75 R (1 R = le risque d'un trade).",
-    "Cerveau · OB : -0.58 R par trade sur 3 (en observation 3/20).",
-    "Cerveau · FVG_H1 : -0.58 R par trade sur 3 (en observation 3/20).",
-    "Cerveau · LIQ_ABOVE : -0.58 R par trade sur 3 (en observation 3/20).",
-    "Cerveau · OTE : -0.69 R par trade sur 4 (en observation 4/20).",
-    "Cerveau · MACRO_CONTRE : -1.00 R par trade sur 1 (en observation 1/20).",
-    "Cerveau · MACRO_POUR : -1.00 R par trade sur 2 (en observation 2/20)."
+    "Cerveau : aucun trade terminé pour le moment."
   ],
-  "improvement_suggestions": [
-    {
-      "area": "execution_levels",
-      "observation": "24/28 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE).",
-      "proposal": "À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement."
-    }
-  ],
-  "improvement_history": [
-    {
-      "noted_at": "2026-12-16T09:52:35.456871+00:00",
-      "area": "execution_levels",
-      "observation": "9/10 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE).",
-      "proposal": "À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement."
-    }
-  ],
+  "improvement_suggestions": [],
+  "improvement_history": [],
   "new_improvement_suggestions": [],
   "has_new_improvement_alerts": false,
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "Sailfish Enters into Definitive 20-Year Gold Purchase Agreement with Mako Mining; Reaffirms Plans to Implement Gold Price-Linked Dividend and Declares Special Dividend of US$1 per Share",
+      "published": "22/12 22:30 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "Wall Street lower on AI worries, Middle East attacks push up oil prices",
+      "published": "22/12 22:00 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Grant Cardone reveals real threat to your money",
       "published": "22/12 22:00 UTC",
       "source": "Macro/Market"
     },
@@ -6172,16 +6098,6 @@
       "title": "Goldco Study: Gold Tops Americans' Inflation Picks, but 9 in 10 Don't Own Any",
       "published": "22/12 20:40 UTC",
       "source": "Macro/Market"
-    },
-    {
-      "title": "ZetaPeak Plans Market Insights, Alerts and Portfolio Risk Tools",
-      "published": "22/12 20:16 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Argentine court convicts members of Maradona’s medical team in homicide trial",
-      "published": "22/12 20:06 UTC",
-      "source": "Macro/Market"
     }
   ],
   "events": [
@@ -6207,36 +6123,6 @@
       "previous": ""
     }
   ],
-  "brain": {
-    "OTE": {
-      "trades": 4,
-      "avg_r": -0.69,
-      "points": 0
-    },
-    "OB": {
-      "trades": 3,
-      "avg_r": -0.58,
-      "points": 0
-    },
-    "MACRO_CONTRE": {
-      "trades": 1,
-      "avg_r": -1.0,
-      "points": 0
-    },
-    "FVG_H1": {
-      "trades": 3,
-      "avg_r": -0.58,
-      "points": 0
-    },
-    "LIQ_ABOVE": {
-      "trades": 3,
-      "avg_r": -0.58,
-      "points": 0
-    },
-    "MACRO_POUR": {
-      "trades": 2,
-      "avg_r": -1.0,
-      "points": 0
-    }
-  }
+  "brain": {},
+  "ai_synthesis": "### 1. Risques Macroéconomiques et Géopolitiques\n\nLes facteurs de risque identifiés dans l'actualité et le calendrier économique menacent directement la validité de plusieurs configurations techniques :\n\n* **Tensions géopolitiques (Moyen-Orient et Ukraine) :** Les attaques signalées au Moyen-Orient poussant les prix du pétrole à la hausse, ainsi que les frappes russes en Ukraine (déclenchant une aide de 1,6 Md$ du FMI), renforcent le statut de valeur refuge du pétrole et des métaux précieux.  \n  * *Setup menacé :* **XAUUSD (Baissier)**. Un afflux vers les valeurs refuges risque d'invalider la résistance technique et la thèse vendeuse.\n* **Inquiétudes sur l'IA et volatilité des actions :** La baisse de Wall Street liée aux craintes sur l'IA et la hausse du VIX (+2,06 % à 17,36) créent des à-coups sur les indices.  \n  * *Setup concerné :* **NAS100 (Baissier)**. Bien que le biais aille dans le sens du repli, l'instabilité accrue augmente le risque de faux signaux.\n* **Échéance massive d'options Crypto (9,9 Mds$ à Noël) :** Forte probabilité de turbulences et de chasses de liquidité sur le marché des cryptoactifs.  \n  * *Setup menacé :* **BTCUSD (Haussier)**. Une poussée de volatilité baissière pourrait percer le support technique.\n* **Publications macroéconomiques majeures (États-Unis - 23/12 à 08h30 EST) :** L'indice Core PCE m/m (attendu à 0,2 % vs 0,3 %) et le PIB final q/q (attendu à 4,3 %) sont susceptibles d'induire de forts décalages sur le dollar et les rendements obligataires (US10Y à 5,011 %).  \n  * *Setups menacés :* Tous les actifs libellés en USD (**EURUSD, GBPUSD, XAUUSD, NAS100, BTCUSD, USDJPY**).\n* **Intervention de la Banque du Japon (23/12 à 20h05 EST) :** Discours du gouverneur Ueda.  \n  * *Setup menacé :* **USDJPY (Baissier)**, particulièrement sensible à toute orientation monétaire.\n\n---\n\n### 2. Régime de Marché et Statistiques Clés\n\n* **Régime global :** Consolidation / Range.\n* **DXY (Dollar Index) :** 106,134 (-0,03 % sur 24h) – phase d'hésitation.\n* **US10Y (Taux 10 ans US) :** 5,011 % (+0,02 % sur 24h) – maintien au-dessus du seuil critique des 5 %, pesant sur les conditions financières.\n* **VIX :** 17,36 (+2,06 % sur 24h) – légère remontée de la volatilité implicite.\n\n---\n\n### 3. Cartographie des Setups Techniques\n\n*Aucune configuration ne présente de garantie de succès ; la gestion du risque et le respect des niveaux d'invalidation (SL) restent obligatoires.*\n\n#### Avertissement : Setups marqués « MACRO_CONTRE » (flux macroéconomique défavorable)\n* **BTCUSD (Biais : HAUSSIER)** — *Score de confiance : 84*  \n  * *Signalement :* **`MACRO_CONTRE`**. Le setup va à l'encontre de la dynamique macro/liquidité actuelle, amplifié par l'expiration d'options imminente.  \n  * *Niveaux :* Prix actuel à 48 421,0 | Réf. Entrée : 46 048,0 (distance : -4,9 %) | SL : 44 594,0 | TP1 : 48 229,0 (R:R 1,5).\n* **USDJPY (Biais : BAISSIER)** — *Score de confiance : 60*  \n  * *Signalement :* **`MACRO_CONTRE`**. Vendre le dollar contre le yen s'oppose au différentiel de taux (US10Y > 5 %) et au risque de discours d'Ueda.  \n  * *Niveaux :* Prix actuel à 161,622 | Réf. Entrée : 161,820 (distance : +0,12 %) | SL : 162,264 | TP1 : 161,154 (R:R 1,5).\n\n#### Autres configurations (Alignement technique « MACRO_POUR »)\n* **XAUUSD (Biais : BAISSIER)** — *Score : 84*  \n  * Confluences : OTE, FVG H1, Résistance. Réf. Entrée : 3 671,02 | SL : 3 708,00 | TP1 : 3 615,55. *(Attention au risque géopolitique haussier).*\n* **EURUSD (Biais : BAISSIER)** — *Score : 84*  \n  * Confluences : OTE, Liquidité acheteuse. Réf. Entrée : 1,07471 | SL : 1,07817 | TP1 : 1,06952.\n* **NAS100 (Biais : BAISSIER)** — *Score : 72*  \n  * Confluences : OTE, FVG H1, Résistance. Réf. Entrée : 28 107,6 | SL : 28 332,5 | TP1 : 27 770,2.\n* **GBPUSD (Biais : BAISSIER)** — *Score : 72*  \n  * Confluences : OTE, FVG H1, Order Block. Réf. Entrée : 1,27852 | SL : 1,28026 | TP1 : 1,27591.\n\n---\n\n### 4. Statistiques de Performance\n\n* **Total R :** 0\n* **Trades enregistrés :** 2 (aucun trade clôturé à ce stade : 0 win, 0 loss).\n* **Winrate :** Non mesurable (*null*).  \n* **Historique :** Données insuffisantes pour évaluer la performance quantitative passée du modèle."
 }

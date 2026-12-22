@@ -1,2389 +1,2577 @@
 {
-  "levels_version": 3,
-  "clean_version": 1,
-  "trade_log": {
-    "BTCUSD_BULLISH_48659.0_47398.0": {
-      "id": "BTCUSD_BULLISH_48659.0_47398.0",
-      "sym": "BTCUSD",
-      "setup_id": "BULLISH_48659.0_47398.0",
-      "pair": "H4/M15",
-      "bias": "BULLISH",
-      "entry": 47774.0,
-      "sl": 47398.0,
-      "tp1": 48428.0,
-      "tp2": 48804.0,
-      "rr_tp1": 1.74,
-      "confidence_score": 94,
-      "raw_confidence_score": 94,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "OB",
-        "MACRO_CONTRE"
-      ],
-      "status": "closed",
-      "result": "SL",
-      "triggered": true,
-      "outcome": "PERDANT",
-      "created_at": "2026-12-13T08:59:34.212526+00:00",
-      "entered_at": "2026-12-13T10:30:00+00:00",
-      "tp1_at": null,
-      "closed_at": "2026-12-14T01:45:00+00:00",
-      "last_eval_at": "2026-12-14T02:27:54.306354+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
+  "levels_version": 4,
+  "archive": {
+    "v3": {
+      "BTCUSD_BULLISH_48659.0_47398.0": {
+        "id": "BTCUSD_BULLISH_48659.0_47398.0",
+        "sym": "BTCUSD",
+        "setup_id": "BULLISH_48659.0_47398.0",
+        "pair": "H4/M15",
+        "bias": "BULLISH",
+        "entry": 47774.0,
+        "sl": 47398.0,
+        "tp1": 48428.0,
+        "tp2": 48804.0,
+        "rr_tp1": 1.74,
         "confidence_score": 94,
         "raw_confidence_score": 94,
         "adaptive_delta": 0,
-        "rr_tp1": 1.74,
-        "macro": {
-          "DXY": {
-            "price": 105.493,
-            "change_24h": -0.18
+        "entry_confluences": [
+          "OTE",
+          "OB",
+          "MACRO_CONTRE"
+        ],
+        "status": "closed",
+        "result": "SL",
+        "triggered": true,
+        "outcome": "PERDANT",
+        "created_at": "2026-12-13T08:59:34.212526+00:00",
+        "entered_at": "2026-12-13T10:30:00+00:00",
+        "tp1_at": null,
+        "closed_at": "2026-12-14T01:45:00+00:00",
+        "last_eval_at": "2026-12-14T02:27:54.306354+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 94,
+          "raw_confidence_score": 94,
+          "adaptive_delta": 0,
+          "rr_tp1": 1.74,
+          "macro": {
+            "DXY": {
+              "price": 105.493,
+              "change_24h": -0.18
+            },
+            "US10Y": {
+              "price": 4.883,
+              "change_24h": -0.93
+            },
+            "VIX": {
+              "price": 23.25,
+              "change_24h": -11.43
+            }
           },
-          "US10Y": {
-            "price": 4.883,
-            "change_24h": -0.93
-          },
-          "VIX": {
-            "price": 23.25,
-            "change_24h": -11.43
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "GEOPOLITIQUE",
-            "ENERGIE_MATIERES",
-            "CRYPTO_TECH"
-          ],
-          "headlines_sample": [
-            "Canada, India clinch trade deal with farm tariff concessions, investment pledges",
-            "ZachXBT Calls This Altcoin a “Pump and Dump.” It Rose 20% Anyway",
-            "Mike McGlone Sounds Alarm On Bitcoin, Warns Of A Silver-Style Crash: Could BTC Fall Back Below 2021 Price Levels?",
-            "Hochschild Mining And 2 Other British Quality Stocks"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -52.51
-                },
-                {
-                  "title": "PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -52.51
-                }
-              ],
-              "headlines": []
+          "macro_snapshot": {
+            "themes": [
+              "GEOPOLITIQUE",
+              "ENERGIE_MATIERES",
+              "CRYPTO_TECH"
+            ],
+            "headlines_sample": [
+              "Canada, India clinch trade deal with farm tariff concessions, investment pledges",
+              "ZachXBT Calls This Altcoin a “Pump and Dump.” It Rose 20% Anyway",
+              "Mike McGlone Sounds Alarm On Bitcoin, Warns Of A Silver-Style Crash: Could BTC Fall Back Below 2021 Price Levels?",
+              "Hochschild Mining And 2 Other British Quality Stocks"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -52.51
+                  },
+                  {
+                    "title": "PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -52.51
+                  }
+                ],
+                "headlines": []
+              }
             }
           }
         }
-      }
-    },
-    "NAS100_BEARISH_27058.0_25638.2": {
-      "id": "NAS100_BEARISH_27058.0_25638.2",
-      "sym": "NAS100",
-      "setup_id": "BEARISH_27058.0_25638.2",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 26635.0,
-      "sl": 27058.0,
-      "tp1": 26000.5,
-      "tp2": 25577.5,
-      "rr_tp1": 1.5,
-      "confidence_score": 50,
-      "raw_confidence_score": 50,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "LIQ_ABOVE"
-      ],
-      "status": "closed",
-      "result": "TP1_SL",
-      "triggered": true,
-      "outcome": "GAGNANT",
-      "created_at": "2026-12-13T23:11:30.321226+00:00",
-      "entered_at": "2026-12-14T14:35:00+00:00",
-      "tp1_at": "2026-12-15T23:30:00+00:00",
-      "closed_at": "2026-12-17T12:20:00+00:00",
-      "last_eval_at": "2026-12-17T12:50:32.711717+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
+      },
+      "NAS100_BEARISH_27058.0_25638.2": {
+        "id": "NAS100_BEARISH_27058.0_25638.2",
+        "sym": "NAS100",
+        "setup_id": "BEARISH_27058.0_25638.2",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 26635.0,
+        "sl": 27058.0,
+        "tp1": 26000.5,
+        "tp2": 25577.5,
+        "rr_tp1": 1.5,
         "confidence_score": 50,
         "raw_confidence_score": 50,
         "adaptive_delta": 0,
-        "rr_tp1": 1.5,
-        "macro": {
-          "DXY": {
-            "price": 105.479,
-            "change_24h": -0.01
-          },
-          "US10Y": {
-            "price": 4.883,
-            "change_24h": -0.93
-          },
-          "VIX": {
-            "price": 23.25,
-            "change_24h": -11.43
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "BANQUES_CENTRALES",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "Crypto Market Today, Dec. 13: Bitcoin Hovers Near $48,000 as Historic 10-Week Losing Streak Looms",
-            "The days of BOJ’s ’magic’ guidance for markets may be numbered",
-            "Vitalik Could Lose 90% in an AI ‘Apocalypse,' but Takes a Hard Stance Like Michael Saylor",
-            "Prediction: Could 10,000 XRP Be Worth $100,000 by 2035?"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -38.31
-                },
-                {
-                  "title": "PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -38.31
-                }
-              ],
-              "headlines": [
-                "Fed Rate-Setter Defends the AI Boom He Links to Higher Rates, Slams Crypto Instead",
-                "Fed’s Kashkari says he is not seeing signs AI industry is a bubble"
-              ]
-            }
-          }
-        }
-      }
-    },
-    "USDJPY_BULLISH_161.985_160.956": {
-      "id": "USDJPY_BULLISH_161.985_160.956",
-      "sym": "USDJPY",
-      "setup_id": "BULLISH_161.985_160.956",
-      "pair": "H4/M15",
-      "bias": "BULLISH",
-      "entry": 161.262,
-      "sl": 160.956,
-      "tp1": 161.779,
-      "tp2": 162.085,
-      "rr_tp1": 1.69,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "SUPPORT",
-        "LIQ_BELOW"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-14T11:57:11.952368+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-14T23:00:00+00:00",
-      "last_eval_at": "2026-12-14T23:27:04.690503+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
-        "confidence_score": 100,
-        "raw_confidence_score": 100,
-        "adaptive_delta": 0,
-        "rr_tp1": 2.35,
-        "macro": {
-          "DXY": {
-            "price": 105.82,
-            "change_24h": 0.31
-          },
-          "US10Y": {
-            "price": 4.883,
-            "change_24h": -0.93
-          },
-          "VIX": {
-            "price": 23.28,
-            "change_24h": 1.31
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "GEOPOLITIQUE",
-            "ENERGIE_MATIERES",
-            "BANQUES_CENTRALES"
-          ],
-          "headlines_sample": [
-            "$183 Million in Bitcoin Leaves Address Idle Since 2020",
-            "Can The Russia-Ukraine War End In 2027? Watch Oil At $101, Not The Talks",
-            "The Dates That Matter Most For Newmont Stock Now",
-            "Binance’s 7,000 BTC Hack: Ex-Employee Exposes Lies and Security Failures"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -25.55
-                },
-                {
-                  "title": "PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -25.55
-                }
-              ],
-              "headlines": []
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "LIQ_ABOVE"
+        ],
+        "status": "closed",
+        "result": "TP1_SL",
+        "triggered": true,
+        "outcome": "GAGNANT",
+        "created_at": "2026-12-13T23:11:30.321226+00:00",
+        "entered_at": "2026-12-14T14:35:00+00:00",
+        "tp1_at": "2026-12-15T23:30:00+00:00",
+        "closed_at": "2026-12-17T12:20:00+00:00",
+        "last_eval_at": "2026-12-17T12:50:32.711717+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 50,
+          "raw_confidence_score": 50,
+          "adaptive_delta": 0,
+          "rr_tp1": 1.5,
+          "macro": {
+            "DXY": {
+              "price": 105.479,
+              "change_24h": -0.01
             },
-            "BOJ": {
-              "ccy": "JPY",
-              "next_meeting": "2026-12-18",
-              "events": [
-                {
-                  "title": "BOJ Policy Rate",
-                  "country": "JPY",
-                  "date": "2026-12-17T22:30:00-05:00",
-                  "hours_since_event": -87.55
-                },
-                {
-                  "title": "Monetary Policy Statement",
-                  "country": "JPY",
-                  "date": "2026-12-17T22:30:00-05:00",
-                  "hours_since_event": -87.55
-                }
-              ],
-              "headlines": []
+            "US10Y": {
+              "price": 4.883,
+              "change_24h": -0.93
+            },
+            "VIX": {
+              "price": 23.25,
+              "change_24h": -11.43
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "BANQUES_CENTRALES",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "Crypto Market Today, Dec. 13: Bitcoin Hovers Near $48,000 as Historic 10-Week Losing Streak Looms",
+              "The days of BOJ’s ’magic’ guidance for markets may be numbered",
+              "Vitalik Could Lose 90% in an AI ‘Apocalypse,' but Takes a Hard Stance Like Michael Saylor",
+              "Prediction: Could 10,000 XRP Be Worth $100,000 by 2035?"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -38.31
+                  },
+                  {
+                    "title": "PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -38.31
+                  }
+                ],
+                "headlines": [
+                  "Fed Rate-Setter Defends the AI Boom He Links to Higher Rates, Slams Crypto Instead",
+                  "Fed’s Kashkari says he is not seeing signs AI industry is a bubble"
+                ]
+              }
             }
           }
         }
       },
-      "levels_at": "2026-12-14T22:04:28.111713+00:00"
-    },
-    "GBPUSD_BEARISH_1.29281_1.28422": {
-      "id": "GBPUSD_BEARISH_1.29281_1.28422",
-      "sym": "GBPUSD",
-      "setup_id": "BEARISH_1.29281_1.28422",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 1.29025,
-      "sl": 1.29281,
-      "tp1": 1.28442,
-      "tp2": 1.28186,
-      "rr_tp1": 2.28,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "RESISTANCE",
-        "LIQ_ABOVE",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-14T19:27:31.636720+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-14T21:00:00+00:00",
-      "last_eval_at": "2026-12-14T21:59:24.777763+00:00",
-      "entry_context": {
-        "regime": "Consolidation / Range",
+      "USDJPY_BULLISH_161.985_160.956": {
+        "id": "USDJPY_BULLISH_161.985_160.956",
+        "sym": "USDJPY",
+        "setup_id": "BULLISH_161.985_160.956",
+        "pair": "H4/M15",
+        "bias": "BULLISH",
+        "entry": 161.262,
+        "sl": 160.956,
+        "tp1": 161.779,
+        "tp2": 162.085,
+        "rr_tp1": 1.69,
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "SUPPORT",
+          "LIQ_BELOW"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-14T11:57:11.952368+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-14T23:00:00+00:00",
+        "last_eval_at": "2026-12-14T23:27:04.690503+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.35,
+          "macro": {
+            "DXY": {
+              "price": 105.82,
+              "change_24h": 0.31
+            },
+            "US10Y": {
+              "price": 4.883,
+              "change_24h": -0.93
+            },
+            "VIX": {
+              "price": 23.28,
+              "change_24h": 1.31
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "GEOPOLITIQUE",
+              "ENERGIE_MATIERES",
+              "BANQUES_CENTRALES"
+            ],
+            "headlines_sample": [
+              "$183 Million in Bitcoin Leaves Address Idle Since 2020",
+              "Can The Russia-Ukraine War End In 2027? Watch Oil At $101, Not The Talks",
+              "The Dates That Matter Most For Newmont Stock Now",
+              "Binance’s 7,000 BTC Hack: Ex-Employee Exposes Lies and Security Failures"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -25.55
+                  },
+                  {
+                    "title": "PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -25.55
+                  }
+                ],
+                "headlines": []
+              },
+              "BOJ": {
+                "ccy": "JPY",
+                "next_meeting": "2026-12-18",
+                "events": [
+                  {
+                    "title": "BOJ Policy Rate",
+                    "country": "JPY",
+                    "date": "2026-12-17T22:30:00-05:00",
+                    "hours_since_event": -87.55
+                  },
+                  {
+                    "title": "Monetary Policy Statement",
+                    "country": "JPY",
+                    "date": "2026-12-17T22:30:00-05:00",
+                    "hours_since_event": -87.55
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        },
+        "levels_at": "2026-12-14T22:04:28.111713+00:00"
+      },
+      "GBPUSD_BEARISH_1.29281_1.28422": {
+        "id": "GBPUSD_BEARISH_1.29281_1.28422",
+        "sym": "GBPUSD",
+        "setup_id": "BEARISH_1.29281_1.28422",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 1.29025,
+        "sl": 1.29281,
+        "tp1": 1.28442,
+        "tp2": 1.28186,
         "rr_tp1": 2.28,
-        "macro": {
-          "DXY": {
-            "price": 105.895,
-            "change_24h": 0.38
-          },
-          "US10Y": {
-            "price": 4.855,
-            "change_24h": -0.37
-          },
-          "VIX": {
-            "price": 23.64,
-            "change_24h": 2.87
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "BANQUES_CENTRALES"
-          ],
-          "headlines_sample": [
-            "Outgoing senator has a blunt farewell message",
-            "EU lawmakers back including British EVs, Asian auto parts as ’Made in Europe’",
-            "BitMine Adds 7,578 ETH, Buys Back $121M in Shares as Tom Lee Sees Selloff Nearing End",
-            "Sector Update: Financial Stocks Softer Monday Afternoon"
-          ],
-          "events_window": [
-            {
-              "title": "Unemployment Rate",
-              "country": "GBP",
-              "date": "2026-12-15T02:00:00-05:00",
-              "hours_since_event": -11.54
-            }
-          ],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -18.04
-                },
-                {
-                  "title": "PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -18.04
-                }
-              ],
-              "headlines": [
-                "Fed’s Cook not under DOJ investigation, White House economic adviser says"
-              ]
-            },
-            "BOE": {
-              "ccy": "GBP",
-              "next_meeting": "2026-12-17",
-              "events": [
-                {
-                  "title": "Unemployment Rate",
-                  "country": "GBP",
-                  "date": "2026-12-15T02:00:00-05:00",
-                  "hours_since_event": -11.54
-                },
-                {
-                  "title": "CPI y/y",
-                  "country": "GBP",
-                  "date": "2026-12-16T02:00:00-05:00",
-                  "hours_since_event": -35.54
-                }
-              ],
-              "headlines": []
-            }
-          }
-        }
-      }
-    },
-    "XAUUSD_BEARISH_3881.2_3662.3": {
-      "id": "XAUUSD_BEARISH_3881.2_3662.3",
-      "sym": "XAUUSD",
-      "setup_id": "BEARISH_3881.2_3662.3",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 3815.97,
-      "sl": 3881.2,
-      "tp1": 3675.8,
-      "tp2": 3610.57,
-      "rr_tp1": 2.15,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "RESISTANCE"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-14T21:59:24.777763+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-14T23:30:00+00:00",
-      "last_eval_at": "2026-12-15T00:47:50.236796+00:00",
-      "entry_context": {
-        "regime": "Consolidation / Range",
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
-        "rr_tp1": 2.1,
-        "macro": {
-          "DXY": {
-            "price": 105.922,
-            "change_24h": 0.41
+        "entry_confluences": [
+          "OTE",
+          "RESISTANCE",
+          "LIQ_ABOVE",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-14T19:27:31.636720+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-14T21:00:00+00:00",
+        "last_eval_at": "2026-12-14T21:59:24.777763+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.28,
+          "macro": {
+            "DXY": {
+              "price": 105.895,
+              "change_24h": 0.38
+            },
+            "US10Y": {
+              "price": 4.855,
+              "change_24h": -0.37
+            },
+            "VIX": {
+              "price": 23.64,
+              "change_24h": 2.87
+            }
           },
-          "US10Y": {
-            "price": 4.859,
-            "change_24h": -0.29
-          },
-          "VIX": {
-            "price": 24.58,
-            "change_24h": 6.96
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "GEOPOLITIQUE",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "Eric Trump Loses $1 Billion, 80 Percent of His Fortune, Due to Struggling Cryptocurrency Venture",
-            "SpaceX shares donated to 2 million Trump accounts",
-            "Here's what buying $1,000 of Bitcoin can cost you, and why you never see the fee",
-            "Explainer-Five questions US lawmakers are likely to ask Lutnick involving Nvidia"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -15.51
-                },
-                {
-                  "title": "PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -15.51
-                }
-              ],
-              "headlines": []
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "BANQUES_CENTRALES"
+            ],
+            "headlines_sample": [
+              "Outgoing senator has a blunt farewell message",
+              "EU lawmakers back including British EVs, Asian auto parts as ’Made in Europe’",
+              "BitMine Adds 7,578 ETH, Buys Back $121M in Shares as Tom Lee Sees Selloff Nearing End",
+              "Sector Update: Financial Stocks Softer Monday Afternoon"
+            ],
+            "events_window": [
+              {
+                "title": "Unemployment Rate",
+                "country": "GBP",
+                "date": "2026-12-15T02:00:00-05:00",
+                "hours_since_event": -11.54
+              }
+            ],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -18.04
+                  },
+                  {
+                    "title": "PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -18.04
+                  }
+                ],
+                "headlines": [
+                  "Fed’s Cook not under DOJ investigation, White House economic adviser says"
+                ]
+              },
+              "BOE": {
+                "ccy": "GBP",
+                "next_meeting": "2026-12-17",
+                "events": [
+                  {
+                    "title": "Unemployment Rate",
+                    "country": "GBP",
+                    "date": "2026-12-15T02:00:00-05:00",
+                    "hours_since_event": -11.54
+                  },
+                  {
+                    "title": "CPI y/y",
+                    "country": "GBP",
+                    "date": "2026-12-16T02:00:00-05:00",
+                    "hours_since_event": -35.54
+                  }
+                ],
+                "headlines": []
+              }
             }
           }
         }
       },
-      "levels_at": "2026-12-14T23:27:04.690503+00:00"
-    },
-    "BTCUSD_BEARISH_48665.0_46123.0": {
-      "id": "BTCUSD_BEARISH_48665.0_46123.0",
-      "sym": "BTCUSD",
-      "setup_id": "BEARISH_48665.0_46123.0",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 47908.0,
-      "sl": 48665.0,
-      "tp1": 46176.0,
-      "tp2": 45639.0,
-      "rr_tp1": 2.29,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "REMPLACE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-14T21:59:24.777763+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-14T22:04:28.111713+00:00",
-      "last_eval_at": "2026-12-14T22:04:28.111713+00:00",
-      "entry_context": {
-        "regime": "Consolidation / Range",
+      "XAUUSD_BEARISH_3881.2_3662.3": {
+        "id": "XAUUSD_BEARISH_3881.2_3662.3",
+        "sym": "XAUUSD",
+        "setup_id": "BEARISH_3881.2_3662.3",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 3815.97,
+        "sl": 3881.2,
+        "tp1": 3675.8,
+        "tp2": 3610.57,
+        "rr_tp1": 2.15,
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "RESISTANCE"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-14T21:59:24.777763+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-14T23:30:00+00:00",
+        "last_eval_at": "2026-12-15T00:47:50.236796+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.1,
+          "macro": {
+            "DXY": {
+              "price": 105.922,
+              "change_24h": 0.41
+            },
+            "US10Y": {
+              "price": 4.859,
+              "change_24h": -0.29
+            },
+            "VIX": {
+              "price": 24.58,
+              "change_24h": 6.96
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "GEOPOLITIQUE",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "Eric Trump Loses $1 Billion, 80 Percent of His Fortune, Due to Struggling Cryptocurrency Venture",
+              "SpaceX shares donated to 2 million Trump accounts",
+              "Here's what buying $1,000 of Bitcoin can cost you, and why you never see the fee",
+              "Explainer-Five questions US lawmakers are likely to ask Lutnick involving Nvidia"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -15.51
+                  },
+                  {
+                    "title": "PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -15.51
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        },
+        "levels_at": "2026-12-14T23:27:04.690503+00:00"
+      },
+      "BTCUSD_BEARISH_48665.0_46123.0": {
+        "id": "BTCUSD_BEARISH_48665.0_46123.0",
+        "sym": "BTCUSD",
+        "setup_id": "BEARISH_48665.0_46123.0",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 47908.0,
+        "sl": 48665.0,
+        "tp1": 46176.0,
+        "tp2": 45639.0,
         "rr_tp1": 2.29,
-        "macro": {
-          "DXY": {
-            "price": 105.922,
-            "change_24h": 0.41
-          },
-          "US10Y": {
-            "price": 4.859,
-            "change_24h": -0.29
-          },
-          "VIX": {
-            "price": 24.58,
-            "change_24h": 6.96
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "GEOPOLITIQUE",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "Eric Trump Loses $1 Billion, 80 Percent of His Fortune, Due to Struggling Cryptocurrency Venture",
-            "SpaceX shares donated to 2 million Trump accounts",
-            "Here's what buying $1,000 of Bitcoin can cost you, and why you never see the fee",
-            "Explainer-Five questions US lawmakers are likely to ask Lutnick involving Nvidia"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -15.51
-                },
-                {
-                  "title": "PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -15.51
-                }
-              ],
-              "headlines": []
-            }
-          }
-        }
-      }
-    },
-    "EURUSD_BEARISH_1.07945_1.074": {
-      "id": "EURUSD_BEARISH_1.07945_1.074",
-      "sym": "EURUSD",
-      "setup_id": "BEARISH_1.07945_1.074",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 1.07782,
-      "sl": 1.07945,
-      "tp1": 1.07446,
-      "tp2": 1.07283,
-      "rr_tp1": 2.06,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "LIQ_ABOVE",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-14T21:59:24.777763+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-14T22:00:00+00:00",
-      "last_eval_at": "2026-12-14T22:04:28.111713+00:00",
-      "entry_context": {
-        "regime": "Consolidation / Range",
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "REMPLACE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-14T21:59:24.777763+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-14T22:04:28.111713+00:00",
+        "last_eval_at": "2026-12-14T22:04:28.111713+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.29,
+          "macro": {
+            "DXY": {
+              "price": 105.922,
+              "change_24h": 0.41
+            },
+            "US10Y": {
+              "price": 4.859,
+              "change_24h": -0.29
+            },
+            "VIX": {
+              "price": 24.58,
+              "change_24h": 6.96
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "GEOPOLITIQUE",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "Eric Trump Loses $1 Billion, 80 Percent of His Fortune, Due to Struggling Cryptocurrency Venture",
+              "SpaceX shares donated to 2 million Trump accounts",
+              "Here's what buying $1,000 of Bitcoin can cost you, and why you never see the fee",
+              "Explainer-Five questions US lawmakers are likely to ask Lutnick involving Nvidia"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -15.51
+                  },
+                  {
+                    "title": "PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -15.51
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        }
+      },
+      "EURUSD_BEARISH_1.07945_1.074": {
+        "id": "EURUSD_BEARISH_1.07945_1.074",
+        "sym": "EURUSD",
+        "setup_id": "BEARISH_1.07945_1.074",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 1.07782,
+        "sl": 1.07945,
+        "tp1": 1.07446,
+        "tp2": 1.07283,
         "rr_tp1": 2.06,
-        "macro": {
-          "DXY": {
-            "price": 105.922,
-            "change_24h": 0.41
-          },
-          "US10Y": {
-            "price": 4.859,
-            "change_24h": -0.29
-          },
-          "VIX": {
-            "price": 24.58,
-            "change_24h": 6.96
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "GEOPOLITIQUE",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "Eric Trump Loses $1 Billion, 80 Percent of His Fortune, Due to Struggling Cryptocurrency Venture",
-            "SpaceX shares donated to 2 million Trump accounts",
-            "Here's what buying $1,000 of Bitcoin can cost you, and why you never see the fee",
-            "Explainer-Five questions US lawmakers are likely to ask Lutnick involving Nvidia"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -15.51
-                },
-                {
-                  "title": "PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -15.51
-                }
-              ],
-              "headlines": []
-            },
-            "ECB": {
-              "ccy": "EUR",
-              "next_meeting": "2026-12-17",
-              "events": [
-                {
-                  "title": "Main Refinancing Rate",
-                  "country": "EUR",
-                  "date": "2026-12-17T08:15:00-05:00",
-                  "hours_since_event": -63.26
-                },
-                {
-                  "title": "Monetary Policy Statement",
-                  "country": "EUR",
-                  "date": "2026-12-17T08:15:00-05:00",
-                  "hours_since_event": -63.26
-                }
-              ],
-              "headlines": []
-            }
-          }
-        }
-      }
-    },
-    "BTCUSD_BEARISH_48659.0_46123.0": {
-      "id": "BTCUSD_BEARISH_48659.0_46123.0",
-      "sym": "BTCUSD",
-      "setup_id": "BEARISH_48659.0_46123.0",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 47904.0,
-      "sl": 48659.0,
-      "tp1": 46285.0,
-      "tp2": 45530.0,
-      "rr_tp1": 2.14,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-14T22:04:28.111713+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-14T22:10:00+00:00",
-      "last_eval_at": "2026-12-14T23:27:04.690503+00:00",
-      "entry_context": {
-        "regime": "Consolidation / Range",
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "LIQ_ABOVE",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-14T21:59:24.777763+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-14T22:00:00+00:00",
+        "last_eval_at": "2026-12-14T22:04:28.111713+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.06,
+          "macro": {
+            "DXY": {
+              "price": 105.922,
+              "change_24h": 0.41
+            },
+            "US10Y": {
+              "price": 4.859,
+              "change_24h": -0.29
+            },
+            "VIX": {
+              "price": 24.58,
+              "change_24h": 6.96
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "GEOPOLITIQUE",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "Eric Trump Loses $1 Billion, 80 Percent of His Fortune, Due to Struggling Cryptocurrency Venture",
+              "SpaceX shares donated to 2 million Trump accounts",
+              "Here's what buying $1,000 of Bitcoin can cost you, and why you never see the fee",
+              "Explainer-Five questions US lawmakers are likely to ask Lutnick involving Nvidia"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -15.51
+                  },
+                  {
+                    "title": "PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -15.51
+                  }
+                ],
+                "headlines": []
+              },
+              "ECB": {
+                "ccy": "EUR",
+                "next_meeting": "2026-12-17",
+                "events": [
+                  {
+                    "title": "Main Refinancing Rate",
+                    "country": "EUR",
+                    "date": "2026-12-17T08:15:00-05:00",
+                    "hours_since_event": -63.26
+                  },
+                  {
+                    "title": "Monetary Policy Statement",
+                    "country": "EUR",
+                    "date": "2026-12-17T08:15:00-05:00",
+                    "hours_since_event": -63.26
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        }
+      },
+      "BTCUSD_BEARISH_48659.0_46123.0": {
+        "id": "BTCUSD_BEARISH_48659.0_46123.0",
+        "sym": "BTCUSD",
+        "setup_id": "BEARISH_48659.0_46123.0",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 47904.0,
+        "sl": 48659.0,
+        "tp1": 46285.0,
+        "tp2": 45530.0,
         "rr_tp1": 2.14,
-        "macro": {
-          "DXY": {
-            "price": 105.921,
-            "change_24h": 0.41
-          },
-          "US10Y": {
-            "price": 4.859,
-            "change_24h": -0.29
-          },
-          "VIX": {
-            "price": 24.58,
-            "change_24h": 6.96
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "GEOPOLITIQUE",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "Eric Trump Loses $1 Billion, 80 Percent of His Fortune, Due to Struggling Cryptocurrency Venture",
-            "SpaceX shares donated to 2 million Trump accounts",
-            "Here's what buying $1,000 of Bitcoin can cost you, and why you never see the fee",
-            "Explainer-Five questions US lawmakers are likely to ask Lutnick involving Nvidia"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -15.43
-                },
-                {
-                  "title": "PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -15.43
-                }
-              ],
-              "headlines": []
-            }
-          }
-        }
-      }
-    },
-    "BTCUSD_BEARISH_48665.0_45056.0": {
-      "id": "BTCUSD_BEARISH_48665.0_45056.0",
-      "sym": "BTCUSD",
-      "setup_id": "BEARISH_48665.0_45056.0",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 47590.0,
-      "sl": 48665.0,
-      "tp1": 45568.0,
-      "tp2": 44493.0,
-      "rr_tp1": 1.88,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-14T23:27:04.690503+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-15T01:00:00+00:00",
-      "last_eval_at": "2026-12-15T02:45:54.734162+00:00",
-      "entry_context": {
-        "regime": "Consolidation / Range",
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
-        "rr_tp1": 2.18,
-        "macro": {
-          "DXY": {
-            "price": 105.929,
-            "change_24h": 0.42
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-14T22:04:28.111713+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-14T22:10:00+00:00",
+        "last_eval_at": "2026-12-14T23:27:04.690503+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.14,
+          "macro": {
+            "DXY": {
+              "price": 105.921,
+              "change_24h": 0.41
+            },
+            "US10Y": {
+              "price": 4.859,
+              "change_24h": -0.29
+            },
+            "VIX": {
+              "price": 24.58,
+              "change_24h": 6.96
+            }
           },
-          "US10Y": {
-            "price": 4.859,
-            "change_24h": -0.29
-          },
-          "VIX": {
-            "price": 24.58,
-            "change_24h": 6.96
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "ENERGIE_MATIERES",
-            "CRYPTO_TECH"
-          ],
-          "headlines_sample": [
-            "Gold fund heir says he misjudged Bitcoin's bottom",
-            "US states sue to block new federal rule governing prediction markets",
-            "Stock Market Today, Dec. 14: IREN Falls Amid Sector-Wide Sell-Off and a $6 Billion Funding Gap",
-            "Titan Minerals secures $18 million to advance 3.9-million-ounce Dynasty Gold Project"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -14.05
-                },
-                {
-                  "title": "PPI m/m",
-                  "country": "USD",
-                  "date": "2026-12-15T08:30:00-05:00",
-                  "hours_since_event": -14.05
-                }
-              ],
-              "headlines": []
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "GEOPOLITIQUE",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "Eric Trump Loses $1 Billion, 80 Percent of His Fortune, Due to Struggling Cryptocurrency Venture",
+              "SpaceX shares donated to 2 million Trump accounts",
+              "Here's what buying $1,000 of Bitcoin can cost you, and why you never see the fee",
+              "Explainer-Five questions US lawmakers are likely to ask Lutnick involving Nvidia"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -15.43
+                  },
+                  {
+                    "title": "PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -15.43
+                  }
+                ],
+                "headlines": []
+              }
             }
           }
         }
       },
-      "levels_at": "2026-12-15T00:47:50.236796+00:00"
-    },
-    "XAUUSD_BEARISH_3748.2_3682.8": {
-      "id": "XAUUSD_BEARISH_3748.2_3682.8",
-      "sym": "XAUUSD",
-      "setup_id": "BEARISH_3748.2_3682.8",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 3728.71,
-      "sl": 3748.2,
-      "tp1": 3676.4,
-      "tp2": 3656.91,
-      "rr_tp1": 2.68,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "RESISTANCE"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-16T08:56:25.190379+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-16T09:20:00+00:00",
-      "last_eval_at": "2026-12-16T09:52:35.456871+00:00",
-      "entry_context": {
-        "regime": "Tendance baissière dominante",
+      "BTCUSD_BEARISH_48665.0_45056.0": {
+        "id": "BTCUSD_BEARISH_48665.0_45056.0",
+        "sym": "BTCUSD",
+        "setup_id": "BEARISH_48665.0_45056.0",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 47590.0,
+        "sl": 48665.0,
+        "tp1": 45568.0,
+        "tp2": 44493.0,
+        "rr_tp1": 1.88,
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-14T23:27:04.690503+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-15T01:00:00+00:00",
+        "last_eval_at": "2026-12-15T02:45:54.734162+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.18,
+          "macro": {
+            "DXY": {
+              "price": 105.929,
+              "change_24h": 0.42
+            },
+            "US10Y": {
+              "price": 4.859,
+              "change_24h": -0.29
+            },
+            "VIX": {
+              "price": 24.58,
+              "change_24h": 6.96
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "ENERGIE_MATIERES",
+              "CRYPTO_TECH"
+            ],
+            "headlines_sample": [
+              "Gold fund heir says he misjudged Bitcoin's bottom",
+              "US states sue to block new federal rule governing prediction markets",
+              "Stock Market Today, Dec. 14: IREN Falls Amid Sector-Wide Sell-Off and a $6 Billion Funding Gap",
+              "Titan Minerals secures $18 million to advance 3.9-million-ounce Dynasty Gold Project"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -14.05
+                  },
+                  {
+                    "title": "PPI m/m",
+                    "country": "USD",
+                    "date": "2026-12-15T08:30:00-05:00",
+                    "hours_since_event": -14.05
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        },
+        "levels_at": "2026-12-15T00:47:50.236796+00:00"
+      },
+      "XAUUSD_BEARISH_3748.2_3682.8": {
+        "id": "XAUUSD_BEARISH_3748.2_3682.8",
+        "sym": "XAUUSD",
+        "setup_id": "BEARISH_3748.2_3682.8",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 3728.71,
+        "sl": 3748.2,
+        "tp1": 3676.4,
+        "tp2": 3656.91,
         "rr_tp1": 2.68,
-        "macro": {
-          "DXY": {
-            "price": 106.232,
-            "change_24h": 0.26
-          },
-          "US10Y": {
-            "price": 4.839,
-            "change_24h": -0.41
-          },
-          "VIX": {
-            "price": 24.41,
-            "change_24h": 2.74
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "BANQUES_CENTRALES",
-            "CRYPTO_TECH",
-            "INFLATION_EMPLOI",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "European shares slip as defence stocks drag; eyes on ECB rate decision, key data",
-            "Are precious metals poised for another rally? BTIG points to two key signals",
-            "Coinbase (COIN) Raised Bitcoin Backed Borrowing Caps To $15 Million",
-            "Bill Gates Just Made A Bold Prediction About Bitcoin"
-          ],
-          "events_window": [
-            {
-              "title": "Core Retail Sales m/m",
-              "country": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "hours_since_event": -4.56
-            },
-            {
-              "title": "Retail Sales m/m",
-              "country": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "hours_since_event": -4.56
-            }
-          ],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core Retail Sales m/m",
-                  "country": "USD",
-                  "date": "2026-12-16T08:30:00-05:00",
-                  "hours_since_event": -4.56
-                },
-                {
-                  "title": "Retail Sales m/m",
-                  "country": "USD",
-                  "date": "2026-12-16T08:30:00-05:00",
-                  "hours_since_event": -4.56
-                }
-              ],
-              "headlines": []
-            }
-          }
-        }
-      }
-    },
-    "EURUSD_BEARISH_1.07817_1.07216": {
-      "id": "EURUSD_BEARISH_1.07817_1.07216",
-      "sym": "EURUSD",
-      "setup_id": "BEARISH_1.07817_1.07216",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 1.07638,
-      "sl": 1.07817,
-      "tp1": 1.07216,
-      "tp2": 1.07037,
-      "rr_tp1": 2.36,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "LIQ_ABOVE",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-16T08:56:25.190379+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-16T09:00:00+00:00",
-      "last_eval_at": "2026-12-16T09:52:35.456871+00:00",
-      "entry_context": {
-        "regime": "Tendance baissière dominante",
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "RESISTANCE"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-16T08:56:25.190379+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-16T09:20:00+00:00",
+        "last_eval_at": "2026-12-16T09:52:35.456871+00:00",
+        "entry_context": {
+          "regime": "Tendance baissière dominante",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.68,
+          "macro": {
+            "DXY": {
+              "price": 106.232,
+              "change_24h": 0.26
+            },
+            "US10Y": {
+              "price": 4.839,
+              "change_24h": -0.41
+            },
+            "VIX": {
+              "price": 24.41,
+              "change_24h": 2.74
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "BANQUES_CENTRALES",
+              "CRYPTO_TECH",
+              "INFLATION_EMPLOI",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "European shares slip as defence stocks drag; eyes on ECB rate decision, key data",
+              "Are precious metals poised for another rally? BTIG points to two key signals",
+              "Coinbase (COIN) Raised Bitcoin Backed Borrowing Caps To $15 Million",
+              "Bill Gates Just Made A Bold Prediction About Bitcoin"
+            ],
+            "events_window": [
+              {
+                "title": "Core Retail Sales m/m",
+                "country": "USD",
+                "date": "2026-12-16T08:30:00-05:00",
+                "hours_since_event": -4.56
+              },
+              {
+                "title": "Retail Sales m/m",
+                "country": "USD",
+                "date": "2026-12-16T08:30:00-05:00",
+                "hours_since_event": -4.56
+              }
+            ],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core Retail Sales m/m",
+                    "country": "USD",
+                    "date": "2026-12-16T08:30:00-05:00",
+                    "hours_since_event": -4.56
+                  },
+                  {
+                    "title": "Retail Sales m/m",
+                    "country": "USD",
+                    "date": "2026-12-16T08:30:00-05:00",
+                    "hours_since_event": -4.56
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        }
+      },
+      "EURUSD_BEARISH_1.07817_1.07216": {
+        "id": "EURUSD_BEARISH_1.07817_1.07216",
+        "sym": "EURUSD",
+        "setup_id": "BEARISH_1.07817_1.07216",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 1.07638,
+        "sl": 1.07817,
+        "tp1": 1.07216,
+        "tp2": 1.07037,
         "rr_tp1": 2.36,
-        "macro": {
-          "DXY": {
-            "price": 106.232,
-            "change_24h": 0.26
-          },
-          "US10Y": {
-            "price": 4.839,
-            "change_24h": -0.41
-          },
-          "VIX": {
-            "price": 24.41,
-            "change_24h": 2.74
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "BANQUES_CENTRALES",
-            "CRYPTO_TECH",
-            "INFLATION_EMPLOI",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "European shares slip as defence stocks drag; eyes on ECB rate decision, key data",
-            "Are precious metals poised for another rally? BTIG points to two key signals",
-            "Coinbase (COIN) Raised Bitcoin Backed Borrowing Caps To $15 Million",
-            "Bill Gates Just Made A Bold Prediction About Bitcoin"
-          ],
-          "events_window": [
-            {
-              "title": "Core Retail Sales m/m",
-              "country": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "hours_since_event": -4.56
-            },
-            {
-              "title": "Retail Sales m/m",
-              "country": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "hours_since_event": -4.56
-            }
-          ],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core Retail Sales m/m",
-                  "country": "USD",
-                  "date": "2026-12-16T08:30:00-05:00",
-                  "hours_since_event": -4.56
-                },
-                {
-                  "title": "Retail Sales m/m",
-                  "country": "USD",
-                  "date": "2026-12-16T08:30:00-05:00",
-                  "hours_since_event": -4.56
-                }
-              ],
-              "headlines": []
-            },
-            "ECB": {
-              "ccy": "EUR",
-              "next_meeting": "2026-12-17",
-              "events": [
-                {
-                  "title": "Main Refinancing Rate",
-                  "country": "EUR",
-                  "date": "2026-12-17T08:15:00-05:00",
-                  "hours_since_event": -28.31
-                },
-                {
-                  "title": "Monetary Policy Statement",
-                  "country": "EUR",
-                  "date": "2026-12-17T08:15:00-05:00",
-                  "hours_since_event": -28.31
-                }
-              ],
-              "headlines": [
-                "European shares slip as defence stocks drag; eyes on ECB rate decision, key data"
-              ]
-            }
-          }
-        }
-      }
-    },
-    "GBPUSD_BEARISH_1.28637_1.27685": {
-      "id": "GBPUSD_BEARISH_1.28637_1.27685",
-      "sym": "GBPUSD",
-      "setup_id": "BEARISH_1.28637_1.27685",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 1.28347,
-      "sl": 1.28637,
-      "tp1": 1.27766,
-      "tp2": 1.27476,
-      "rr_tp1": 2.0,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "LIQ_ABOVE",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-16T08:56:25.190379+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-16T10:20:00+00:00",
-      "last_eval_at": "2026-12-16T10:50:35.394291+00:00",
-      "entry_context": {
-        "regime": "Tendance baissière dominante",
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
-        "rr_tp1": 2.43,
-        "macro": {
-          "DXY": {
-            "price": 106.232,
-            "change_24h": 0.26
-          },
-          "US10Y": {
-            "price": 4.839,
-            "change_24h": -0.41
-          },
-          "VIX": {
-            "price": 24.41,
-            "change_24h": 2.74
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "BANQUES_CENTRALES",
-            "CRYPTO_TECH",
-            "INFLATION_EMPLOI",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "European shares slip as defence stocks drag; eyes on ECB rate decision, key data",
-            "Are precious metals poised for another rally? BTIG points to two key signals",
-            "Coinbase (COIN) Raised Bitcoin Backed Borrowing Caps To $15 Million",
-            "Bill Gates Just Made A Bold Prediction About Bitcoin"
-          ],
-          "events_window": [
-            {
-              "title": "Core Retail Sales m/m",
-              "country": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "hours_since_event": -4.56
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "LIQ_ABOVE",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-16T08:56:25.190379+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-16T09:00:00+00:00",
+        "last_eval_at": "2026-12-16T09:52:35.456871+00:00",
+        "entry_context": {
+          "regime": "Tendance baissière dominante",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.36,
+          "macro": {
+            "DXY": {
+              "price": 106.232,
+              "change_24h": 0.26
             },
-            {
-              "title": "Retail Sales m/m",
-              "country": "USD",
-              "date": "2026-12-16T08:30:00-05:00",
-              "hours_since_event": -4.56
+            "US10Y": {
+              "price": 4.839,
+              "change_24h": -0.41
+            },
+            "VIX": {
+              "price": 24.41,
+              "change_24h": 2.74
             }
-          ],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core Retail Sales m/m",
-                  "country": "USD",
-                  "date": "2026-12-16T08:30:00-05:00",
-                  "hours_since_event": -4.56
-                },
-                {
-                  "title": "Retail Sales m/m",
-                  "country": "USD",
-                  "date": "2026-12-16T08:30:00-05:00",
-                  "hours_since_event": -4.56
-                }
-              ],
-              "headlines": []
-            },
-            "BOE": {
-              "ccy": "GBP",
-              "next_meeting": "2026-12-17",
-              "events": [
-                {
-                  "title": "Monetary Policy Summary",
-                  "country": "GBP",
-                  "date": "2026-12-17T07:00:00-05:00",
-                  "hours_since_event": -27.06
-                },
-                {
-                  "title": "MPC Official Bank Rate Votes",
-                  "country": "GBP",
-                  "date": "2026-12-17T07:00:00-05:00",
-                  "hours_since_event": -27.06
-                }
-              ],
-              "headlines": []
+          },
+          "macro_snapshot": {
+            "themes": [
+              "BANQUES_CENTRALES",
+              "CRYPTO_TECH",
+              "INFLATION_EMPLOI",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "European shares slip as defence stocks drag; eyes on ECB rate decision, key data",
+              "Are precious metals poised for another rally? BTIG points to two key signals",
+              "Coinbase (COIN) Raised Bitcoin Backed Borrowing Caps To $15 Million",
+              "Bill Gates Just Made A Bold Prediction About Bitcoin"
+            ],
+            "events_window": [
+              {
+                "title": "Core Retail Sales m/m",
+                "country": "USD",
+                "date": "2026-12-16T08:30:00-05:00",
+                "hours_since_event": -4.56
+              },
+              {
+                "title": "Retail Sales m/m",
+                "country": "USD",
+                "date": "2026-12-16T08:30:00-05:00",
+                "hours_since_event": -4.56
+              }
+            ],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core Retail Sales m/m",
+                    "country": "USD",
+                    "date": "2026-12-16T08:30:00-05:00",
+                    "hours_since_event": -4.56
+                  },
+                  {
+                    "title": "Retail Sales m/m",
+                    "country": "USD",
+                    "date": "2026-12-16T08:30:00-05:00",
+                    "hours_since_event": -4.56
+                  }
+                ],
+                "headlines": []
+              },
+              "ECB": {
+                "ccy": "EUR",
+                "next_meeting": "2026-12-17",
+                "events": [
+                  {
+                    "title": "Main Refinancing Rate",
+                    "country": "EUR",
+                    "date": "2026-12-17T08:15:00-05:00",
+                    "hours_since_event": -28.31
+                  },
+                  {
+                    "title": "Monetary Policy Statement",
+                    "country": "EUR",
+                    "date": "2026-12-17T08:15:00-05:00",
+                    "hours_since_event": -28.31
+                  }
+                ],
+                "headlines": [
+                  "European shares slip as defence stocks drag; eyes on ECB rate decision, key data"
+                ]
+              }
             }
           }
         }
       },
-      "levels_at": "2026-12-16T09:52:35.456871+00:00"
-    },
-    "BTCUSD_BEARISH_46093.0_43234.0": {
-      "id": "BTCUSD_BEARISH_46093.0_43234.0",
-      "sym": "BTCUSD",
-      "setup_id": "BEARISH_46093.0_43234.0",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 45241.0,
-      "sl": 46093.0,
-      "tp1": 43137.0,
-      "tp2": 42285.0,
-      "rr_tp1": 2.47,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-16T14:51:08.689157+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-16T15:05:00+00:00",
-      "last_eval_at": "2026-12-16T15:41:13.920144+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
+      "GBPUSD_BEARISH_1.28637_1.27685": {
+        "id": "GBPUSD_BEARISH_1.28637_1.27685",
+        "sym": "GBPUSD",
+        "setup_id": "BEARISH_1.28637_1.27685",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 1.28347,
+        "sl": 1.28637,
+        "tp1": 1.27766,
+        "tp2": 1.27476,
+        "rr_tp1": 2.0,
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "LIQ_ABOVE",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-16T08:56:25.190379+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-16T10:20:00+00:00",
+        "last_eval_at": "2026-12-16T10:50:35.394291+00:00",
+        "entry_context": {
+          "regime": "Tendance baissière dominante",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.43,
+          "macro": {
+            "DXY": {
+              "price": 106.232,
+              "change_24h": 0.26
+            },
+            "US10Y": {
+              "price": 4.839,
+              "change_24h": -0.41
+            },
+            "VIX": {
+              "price": 24.41,
+              "change_24h": 2.74
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "BANQUES_CENTRALES",
+              "CRYPTO_TECH",
+              "INFLATION_EMPLOI",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "European shares slip as defence stocks drag; eyes on ECB rate decision, key data",
+              "Are precious metals poised for another rally? BTIG points to two key signals",
+              "Coinbase (COIN) Raised Bitcoin Backed Borrowing Caps To $15 Million",
+              "Bill Gates Just Made A Bold Prediction About Bitcoin"
+            ],
+            "events_window": [
+              {
+                "title": "Core Retail Sales m/m",
+                "country": "USD",
+                "date": "2026-12-16T08:30:00-05:00",
+                "hours_since_event": -4.56
+              },
+              {
+                "title": "Retail Sales m/m",
+                "country": "USD",
+                "date": "2026-12-16T08:30:00-05:00",
+                "hours_since_event": -4.56
+              }
+            ],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core Retail Sales m/m",
+                    "country": "USD",
+                    "date": "2026-12-16T08:30:00-05:00",
+                    "hours_since_event": -4.56
+                  },
+                  {
+                    "title": "Retail Sales m/m",
+                    "country": "USD",
+                    "date": "2026-12-16T08:30:00-05:00",
+                    "hours_since_event": -4.56
+                  }
+                ],
+                "headlines": []
+              },
+              "BOE": {
+                "ccy": "GBP",
+                "next_meeting": "2026-12-17",
+                "events": [
+                  {
+                    "title": "Monetary Policy Summary",
+                    "country": "GBP",
+                    "date": "2026-12-17T07:00:00-05:00",
+                    "hours_since_event": -27.06
+                  },
+                  {
+                    "title": "MPC Official Bank Rate Votes",
+                    "country": "GBP",
+                    "date": "2026-12-17T07:00:00-05:00",
+                    "hours_since_event": -27.06
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        },
+        "levels_at": "2026-12-16T09:52:35.456871+00:00"
+      },
+      "BTCUSD_BEARISH_46093.0_43234.0": {
+        "id": "BTCUSD_BEARISH_46093.0_43234.0",
+        "sym": "BTCUSD",
+        "setup_id": "BEARISH_46093.0_43234.0",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 45241.0,
+        "sl": 46093.0,
+        "tp1": 43137.0,
+        "tp2": 42285.0,
         "rr_tp1": 2.47,
-        "macro": {
-          "DXY": {
-            "price": 106.325,
-            "change_24h": 0.42
-          },
-          "US10Y": {
-            "price": 4.871,
-            "change_24h": 0.33
-          },
-          "VIX": {
-            "price": 24.47,
-            "change_24h": 0.16
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "ENERGIE_MATIERES",
-            "GEOPOLITIQUE",
-            "BANQUES_CENTRALES",
-            "INFLATION_EMPLOI"
-          ],
-          "headlines_sample": [
-            "Stock Market Today: Dow Falls As Salesforce, UnitedHealth Slide; Anthropic, Nvidia Shares Rally (Live Coverage)",
-            "MicroStrategy Moves $1.18B in Bitcoin as Its Loss Grows Bigger Than the Company. Is It Selling?",
-            "Gold vs silver 2027 outlook: Two different bets on the rebound",
-            "Cartier Reports a Landmark 2026, a Year of Strategic Achievements Creating New Growth Opportunities for Shareholders in 2027"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [],
-              "headlines": [
-                "Fed’s Bowman says closely watching inflation for clues for next rate move"
-              ]
-            }
-          }
-        }
-      }
-    },
-    "BTCUSD_BEARISH_46089.0_42683.0": {
-      "id": "BTCUSD_BEARISH_46089.0_42683.0",
-      "sym": "BTCUSD",
-      "setup_id": "BEARISH_46089.0_42683.0",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 45020.0,
-      "sl": 46089.0,
-      "tp1": 42501.0,
-      "tp2": 41432.0,
-      "rr_tp1": 2.36,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-16T15:41:13.920144+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-16T18:15:00+00:00",
-      "last_eval_at": "2026-12-16T19:16:38.155028+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
-        "rr_tp1": 2.56,
-        "macro": {
-          "DXY": {
-            "price": 106.394,
-            "change_24h": 0.46
-          },
-          "US10Y": {
-            "price": 4.875,
-            "change_24h": 0.49
-          },
-          "VIX": {
-            "price": 24.67,
-            "change_24h": -3.33
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "BANQUES_CENTRALES",
-            "ENERGIE_MATIERES",
-            "CRYPTO_TECH",
-            "INFLATION_EMPLOI"
-          ],
-          "headlines_sample": [
-            "Exclusive-OpenAI faces resistance from banks in bid for additional credit, sources say",
-            "US homebuilder sentiment falls to 15-year low in December",
-            "Fed’s Bowman backs last rate hike, won’t commit to future cuts",
-            "Kenya growth is robust but debt vulnerabilities remain, IMF says"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [],
-              "headlines": [
-                "Fed’s Bowman backs last rate hike, won’t commit to future cuts",
-                "Fed’s Bowman says she is closely watching inflation for clues for next rate move"
-              ]
-            }
-          }
-        }
-      },
-      "levels_at": "2026-12-16T18:10:37.790135+00:00"
-    },
-    "USDJPY_BULLISH_162.25_161.661": {
-      "id": "USDJPY_BULLISH_162.25_161.661",
-      "sym": "USDJPY",
-      "setup_id": "BULLISH_162.25_161.661",
-      "pair": "H4/M15",
-      "bias": "BULLISH",
-      "entry": 161.84,
-      "sl": 161.661,
-      "tp1": 162.206,
-      "tp2": 162.385,
-      "rr_tp1": 2.04,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "SUPPORT",
-        "LIQ_BELOW"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-16T17:35:44.140342+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-16T21:40:00+00:00",
-      "last_eval_at": "2026-12-16T22:36:32.914381+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
-        "confidence_score": 100,
-        "raw_confidence_score": 100,
-        "adaptive_delta": 0,
-        "rr_tp1": 2.55,
-        "macro": {
-          "DXY": {
-            "price": 106.583,
-            "change_24h": 0.85
-          },
-          "US10Y": {
-            "price": 4.891,
-            "change_24h": 1.24
-          },
-          "VIX": {
-            "price": 24.4,
-            "change_24h": -3.52
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "BANQUES_CENTRALES",
-            "CRYPTO_TECH",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "Wall St inches up in choppy trade as AI rebound wobbles, Fed hike bets linger",
-            "Coinbase Sinks 5% as Bitcoin Slides: Cramer Says Bears Think “Bitcoin Can Be Hacked”",
-            "Bitcoin's pain gauge revisits an old extreme",
-            "Exclusive-OpenAI faces resistance from banks in bid for additional credit, sources say"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [],
-              "headlines": [
-                "Wall St inches up in choppy trade as AI rebound wobbles, Fed hike bets linger",
-                "Bitcoin hovers above $42,000 as Fed rate hikes and AI jitters hit crypto"
-              ]
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-16T14:51:08.689157+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-16T15:05:00+00:00",
+        "last_eval_at": "2026-12-16T15:41:13.920144+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.47,
+          "macro": {
+            "DXY": {
+              "price": 106.325,
+              "change_24h": 0.42
             },
-            "BOJ": {
-              "ccy": "JPY",
-              "next_meeting": "2026-12-18",
-              "events": [
-                {
-                  "title": "BOJ Policy Rate",
-                  "country": "JPY",
-                  "date": "2026-12-17T22:30:00-05:00",
-                  "hours_since_event": -33.9
-                },
-                {
-                  "title": "Monetary Policy Statement",
-                  "country": "JPY",
-                  "date": "2026-12-17T22:30:00-05:00",
-                  "hours_since_event": -33.9
-                }
-              ],
-              "headlines": []
+            "US10Y": {
+              "price": 4.871,
+              "change_24h": 0.33
+            },
+            "VIX": {
+              "price": 24.47,
+              "change_24h": 0.16
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "ENERGIE_MATIERES",
+              "GEOPOLITIQUE",
+              "BANQUES_CENTRALES",
+              "INFLATION_EMPLOI"
+            ],
+            "headlines_sample": [
+              "Stock Market Today: Dow Falls As Salesforce, UnitedHealth Slide; Anthropic, Nvidia Shares Rally (Live Coverage)",
+              "MicroStrategy Moves $1.18B in Bitcoin as Its Loss Grows Bigger Than the Company. Is It Selling?",
+              "Gold vs silver 2027 outlook: Two different bets on the rebound",
+              "Cartier Reports a Landmark 2026, a Year of Strategic Achievements Creating New Growth Opportunities for Shareholders in 2027"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [],
+                "headlines": [
+                  "Fed’s Bowman says closely watching inflation for clues for next rate move"
+                ]
+              }
             }
           }
         }
       },
-      "levels_at": "2026-12-16T21:39:39.159113+00:00"
-    },
-    "NAS100_BULLISH_27064.5_25811.5": {
-      "id": "NAS100_BULLISH_27064.5_25811.5",
-      "sym": "NAS100",
-      "setup_id": "BULLISH_27064.5_25811.5",
-      "pair": "H4/M15",
-      "bias": "BULLISH",
-      "entry": 26184.8,
-      "sl": 25811.5,
-      "tp1": 26979.8,
-      "tp2": 27353.1,
-      "rr_tp1": 2.13,
-      "confidence_score": 90,
-      "raw_confidence_score": 90,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-17T12:50:32.711717+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-17T14:00:00+00:00",
-      "last_eval_at": "2026-12-17T14:48:31.530675+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
+      "BTCUSD_BEARISH_46089.0_42683.0": {
+        "id": "BTCUSD_BEARISH_46089.0_42683.0",
+        "sym": "BTCUSD",
+        "setup_id": "BEARISH_46089.0_42683.0",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 45020.0,
+        "sl": 46089.0,
+        "tp1": 42501.0,
+        "tp2": 41432.0,
+        "rr_tp1": 2.36,
+        "confidence_score": 100,
+        "raw_confidence_score": 100,
+        "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-16T15:41:13.920144+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-16T18:15:00+00:00",
+        "last_eval_at": "2026-12-16T19:16:38.155028+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.56,
+          "macro": {
+            "DXY": {
+              "price": 106.394,
+              "change_24h": 0.46
+            },
+            "US10Y": {
+              "price": 4.875,
+              "change_24h": 0.49
+            },
+            "VIX": {
+              "price": 24.67,
+              "change_24h": -3.33
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "BANQUES_CENTRALES",
+              "ENERGIE_MATIERES",
+              "CRYPTO_TECH",
+              "INFLATION_EMPLOI"
+            ],
+            "headlines_sample": [
+              "Exclusive-OpenAI faces resistance from banks in bid for additional credit, sources say",
+              "US homebuilder sentiment falls to 15-year low in December",
+              "Fed’s Bowman backs last rate hike, won’t commit to future cuts",
+              "Kenya growth is robust but debt vulnerabilities remain, IMF says"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [],
+                "headlines": [
+                  "Fed’s Bowman backs last rate hike, won’t commit to future cuts",
+                  "Fed’s Bowman says she is closely watching inflation for clues for next rate move"
+                ]
+              }
+            }
+          }
+        },
+        "levels_at": "2026-12-16T18:10:37.790135+00:00"
+      },
+      "USDJPY_BULLISH_162.25_161.661": {
+        "id": "USDJPY_BULLISH_162.25_161.661",
+        "sym": "USDJPY",
+        "setup_id": "BULLISH_162.25_161.661",
+        "pair": "H4/M15",
+        "bias": "BULLISH",
+        "entry": 161.84,
+        "sl": 161.661,
+        "tp1": 162.206,
+        "tp2": 162.385,
+        "rr_tp1": 2.04,
+        "confidence_score": 100,
+        "raw_confidence_score": 100,
+        "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "SUPPORT",
+          "LIQ_BELOW"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-16T17:35:44.140342+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-16T21:40:00+00:00",
+        "last_eval_at": "2026-12-16T22:36:32.914381+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.55,
+          "macro": {
+            "DXY": {
+              "price": 106.583,
+              "change_24h": 0.85
+            },
+            "US10Y": {
+              "price": 4.891,
+              "change_24h": 1.24
+            },
+            "VIX": {
+              "price": 24.4,
+              "change_24h": -3.52
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "BANQUES_CENTRALES",
+              "CRYPTO_TECH",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "Wall St inches up in choppy trade as AI rebound wobbles, Fed hike bets linger",
+              "Coinbase Sinks 5% as Bitcoin Slides: Cramer Says Bears Think “Bitcoin Can Be Hacked”",
+              "Bitcoin's pain gauge revisits an old extreme",
+              "Exclusive-OpenAI faces resistance from banks in bid for additional credit, sources say"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [],
+                "headlines": [
+                  "Wall St inches up in choppy trade as AI rebound wobbles, Fed hike bets linger",
+                  "Bitcoin hovers above $42,000 as Fed rate hikes and AI jitters hit crypto"
+                ]
+              },
+              "BOJ": {
+                "ccy": "JPY",
+                "next_meeting": "2026-12-18",
+                "events": [
+                  {
+                    "title": "BOJ Policy Rate",
+                    "country": "JPY",
+                    "date": "2026-12-17T22:30:00-05:00",
+                    "hours_since_event": -33.9
+                  },
+                  {
+                    "title": "Monetary Policy Statement",
+                    "country": "JPY",
+                    "date": "2026-12-17T22:30:00-05:00",
+                    "hours_since_event": -33.9
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        },
+        "levels_at": "2026-12-16T21:39:39.159113+00:00"
+      },
+      "NAS100_BULLISH_27064.5_25811.5": {
+        "id": "NAS100_BULLISH_27064.5_25811.5",
+        "sym": "NAS100",
+        "setup_id": "BULLISH_27064.5_25811.5",
+        "pair": "H4/M15",
+        "bias": "BULLISH",
+        "entry": 26184.8,
+        "sl": 25811.5,
+        "tp1": 26979.8,
+        "tp2": 27353.1,
+        "rr_tp1": 2.13,
         "confidence_score": 90,
         "raw_confidence_score": 90,
         "adaptive_delta": 0,
-        "rr_tp1": 2.36,
-        "macro": {
-          "DXY": {
-            "price": 106.265,
-            "change_24h": -0.02
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-17T12:50:32.711717+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-17T14:00:00+00:00",
+        "last_eval_at": "2026-12-17T14:48:31.530675+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 90,
+          "raw_confidence_score": 90,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.36,
+          "macro": {
+            "DXY": {
+              "price": 106.265,
+              "change_24h": -0.02
+            },
+            "US10Y": {
+              "price": 4.895,
+              "change_24h": 1.16
+            },
+            "VIX": {
+              "price": 21.97,
+              "change_24h": -9.36
+            }
           },
-          "US10Y": {
-            "price": 4.895,
-            "change_24h": 1.16
-          },
-          "VIX": {
-            "price": 21.97,
-            "change_24h": -9.36
+          "macro_snapshot": {
+            "themes": [
+              "BANQUES_CENTRALES",
+              "ENERGIE_MATIERES",
+              "INFLATION_EMPLOI"
+            ],
+            "headlines_sample": [
+              "Bank of England wrong-foots investors by holding rates but could move in February",
+              "Bank of England holds rates steady at 4% in narrow vote",
+              "Gold prices today, Thursday, December 17, 2026: Gold prices move lower on a host of economic pressures",
+              "Bank of England surprises with decision to leave rates on hold"
+            ],
+            "events_window": [],
+            "central_banks": {}
           }
         },
-        "macro_snapshot": {
-          "themes": [
-            "BANQUES_CENTRALES",
-            "ENERGIE_MATIERES",
-            "INFLATION_EMPLOI"
-          ],
-          "headlines_sample": [
-            "Bank of England wrong-foots investors by holding rates but could move in February",
-            "Bank of England holds rates steady at 4% in narrow vote",
-            "Gold prices today, Thursday, December 17, 2026: Gold prices move lower on a host of economic pressures",
-            "Bank of England surprises with decision to leave rates on hold"
-          ],
-          "events_window": [],
-          "central_banks": {}
+        "levels_at": "2026-12-17T13:56:56.686198+00:00"
+      },
+      "USDJPY_BEARISH_162.264_161.499": {
+        "id": "USDJPY_BEARISH_162.264_161.499",
+        "sym": "USDJPY",
+        "setup_id": "BEARISH_162.264_161.499",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 162.036,
+        "sl": 162.264,
+        "tp1": 161.366,
+        "tp2": 160.992,
+        "rr_tp1": 2.94,
+        "confidence_score": 78,
+        "raw_confidence_score": 78,
+        "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "LIQ_ABOVE"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-17T12:50:32.711717+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-17T12:55:00+00:00",
+        "last_eval_at": "2026-12-17T13:56:56.686198+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 78,
+          "raw_confidence_score": 78,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.94,
+          "macro": {
+            "DXY": {
+              "price": 106.265,
+              "change_24h": -0.02
+            },
+            "US10Y": {
+              "price": 4.895,
+              "change_24h": 1.16
+            },
+            "VIX": {
+              "price": 21.97,
+              "change_24h": -9.36
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "BANQUES_CENTRALES",
+              "ENERGIE_MATIERES",
+              "INFLATION_EMPLOI"
+            ],
+            "headlines_sample": [
+              "Bank of England wrong-foots investors by holding rates but could move in February",
+              "Bank of England holds rates steady at 4% in narrow vote",
+              "Gold prices today, Thursday, December 17, 2026: Gold prices move lower on a host of economic pressures",
+              "Bank of England surprises with decision to leave rates on hold"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "BOJ": {
+                "ccy": "JPY",
+                "next_meeting": "2026-12-18",
+                "events": [
+                  {
+                    "title": "BOJ Policy Rate",
+                    "country": "JPY",
+                    "date": "2026-12-17T22:30:00-05:00",
+                    "hours_since_event": -14.66
+                  },
+                  {
+                    "title": "Monetary Policy Statement",
+                    "country": "JPY",
+                    "date": "2026-12-17T22:30:00-05:00",
+                    "hours_since_event": -14.66
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
         }
       },
-      "levels_at": "2026-12-17T13:56:56.686198+00:00"
-    },
-    "USDJPY_BEARISH_162.264_161.499": {
-      "id": "USDJPY_BEARISH_162.264_161.499",
-      "sym": "USDJPY",
-      "setup_id": "BEARISH_162.264_161.499",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 162.036,
-      "sl": 162.264,
-      "tp1": 161.366,
-      "tp2": 160.992,
-      "rr_tp1": 2.94,
-      "confidence_score": 78,
-      "raw_confidence_score": 78,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "LIQ_ABOVE"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-17T12:50:32.711717+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-17T12:55:00+00:00",
-      "last_eval_at": "2026-12-17T13:56:56.686198+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
-        "confidence_score": 78,
-        "raw_confidence_score": 78,
-        "adaptive_delta": 0,
-        "rr_tp1": 2.94,
-        "macro": {
-          "DXY": {
-            "price": 106.265,
-            "change_24h": -0.02
-          },
-          "US10Y": {
-            "price": 4.895,
-            "change_24h": 1.16
-          },
-          "VIX": {
-            "price": 21.97,
-            "change_24h": -9.36
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "BANQUES_CENTRALES",
-            "ENERGIE_MATIERES",
-            "INFLATION_EMPLOI"
-          ],
-          "headlines_sample": [
-            "Bank of England wrong-foots investors by holding rates but could move in February",
-            "Bank of England holds rates steady at 4% in narrow vote",
-            "Gold prices today, Thursday, December 17, 2026: Gold prices move lower on a host of economic pressures",
-            "Bank of England surprises with decision to leave rates on hold"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "BOJ": {
-              "ccy": "JPY",
-              "next_meeting": "2026-12-18",
-              "events": [
-                {
-                  "title": "BOJ Policy Rate",
-                  "country": "JPY",
-                  "date": "2026-12-17T22:30:00-05:00",
-                  "hours_since_event": -14.66
-                },
-                {
-                  "title": "Monetary Policy Statement",
-                  "country": "JPY",
-                  "date": "2026-12-17T22:30:00-05:00",
-                  "hours_since_event": -14.66
-                }
-              ],
-              "headlines": []
-            }
-          }
-        }
-      }
-    },
-    "GBPUSD_BEARISH_1.27943_1.2722": {
-      "id": "GBPUSD_BEARISH_1.27943_1.2722",
-      "sym": "GBPUSD",
-      "setup_id": "BEARISH_1.27943_1.2722",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 1.27727,
-      "sl": 1.27943,
-      "tp1": 1.27165,
-      "tp2": 1.26949,
-      "rr_tp1": 2.6,
-      "confidence_score": 78,
-      "raw_confidence_score": 78,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "LIQ_ABOVE",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "SL",
-      "triggered": true,
-      "outcome": "PERDANT",
-      "created_at": "2026-12-17T14:48:31.530675+00:00",
-      "entered_at": "2026-12-17T16:20:00+00:00",
-      "tp1_at": null,
-      "closed_at": "2026-12-17T19:55:00+00:00",
-      "last_eval_at": "2026-12-17T20:05:26.184235+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
-        "confidence_score": 78,
-        "raw_confidence_score": 78,
-        "adaptive_delta": 0,
+      "GBPUSD_BEARISH_1.27943_1.2722": {
+        "id": "GBPUSD_BEARISH_1.27943_1.2722",
+        "sym": "GBPUSD",
+        "setup_id": "BEARISH_1.27943_1.2722",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 1.27727,
+        "sl": 1.27943,
+        "tp1": 1.27165,
+        "tp2": 1.26949,
         "rr_tp1": 2.6,
-        "macro": {
-          "DXY": {
-            "price": 106.315,
-            "change_24h": 0.02
+        "confidence_score": 78,
+        "raw_confidence_score": 78,
+        "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "LIQ_ABOVE",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "SL",
+        "triggered": true,
+        "outcome": "PERDANT",
+        "created_at": "2026-12-17T14:48:31.530675+00:00",
+        "entered_at": "2026-12-17T16:20:00+00:00",
+        "tp1_at": null,
+        "closed_at": "2026-12-17T19:55:00+00:00",
+        "last_eval_at": "2026-12-17T20:05:26.184235+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 78,
+          "raw_confidence_score": 78,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.6,
+          "macro": {
+            "DXY": {
+              "price": 106.315,
+              "change_24h": 0.02
+            },
+            "US10Y": {
+              "price": 4.955,
+              "change_24h": 1.6
+            },
+            "VIX": {
+              "price": 21.67,
+              "change_24h": -13.39
+            }
           },
-          "US10Y": {
-            "price": 4.955,
-            "change_24h": 1.6
-          },
-          "VIX": {
-            "price": 21.67,
-            "change_24h": -13.39
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "BANQUES_CENTRALES",
-            "INFLATION_EMPLOI",
-            "CRYPTO_TECH",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "ECB raises interest rates again as inflation looks stubborn",
-            "Bitcoin (BTC-USD) Today: What’s Driving the Cryptocurrency’s Price and What Investors Should Watch Next",
-            "CleanSpark Soars 13% on Texas Power Milestone, $372 Million Bitcoin Sale: CEO Cites “The Capital Intensity”",
-            "Bitcoin to $20K or $200K? Anthony Scaramucci Admits He Was Wrong as Investors Pull $1B"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "BOE": {
-              "ccy": "GBP",
-              "next_meeting": "2026-12-17",
-              "events": [],
-              "headlines": [
-                "Bank of England wrong-foots investors by holding rates but could move in February"
-              ]
+          "macro_snapshot": {
+            "themes": [
+              "BANQUES_CENTRALES",
+              "INFLATION_EMPLOI",
+              "CRYPTO_TECH",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "ECB raises interest rates again as inflation looks stubborn",
+              "Bitcoin (BTC-USD) Today: What’s Driving the Cryptocurrency’s Price and What Investors Should Watch Next",
+              "CleanSpark Soars 13% on Texas Power Milestone, $372 Million Bitcoin Sale: CEO Cites “The Capital Intensity”",
+              "Bitcoin to $20K or $200K? Anthony Scaramucci Admits He Was Wrong as Investors Pull $1B"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "BOE": {
+                "ccy": "GBP",
+                "next_meeting": "2026-12-17",
+                "events": [],
+                "headlines": [
+                  "Bank of England wrong-foots investors by holding rates but could move in February"
+                ]
+              }
             }
           }
         }
-      }
-    },
-    "BTCUSD_BULLISH_46346.0_42485.0": {
-      "id": "BTCUSD_BULLISH_46346.0_42485.0",
-      "sym": "BTCUSD",
-      "setup_id": "BULLISH_46346.0_42485.0",
-      "pair": "H4/M15",
-      "bias": "BULLISH",
-      "entry": 43663.0,
-      "sl": 42485.0,
-      "tp1": 46257.0,
-      "tp2": 47435.0,
-      "rr_tp1": 2.2,
-      "confidence_score": 100,
-      "raw_confidence_score": 100,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "MACRO_CONTRE"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-17T17:35:14.461063+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-19T00:30:00+00:00",
-      "last_eval_at": "2026-12-19T00:54:46.177656+00:00",
-      "entry_context": {
-        "regime": "Consolidation / Range",
+      },
+      "BTCUSD_BULLISH_46346.0_42485.0": {
+        "id": "BTCUSD_BULLISH_46346.0_42485.0",
+        "sym": "BTCUSD",
+        "setup_id": "BULLISH_46346.0_42485.0",
+        "pair": "H4/M15",
+        "bias": "BULLISH",
+        "entry": 43663.0,
+        "sl": 42485.0,
+        "tp1": 46257.0,
+        "tp2": 47435.0,
+        "rr_tp1": 2.2,
         "confidence_score": 100,
         "raw_confidence_score": 100,
         "adaptive_delta": 0,
-        "rr_tp1": 2.35,
-        "macro": {
-          "DXY": {
-            "price": 106.181,
-            "change_24h": -0.43
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "MACRO_CONTRE"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-17T17:35:14.461063+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-19T00:30:00+00:00",
+        "last_eval_at": "2026-12-19T00:54:46.177656+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 100,
+          "raw_confidence_score": 100,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.35,
+          "macro": {
+            "DXY": {
+              "price": 106.181,
+              "change_24h": -0.43
+            },
+            "US10Y": {
+              "price": 4.975,
+              "change_24h": 1.76
+            },
+            "VIX": {
+              "price": 20.9,
+              "change_24h": -12.88
+            }
           },
-          "US10Y": {
-            "price": 4.975,
-            "change_24h": 1.76
-          },
-          "VIX": {
-            "price": 20.9,
-            "change_24h": -12.88
+          "macro_snapshot": {
+            "themes": [
+              "BANQUES_CENTRALES",
+              "ENERGIE_MATIERES",
+              "CRYPTO_TECH",
+              "INFLATION_EMPLOI",
+              "GEOPOLITIQUE"
+            ],
+            "headlines_sample": [
+              "Bank of England wrong-foots investors by holding rates but could move in February",
+              "Tartisan Reports Silver, Lead and Gold Results and Updates Proposed Drill Program at Sill Lake near Sault Ste. Marie, Ontario",
+              "Why Wheaton Precious Metals Risks Could Look Different In ETFs",
+              "What Does Strategy (MSTR) Moving $1.18 Billion In Bitcoin Mean Now?"
+            ],
+            "events_window": [],
+            "central_banks": {}
           }
         },
-        "macro_snapshot": {
-          "themes": [
-            "BANQUES_CENTRALES",
-            "ENERGIE_MATIERES",
-            "CRYPTO_TECH",
-            "INFLATION_EMPLOI",
-            "GEOPOLITIQUE"
-          ],
-          "headlines_sample": [
-            "Bank of England wrong-foots investors by holding rates but could move in February",
-            "Tartisan Reports Silver, Lead and Gold Results and Updates Proposed Drill Program at Sill Lake near Sault Ste. Marie, Ontario",
-            "Why Wheaton Precious Metals Risks Could Look Different In ETFs",
-            "What Does Strategy (MSTR) Moving $1.18 Billion In Bitcoin Mean Now?"
-          ],
-          "events_window": [],
-          "central_banks": {}
-        }
+        "levels_at": "2026-12-17T20:43:04.567398+00:00"
       },
-      "levels_at": "2026-12-17T20:43:04.567398+00:00"
-    },
-    "XAUUSD_BEARISH_3739.1_3665.6": {
-      "id": "XAUUSD_BEARISH_3739.1_3665.6",
-      "sym": "XAUUSD",
-      "setup_id": "BEARISH_3739.1_3665.6",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 3715.83,
-      "sl": 3739.1,
-      "tp1": 3666.2,
-      "tp2": 3634.2,
-      "rr_tp1": 2.13,
-      "confidence_score": 85,
-      "raw_confidence_score": 85,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-18T09:46:55.923017+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-18T13:30:00+00:00",
-      "last_eval_at": "2026-12-18T13:52:46.636850+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
+      "XAUUSD_BEARISH_3739.1_3665.6": {
+        "id": "XAUUSD_BEARISH_3739.1_3665.6",
+        "sym": "XAUUSD",
+        "setup_id": "BEARISH_3739.1_3665.6",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 3715.83,
+        "sl": 3739.1,
+        "tp1": 3666.2,
+        "tp2": 3634.2,
+        "rr_tp1": 2.13,
         "confidence_score": 85,
         "raw_confidence_score": 85,
         "adaptive_delta": 0,
-        "rr_tp1": 3.79,
-        "macro": {
-          "DXY": {
-            "price": 106.08,
-            "change_24h": -0.19
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-18T09:46:55.923017+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-18T13:30:00+00:00",
+        "last_eval_at": "2026-12-18T13:52:46.636850+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 85,
+          "raw_confidence_score": 85,
+          "adaptive_delta": 0,
+          "rr_tp1": 3.79,
+          "macro": {
+            "DXY": {
+              "price": 106.08,
+              "change_24h": -0.19
+            },
+            "US10Y": {
+              "price": 4.971,
+              "change_24h": 1.55
+            },
+            "VIX": {
+              "price": 20.79,
+              "change_24h": -5.2
+            }
           },
-          "US10Y": {
-            "price": 4.971,
-            "change_24h": 1.55
-          },
-          "VIX": {
-            "price": 20.79,
-            "change_24h": -5.2
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "BANQUES_CENTRALES"
+            ],
+            "headlines_sample": [
+              "IREN Expands AI Cloud Services Ahead of $4 Billion Revenue Target",
+              "Micron guidance underwhelms; Bank of Japan lifts rates - what’s moving markets",
+              "Yen firms as BOJ delivers expected hike, dollar eyes best run since 2023",
+              "ECB rate hike possible in 2027, Kocher says"
+            ],
+            "events_window": [],
+            "central_banks": {}
           }
         },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "BANQUES_CENTRALES"
-          ],
-          "headlines_sample": [
-            "IREN Expands AI Cloud Services Ahead of $4 Billion Revenue Target",
-            "Micron guidance underwhelms; Bank of Japan lifts rates - what’s moving markets",
-            "Yen firms as BOJ delivers expected hike, dollar eyes best run since 2023",
-            "ECB rate hike possible in 2027, Kocher says"
-          ],
-          "events_window": [],
-          "central_banks": {}
-        }
+        "levels_at": "2026-12-18T12:51:03.380990+00:00"
       },
-      "levels_at": "2026-12-18T12:51:03.380990+00:00"
-    },
-    "NAS100_BULLISH_27798.2_27371.0": {
-      "id": "NAS100_BULLISH_27798.2_27371.0",
-      "sym": "NAS100",
-      "setup_id": "BULLISH_27798.2_27371.0",
-      "pair": "H4/M15",
-      "bias": "BULLISH",
-      "entry": 27498.3,
-      "sl": 27371.0,
-      "tp1": 27812.3,
-      "tp2": 27939.6,
-      "rr_tp1": 2.47,
-      "confidence_score": 85,
-      "raw_confidence_score": 85,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "MACRO_CONTRE"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-18T15:38:53.314754+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-18T15:40:00+00:00",
-      "last_eval_at": "2026-12-18T16:38:07.472993+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
-        "confidence_score": 85,
-        "raw_confidence_score": 85,
-        "adaptive_delta": 0,
+      "NAS100_BULLISH_27798.2_27371.0": {
+        "id": "NAS100_BULLISH_27798.2_27371.0",
+        "sym": "NAS100",
+        "setup_id": "BULLISH_27798.2_27371.0",
+        "pair": "H4/M15",
+        "bias": "BULLISH",
+        "entry": 27498.3,
+        "sl": 27371.0,
+        "tp1": 27812.3,
+        "tp2": 27939.6,
         "rr_tp1": 2.47,
-        "macro": {
-          "DXY": {
-            "price": 106.389,
-            "change_24h": 0.09
+        "confidence_score": 85,
+        "raw_confidence_score": 85,
+        "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "MACRO_CONTRE"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-18T15:38:53.314754+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-18T15:40:00+00:00",
+        "last_eval_at": "2026-12-18T16:38:07.472993+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 85,
+          "raw_confidence_score": 85,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.47,
+          "macro": {
+            "DXY": {
+              "price": 106.389,
+              "change_24h": 0.09
+            },
+            "US10Y": {
+              "price": 4.985,
+              "change_24h": 0.32
+            },
+            "VIX": {
+              "price": 19.04,
+              "change_24h": -10.1
+            }
           },
-          "US10Y": {
-            "price": 4.985,
-            "change_24h": 0.32
-          },
-          "VIX": {
-            "price": 19.04,
-            "change_24h": -10.1
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "BANQUES_CENTRALES",
-            "INFLATION_EMPLOI",
-            "CRYPTO_TECH",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "Fed’s Williams says demand-driven inflation calls for tighter monetary policy - CNBC",
-            "Yen wavers after BOJ delivers expected hike, dollar on best run since 2023",
-            "Bitcoin Open Interest Hits Record High Near 800,000 BTC as Derivatives Market Expands",
-            "The Gold Coin That Can Go in Your IRA and the Nearly Identical One That Can’t"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [],
-              "headlines": [
-                "Fed’s Williams says demand-driven inflation calls for tighter monetary policy - CNBC"
-              ]
+          "macro_snapshot": {
+            "themes": [
+              "BANQUES_CENTRALES",
+              "INFLATION_EMPLOI",
+              "CRYPTO_TECH",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "Fed’s Williams says demand-driven inflation calls for tighter monetary policy - CNBC",
+              "Yen wavers after BOJ delivers expected hike, dollar on best run since 2023",
+              "Bitcoin Open Interest Hits Record High Near 800,000 BTC as Derivatives Market Expands",
+              "The Gold Coin That Can Go in Your IRA and the Nearly Identical One That Can’t"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [],
+                "headlines": [
+                  "Fed’s Williams says demand-driven inflation calls for tighter monetary policy - CNBC"
+                ]
+              }
             }
           }
         }
-      }
-    },
-    "BTCUSD_BULLISH_47235.0_43809.0": {
-      "id": "BTCUSD_BULLISH_47235.0_43809.0",
-      "sym": "BTCUSD",
-      "setup_id": "BULLISH_47235.0_43809.0",
-      "pair": "H4/M15",
-      "bias": "BULLISH",
-      "entry": 44830.0,
-      "sl": 43809.0,
-      "tp1": 47091.0,
-      "tp2": 48112.0,
-      "rr_tp1": 2.21,
-      "confidence_score": 63,
-      "raw_confidence_score": 63,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "MACRO_CONTRE"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-19T01:53:25.259920+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-19T05:45:00+00:00",
-      "last_eval_at": "2026-12-19T06:09:39.699683+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
+      },
+      "BTCUSD_BULLISH_47235.0_43809.0": {
+        "id": "BTCUSD_BULLISH_47235.0_43809.0",
+        "sym": "BTCUSD",
+        "setup_id": "BULLISH_47235.0_43809.0",
+        "pair": "H4/M15",
+        "bias": "BULLISH",
+        "entry": 44830.0,
+        "sl": 43809.0,
+        "tp1": 47091.0,
+        "tp2": 48112.0,
+        "rr_tp1": 2.21,
         "confidence_score": 63,
         "raw_confidence_score": 63,
         "adaptive_delta": 0,
-        "rr_tp1": 2.29,
-        "macro": {
-          "DXY": {
-            "price": 106.441,
-            "change_24h": 0.35
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "MACRO_CONTRE"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-19T01:53:25.259920+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-19T05:45:00+00:00",
+        "last_eval_at": "2026-12-19T06:09:39.699683+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 63,
+          "raw_confidence_score": 63,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.29,
+          "macro": {
+            "DXY": {
+              "price": 106.441,
+              "change_24h": 0.35
+            },
+            "US10Y": {
+              "price": 4.979,
+              "change_24h": 0.16
+            },
+            "VIX": {
+              "price": 17.39,
+              "change_24h": -14.71
+            }
           },
-          "US10Y": {
-            "price": 4.979,
-            "change_24h": 0.16
-          },
-          "VIX": {
-            "price": 17.39,
-            "change_24h": -14.71
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "ENERGIE_MATIERES",
-            "INFLATION_EMPLOI",
-            "BANQUES_CENTRALES"
-          ],
-          "headlines_sample": [
-            "Does November Production Results Change The Bull Case For Parex Resources Stock?",
-            "Why the Faster Ethereum Timeline Applies to One Elliptic Curve, Not Every Asset",
-            "WESCAN GOLDFIELDS ANNOUNCES GRANT OF OPTIONS",
-            "Weekly Wrap: Bitcoin Posts Another Losing Week"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [],
-              "headlines": [
-                "Trump says he wants Fed’s Cook out, as Hassett prepares report"
-              ]
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "ENERGIE_MATIERES",
+              "INFLATION_EMPLOI",
+              "BANQUES_CENTRALES"
+            ],
+            "headlines_sample": [
+              "Does November Production Results Change The Bull Case For Parex Resources Stock?",
+              "Why the Faster Ethereum Timeline Applies to One Elliptic Curve, Not Every Asset",
+              "WESCAN GOLDFIELDS ANNOUNCES GRANT OF OPTIONS",
+              "Weekly Wrap: Bitcoin Posts Another Losing Week"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [],
+                "headlines": [
+                  "Trump says he wants Fed’s Cook out, as Hassett prepares report"
+                ]
+              }
             }
           }
-        }
+        },
+        "levels_at": "2026-12-19T04:40:25.988728+00:00"
       },
-      "levels_at": "2026-12-19T04:40:25.988728+00:00"
-    },
-    "BTCUSD_BEARISH_47375.0_45856.0": {
-      "id": "BTCUSD_BEARISH_47375.0_45856.0",
-      "sym": "BTCUSD",
-      "setup_id": "BEARISH_47375.0_45856.0",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 46922.0,
-      "sl": 47375.0,
-      "tp1": 45985.0,
-      "tp2": 45667.0,
-      "rr_tp1": 2.07,
-      "confidence_score": 90,
-      "raw_confidence_score": 90,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "OB",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-20T22:44:44.012399+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-20T22:45:00+00:00",
-      "last_eval_at": "2026-12-20T23:40:31.286872+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
+      "BTCUSD_BEARISH_47375.0_45856.0": {
+        "id": "BTCUSD_BEARISH_47375.0_45856.0",
+        "sym": "BTCUSD",
+        "setup_id": "BEARISH_47375.0_45856.0",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 46922.0,
+        "sl": 47375.0,
+        "tp1": 45985.0,
+        "tp2": 45667.0,
+        "rr_tp1": 2.07,
         "confidence_score": 90,
         "raw_confidence_score": 90,
         "adaptive_delta": 0,
-        "rr_tp1": 2.07,
-        "macro": {
-          "DXY": {
-            "price": 106.441,
-            "change_24h": 0.0
-          },
-          "US10Y": {
-            "price": 4.979,
-            "change_24h": 0.16
-          },
-          "VIX": {
-            "price": 17.39,
-            "change_24h": -14.71
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "BANQUES_CENTRALES"
-          ],
-          "headlines_sample": [
-            "Is the AI Elliptic Curve Paper Really of ‘Zero Practical Concern’ for Bitcoin?",
-            "Dubai’s New Stablecoin Rules Could Give RLUSD an Edge Over USDT. What Does It Mean for XRP?",
-            "U.S. retirement savings has a diversification problem: Apollo’s Slok",
-            "Strategy (MSTR) Drew A Death Spiral Warning Over Its 2027 Survival"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PCE Price Index m/m",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -62.75
-                },
-                {
-                  "title": "Final GDP q/q",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -62.75
-                }
-              ],
-              "headlines": []
+        "entry_confluences": [
+          "OTE",
+          "OB",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-20T22:44:44.012399+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-20T22:45:00+00:00",
+        "last_eval_at": "2026-12-20T23:40:31.286872+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 90,
+          "raw_confidence_score": 90,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.07,
+          "macro": {
+            "DXY": {
+              "price": 106.441,
+              "change_24h": 0.0
+            },
+            "US10Y": {
+              "price": 4.979,
+              "change_24h": 0.16
+            },
+            "VIX": {
+              "price": 17.39,
+              "change_24h": -14.71
             }
-          }
-        }
-      }
-    },
-    "BTCUSD_BEARISH_47315.0_45752.0": {
-      "id": "BTCUSD_BEARISH_47315.0_45752.0",
-      "sym": "BTCUSD",
-      "setup_id": "BEARISH_47315.0_45752.0",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 46850.0,
-      "sl": 47315.0,
-      "tp1": 45671.0,
-      "tp2": 45423.0,
-      "rr_tp1": 2.54,
-      "confidence_score": 85,
-      "raw_confidence_score": 85,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-21T01:24:50.996897+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-21T02:50:00+00:00",
-      "last_eval_at": "2026-12-21T03:25:33.856833+00:00",
-      "entry_context": {
-        "regime": "Transition / Mixte",
-        "confidence_score": 85,
-        "raw_confidence_score": 85,
-        "adaptive_delta": 0,
-        "rr_tp1": 2.54,
-        "macro": {
-          "DXY": {
-            "price": 106.272,
-            "change_24h": -0.16
           },
-          "US10Y": {
-            "price": 4.979,
-            "change_24h": 0.16
-          },
-          "VIX": {
-            "price": 17.39,
-            "change_24h": -14.71
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "INFLATION_EMPLOI",
-            "ENERGIE_MATIERES",
-            "CRYPTO_TECH"
-          ],
-          "headlines_sample": [
-            "Shares rise in Asia, inflation and Nvidia remain a risk",
-            "Dollar off highs but supported as traders prepare to stand down for holidays",
-            "Horizon Gold targets Q2 investment decision at Gum Creek - ICYMI",
-            "Year in review: Lightning Minerals targets maiden gold resource in 2027"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PCE Price Index m/m",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -60.09
-                },
-                {
-                  "title": "Final GDP q/q",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -60.09
-                }
-              ],
-              "headlines": []
-            }
-          }
-        }
-      }
-    },
-    "XAUUSD_BEARISH_3708.0_3642.4": {
-      "id": "XAUUSD_BEARISH_3708.0_3642.4",
-      "sym": "XAUUSD",
-      "setup_id": "BEARISH_3708.0_3642.4",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 3688.45,
-      "sl": 3708.0,
-      "tp1": 3634.2,
-      "tp2": 3614.65,
-      "rr_tp1": 2.77,
-      "confidence_score": 85,
-      "raw_confidence_score": 85,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "RESISTANCE",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-21T14:00:11.830292+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-21T14:30:00+00:00",
-      "last_eval_at": "2026-12-21T14:53:03.616731+00:00",
-      "entry_context": {
-        "regime": "Consolidation / Range",
-        "confidence_score": 85,
-        "raw_confidence_score": 85,
-        "adaptive_delta": 0,
-        "rr_tp1": 2.77,
-        "macro": {
-          "DXY": {
-            "price": 106.174,
-            "change_24h": -0.25
-          },
-          "US10Y": {
-            "price": 5.01,
-            "change_24h": 0.0
-          },
-          "VIX": {
-            "price": 17.34,
-            "change_24h": -2.31
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "ENERGIE_MATIERES",
-            "INFLATION_EMPLOI"
-          ],
-          "headlines_sample": [
-            "'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase",
-            "EU investigators to arrive in Serbia to probe deadly munitions factory blast",
-            "Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets",
-            "Rio2 Achieves Commercial Production at Fenix Gold Mine and Provides Operational Update"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PCE Price Index m/m",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -47.5
-                },
-                {
-                  "title": "Final GDP q/q",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -47.5
-                }
-              ],
-              "headlines": []
-            }
-          }
-        }
-      }
-    },
-    "GBPUSD_BEARISH_1.28026_1.27528": {
-      "id": "GBPUSD_BEARISH_1.28026_1.27528",
-      "sym": "GBPUSD",
-      "setup_id": "BEARISH_1.28026_1.27528",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 1.27852,
-      "sl": 1.28026,
-      "tp1": 1.27546,
-      "tp2": 1.27288,
-      "rr_tp1": 1.76,
-      "confidence_score": 85,
-      "raw_confidence_score": 85,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "LIQ_ABOVE",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "SL",
-      "triggered": true,
-      "outcome": "PERDANT",
-      "created_at": "2026-12-22T02:52:12.011392+00:00",
-      "entered_at": "2026-12-22T10:00:00+00:00",
-      "tp1_at": null,
-      "closed_at": "2026-12-22T13:20:00+00:00",
-      "last_eval_at": "2026-12-22T14:00:18.931668+00:00",
-      "entry_context": {
-        "regime": "Consolidation / Range",
-        "confidence_score": 85,
-        "raw_confidence_score": 85,
-        "adaptive_delta": 0,
-        "rr_tp1": 4.45,
-        "macro": {
-          "DXY": {
-            "price": 106.262,
-            "change_24h": -0.07
-          },
-          "US10Y": {
-            "price": 5.01,
-            "change_24h": -0.36
-          },
-          "VIX": {
-            "price": 17.01,
-            "change_24h": -4.44
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "ENERGIE_MATIERES",
-            "BANQUES_CENTRALES",
-            "INFLATION_EMPLOI"
-          ],
-          "headlines_sample": [
-            "3 Things Investors Should Know About OR Royalties",
-            "South Korea upgrades 2027 growth outlook as AI chip demand surges",
-            "Resolution Minerals builds on transformational year with US critical minerals push - ICYMI",
-            "South Korea sees stronger economic growth next year, aims to target inequality"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PCE Price Index m/m",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -34.63
-                },
-                {
-                  "title": "Final GDP q/q",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -34.63
-                }
-              ],
-              "headlines": [
-                "Gold prices hold losses as rising oil prices fuel inflation, Fed rate hike concern"
-              ]
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "BANQUES_CENTRALES"
+            ],
+            "headlines_sample": [
+              "Is the AI Elliptic Curve Paper Really of ‘Zero Practical Concern’ for Bitcoin?",
+              "Dubai’s New Stablecoin Rules Could Give RLUSD an Edge Over USDT. What Does It Mean for XRP?",
+              "U.S. retirement savings has a diversification problem: Apollo’s Slok",
+              "Strategy (MSTR) Drew A Death Spiral Warning Over Its 2027 Survival"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PCE Price Index m/m",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -62.75
+                  },
+                  {
+                    "title": "Final GDP q/q",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -62.75
+                  }
+                ],
+                "headlines": []
+              }
             }
           }
         }
       },
-      "levels_at": "2026-12-22T09:51:34.491070+00:00"
-    },
-    "NAS100_BEARISH_28332.5_27923.8": {
-      "id": "NAS100_BEARISH_28332.5_27923.8",
-      "sym": "NAS100",
-      "setup_id": "BEARISH_28332.5_27923.8",
-      "pair": "H4/M15",
-      "bias": "BEARISH",
-      "entry": 28210.7,
-      "sl": 28332.5,
-      "tp1": 27934.8,
-      "tp2": 27494.5,
-      "rr_tp1": 2.27,
-      "confidence_score": 85,
-      "raw_confidence_score": 85,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "RESISTANCE",
-        "MACRO_POUR"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
-      "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-22T08:06:31.095729+00:00",
-      "entered_at": null,
-      "tp1_at": null,
-      "closed_at": "2026-12-22T08:10:00+00:00",
-      "last_eval_at": "2026-12-22T08:56:06.113605+00:00",
-      "entry_context": {
-        "regime": "Consolidation / Range",
+      "BTCUSD_BEARISH_47315.0_45752.0": {
+        "id": "BTCUSD_BEARISH_47315.0_45752.0",
+        "sym": "BTCUSD",
+        "setup_id": "BEARISH_47315.0_45752.0",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 46850.0,
+        "sl": 47315.0,
+        "tp1": 45671.0,
+        "tp2": 45423.0,
+        "rr_tp1": 2.54,
         "confidence_score": 85,
         "raw_confidence_score": 85,
         "adaptive_delta": 0,
-        "rr_tp1": 2.27,
-        "macro": {
-          "DXY": {
-            "price": 106.289,
-            "change_24h": -0.09
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-21T01:24:50.996897+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-21T02:50:00+00:00",
+        "last_eval_at": "2026-12-21T03:25:33.856833+00:00",
+        "entry_context": {
+          "regime": "Transition / Mixte",
+          "confidence_score": 85,
+          "raw_confidence_score": 85,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.54,
+          "macro": {
+            "DXY": {
+              "price": 106.272,
+              "change_24h": -0.16
+            },
+            "US10Y": {
+              "price": 4.979,
+              "change_24h": 0.16
+            },
+            "VIX": {
+              "price": 17.39,
+              "change_24h": -14.71
+            }
           },
-          "US10Y": {
-            "price": 5.01,
-            "change_24h": -0.36
+          "macro_snapshot": {
+            "themes": [
+              "INFLATION_EMPLOI",
+              "ENERGIE_MATIERES",
+              "CRYPTO_TECH"
+            ],
+            "headlines_sample": [
+              "Shares rise in Asia, inflation and Nvidia remain a risk",
+              "Dollar off highs but supported as traders prepare to stand down for holidays",
+              "Horizon Gold targets Q2 investment decision at Gum Creek - ICYMI",
+              "Year in review: Lightning Minerals targets maiden gold resource in 2027"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PCE Price Index m/m",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -60.09
+                  },
+                  {
+                    "title": "Final GDP q/q",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -60.09
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        }
+      },
+      "XAUUSD_BEARISH_3708.0_3642.4": {
+        "id": "XAUUSD_BEARISH_3708.0_3642.4",
+        "sym": "XAUUSD",
+        "setup_id": "BEARISH_3708.0_3642.4",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 3688.45,
+        "sl": 3708.0,
+        "tp1": 3634.2,
+        "tp2": 3614.65,
+        "rr_tp1": 2.77,
+        "confidence_score": 85,
+        "raw_confidence_score": 85,
+        "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "RESISTANCE",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-21T14:00:11.830292+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-21T14:30:00+00:00",
+        "last_eval_at": "2026-12-21T14:53:03.616731+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 85,
+          "raw_confidence_score": 85,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.77,
+          "macro": {
+            "DXY": {
+              "price": 106.174,
+              "change_24h": -0.25
+            },
+            "US10Y": {
+              "price": 5.01,
+              "change_24h": 0.0
+            },
+            "VIX": {
+              "price": 17.34,
+              "change_24h": -2.31
+            }
           },
-          "VIX": {
-            "price": 17.01,
-            "change_24h": -4.17
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "ENERGIE_MATIERES",
+              "INFLATION_EMPLOI"
+            ],
+            "headlines_sample": [
+              "'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase",
+              "EU investigators to arrive in Serbia to probe deadly munitions factory blast",
+              "Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets",
+              "Rio2 Achieves Commercial Production at Fenix Gold Mine and Provides Operational Update"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PCE Price Index m/m",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -47.5
+                  },
+                  {
+                    "title": "Final GDP q/q",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -47.5
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        }
+      },
+      "GBPUSD_BEARISH_1.28026_1.27528": {
+        "id": "GBPUSD_BEARISH_1.28026_1.27528",
+        "sym": "GBPUSD",
+        "setup_id": "BEARISH_1.28026_1.27528",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 1.27852,
+        "sl": 1.28026,
+        "tp1": 1.27546,
+        "tp2": 1.27288,
+        "rr_tp1": 1.76,
+        "confidence_score": 85,
+        "raw_confidence_score": 85,
+        "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "LIQ_ABOVE",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "SL",
+        "triggered": true,
+        "outcome": "PERDANT",
+        "created_at": "2026-12-22T02:52:12.011392+00:00",
+        "entered_at": "2026-12-22T10:00:00+00:00",
+        "tp1_at": null,
+        "closed_at": "2026-12-22T13:20:00+00:00",
+        "last_eval_at": "2026-12-22T14:00:18.931668+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 85,
+          "raw_confidence_score": 85,
+          "adaptive_delta": 0,
+          "rr_tp1": 4.45,
+          "macro": {
+            "DXY": {
+              "price": 106.262,
+              "change_24h": -0.07
+            },
+            "US10Y": {
+              "price": 5.01,
+              "change_24h": -0.36
+            },
+            "VIX": {
+              "price": 17.01,
+              "change_24h": -4.44
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "ENERGIE_MATIERES",
+              "BANQUES_CENTRALES",
+              "INFLATION_EMPLOI"
+            ],
+            "headlines_sample": [
+              "3 Things Investors Should Know About OR Royalties",
+              "South Korea upgrades 2027 growth outlook as AI chip demand surges",
+              "Resolution Minerals builds on transformational year with US critical minerals push - ICYMI",
+              "South Korea sees stronger economic growth next year, aims to target inequality"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PCE Price Index m/m",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -34.63
+                  },
+                  {
+                    "title": "Final GDP q/q",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -34.63
+                  }
+                ],
+                "headlines": [
+                  "Gold prices hold losses as rising oil prices fuel inflation, Fed rate hike concern"
+                ]
+              }
+            }
           }
         },
-        "macro_snapshot": {
-          "themes": [
-            "INFLATION_EMPLOI",
-            "CRYPTO_TECH",
-            "GEOPOLITIQUE",
-            "ENERGIE_MATIERES"
-          ],
-          "headlines_sample": [
-            "Inflation, AI and debt will test central bankers’ mettle in 2027",
-            "UK economic growth revised down in Q3 as slowdown signs mount",
-            "UK GDP Q3 grows slower than expected as living standards stall",
-            "3 Things Investors Should Know About Integra's Q3"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PCE Price Index m/m",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -29.39
-                },
-                {
-                  "title": "Final GDP q/q",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -29.39
-                }
-              ],
-              "headlines": []
+        "levels_at": "2026-12-22T09:51:34.491070+00:00"
+      },
+      "NAS100_BEARISH_28332.5_27923.8": {
+        "id": "NAS100_BEARISH_28332.5_27923.8",
+        "sym": "NAS100",
+        "setup_id": "BEARISH_28332.5_27923.8",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 28210.7,
+        "sl": 28332.5,
+        "tp1": 27934.8,
+        "tp2": 27494.5,
+        "rr_tp1": 2.27,
+        "confidence_score": 85,
+        "raw_confidence_score": 85,
+        "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "RESISTANCE",
+          "MACRO_POUR"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-22T08:06:31.095729+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-22T08:10:00+00:00",
+        "last_eval_at": "2026-12-22T08:56:06.113605+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 85,
+          "raw_confidence_score": 85,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.27,
+          "macro": {
+            "DXY": {
+              "price": 106.289,
+              "change_24h": -0.09
+            },
+            "US10Y": {
+              "price": 5.01,
+              "change_24h": -0.36
+            },
+            "VIX": {
+              "price": 17.01,
+              "change_24h": -4.17
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "INFLATION_EMPLOI",
+              "CRYPTO_TECH",
+              "GEOPOLITIQUE",
+              "ENERGIE_MATIERES"
+            ],
+            "headlines_sample": [
+              "Inflation, AI and debt will test central bankers’ mettle in 2027",
+              "UK economic growth revised down in Q3 as slowdown signs mount",
+              "UK GDP Q3 grows slower than expected as living standards stall",
+              "3 Things Investors Should Know About Integra's Q3"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PCE Price Index m/m",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -29.39
+                  },
+                  {
+                    "title": "Final GDP q/q",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -29.39
+                  }
+                ],
+                "headlines": []
+              }
+            }
+          }
+        }
+      },
+      "GBPUSD_BEARISH_1.28026_1.27439": {
+        "id": "GBPUSD_BEARISH_1.28026_1.27439",
+        "sym": "GBPUSD",
+        "setup_id": "BEARISH_1.28026_1.27439",
+        "pair": "H4/M15",
+        "bias": "BEARISH",
+        "entry": 1.27852,
+        "sl": 1.28026,
+        "tp1": 1.27452,
+        "tp2": 1.27278,
+        "rr_tp1": 2.3,
+        "confidence_score": 66,
+        "raw_confidence_score": 66,
+        "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "LIQ_ABOVE",
+          "LIQ_BELOW",
+          "MACRO_POUR"
+        ],
+        "status": "entered",
+        "result": null,
+        "triggered": true,
+        "outcome": "EN_COURS",
+        "created_at": "2026-12-22T14:00:18.931668+00:00",
+        "entered_at": "2026-12-22T14:05:00+00:00",
+        "tp1_at": null,
+        "closed_at": null,
+        "last_eval_at": "2026-12-22T22:16:53.993362+00:00",
+        "entry_context": {
+          "regime": "Tendance baissière dominante",
+          "confidence_score": 66,
+          "raw_confidence_score": 66,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.3,
+          "macro": {
+            "DXY": {
+              "price": 106.102,
+              "change_24h": -0.02
+            },
+            "US10Y": {
+              "price": 5.024,
+              "change_24h": -0.08
+            },
+            "VIX": {
+              "price": 17.72,
+              "change_24h": 1.61
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "CRYPTO_TECH",
+              "INFLATION_EMPLOI",
+              "ENERGIE_MATIERES",
+              "GEOPOLITIQUE",
+              "BANQUES_CENTRALES"
+            ],
+            "headlines_sample": [
+              "Will Bitcoin's Decline Spread to Stocks in 2027? Two Wall Street Views",
+              "Robinhood Trades Like Bitcoin. Crypto Is 9% Of Sales",
+              "Dollar steadies ahead of this week’s US inflation data",
+              "European shares up, US stocks set to fall on US chip curbs"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PCE Price Index m/m",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -23.49
+                  },
+                  {
+                    "title": "Final GDP q/q",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -23.49
+                  }
+                ],
+                "headlines": []
+              },
+              "BOE": {
+                "ccy": "GBP",
+                "next_meeting": "2027-02-04",
+                "events": [],
+                "headlines": [
+                  "Bank of England says Iran-owned Persia International Bank seeks administration"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "BTCUSD_BULLISH_46827.0_44594.0": {
+        "id": "BTCUSD_BULLISH_46827.0_44594.0",
+        "sym": "BTCUSD",
+        "setup_id": "BULLISH_46827.0_44594.0",
+        "pair": "H4/M15",
+        "bias": "BULLISH",
+        "entry": 45260.0,
+        "sl": 44594.0,
+        "tp1": 46827.0,
+        "tp2": 47493.0,
+        "rr_tp1": 2.35,
+        "confidence_score": 78,
+        "raw_confidence_score": 78,
+        "adaptive_delta": 0,
+        "entry_confluences": [
+          "OTE",
+          "FVG_H1",
+          "OB",
+          "MACRO_CONTRE"
+        ],
+        "status": "closed",
+        "result": "MANQUE",
+        "triggered": false,
+        "outcome": "NON_ABOUTI",
+        "created_at": "2026-12-22T20:43:34.325719+00:00",
+        "entered_at": null,
+        "tp1_at": null,
+        "closed_at": "2026-12-22T20:50:00+00:00",
+        "last_eval_at": "2026-12-22T21:37:07.180720+00:00",
+        "entry_context": {
+          "regime": "Consolidation / Range",
+          "confidence_score": 78,
+          "raw_confidence_score": 78,
+          "adaptive_delta": 0,
+          "rr_tp1": 2.35,
+          "macro": {
+            "DXY": {
+              "price": 106.12,
+              "change_24h": -0.07
+            },
+            "US10Y": {
+              "price": 5.011,
+              "change_24h": 0.02
+            },
+            "VIX": {
+              "price": 17.46,
+              "change_24h": 2.89
+            }
+          },
+          "macro_snapshot": {
+            "themes": [
+              "ENERGIE_MATIERES",
+              "CRYPTO_TECH",
+              "INFLATION_EMPLOI",
+              "GEOPOLITIQUE"
+            ],
+            "headlines_sample": [
+              "ZetaPeak Plans Market Insights, Alerts and Portfolio Risk Tools",
+              "Argentine court convicts members of Maradona’s medical team in homicide trial",
+              "BC-Gold-Silver",
+              "Crypto stock surges 30% after Bitcoin sale plan"
+            ],
+            "events_window": [],
+            "central_banks": {
+              "FED": {
+                "ccy": "USD",
+                "next_meeting": "2027-01-27",
+                "events": [
+                  {
+                    "title": "Core PCE Price Index m/m",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -16.77
+                  },
+                  {
+                    "title": "Final GDP q/q",
+                    "country": "USD",
+                    "date": "2026-12-23T08:30:00-05:00",
+                    "hours_since_event": -16.77
+                  }
+                ],
+                "headlines": []
+              }
             }
           }
         }
       }
-    },
+    }
+  },
+  "trade_log": {
     "GBPUSD_BEARISH_1.28026_1.27439": {
       "id": "GBPUSD_BEARISH_1.28026_1.27439",
       "sym": "GBPUSD",
@@ -2392,11 +2580,11 @@
       "bias": "BEARISH",
       "entry": 1.27852,
       "sl": 1.28026,
-      "tp1": 1.27452,
-      "tp2": 1.27278,
-      "rr_tp1": 2.3,
-      "confidence_score": 66,
-      "raw_confidence_score": 66,
+      "tp1": 1.27591,
+      "tp2": 1.27417,
+      "rr_tp1": 1.5,
+      "confidence_score": 72,
+      "raw_confidence_score": 72,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE",
@@ -2406,143 +2594,47 @@
         "LIQ_BELOW",
         "MACRO_POUR"
       ],
-      "status": "entered",
+      "status": "pending",
       "result": null,
-      "triggered": true,
-      "outcome": "EN_COURS",
-      "created_at": "2026-12-22T14:00:18.931668+00:00",
-      "entered_at": "2026-12-22T14:05:00+00:00",
-      "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": "2026-12-22T22:16:53.993362+00:00",
-      "entry_context": {
-        "regime": "Tendance baissière dominante",
-        "confidence_score": 66,
-        "raw_confidence_score": 66,
-        "adaptive_delta": 0,
-        "rr_tp1": 2.3,
-        "macro": {
-          "DXY": {
-            "price": 106.102,
-            "change_24h": -0.02
-          },
-          "US10Y": {
-            "price": 5.024,
-            "change_24h": -0.08
-          },
-          "VIX": {
-            "price": 17.72,
-            "change_24h": 1.61
-          }
-        },
-        "macro_snapshot": {
-          "themes": [
-            "CRYPTO_TECH",
-            "INFLATION_EMPLOI",
-            "ENERGIE_MATIERES",
-            "GEOPOLITIQUE",
-            "BANQUES_CENTRALES"
-          ],
-          "headlines_sample": [
-            "Will Bitcoin's Decline Spread to Stocks in 2027? Two Wall Street Views",
-            "Robinhood Trades Like Bitcoin. Crypto Is 9% Of Sales",
-            "Dollar steadies ahead of this week’s US inflation data",
-            "European shares up, US stocks set to fall on US chip curbs"
-          ],
-          "events_window": [],
-          "central_banks": {
-            "FED": {
-              "ccy": "USD",
-              "next_meeting": "2027-01-27",
-              "events": [
-                {
-                  "title": "Core PCE Price Index m/m",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -23.49
-                },
-                {
-                  "title": "Final GDP q/q",
-                  "country": "USD",
-                  "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -23.49
-                }
-              ],
-              "headlines": []
-            },
-            "BOE": {
-              "ccy": "GBP",
-              "next_meeting": "2027-02-04",
-              "events": [],
-              "headlines": [
-                "Bank of England says Iran-owned Persia International Bank seeks administration"
-              ]
-            }
-          }
-        }
-      }
-    },
-    "BTCUSD_BULLISH_46827.0_44594.0": {
-      "id": "BTCUSD_BULLISH_46827.0_44594.0",
-      "sym": "BTCUSD",
-      "setup_id": "BULLISH_46827.0_44594.0",
-      "pair": "H4/M15",
-      "bias": "BULLISH",
-      "entry": 45260.0,
-      "sl": 44594.0,
-      "tp1": 46827.0,
-      "tp2": 47493.0,
-      "rr_tp1": 2.35,
-      "confidence_score": 78,
-      "raw_confidence_score": 78,
-      "adaptive_delta": 0,
-      "entry_confluences": [
-        "OTE",
-        "FVG_H1",
-        "OB",
-        "MACRO_CONTRE"
-      ],
-      "status": "closed",
-      "result": "MANQUE",
       "triggered": false,
-      "outcome": "NON_ABOUTI",
-      "created_at": "2026-12-22T20:43:34.325719+00:00",
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-22T22:42:06.856162+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": "2026-12-22T20:50:00+00:00",
-      "last_eval_at": "2026-12-22T21:37:07.180720+00:00",
+      "closed_at": null,
+      "last_eval_at": null,
       "entry_context": {
         "regime": "Consolidation / Range",
-        "confidence_score": 78,
-        "raw_confidence_score": 78,
+        "confidence_score": 72,
+        "raw_confidence_score": 72,
         "adaptive_delta": 0,
-        "rr_tp1": 2.35,
+        "rr_tp1": 1.5,
         "macro": {
           "DXY": {
-            "price": 106.12,
-            "change_24h": -0.07
+            "price": 106.134,
+            "change_24h": -0.03
           },
           "US10Y": {
             "price": 5.011,
             "change_24h": 0.02
           },
           "VIX": {
-            "price": 17.46,
-            "change_24h": 2.89
+            "price": 17.36,
+            "change_24h": 2.06
           }
         },
         "macro_snapshot": {
           "themes": [
             "ENERGIE_MATIERES",
+            "GEOPOLITIQUE",
             "CRYPTO_TECH",
-            "INFLATION_EMPLOI",
-            "GEOPOLITIQUE"
+            "INFLATION_EMPLOI"
           ],
           "headlines_sample": [
-            "ZetaPeak Plans Market Insights, Alerts and Portfolio Risk Tools",
-            "Argentine court convicts members of Maradona’s medical team in homicide trial",
-            "BC-Gold-Silver",
-            "Crypto stock surges 30% after Bitcoin sale plan"
+            "Sailfish Enters into Definitive 20-Year Gold Purchase Agreement with Mako Mining; Reaffirms Plans to Implement Gold Price-Linked Dividend and Declares Special Dividend of US$1 per Share",
+            "Wall Street lower on AI worries, Middle East attacks push up oil prices",
+            "Grant Cardone reveals real threat to your money",
+            "Honey Badger Silver Reports Further Results from 2026 Sunrise Lake Drill Program"
           ],
           "events_window": [],
           "central_banks": {
@@ -2554,13 +2646,115 @@
                   "title": "Core PCE Price Index m/m",
                   "country": "USD",
                   "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -16.77
+                  "hours_since_event": -14.8
                 },
                 {
                   "title": "Final GDP q/q",
                   "country": "USD",
                   "date": "2026-12-23T08:30:00-05:00",
-                  "hours_since_event": -16.77
+                  "hours_since_event": -14.8
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
+    },
+    "USDJPY_BEARISH_162.264_160.774": {
+      "id": "USDJPY_BEARISH_162.264_160.774",
+      "sym": "USDJPY",
+      "setup_id": "BEARISH_162.264_160.774",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 161.82,
+      "sl": 162.264,
+      "tp1": 161.154,
+      "tp2": 160.71,
+      "rr_tp1": 1.5,
+      "confidence_score": 60,
+      "raw_confidence_score": 60,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "RESISTANCE",
+        "LIQ_ABOVE",
+        "MACRO_CONTRE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-22T22:42:06.856162+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 60,
+        "raw_confidence_score": 60,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.134,
+            "change_24h": -0.03
+          },
+          "US10Y": {
+            "price": 5.011,
+            "change_24h": 0.02
+          },
+          "VIX": {
+            "price": 17.36,
+            "change_24h": 2.06
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "ENERGIE_MATIERES",
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "INFLATION_EMPLOI"
+          ],
+          "headlines_sample": [
+            "Sailfish Enters into Definitive 20-Year Gold Purchase Agreement with Mako Mining; Reaffirms Plans to Implement Gold Price-Linked Dividend and Declares Special Dividend of US$1 per Share",
+            "Wall Street lower on AI worries, Middle East attacks push up oil prices",
+            "Grant Cardone reveals real threat to your money",
+            "Honey Badger Silver Reports Further Results from 2026 Sunrise Lake Drill Program"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PCE Price Index m/m",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -14.8
+                },
+                {
+                  "title": "Final GDP q/q",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -14.8
+                }
+              ],
+              "headlines": []
+            },
+            "BOJ": {
+              "ccy": "JPY",
+              "next_meeting": "2027-01-22",
+              "events": [
+                {
+                  "title": "BOJ Gov Ueda Speaks",
+                  "country": "JPY",
+                  "date": "2026-12-23T20:05:00-05:00",
+                  "hours_since_event": -26.38
                 }
               ],
               "headlines": []
@@ -2749,8 +2943,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T22:16:53.993362+00:00",
-        "hours_since_event": -15.22
+        "last_seen_at": "2026-12-22T22:42:06.856162+00:00",
+        "hours_since_event": -14.8
       },
       "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
         "title": "Final GDP q/q",
@@ -2759,8 +2953,8 @@
         "forecast": "4.3%",
         "previous": "4.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T22:16:53.993362+00:00",
-        "hours_since_event": -15.22
+        "last_seen_at": "2026-12-22T22:42:06.856162+00:00",
+        "hours_since_event": -14.8
       },
       "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
         "title": "BOJ Gov Ueda Speaks",
@@ -2769,17 +2963,10 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T22:16:53.993362+00:00",
-        "hours_since_event": -26.8
+        "last_seen_at": "2026-12-22T22:42:06.856162+00:00",
+        "hours_since_event": -26.38
       }
     }
   },
-  "improvement_history": [
-    {
-      "noted_at": "2026-12-16T09:52:35.456871+00:00",
-      "area": "execution_levels",
-      "observation": "9/10 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE).",
-      "proposal": "À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement."
-    }
-  ]
+  "improvement_history": []
 }
