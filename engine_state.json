@@ -2228,15 +2228,15 @@
         "LIQ_ABOVE",
         "MACRO_POUR"
       ],
-      "status": "entered",
-      "result": null,
+      "status": "closed",
+      "result": "SL",
       "triggered": true,
-      "outcome": "EN_COURS",
+      "outcome": "PERDANT",
       "created_at": "2026-12-22T02:52:12.011392+00:00",
       "entered_at": "2026-12-22T10:00:00+00:00",
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": "2026-12-22T12:54:59.696948+00:00",
+      "closed_at": "2026-12-22T13:20:00+00:00",
+      "last_eval_at": "2026-12-22T14:00:18.931668+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 85,
@@ -2379,6 +2379,104 @@
                 }
               ],
               "headlines": []
+            }
+          }
+        }
+      }
+    },
+    "GBPUSD_BEARISH_1.28026_1.27439": {
+      "id": "GBPUSD_BEARISH_1.28026_1.27439",
+      "sym": "GBPUSD",
+      "setup_id": "BEARISH_1.28026_1.27439",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.27852,
+      "sl": 1.28026,
+      "tp1": 1.27452,
+      "tp2": 1.27278,
+      "rr_tp1": 2.3,
+      "confidence_score": 66,
+      "raw_confidence_score": 66,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE",
+        "LIQ_BELOW",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-22T14:00:18.931668+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Tendance baissière dominante",
+        "confidence_score": 66,
+        "raw_confidence_score": 66,
+        "adaptive_delta": 0,
+        "rr_tp1": 2.3,
+        "macro": {
+          "DXY": {
+            "price": 106.102,
+            "change_24h": -0.02
+          },
+          "US10Y": {
+            "price": 5.024,
+            "change_24h": -0.08
+          },
+          "VIX": {
+            "price": 17.72,
+            "change_24h": 1.61
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "INFLATION_EMPLOI",
+            "ENERGIE_MATIERES",
+            "GEOPOLITIQUE",
+            "BANQUES_CENTRALES"
+          ],
+          "headlines_sample": [
+            "Will Bitcoin's Decline Spread to Stocks in 2027? Two Wall Street Views",
+            "Robinhood Trades Like Bitcoin. Crypto Is 9% Of Sales",
+            "Dollar steadies ahead of this week’s US inflation data",
+            "European shares up, US stocks set to fall on US chip curbs"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PCE Price Index m/m",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -23.49
+                },
+                {
+                  "title": "Final GDP q/q",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -23.49
+                }
+              ],
+              "headlines": []
+            },
+            "BOE": {
+              "ccy": "GBP",
+              "next_meeting": "2027-02-04",
+              "events": [],
+              "headlines": [
+                "Bank of England says Iran-owned Persia International Bank seeks administration"
+              ]
             }
           }
         }
@@ -2564,8 +2662,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T12:54:59.696948+00:00",
-        "hours_since_event": -24.58
+        "last_seen_at": "2026-12-22T14:00:18.931668+00:00",
+        "hours_since_event": -23.49
       },
       "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
         "title": "Final GDP q/q",
@@ -2574,8 +2672,8 @@
         "forecast": "4.3%",
         "previous": "4.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T12:54:59.696948+00:00",
-        "hours_since_event": -24.58
+        "last_seen_at": "2026-12-22T14:00:18.931668+00:00",
+        "hours_since_event": -23.49
       },
       "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
         "title": "BOJ Gov Ueda Speaks",
@@ -2584,8 +2682,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-22T12:54:59.696948+00:00",
-        "hours_since_event": -36.17
+        "last_seen_at": "2026-12-22T14:00:18.931668+00:00",
+        "hours_since_event": -35.08
       }
     }
   },
