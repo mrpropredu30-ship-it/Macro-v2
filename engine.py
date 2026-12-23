@@ -4,6 +4,7 @@ import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 try:
     import feedparser
@@ -1734,6 +1735,42 @@ def build_html_dashboard(payload, improvement_history=None):
 """
 
 
+SYNTHESIS_REFRESH = timedelta(hours=2, minutes=50)  # nouvelle synthèse toutes les ~3 h
+SYNTHESIS_RETRY = timedelta(minutes=50)              # après un échec, nouvel essai ~1 h plus tard
+
+
+def _age(iso_date, now_utc):
+    try:
+        return now_utc - datetime.fromisoformat(iso_date)
+    except (TypeError, ValueError):
+        return None
+
+
+def update_ai_synthesis(payload, previous, now_utc):
+    """Garde la dernière synthèse réussie (datée) et limite les appels à Gemini."""
+    old = previous.get("ai_synthesis")
+    old = old if isinstance(old, dict) and old.get("summary") else None
+    last_attempt = previous.get("ai_last_attempt_at")
+    ok_age = _age(old.get("last_ok_at"), now_utc) if old else None
+    if ok_age is not None and ok_age < SYNTHESIS_REFRESH:
+        return old, last_attempt
+    attempt_age = _age(last_attempt, now_utc)
+    if attempt_age is not None and attempt_age < SYNTHESIS_RETRY:
+        return old, last_attempt
+    result = generate_ai_synthesis(payload)
+    if not result:
+        return old, now_utc.isoformat()
+    text, model = result
+    stamp = now_utc.astimezone(ZoneInfo("Europe/Paris")).strftime("%d/%m à %H:%M")
+    new = {
+        "status": "ok",
+        "model": model,
+        "summary": f"Synthèse générée le {stamp} (heure de Paris)\n\n{text}",
+        "last_ok_at": now_utc.isoformat(),
+    }
+    return new, now_utc.isoformat()
+
+
 def generate_ai_synthesis(payload):
     if not GEMINI_API_KEY:
         return None
@@ -1759,24 +1796,24 @@ def generate_ai_synthesis(payload):
             "et ne présente aucun trade comme sûr :\n"
             + json.dumps(compact_payload, ensure_ascii=False, default=str)[:12000]
         )
-        for attempt in range(4):
+        for attempt in range(2):  # un essai par modèle, pour ménager le quota
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{models[attempt % 2]}:generateContent?key={GEMINI_API_KEY}"
             try:
                 resp = requests.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=45)
             except requests.exceptions.Timeout:
-                print(f"[WARN] Gemini sans réponse (essai {attempt + 1}/4)")
-                if attempt < 3:
+                print(f"[WARN] Gemini sans réponse (essai {attempt + 1}/2)")
+                if attempt < 1:
                     time.sleep(10)
                 continue
             if resp.status_code == 200:
                 data = resp.json()
                 parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
                 txt = "".join(p.get("text", "") for p in parts if isinstance(p, dict)).strip()
-                return txt or None
-            print(f"[WARN] Gemini HTTP {resp.status_code} ({models[attempt % 2]}, essai {attempt + 1}/4) : {resp.text[:300]}")
-            if resp.status_code not in (404, 429, 500, 502, 503, 504) or attempt == 3:
+                return (txt, models[attempt % 2]) if txt else None
+            print(f"[WARN] Gemini HTTP {resp.status_code} ({models[attempt % 2]}, essai {attempt + 1}/2) : {resp.text[:300]}")
+            if resp.status_code not in (404, 429, 500, 502, 503, 504) or attempt == 1:
                 break
-            time.sleep(5 if attempt == 0 else 15 * attempt)  # service surchargé : on patiente puis on réessaie
+            time.sleep(5)  # service surchargé : on patiente puis on réessaie
     except Exception as e:
         print(f"[WARN] Synthèse Gemini : {e}")
     return None
@@ -1920,7 +1957,15 @@ def run_engine(
     english_report = build_english_report(payload)
     payload["english_report"] = english_report
 
-    ai_summary = generate_ai_synthesis(payload)
+    previous = {}
+    if data_json_path and os.path.exists(data_json_path):
+        try:
+            with open(data_json_path, "r", encoding="utf-8") as pf:
+                loaded = json.load(pf)
+            previous = loaded if isinstance(loaded, dict) else {}
+        except Exception:
+            previous = {}
+    ai_summary, ai_last_attempt_at = update_ai_synthesis(payload, previous, now_utc)
     if ai_summary:
         payload["ai_synthesis"] = ai_summary
 
@@ -2001,6 +2046,7 @@ def run_engine(
             existing_data["ai_synthesis"] = payload["ai_synthesis"]
         else:
             existing_data.pop("ai_synthesis", None)
+        existing_data["ai_last_attempt_at"] = ai_last_attempt_at
 
         if data_json_path:
             with open(data_json_path, "w", encoding="utf-8") as df:
