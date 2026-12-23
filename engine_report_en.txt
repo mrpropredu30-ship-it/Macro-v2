@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-23T04:52:42.479908+00:00
+Generated At (UTC): 2026-12-23T05:49:09.388842+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
-  - DXY: price=106.292 | 24h=0.03%
+  - DXY: price=106.283 | 24h=0.04%
   - US10Y: price=5.011 | 24h=0.02%
   - VIX: price=17.36 | 24h=2.06%
 
@@ -15,7 +15,7 @@ Market Regime: Consolidation / Range
 
 [Setups]
   - XAUUSD (BEARISH): entry=3671.02 | sl=3708.0 | tp1=3615.55 | tp2=3578.57 | RR1=1.5 | score=84 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - NAS100 (BEARISH): entry=28107.6 | sl=28332.5 | tp1=27770.2 | tp2=27545.3 | RR1=1.5 | score=84 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
+  - NAS100 (BEARISH): entry=28107.6 | sl=28332.5 | tp1=27770.2 | tp2=27545.3 | RR1=1.5 | score=62 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
   - BTCUSD (BULLISH): entry=46048.0 | sl=44594.0 | tp1=48229.0 | tp2=49683.0 | RR1=1.5 | score=50 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
   - EURUSD (BEARISH): entry=1.07471 | sl=1.07817 | tp1=1.06952 | tp2=1.06606 | RR1=1.5 | score=84 (delta=+0) | conf=[OTE, MACRO_POUR]
   - GBPUSD (BEARISH): entry=1.27852 | sl=1.28026 | tp1=1.27591 | tp2=1.27417 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
