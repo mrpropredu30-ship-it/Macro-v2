@@ -1786,8 +1786,8 @@ def generate_ai_synthesis(payload):
         "correction_notes": payload.get("correction_notes"),
     }
     try:
-        # Si le premier modèle est surchargé, on bascule sur le second (celui de l'ancien terminal), puis on alterne.
-        models = ["gemini-3.8-flash", "gemini-2.5-flash"]
+        # Si le premier modèle est surchargé, on bascule sur le second (plus léger), puis on alterne.
+        models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
         prompt = (
             "Tu es un analyste quantitatif et macro-technique. Résume en français de façon concise, structurée et factuelle "
             "les opportunités, risques, régimes de marché et statistiques clés à partir de ce JSON. "
