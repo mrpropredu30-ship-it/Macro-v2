@@ -2691,7 +2691,7 @@
       "entered_at": "2026-12-23T13:30:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-23T17:45:39.336142+00:00",
+      "last_eval_at": "2026-12-23T18:50:30.392820+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 60,
@@ -2886,15 +2886,15 @@
         "SUPPORT",
         "MACRO_CONTRE"
       ],
-      "status": "pending",
-      "result": null,
+      "status": "closed",
+      "result": "REMPLACE",
       "triggered": false,
-      "outcome": "EN_COURS",
+      "outcome": "NON_ABOUTI",
       "created_at": "2026-12-23T17:45:39.336142+00:00",
       "entered_at": null,
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-23T18:50:30.392820+00:00",
+      "last_eval_at": "2026-12-23T18:50:30.392820+00:00",
       "entry_context": {
         "regime": "Tendance baissière dominante",
         "confidence_score": 55,
@@ -3143,8 +3143,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-23T17:45:39.336142+00:00",
-        "hours_since_event": -7.32
+        "last_seen_at": "2026-12-23T18:50:30.392820+00:00",
+        "hours_since_event": -6.24
       }
     }
   },
