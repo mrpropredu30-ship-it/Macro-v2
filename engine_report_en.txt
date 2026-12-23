@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-23T21:38:58.543504+00:00
+Generated At (UTC): 2026-12-23T22:40:13.740776+00:00
 Market Regime: Transition / Mixte
 
 [Macro Context]
-  - DXY: price=106.333 | 24h=0.19%
+  - DXY: price=106.335 | 24h=0.19%
   - US10Y: price=5.028 | 24h=0.34%
   - VIX: price=15.68 | 24h=-9.68%
 
@@ -14,12 +14,12 @@ Market Regime: Transition / Mixte
   - BOJ (JPY): next_meeting=2027-01-22
 
 [Setups]
-  - XAUUSD (BULLISH): entry=3599.24 | sl=3581.6 | tp1=3625.7 | tp2=3643.34 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT, MACRO_CONTRE]
-  - NAS100 (BULLISH): entry=27763.4 | sl=27585.0 | tp1=28031.0 | tp2=28209.4 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
-  - BTCUSD (BULLISH): entry=46048.0 | sl=44594.0 | tp1=48229.0 | tp2=49683.0 | RR1=1.5 | score=57 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
+  - XAUUSD (BULLISH): entry=3599.66 | sl=3581.6 | tp1=3626.75 | tp2=3644.81 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT, MACRO_CONTRE]
+  - NAS100 (BULLISH): entry=27769.8 | sl=27585.0 | tp1=28047.0 | tp2=28231.8 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
+  - BTCUSD (BULLISH): entry=46058.0 | sl=44603.0 | tp1=48240.0 | tp2=49696.0 | RR1=1.5 | score=57 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
   - EURUSD (BEARISH): entry=1.07052 | sl=1.07216 | tp1=1.06806 | tp2=1.06642 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
   - GBPUSD (BEARISH): entry=1.2788 | sl=1.28125 | tp1=1.27512 | tp2=1.27267 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=161.534 | sl=161.358 | tp1=161.798 | tp2=161.974 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT, LIQ_BELOW, MACRO_POUR]
+  - USDJPY (BULLISH): entry=161.534 | sl=161.358 | tp1=161.798 | tp2=161.974 | RR1=1.5 | score=70 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT, LIQ_BELOW, MACRO_POUR]
 
 [Performance Summary]
   - Logged=4 | Closed=3 | Wins=1 | Losses=0 | Winrate=100.0%
