@@ -2602,7 +2602,7 @@
       "entered_at": "2026-12-22T22:45:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-23T02:50:35.926699+00:00",
+      "last_eval_at": "2026-12-23T03:50:30.925967+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 72,
@@ -2691,7 +2691,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-23T02:50:35.926699+00:00",
+      "last_eval_at": "2026-12-23T03:50:30.925967+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 60,
@@ -2758,6 +2758,109 @@
                 }
               ],
               "headlines": []
+            }
+          }
+        }
+      }
+    },
+    "BTCUSD_BULLISH_49473.0_44594.0": {
+      "id": "BTCUSD_BULLISH_49473.0_44594.0",
+      "sym": "BTCUSD",
+      "setup_id": "BULLISH_49473.0_44594.0",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 46048.0,
+      "sl": 44594.0,
+      "tp1": 48229.0,
+      "tp2": 49683.0,
+      "rr_tp1": 1.5,
+      "confidence_score": 72,
+      "raw_confidence_score": 72,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "SUPPORT",
+        "MACRO_CONTRE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-23T03:50:30.925967+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 72,
+        "raw_confidence_score": 72,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.204,
+            "change_24h": -0.05
+          },
+          "US10Y": {
+            "price": 5.011,
+            "change_24h": 0.02
+          },
+          "VIX": {
+            "price": 17.36,
+            "change_24h": 2.06
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "BANQUES_CENTRALES",
+            "INFLATION_EMPLOI",
+            "ENERGIE_MATIERES",
+            "GEOPOLITIQUE"
+          ],
+          "headlines_sample": [
+            "Peter Schiff Says Strategy Should Sell Its Bitcoin And Become An ETF To 'Avoid Bankruptcy' – Saylor Is Buying Back Preferred Shares",
+            "Strategy's Michael Saylor Opposes a Mandatory Post-Quantum Upgrade For Bitcoin. Here's Why He's [Right/Wrong].",
+            "Gold prices hold near recent lows as oil surge fuels inflation, Fed rate concerns",
+            "Hollywood legend Clint Eastwood dies at 96, NYT reports"
+          ],
+          "events_window": [
+            {
+              "title": "Core PCE Price Index m/m",
+              "country": "USD",
+              "date": "2026-12-23T08:30:00-05:00",
+              "hours_since_event": -9.66
+            },
+            {
+              "title": "Final GDP q/q",
+              "country": "USD",
+              "date": "2026-12-23T08:30:00-05:00",
+              "hours_since_event": -9.66
+            }
+          ],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "Core PCE Price Index m/m",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -9.66
+                },
+                {
+                  "title": "Final GDP q/q",
+                  "country": "USD",
+                  "date": "2026-12-23T08:30:00-05:00",
+                  "hours_since_event": -9.66
+                }
+              ],
+              "headlines": [
+                "Gold prices hold near recent lows as oil surge fuels inflation, Fed rate concerns"
+              ]
             }
           }
         }
@@ -2943,8 +3046,8 @@
         "forecast": "0.2%",
         "previous": "0.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-23T02:50:35.926699+00:00",
-        "hours_since_event": -10.66
+        "last_seen_at": "2026-12-23T03:50:30.925967+00:00",
+        "hours_since_event": -9.66
       },
       "USD_Final GDP q/q_2026-12-23T08:30:00-05:00": {
         "title": "Final GDP q/q",
@@ -2953,8 +3056,8 @@
         "forecast": "4.3%",
         "previous": "4.3%",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-23T02:50:35.926699+00:00",
-        "hours_since_event": -10.66
+        "last_seen_at": "2026-12-23T03:50:30.925967+00:00",
+        "hours_since_event": -9.66
       },
       "JPY_BOJ Gov Ueda Speaks_2026-12-23T20:05:00-05:00": {
         "title": "BOJ Gov Ueda Speaks",
@@ -2963,8 +3066,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-20T06:09:27.702445+00:00",
-        "last_seen_at": "2026-12-23T02:50:35.926699+00:00",
-        "hours_since_event": -22.24
+        "last_seen_at": "2026-12-23T03:50:30.925967+00:00",
+        "hours_since_event": -21.24
       }
     }
   },
