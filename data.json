@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-25T13:29:04.508372+00:00",
-  "generated_at": "2026-12-25T13:29:04.508372+00:00",
+  "updated_at": "2026-12-25T14:20:01.012591+00:00",
+  "generated_at": "2026-12-25T14:20:01.012591+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -1942,10 +1942,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 49547.0,
+      "price": 49797.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 49547.0,
+        "price": 49797.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "BOS",
@@ -1957,7 +1957,7 @@
           "dir": "BULLISH",
           "lo": 48174.0,
           "hi": 50654.0,
-          "pos": 0.55,
+          "pos": 0.65,
           "ote": [
             48705.0,
             49122.0
@@ -1974,15 +1974,6 @@
             "age": 5
           },
           {
-            "kind": "support",
-            "lo": 48011.0,
-            "hi": 48841.0,
-            "low": 48011.0,
-            "high": 48841.0,
-            "n": 4,
-            "age": 74
-          },
-          {
             "kind": "resistance",
             "lo": 50648.0,
             "hi": 51129.0,
@@ -1990,6 +1981,15 @@
             "high": 51129.0,
             "n": 2,
             "age": 95
+          },
+          {
+            "kind": "support",
+            "lo": 48011.0,
+            "hi": 48841.0,
+            "low": 48011.0,
+            "high": 48841.0,
+            "n": 4,
+            "age": 74
           },
           {
             "kind": "support",
@@ -2023,20 +2023,11 @@
           {
             "tf": "H1",
             "dir": "bull",
-            "lo": 45493.0,
-            "hi": 46822.0,
-            "low": 45493.0,
-            "high": 46822.0,
-            "age": 65
-          },
-          {
-            "tf": "H1",
-            "dir": "bull",
             "lo": 47031.0,
             "hi": 47912.0,
             "low": 47031.0,
             "high": 47912.0,
-            "age": 64
+            "age": 65
           },
           {
             "tf": "H1",
@@ -2045,7 +2036,7 @@
             "hi": 47878.0,
             "low": 47534.0,
             "high": 47878.0,
-            "age": 61
+            "age": 62
           },
           {
             "tf": "H1",
@@ -2054,7 +2045,7 @@
             "hi": 47137.0,
             "low": 47011.0,
             "high": 47137.0,
-            "age": 48
+            "age": 49
           },
           {
             "tf": "H1",
@@ -2063,7 +2054,7 @@
             "hi": 47496.0,
             "low": 47226.0,
             "high": 47496.0,
-            "age": 32
+            "age": 33
           },
           {
             "tf": "H1",
@@ -2072,7 +2063,7 @@
             "hi": 47998.0,
             "low": 47827.0,
             "high": 47998.0,
-            "age": 29
+            "age": 30
           },
           {
             "tf": "H1",
@@ -2081,7 +2072,7 @@
             "hi": 48990.0,
             "low": 48698.0,
             "high": 48990.0,
-            "age": 23
+            "age": 24
           },
           {
             "tf": "H1",
@@ -2090,7 +2081,7 @@
             "hi": 49335.0,
             "low": 49096.0,
             "high": 49335.0,
-            "age": 22
+            "age": 23
           },
           {
             "tf": "H1",
@@ -2099,7 +2090,7 @@
             "hi": 49423.0,
             "low": 48686.0,
             "high": 49423.0,
-            "age": 19
+            "age": 20
           },
           {
             "tf": "H1",
@@ -2108,7 +2099,7 @@
             "hi": 48996.0,
             "low": 48583.0,
             "high": 48996.0,
-            "age": 15
+            "age": 16
           },
           {
             "tf": "H1",
@@ -2117,7 +2108,7 @@
             "hi": 49648.0,
             "low": 49381.0,
             "high": 49648.0,
-            "age": 8
+            "age": 9
           },
           {
             "tf": "H1",
@@ -2126,7 +2117,16 @@
             "hi": 50235.0,
             "low": 50079.0,
             "high": 50235.0,
-            "age": 4
+            "age": 5
+          },
+          {
+            "tf": "H1",
+            "dir": "bear",
+            "lo": 49861.0,
+            "hi": 50145.0,
+            "low": 49861.0,
+            "high": 50145.0,
+            "age": 1
           }
         ],
         "ob": [
@@ -2140,12 +2140,12 @@
         ],
         "liquidity": {
           "above": [
-            49570.0,
-            50247.0
+            49809.0,
+            50506.0
           ],
           "below": [
-            49518.0,
-            48284.0
+            49760.0,
+            49078.0
           ]
         },
         "pivots": {
@@ -2181,34 +2181,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-24T15:00:00+00:00",
-            49023.0,
-            49852.0,
-            48990.0,
-            49843.0
-          ],
-          [
-            "2026-12-24T15:15:00+00:00",
-            49814.0,
-            49814.0,
-            49074.0,
-            49524.0
-          ],
-          [
-            "2026-12-24T15:30:00+00:00",
-            49523.0,
-            49546.0,
-            49234.0,
-            49311.0
-          ],
-          [
-            "2026-12-24T15:45:00+00:00",
-            49306.0,
-            49496.0,
-            49067.0,
-            49348.0
-          ],
           [
             "2026-12-24T16:00:00+00:00",
             49335.0,
@@ -2809,19 +2781,47 @@
             49621.0,
             49621.0,
             49390.0,
-            49547.0
+            49550.0
+          ],
+          [
+            "2026-12-25T13:30:00+00:00",
+            49548.0,
+            49654.0,
+            49482.0,
+            49600.0
+          ],
+          [
+            "2026-12-25T13:45:00+00:00",
+            49585.0,
+            49815.0,
+            49585.0,
+            49740.0
+          ],
+          [
+            "2026-12-25T14:00:00+00:00",
+            49746.0,
+            49861.0,
+            49689.0,
+            49809.0
+          ],
+          [
+            "2026-12-25T14:15:00+00:00",
+            49793.0,
+            49828.0,
+            49757.0,
+            49797.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BULLISH_50654.0_48174.0",
         "pair": "H4/M15",
-        "price": 49547.0,
+        "price": 49797.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": -1.28,
+        "distance_entry_pct": -1.77,
         "bias": "BULLISH",
-        "confidence_score": 94,
-        "raw_confidence_score": 94,
+        "confidence_score": 72,
+        "raw_confidence_score": 72,
         "adaptive_delta": 0,
         "entry_confluences": [
           "OTE",
@@ -2830,17 +2830,17 @@
         ],
         "ob": {
           "type": "OB Haussier",
-          "low": 48705.0,
-          "high": 49122.0,
+          "low": 49390.0,
+          "high": 49621.0,
           "liq_above": [
-            49570.0,
-            49718.0,
-            49809.0
+            49809.0,
+            49919.0,
+            50035.0
           ],
           "liq_below": [
-            49518.0,
-            49417.0,
-            49324.0
+            49760.0,
+            49668.0,
+            49572.0
           ],
           "entry_ref": 48914.0,
           "sl_ref": 48174.0,
@@ -2852,28 +2852,28 @@
         "Journalier": {
           "structure": "Range",
           "elan": "Haussier fort",
-          "rsi": 48.4,
+          "rsi": 49.0,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Haussière",
           "elan": "Haussier fort",
-          "rsi": 62.4,
+          "rsi": 64.4,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Haussière",
           "elan": "Baissier fort",
-          "rsi": 54.5,
+          "rsi": 59.2,
           "volatilite": "Normale",
           "ma200": "Au-dessus"
         },
         "15 min": {
-          "structure": "Range",
-          "elan": "Baissier fort",
-          "rsi": 36.1,
+          "structure": "Baissière",
+          "elan": "Haussier",
+          "rsi": 45.2,
           "volatilite": "Normale",
           "ma200": "Au-dessus"
         }
@@ -5789,12 +5789,12 @@
     "BTCUSD": {
       "setup_id": "BULLISH_50654.0_48174.0",
       "pair": "H4/M15",
-      "price": 49547.0,
+      "price": 49797.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": -1.28,
+      "distance_entry_pct": -1.77,
       "bias": "BULLISH",
-      "confidence_score": 94,
-      "raw_confidence_score": 94,
+      "confidence_score": 72,
+      "raw_confidence_score": 72,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE",
@@ -5803,17 +5803,17 @@
       ],
       "ob": {
         "type": "OB Haussier",
-        "low": 48705.0,
-        "high": 49122.0,
+        "low": 49390.0,
+        "high": 49621.0,
         "liq_above": [
-          49570.0,
-          49718.0,
-          49809.0
+          49809.0,
+          49919.0,
+          50035.0
         ],
         "liq_below": [
-          49518.0,
-          49417.0,
-          49324.0
+          49760.0,
+          49668.0,
+          49572.0
         ],
         "entry_ref": 48914.0,
         "sl_ref": 48174.0,
@@ -6073,6 +6073,26 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "Why Bitcoin’s Strongest Protection May Not Suit Someone With Only $50 of BTC",
+      "published": "25/12 14:15 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Gold Is Below $4,000 per Ounce Heading Into 2027. Should You Buy the SPDR Gold ETF Right Now?",
+      "published": "25/12 13:51 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "If you invested $1,000 in Bitcoin, gold last Christmas, here’s what it’s worth today",
+      "published": "25/12 13:37 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "Bitcoin Is Down for 2026. Is It a Buy for 2027?",
+      "published": "25/12 13:28 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "Crypto’s Christmas Wishlist: What the Industry Needs to Make a Comeback in 2027",
       "published": "25/12 13:07 UTC",
       "source": "Macro/Market"
@@ -6111,26 +6131,6 @@
       "title": "Strategy Inc. (MSTR) Stock Gets a Festive Lift. Here’s What’s Happening",
       "published": "25/12 11:31 UTC",
       "source": "Macro/Market"
-    },
-    {
-      "title": "CleanSpark (CLSK) Joins the Santa Claus Rally. Is More Upside Ahead?",
-      "published": "25/12 11:28 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Starknet (STRK) Jumps 18% on Christmas, Beating Every Other Top 100 Coin",
-      "published": "25/12 11:19 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "China’s central bank vows to maintain financial market stability",
-      "published": "25/12 11:13 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "$10,000 In A Savings Account Earned Just $37 In 2026. It Still Beat Bitcoin, Gold And Several Big Tech Stocks.",
-      "published": "25/12 11:11 UTC",
-      "source": "Macro/Market"
     }
   ],
   "events": [],
@@ -6166,11 +6166,11 @@
       "points": 0
     }
   },
-  "ai_last_attempt_at": "2026-12-25T13:29:04.508372+00:00",
+  "ai_last_attempt_at": "2026-12-25T14:20:01.012591+00:00",
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
-    "summary": "Synthèse générée le 25/12 à 11:20 (heure de Paris)\n\nVoici un résumé concis, structuré et factuel basé sur les données quantitatives et macro-techniques fournies. Aucun trade présenté ci-dessous ne constitue une certitude.\n\n### 1. Risques Macro et Géopolitiques & Menaces sur les Setups\n* **Tensions commerciales & géopolitiques :** Avertissement de la Chine concernant des « contre-mesures résolues » face aux nouvelles règles d'exportation de puces des États-Unis, combiné à l'accord du Japon pour un paiement record de 10 milliards de dollars pour le maintien des troupes américaines. \n* **Setups menacés :** Ces tensions pèsent directement et menacent les configurations haussières des indices et des actifs risqués, en particulier le **NAS100**, ainsi que les paires Forex et matières premières.\n\n---\n\n### 2. Régime de Marché et Statistiques Clés\n* **Régime de marché :** Transition / Mixte.\n* **Statistiques globales :** \n  * Total enregistré : 6 setups\n  * Trades clôturés : 4 (1 gagnant, 1 perdant, 2 en cours/autres)\n  * Taux de réussite (Winrate) : 50.0 % (sur les trades clôturés)\n  * Résultat cumulé : +1.0 R\n\n---\n\n### 3. Opportunités et Setups (avec signalement MACRO_CONTRE / MACRO_POUR)\n\n* **XAUUSD (Or) — *BULLISH***\n  * **Confluence :** OTE, FVG_H1, **MACRO_CONTRE**\n  * **Détails :** Prix actuel à 3644.8 (Distance d'entrée : -1.07%), Confiance : 94%, RR (TP1) : 1.5.\n\n* **NAS100 — *BULLISH***\n  * **Confluence :** OTE, FVG_H1, SUPPORT, **MACRO_CONTRE**\n  * **Détails :** Prix actuel à 28277.0 (Distance d'entrée : -1.6%), Confiance : 94%, RR (TP1) : 1.5.\n\n* **BTCUSD (Bitcoin) — *BULLISH***\n  * **Confluence :** OTE, FVG_H1, **MACRO_CONTRE**\n  * **Détails :** Prix actuel à 50322.0 (soutenu par le rebond de Noël / test des 50k$), Distance d'entrée : -2.91%, Confiance : 94%, RR (TP1) : 1.5.\n\n* **EURUSD — *BULLISH***\n  * **Confluence :** OTE, FVG_H1, LIQ_BELOW, **MACRO_CONTRE**\n  * **Détails :** Prix actuel à 1.07158 (Distance d'entrée : -0.25%), Confiance : 82%, RR (TP1) : 1.5.\n\n* **GBPUSD — *BEARISH***\n  * **Confluence :** OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, **MACRO_POUR**\n  * **Détails :** Prix actuel à 1.27917 (Distance d'entrée : -0.03%), Confiance : 67%, RR (TP1) : 1.5.\n\n* **USDJPY — *BEARISH***\n  * **Confluence :** OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, LIQ_BELOW, **MACRO_CONTRE**\n  * **Détails :** Prix actuel à 161.80 (Distance d'entrée : +0.09%), Confiance : 94%, RR (TP1) : 1.5.",
-    "last_ok_at": "2026-12-25T10:20:00.734315+00:00"
+    "summary": "Synthèse générée le 25/12 à 15:20 (heure de Paris)\n\nEn tant qu'analyste quantitatif et macro-technique, voici un résumé concis, structuré et factuel des données fournies. Aucun trade n'est garanti.\n\n### 1. Risques Macro et Géopolitiques & Menaces sur les Setups\n*   **Événements et Actualités :** Le calendrier (*upcoming_events*) est vide. Les actualités (*news_titles*) se concentrent sur le bilan de fin d'année 2026 et les perspectives 2027 des cryptomonnaies (Bitcoin, altcoins, actions liées comme MSTR, IREN, GLXY) et de l'or, ainsi que sur l'incertitude liée à l'or sous les 4 000 $ et l'éventuel réveil de la fortune de Satoshi Nakamoto en 2027.\n*   **Setups menacés :** La quasi-totalité des configurations haussières (XAUUSD, NAS100, BTCUSD, EURUSD) et baissières sur le yen (USDJPY) portent le marqueur **MACRO_CONTRE**, ce qui fragilise leur exécution face au contexte de transition. Seul le setup **GBPUSD** bénéficie d'un soutien macro (**MACRO_POUR**).\n\n### 2. Régime de Marché\n*   **Régime global :** Transition / Mixte.\n*   **Indicateurs macro-clés :** DXY à 106,06 (-0,24%), US10Y à 5,028% (-0,08%), VIX à 14,82 (-6,38%).\n\n### 3. Statistiques Clés\n*   **Performance globale :** Total cumulé de +1,0 R.\n*   **Activité :** 6 trades enregistrés au total, dont 4 clôturés (1 gain, 1 perte pour GBPUSD, soit un taux de réussite de 50,0% sur les 2 trades terminés de cette paire). Les autres symboles n'ont pas encore de trades clôturés enregistrés.\n*   **Score de confiance :** Les trades avec un score $\\ge 70$ affichent également 50% de winrate (1 gain, 1 perte).\n\n### 4. Opportunités et Setups (À titre indicatif, aucun trade n'est sûr)\n*   **XAUUSD (BULLISH) :** Prix à 3 644,8 | Confiance : 94 | *MACRO_CONTRE*.\n*   **NAS100 (BULLISH) :** Prix à 28 277,0 | Confiance : 94 | *MACRO_CONTRE*.\n*   **BTCUSD (BULLISH) :** Prix à 49 797,0 | Confiance : 72 | *MACRO_CONTRE*.\n*   **EURUSD (BULLISH) :** Prix à 1,07158 | Confiance : 82 | *MACRO_CONTRE*.\n*   **GBPUSD (BEARISH) :** Prix à 1,27917 | Confiance : 67 | **MACRO_POUR**.\n*   **USDJPY (BEARISH) :** Prix à 161,80 | Confiance : 94 | *MACRO_CONTRE*.",
+    "last_ok_at": "2026-12-25T14:20:01.012591+00:00"
   }
 }
