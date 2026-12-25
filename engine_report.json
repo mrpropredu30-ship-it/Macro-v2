@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated_at": "2026-12-25T22:40:38.519107+00:00",
+  "generated_at": "2026-12-25T23:35:26.992311+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -1941,10 +1941,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 49866.0,
+      "price": 49875.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 49866.0,
+        "price": 49875.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "BOS",
@@ -1956,7 +1956,7 @@
           "dir": "BULLISH",
           "lo": 48174.0,
           "hi": 50654.0,
-          "pos": 0.68,
+          "pos": 0.69,
           "ote": [
             48705.0,
             49122.0
@@ -2026,7 +2026,7 @@
             "hi": 47878.0,
             "low": 47534.0,
             "high": 47878.0,
-            "age": 70
+            "age": 71
           },
           {
             "tf": "H1",
@@ -2035,7 +2035,7 @@
             "hi": 47137.0,
             "low": 47011.0,
             "high": 47137.0,
-            "age": 57
+            "age": 58
           },
           {
             "tf": "H1",
@@ -2044,7 +2044,7 @@
             "hi": 47496.0,
             "low": 47226.0,
             "high": 47496.0,
-            "age": 41
+            "age": 42
           },
           {
             "tf": "H1",
@@ -2053,7 +2053,7 @@
             "hi": 47998.0,
             "low": 47827.0,
             "high": 47998.0,
-            "age": 38
+            "age": 39
           },
           {
             "tf": "H1",
@@ -2062,7 +2062,7 @@
             "hi": 48990.0,
             "low": 48698.0,
             "high": 48990.0,
-            "age": 32
+            "age": 33
           },
           {
             "tf": "H1",
@@ -2071,7 +2071,7 @@
             "hi": 49335.0,
             "low": 49096.0,
             "high": 49335.0,
-            "age": 31
+            "age": 32
           },
           {
             "tf": "H1",
@@ -2080,7 +2080,7 @@
             "hi": 49423.0,
             "low": 48686.0,
             "high": 49423.0,
-            "age": 28
+            "age": 29
           },
           {
             "tf": "H1",
@@ -2089,7 +2089,7 @@
             "hi": 48996.0,
             "low": 48583.0,
             "high": 48996.0,
-            "age": 24
+            "age": 25
           },
           {
             "tf": "H1",
@@ -2098,7 +2098,7 @@
             "hi": 49648.0,
             "low": 49381.0,
             "high": 49648.0,
-            "age": 17
+            "age": 18
           },
           {
             "tf": "H1",
@@ -2107,7 +2107,7 @@
             "hi": 50235.0,
             "low": 50079.0,
             "high": 50235.0,
-            "age": 13
+            "age": 14
           },
           {
             "tf": "H1",
@@ -2116,16 +2116,16 @@
             "hi": 50145.0,
             "low": 49861.0,
             "high": 50145.0,
-            "age": 9
+            "age": 10
           },
           {
             "tf": "H1",
             "dir": "bull",
             "lo": 49465.0,
-            "hi": 49701.0,
+            "hi": 49673.0,
             "low": 49465.0,
-            "high": 49701.0,
-            "age": 1
+            "high": 49673.0,
+            "age": 2
           }
         ],
         "ob": [
@@ -2139,11 +2139,11 @@
         ],
         "liquidity": {
           "above": [
-            49919.0,
-            50574.0
+            49909.0,
+            50654.0
           ],
           "below": [
-            49805.0,
+            49864.0,
             49133.0
           ]
         },
@@ -2180,34 +2180,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-25T00:15:00+00:00",
-            49105.0,
-            49270.0,
-            49105.0,
-            49178.0
-          ],
-          [
-            "2026-12-25T00:30:00+00:00",
-            49175.0,
-            49301.0,
-            49121.0,
-            49264.0
-          ],
-          [
-            "2026-12-25T00:45:00+00:00",
-            49256.0,
-            49391.0,
-            49251.0,
-            49308.0
-          ],
-          [
-            "2026-12-25T01:00:00+00:00",
-            49311.0,
-            49519.0,
-            49282.0,
-            49478.0
-          ],
           [
             "2026-12-25T01:15:00+00:00",
             49476.0,
@@ -2808,16 +2780,44 @@
             49842.0,
             49964.0,
             49805.0,
-            49866.0
+            49868.0
+          ],
+          [
+            "2026-12-25T22:45:00+00:00",
+            49876.0,
+            49909.0,
+            49673.0,
+            49909.0
+          ],
+          [
+            "2026-12-25T23:00:00+00:00",
+            49899.0,
+            50059.0,
+            49864.0,
+            49986.0
+          ],
+          [
+            "2026-12-25T23:15:00+00:00",
+            49987.0,
+            49987.0,
+            49813.0,
+            49836.0
+          ],
+          [
+            "2026-12-25T23:30:00+00:00",
+            49836.0,
+            49914.0,
+            49810.0,
+            49875.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BULLISH_50654.0_48174.0",
         "pair": "H4/M15",
-        "price": 49866.0,
+        "price": 49875.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": -1.91,
+        "distance_entry_pct": -1.93,
         "bias": "BULLISH",
         "confidence_score": 72,
         "raw_confidence_score": 72,
@@ -2832,14 +2832,14 @@
           "low": 49317.0,
           "high": 49406.0,
           "liq_above": [
-            49919.0,
-            50133.0,
-            50247.0
+            49909.0,
+            50059.0,
+            50168.0
           ],
           "liq_below": [
-            49805.0,
-            49701.0,
-            49585.0
+            49864.0,
+            49752.0,
+            49625.0
           ],
           "entry_ref": 48914.0,
           "sl_ref": 48174.0,
@@ -2865,14 +2865,14 @@
         "1 h": {
           "structure": "Haussière",
           "elan": "Haussier fort",
-          "rsi": 60.1,
+          "rsi": 59.9,
           "volatilite": "Normale",
           "ma200": "Au-dessus"
         },
         "15 min": {
           "structure": "Range",
           "elan": "Haussier, s'essouffle",
-          "rsi": 60.3,
+          "rsi": 58.2,
           "volatilite": "Normale",
           "ma200": "Au-dessus"
         }
@@ -5786,9 +5786,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_50654.0_48174.0",
       "pair": "H4/M15",
-      "price": 49866.0,
+      "price": 49875.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": -1.91,
+      "distance_entry_pct": -1.93,
       "bias": "BULLISH",
       "confidence_score": 72,
       "raw_confidence_score": 72,
@@ -5803,14 +5803,14 @@
         "low": 49317.0,
         "high": 49406.0,
         "liq_above": [
-          49919.0,
-          50133.0,
-          50247.0
+          49909.0,
+          50059.0,
+          50168.0
         ],
         "liq_below": [
-          49805.0,
-          49701.0,
-          49585.0
+          49864.0,
+          49752.0,
+          49625.0
         ],
         "entry_ref": 48914.0,
         "sl_ref": 48174.0,
@@ -6098,6 +6098,7 @@
   "headlines_count": 12,
   "high_impact_events_count": 0,
   "news_titles": [
+    "Russia strikes Kyiv within hours of Christmas ceasefire end",
     "Two-Thirds of US Crypto ETFs Earn Too Little to Break Even",
     "Metaplanet’s Major Shareholder Cuts Stake Below 10% after Selling 18.8M Shares",
     "China Moves to Expand Bitcoin Mining Ban to Hardware Makers, Repair Firms",
@@ -6108,11 +6109,10 @@
     "Fidelity’s Jurrien Timmer Says Bitcoin Is Missing Two Tailwinds. What Are They?",
     "Gold Is Heading for Its Worst Year Since 2013—2 Ways to Play It in 2027",
     "Strategy Is Bleeding With Bitcoin While Bears Scream Collapse—I Can’t Stop Buying the Torque",
-    "A Grandparent’s Guide to Giving Gold: Coins, ETF Shares or Nothing at All",
-    "What Has Bitcoin Historically Done in the 30 Days After Christmas?"
+    "A Grandparent’s Guide to Giving Gold: Coins, ETF Shares or Nothing at All"
   ],
   "upcoming_events": [],
-  "english_report": "=== QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===\nGenerated At (UTC): 2026-12-25T22:40:38.519107+00:00\nMarket Regime: Transition / Mixte\n\n[Macro Context]\n  - DXY: price=106.064 | 24h=-0.24%\n  - US10Y: price=5.028 | 24h=-0.08%\n  - VIX: price=14.82 | 24h=-6.38%\n\n[Central Banks Next Meetings]\n  - FED (USD): next_meeting=2027-01-27\n  - ECB (EUR): next_meeting=2027-02-04\n  - BOE (GBP): next_meeting=2027-02-04\n  - BOJ (JPY): next_meeting=2027-01-22\n\n[Setups]\n  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]\n  - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]\n  - BTCUSD (BULLISH): entry=48914.0 | sl=48174.0 | tp1=50024.0 | tp2=50764.0 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]\n  - EURUSD (BULLISH): entry=1.06895 | sl=1.06769 | tp1=1.07084 | tp2=1.0721 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, LIQ_BELOW, MACRO_CONTRE]\n  - GBPUSD (BEARISH): entry=1.2788 | sl=1.28125 | tp1=1.27512 | tp2=1.27267 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]\n  - USDJPY (BEARISH): entry=161.94 | sl=162.034 | tp1=161.799 | tp2=161.705 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, LIQ_BELOW, MACRO_CONTRE]\n\n[Performance Summary]\n  - Logged=7 | Closed=5 | Wins=1 | Losses=1 | Winrate=50.0%\n\n[Correction Notes]\n  - Résultat cumulé : +1.0 R (1 R = le risque d'un trade).\n  - Cerveau · LIQ_BELOW : +2.00 R par trade sur 1 (en observation 1/20).\n  - Cerveau · OTE : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · FVG_H1 : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · OB : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · LIQ_ABOVE : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · MACRO_POUR : +0.50 R par trade sur 2 (en observation 2/20).\n\n[Improvement Suggestions — Review Before Any Code Change]\n  - No new suggestions at this stage.",
+  "english_report": "=== QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===\nGenerated At (UTC): 2026-12-25T23:35:26.992311+00:00\nMarket Regime: Transition / Mixte\n\n[Macro Context]\n  - DXY: price=106.064 | 24h=-0.24%\n  - US10Y: price=5.028 | 24h=-0.08%\n  - VIX: price=14.82 | 24h=-6.38%\n\n[Central Banks Next Meetings]\n  - FED (USD): next_meeting=2027-01-27\n  - ECB (EUR): next_meeting=2027-02-04\n  - BOE (GBP): next_meeting=2027-02-04\n  - BOJ (JPY): next_meeting=2027-01-22\n\n[Setups]\n  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]\n  - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]\n  - BTCUSD (BULLISH): entry=48914.0 | sl=48174.0 | tp1=50024.0 | tp2=50764.0 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]\n  - EURUSD (BULLISH): entry=1.06895 | sl=1.06769 | tp1=1.07084 | tp2=1.0721 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, LIQ_BELOW, MACRO_CONTRE]\n  - GBPUSD (BEARISH): entry=1.2788 | sl=1.28125 | tp1=1.27512 | tp2=1.27267 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]\n  - USDJPY (BEARISH): entry=161.94 | sl=162.034 | tp1=161.799 | tp2=161.705 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, LIQ_BELOW, MACRO_CONTRE]\n\n[Performance Summary]\n  - Logged=7 | Closed=5 | Wins=1 | Losses=1 | Winrate=50.0%\n\n[Correction Notes]\n  - Résultat cumulé : +1.0 R (1 R = le risque d'un trade).\n  - Cerveau · LIQ_BELOW : +2.00 R par trade sur 1 (en observation 1/20).\n  - Cerveau · OTE : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · FVG_H1 : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · OB : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · LIQ_ABOVE : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · MACRO_POUR : +0.50 R par trade sur 2 (en observation 2/20).\n\n[Improvement Suggestions — Review Before Any Code Change]\n  - No new suggestions at this stage.",
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
