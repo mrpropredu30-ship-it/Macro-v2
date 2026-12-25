@@ -3101,10 +3101,10 @@
       "setup_id": "BULLISH_50654.0_48174.0",
       "pair": "H4/M15",
       "bias": "BULLISH",
-      "entry": 48914.0,
+      "entry": 48912.0,
       "sl": 48174.0,
-      "tp1": 50024.0,
-      "tp2": 50764.0,
+      "tp1": 50019.0,
+      "tp2": 50757.0,
       "rr_tp1": 1.5,
       "confidence_score": 60,
       "raw_confidence_score": 60,
@@ -3122,7 +3122,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": null,
+      "last_eval_at": "2026-12-25T16:14:35.289554+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 60,
@@ -3157,7 +3157,8 @@
           "events_window": [],
           "central_banks": {}
         }
-      }
+      },
+      "levels_at": "2026-12-25T16:14:35.289554+00:00"
     }
   },
   "event_stats": {
