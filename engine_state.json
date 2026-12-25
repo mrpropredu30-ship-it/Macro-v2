@@ -3094,6 +3094,70 @@
           }
         }
       }
+    },
+    "BTCUSD_BULLISH_50654.0_48174.0": {
+      "id": "BTCUSD_BULLISH_50654.0_48174.0",
+      "sym": "BTCUSD",
+      "setup_id": "BULLISH_50654.0_48174.0",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 48914.0,
+      "sl": 48174.0,
+      "tp1": 50024.0,
+      "tp2": 50764.0,
+      "rr_tp1": 1.5,
+      "confidence_score": 60,
+      "raw_confidence_score": 60,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "MACRO_CONTRE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-25T15:16:54.357252+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 60,
+        "raw_confidence_score": 60,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.064,
+            "change_24h": -0.24
+          },
+          "US10Y": {
+            "price": 5.028,
+            "change_24h": -0.08
+          },
+          "VIX": {
+            "price": 14.82,
+            "change_24h": -6.38
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "ENERGIE_MATIERES",
+            "CRYPTO_TECH"
+          ],
+          "headlines_sample": [
+            "A Grandparent’s Guide to Giving Gold: Coins, ETF Shares or Nothing at All",
+            "What Has Bitcoin Historically Done in the 30 Days After Christmas?",
+            "Why Bitcoin’s Strongest Protection May Not Suit Someone With Only $50 of BTC",
+            "Bitcoin’s Biggest Crashes Ranked — How Long Did BTC Take to Recover?"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
     }
   },
   "event_stats": {
