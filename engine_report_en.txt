@@ -1,5 +1,5 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-26T13:44:02.021401+00:00
+Generated At (UTC): 2026-12-26T14:34:30.804125+00:00
 Market Regime: Transition / Mixte
 
 [Macro Context]
