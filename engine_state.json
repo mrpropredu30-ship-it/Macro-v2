@@ -3159,6 +3159,72 @@
         }
       },
       "levels_at": "2026-12-25T17:14:14.870610+00:00"
+    },
+    "BTCUSD_BEARISH_50397.0_48662.0": {
+      "id": "BTCUSD_BEARISH_50397.0_48662.0",
+      "sym": "BTCUSD",
+      "setup_id": "BEARISH_50397.0_48662.0",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 49880.0,
+      "sl": 50397.0,
+      "tp1": 49104.0,
+      "tp2": 48588.0,
+      "rr_tp1": 1.5,
+      "confidence_score": 45,
+      "raw_confidence_score": 45,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-26T18:40:26.840842+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 45,
+        "raw_confidence_score": 45,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.064,
+            "change_24h": -0.24
+          },
+          "US10Y": {
+            "price": 5.032,
+            "change_24h": 0.08
+          },
+          "VIX": {
+            "price": 14.82,
+            "change_24h": -6.38
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "China plans another drastic Bitcoin move after 5 years",
+            "Has Holding Ethereum Instead of Bitcoin Been Worth the Extra Risk?",
+            "Brazil’s Lula to return to Davos after 20 years, push for multilateralism",
+            "The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1"
+          ],
+          "events_window": [],
+          "central_banks": {}
+        }
+      }
     }
   },
   "event_stats": {
