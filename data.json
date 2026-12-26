@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-26T19:36:41.100785+00:00",
-  "generated_at": "2026-12-26T19:36:41.100785+00:00",
+  "updated_at": "2026-12-26T20:06:13.313245+00:00",
+  "generated_at": "2026-12-26T20:06:13.313245+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -1942,10 +1942,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 49418.0,
+      "price": 49420.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 49418.0,
+        "price": 49420.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -1965,58 +1965,58 @@
         },
         "zones": [
           {
-            "kind": "en_cours",
-            "lo": 49013.0,
-            "hi": 50035.0,
-            "low": 49013.0,
-            "high": 50035.0,
-            "n": 3,
-            "age": 7
+            "kind": "support",
+            "lo": 48560.0,
+            "hi": 49230.0,
+            "low": 48560.0,
+            "high": 49230.0,
+            "n": 4,
+            "age": 3
           },
           {
             "kind": "support",
-            "lo": 48008.0,
-            "hi": 48843.0,
-            "low": 48008.0,
-            "high": 48843.0,
-            "n": 5,
-            "age": 2
+            "lo": 48023.0,
+            "hi": 48343.0,
+            "low": 48023.0,
+            "high": 48343.0,
+            "n": 2,
+            "age": 85
           },
           {
             "kind": "resistance",
-            "lo": 50538.0,
-            "hi": 51131.0,
-            "low": 50538.0,
-            "high": 51131.0,
+            "lo": 50553.0,
+            "hi": 51116.0,
+            "low": 50553.0,
+            "high": 51116.0,
             "n": 3,
-            "age": 8
+            "age": 9
           },
           {
             "kind": "support",
-            "lo": 47134.0,
-            "hi": 47536.0,
-            "low": 47134.0,
-            "high": 47536.0,
+            "lo": 47149.0,
+            "hi": 47521.0,
+            "low": 47149.0,
+            "high": 47521.0,
             "n": 4,
-            "age": 37
+            "age": 38
           },
           {
             "kind": "support",
-            "lo": 45523.0,
-            "hi": 46636.0,
-            "low": 45523.0,
-            "high": 46636.0,
-            "n": 9,
-            "age": 19
+            "lo": 45537.0,
+            "hi": 46540.0,
+            "low": 45537.0,
+            "high": 46540.0,
+            "n": 8,
+            "age": 20
           },
           {
             "kind": "support",
-            "lo": 43517.0,
-            "hi": 43925.0,
-            "low": 43517.0,
-            "high": 43925.0,
+            "lo": 43532.0,
+            "hi": 43910.0,
+            "low": 43532.0,
+            "high": 43910.0,
             "n": 2,
-            "age": 49
+            "age": 50
           }
         ],
         "fvg": [
@@ -2027,7 +2027,7 @@
             "hi": 47496.0,
             "low": 47226.0,
             "high": 47496.0,
-            "age": 62
+            "age": 63
           },
           {
             "tf": "H1",
@@ -2036,7 +2036,7 @@
             "hi": 47998.0,
             "low": 47827.0,
             "high": 47998.0,
-            "age": 59
+            "age": 60
           },
           {
             "tf": "H1",
@@ -2045,7 +2045,7 @@
             "hi": 48990.0,
             "low": 48698.0,
             "high": 48990.0,
-            "age": 53
+            "age": 54
           },
           {
             "tf": "H1",
@@ -2054,7 +2054,7 @@
             "hi": 49335.0,
             "low": 49096.0,
             "high": 49335.0,
-            "age": 52
+            "age": 53
           },
           {
             "tf": "H1",
@@ -2063,7 +2063,7 @@
             "hi": 49423.0,
             "low": 48686.0,
             "high": 49423.0,
-            "age": 49
+            "age": 50
           },
           {
             "tf": "H1",
@@ -2072,7 +2072,7 @@
             "hi": 48996.0,
             "low": 48583.0,
             "high": 48996.0,
-            "age": 45
+            "age": 46
           },
           {
             "tf": "H1",
@@ -2081,7 +2081,7 @@
             "hi": 49648.0,
             "low": 49381.0,
             "high": 49648.0,
-            "age": 38
+            "age": 39
           },
           {
             "tf": "H1",
@@ -2090,7 +2090,7 @@
             "hi": 50235.0,
             "low": 50079.0,
             "high": 50235.0,
-            "age": 34
+            "age": 35
           },
           {
             "tf": "H1",
@@ -2099,7 +2099,7 @@
             "hi": 50145.0,
             "low": 49861.0,
             "high": 50145.0,
-            "age": 30
+            "age": 31
           },
           {
             "tf": "H1",
@@ -2108,7 +2108,7 @@
             "hi": 49673.0,
             "low": 49465.0,
             "high": 49673.0,
-            "age": 22
+            "age": 23
           },
           {
             "tf": "H1",
@@ -2117,7 +2117,7 @@
             "hi": 49761.0,
             "low": 49580.0,
             "high": 49761.0,
-            "age": 17
+            "age": 18
           },
           {
             "tf": "H1",
@@ -2126,7 +2126,7 @@
             "hi": 49425.0,
             "low": 49063.0,
             "high": 49425.0,
-            "age": 16
+            "age": 17
           }
         ],
         "ob": [
@@ -2141,10 +2141,10 @@
         "liquidity": {
           "above": [
             49421.0,
-            50220.0
+            49852.0
           ],
           "below": [
-            49418.0,
+            49409.0,
             48749.0
           ]
         },
@@ -2181,20 +2181,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-25T21:15:00+00:00",
-            49428.0,
-            49740.0,
-            49422.0,
-            49723.0
-          ],
-          [
-            "2026-12-25T21:30:00+00:00",
-            49686.0,
-            49955.0,
-            49620.0,
-            49762.0
-          ],
           [
             "2026-12-25T21:45:00+00:00",
             49751.0,
@@ -2808,15 +2794,29 @@
             "2026-12-26T19:30:00+00:00",
             49428.0,
             49446.0,
-            49418.0,
-            49418.0
+            49393.0,
+            49410.0
+          ],
+          [
+            "2026-12-26T19:45:00+00:00",
+            49410.0,
+            49481.0,
+            49394.0,
+            49463.0
+          ],
+          [
+            "2026-12-26T20:00:00+00:00",
+            49463.0,
+            49463.0,
+            49409.0,
+            49420.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_50394.0_48662.0",
         "pair": "H4/M15",
-        "price": 49418.0,
+        "price": 49420.0,
         "rr_tp1": 1.5,
         "distance_entry_pct": 0.93,
         "bias": "BEARISH",
@@ -2827,6 +2827,7 @@
           "OTE",
           "FVG_H1",
           "OB",
+          "LIQ_ABOVE",
           "MACRO_POUR"
         ],
         "ob": {
@@ -2839,7 +2840,7 @@
             49691.0
           ],
           "liq_below": [
-            49418.0,
+            49409.0,
             49317.0,
             49213.0
           ],
@@ -2858,15 +2859,15 @@
           "ma200": null
         },
         "4 h": {
-          "structure": "Range",
-          "elan": "Baissier",
-          "rsi": 59.2,
+          "structure": "Compression",
+          "elan": "Haussier",
+          "rsi": 59.0,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
-          "structure": "Range",
-          "elan": "Haussier, s'essouffle",
+          "structure": "Haussière",
+          "elan": "Haussier",
           "rsi": 51.9,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
@@ -2874,7 +2875,7 @@
         "15 min": {
           "structure": "Haussière",
           "elan": "Baissier fort",
-          "rsi": 52.7,
+          "rsi": 52.3,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         }
@@ -5788,7 +5789,7 @@
     "BTCUSD": {
       "setup_id": "BEARISH_50394.0_48662.0",
       "pair": "H4/M15",
-      "price": 49418.0,
+      "price": 49420.0,
       "rr_tp1": 1.5,
       "distance_entry_pct": 0.93,
       "bias": "BEARISH",
@@ -5799,6 +5800,7 @@
         "OTE",
         "FVG_H1",
         "OB",
+        "LIQ_ABOVE",
         "MACRO_POUR"
       ],
       "ob": {
@@ -5811,7 +5813,7 @@
           49691.0
         ],
         "liq_below": [
-          49418.0,
+          49409.0,
           49317.0,
           49213.0
         ],
@@ -6072,6 +6074,11 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "5 Bullish Developments for Hyperliquid Heading Into 2027",
+      "published": "26/12 19:02 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "China plans another drastic Bitcoin move after 5 years",
       "published": "26/12 18:15 UTC",
       "source": "Macro/Market"
@@ -6114,11 +6121,6 @@
     {
       "title": "XRP Price Prediction for January 2027",
       "published": "26/12 15:39 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Bitcoin’s Support Near $50,000: What Could Break It and What Could Sustain It?",
-      "published": "26/12 15:20 UTC",
       "source": "Macro/Market"
     },
     {
