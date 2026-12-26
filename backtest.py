@@ -1,180 +1,116 @@
-"""Trois pistes en H4 sur environ 2 ans. Aucune écriture dans le dépôt.
+"""Cassure de la session asiatique contre le hasard. Aucune écriture dans le dépôt.
 
-Règles fixées avant de voir le résultat, sans aucun réglage. Une seule position à la fois par actif.
+Règles d'origine, inchangées (heure de Londres, bougies H1) :
+- Zone asiatique : plus haut et plus bas de 0 h à 7 h.
+- Première clôture hors de la zone entre 7 h et 12 h : on suit. SL au milieu de la zone, TP à 2 R, sortie à 20 h.
 
-1. Inside bar (or) : bougie entièrement dans la précédente. Dans les 3 bougies suivantes, entrée à la cassure
-   de la bougie mère, stop de l'autre côté, objectif 2 R.
-2. RSI 14 (or) : passage sous 30 = achat, au-dessus de 70 = vente, à l'ouverture suivante. Stop 2 ATR,
-   sortie quand le RSI repasse 50.
-3. Cassure de volatilité (Bitcoin) : clôture hors des bandes de Bollinger (20, 2), entrée dans ce sens à
-   l'ouverture suivante. Stop 2 ATR, sortie quand la clôture repasse la moyenne 20.
-
-Sortie forcée après 30 bougies (5 jours environ) pour les pistes 1 et 2.
-Si stop et objectif sont touchés dans la même bougie, le stop est compté.
-Contrôle : mêmes règles sur l'argent (pistes 1 et 2) et l'Ether (piste 3).
-
-Coûts supposés (à comparer avec ton courtier) : spread or 0,30 $, argent 0,03 $, crypto 0,05 % ;
-frais de nuit 6 % par an sur les métaux, 20 % sur la crypto.
-Critère : positif sur les deux moitiés, moyenne totale supérieure à 2 fois sa marge d'erreur, contrôle positif.
+Contrôle au hasard : même jour, même heure d'entrée, même distance de stop et d'objectif, mêmes frais, mais sens
+tiré à pile ou face. Son résultat moyen est la moyenne exacte de l'achat et de la vente, donc sans tirage réel.
+Critère fixé avant le résultat : cassure positive après frais ET écart avec le hasard positif sur les deux moitiés
+et supérieur à 2 fois sa marge d'erreur.
+Seul changement : spread de l'or porté à 0,46 $ (relevé sur MT5), contre 0,30 $ au premier test.
 """
 import os
 
-import numpy as np
 import pandas as pd
 
 import engine as e
 
-ASSETS = {  # nom : (symbole, spread fixe, spread en proportion, frais de nuit par an)
-    "Or": ("GC=F", 0.30, 0.0, 0.06), "Argent": ("SI=F", 0.03, 0.0, 0.06),
-    "Bitcoin": ("BTC-USD", 0.0, 0.0005, 0.20), "Ether": ("ETH-USD", 0.0, 0.0005, 0.20),
-}
-MAX_BARS = 30
+SPREAD = {"XAUUSD": 0.46, "NAS100": 2.0, "BTCUSD": 30.0, "EURUSD": 0.00008,
+          "GBPUSD": 0.00012, "USDJPY": 0.012}
+RULES = ("A, cassure",)
 
 
-def load(ticker):
-    df = e.dl(ticker, "730d", "1h")
-    if not len(df):
-        return df
-    df = df[["Open", "High", "Low", "Close"]].astype(float)
-    df.index = pd.to_datetime(df.index, utc=True)
-    df = df[~df.index.duplicated()].sort_index()
-    h4 = df.resample("4h").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last"}).dropna()
-    return h4[h4.index + pd.Timedelta(hours=4) <= pd.Timestamp.now(tz="UTC")]
+def signal(high, low, close):
+    """Sens de la cassure : 1, -1 ou 0."""
+    return 1 if close > high else -1 if close < low else 0
 
 
-def result(df, costs, g, i, j, entry, price, risk):
-    spread, ratio, yearly = costs
-    nights = (df.index[j].normalize() - df.index[i].normalize()).days
-    fees = spread + entry * (ratio + yearly * nights / 365)
-    return (df.index[i], ((price - entry) * g - fees) / risk)
+def outcome(rest, entry, g, risk, spread):
+    sl, tp = entry - g * risk, entry + g * 2 * risk
+    for h, l in zip(rest["High"], rest["Low"]):
+        if ((l if g > 0 else h) - sl) * g <= 0:
+            return -1.0 - spread / risk
+        if ((h if g > 0 else l) - tp) * g >= 0:
+            return 2.0 - spread / risk
+    return (rest["Close"].iloc[-1] - entry) * g / risk - spread / risk
 
 
-def run(df, costs, start, g, entry, stop, target=None, leave=None, limit=None):
-    """Suit un trade depuis la bougie d'entrée. Renvoie (bougie de sortie, résultat) ou None s'il est ouvert."""
-    o, h, l, c = (df[k].to_numpy() for k in ("Open", "High", "Low", "Close"))
-    risk = (entry - stop) * g
-    for j in range(start, len(df)):
-        price = None
-        if (l[j] <= stop) if g > 0 else (h[j] >= stop):
-            gap = j > start and (o[j] - stop) * g < 0
-            price = o[j] if gap else stop
-        elif target is not None and j > start and ((h[j] >= target) if g > 0 else (l[j] <= target)):
-            price = target
-        elif (leave is not None and leave(j, g)) or (limit and j - start + 1 >= limit):
-            if j + 1 >= len(df):
-                return None
-            j, price = j + 1, o[j + 1]
-        if price is not None:
-            return j, result(df, costs, g, start, j, entry, price, risk)
+def day_trade(day, spread):
+    """(résultat de la cassure, résultat moyen au hasard) en R, ou None."""
+    asia = day[day.index.hour < 7]
+    if len(asia) < 5:
+        return None
+    high, low = asia["High"].max(), asia["Low"].min()
+    session = day[(day.index.hour >= 7) & (day.index.hour < 20)]
+    for i in range(len(session)):
+        if session.index[i].hour >= 12:
+            return None
+        entry = session["Close"].iloc[i]
+        g = signal(high, low, entry)
+        if not g:
+            continue
+        risk = (entry - (high + low) / 2) * g
+        rest = session.iloc[i + 1:]
+        if risk < 3 * spread or rest.empty:
+            return None
+        same = outcome(rest, entry, g, risk, spread)
+        opposite = outcome(rest, entry, -g, risk, spread)
+        return float(same), float((same + opposite) / 2)
     return None
 
 
-def inside_bar(df, costs):
-    o, h, l = (df[k].to_numpy() for k in ("Open", "High", "Low"))
-    out, i = [], 1
-    while i < len(df) - 1:
-        if not (h[i] < h[i - 1] and l[i] > l[i - 1]):
-            i += 1
-            continue
-        high, low, done = h[i - 1], l[i - 1], None
-        for k in range(i + 1, min(i + 4, len(df))):
-            up, down = h[k] > high, l[k] < low
-            if not up and not down:
-                continue
-            g = 1 if up else -1
-            entry = max(o[k], high) if g > 0 else min(o[k], low)
-            stop = low if g > 0 else high
-            done = run(df, costs, k, g, entry, stop, target=entry + 2 * g * abs(entry - stop), limit=MAX_BARS)
-            break
-        if done:
-            out.append(done[1])
-            i = done[0] + 1
-        else:
-            i += 1
-    return out
-
-
-def atr14(df):
-    prev = df["Close"].shift(1)
-    tr = pd.concat([df["High"] - df["Low"], (df["High"] - prev).abs(), (df["Low"] - prev).abs()], axis=1).max(axis=1)
-    return tr.rolling(14).mean().to_numpy()
-
-
-def signal_trades(df, costs, signal, leave, limit):
-    o, atr = df["Open"].to_numpy(), atr14(df)
-    out, i = [], 20
-    while i < len(df) - 1:
-        g = signal[i]
-        if not g or not atr[i] > 0:
-            i += 1
-            continue
-        entry = o[i + 1]
-        done = run(df, costs, i + 1, g, entry, entry - 2 * g * atr[i], leave=leave, limit=limit)
-        if not done:
-            break
-        out.append(done[1])
-        i = done[0]
-    return out
-
-
-def rsi_trades(df, costs):
-    d = df["Close"].diff()
-    up = d.clip(lower=0).ewm(alpha=1 / 14, adjust=False, min_periods=14).mean()
-    down = (-d.clip(upper=0)).ewm(alpha=1 / 14, adjust=False, min_periods=14).mean()
-    r = (100 * up / (up + down)).to_numpy()
-    signal = [0] + [1 if r[i] < 30 <= r[i - 1] else -1 if r[i] > 70 >= r[i - 1] else 0 for i in range(1, len(r))]
-    return signal_trades(df, costs, signal, lambda j, g: (r[j] - 50) * g >= 0, MAX_BARS)
-
-
-def band_trades(df, costs):
-    c = df["Close"]
-    mean, dev = c.rolling(20).mean(), c.rolling(20).std(ddof=0)
-    above, below = (c > mean + 2 * dev).to_numpy(), (c < mean - 2 * dev).to_numpy()
-    signal = [1 if a else -1 if b else 0 for a, b in zip(above, below)]
-    x, m = c.to_numpy(), mean.to_numpy()
-    return signal_trades(df, costs, signal, lambda j, g: (x[j] - m[j]) * g < 0, None)
-
-
-def measure(rows):
-    """Nombre, moyenne et marge d'erreur (les trades d'une même semaine sont regroupés)."""
-    if not rows:
-        return 0, float("nan"), float("nan")
-    s = pd.DataFrame(rows, columns=["d", "v"])
-    mean = s["v"].mean()
-    sums = (s["v"] - mean).groupby(s["d"].dt.strftime("%G-%V")).sum()
+def margin(df, column):
+    """2 erreurs types ; les actifs d'un même jour sont regroupés car ils bougent ensemble."""
+    sums = (df[column] - df[column].mean()).groupby(df["date"]).sum()
     k = len(sums)
-    return len(s), float(mean), float(np.sqrt((sums ** 2).sum() * k / max(k - 1, 1)) / len(s))
+    return 2 * float((sums ** 2).sum() * k / max(k - 1, 1)) ** 0.5 / len(df)
 
 
-def cell(m):
-    return f"{m[1]:+.2f} R (±{m[2]:.2f}, {m[0]})"
+def row(name, df):
+    half = sorted(df["date"])[len(df) // 2]
+    a, b = df[df["date"] < half], df[df["date"] >= half]
+    return (f"| {name} | {len(df)} | {df['net'].mean():+.3f} | {df['random'].mean():+.3f} | "
+            f"{df['gap'].mean():+.3f} (±{margin(df, 'gap'):.3f}) | {a['gap'].mean():+.3f} | {b['gap'].mean():+.3f} |")
 
 
 def main():
-    data = {n: load(a[0]) for n, a in ASSETS.items()}
-    text = ["# Trois pistes H4 (R par trade, ± marge d'erreur, nombre de trades)",
-            "| Test | 1re moitié | 2e moitié | Total | Contrôle | Réussi ? |", "|---|---|---|---|---|---|"]
-    for name, fn, main_asset, control in (("Inside bar, or", inside_bar, "Or", "Argent"),
-                                          ("RSI, or", rsi_trades, "Or", "Argent"),
-                                          ("Volatilité, Bitcoin", band_trades, "Bitcoin", "Ether")):
-        if len(data[main_asset]) < 300 or len(data[control]) < 300:
-            text.append(f"| {name} | données manquantes | | | | |")
+    rows, notes = [], []
+    for sym, cfg in e.ASSETS.items():
+        print(f"Test {sym}...", flush=True)
+        h1 = e.dl(cfg["ticker"], "730d", "1h")
+        if len(h1) < 1000:
+            notes.append(f"{sym} : données insuffisantes ({len(h1)} H1)")
             continue
-        df = data[main_asset]
-        rows = fn(df, ASSETS[main_asset][1:])
-        half = df.index[len(df) // 2]
-        a = measure([r for r in rows if r[0] < half])
-        b = measure([r for r in rows if r[0] >= half])
-        t = measure(rows)
-        k = measure(fn(data[control], ASSETS[control][1:]))
-        ok = a[1] > 0 and b[1] > 0 and t[1] > 2 * t[2] and k[1] > 0
-        text.append(f"| {name} | {cell(a)} | {cell(b)} | {cell(t)} | {control} : {cell(k)} | {'OUI' if ok else 'non'} |")
-    report = "\n".join(text)
-    print(report)
+        h1.index = pd.to_datetime(h1.index, utc=True).tz_convert("Europe/London")
+        notes.append(f"{sym} : H1 depuis le {h1.index[0]:%d/%m/%Y}")
+        today = pd.Timestamp.now(tz="Europe/London").date()
+        for date, day in h1.groupby(h1.index.date):
+            if date < today:
+                r = day_trade(day, SPREAD[sym])
+                if r is not None:
+                    rows.append((date, sym, r[0], r[1], r[0] - r[1]))
+    if len(rows) < 50:
+        raise SystemExit("Trop peu de trades : données indisponibles ?\n" + "\n".join(notes))
+
+    df = pd.DataFrame(rows, columns=["date", "sym", "net", "random", "gap"])
+    half = sorted(df["date"])[len(df) // 2]
+    a, b = df[df["date"] < half], df[df["date"] >= half]
+    ok = (df["net"].mean() > 0 and a["gap"].mean() > 0 and b["gap"].mean() > 0
+          and df["gap"].mean() > margin(df, "gap"))
+    out = ["# Cassure asiatique contre le hasard", "",
+           f"**Verdict : {'PASSE' if ok else 'échoue'}**", "",
+           "R par trade, après frais. Écart = cassure moins hasard.", "",
+           "| Actif | Trades | Cassure | Hasard | Écart (marge) | 1re moitié | 2e moitié |",
+           "|---|---|---|---|---|---|---|", row("**Tous**", df)]
+    out += [row(s, x) for s, x in df.groupby("sym")]
+    out += ["", "Le verdict porte sur la ligne « Tous » : ne pas choisir après coup le meilleur actif.", ""]
+    text = "\n".join(out + [f"- {n}" for n in notes])
+    print(text)
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if path:
         with open(path, "a", encoding="utf-8") as f:
-            f.write(report + "\n")
+            f.write(text + "\n")
 
 
 if __name__ == "__main__":
