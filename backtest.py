@@ -1,172 +1,157 @@
-"""Deux pistes tirées de la recherche publiée. Aucune écriture dans le dépôt.
+"""Fin de mois et tendance journalière, avec et sans filtre de régime. Aucune écriture dans le dépôt.
 
 Règles fixées avant de voir le résultat, sans aucun réglage.
 
-Piste 1, momentum dans la journée (d'après Zarattini, Aziz et Barbon), version simplifiée :
-- Zone normale : ouverture et clôture de la veille, élargies du mouvement moyen des 14 derniers jours à la même heure.
-- À la fin de chaque bougie : au-dessus de la zone on achète, en dessous on vend.
-- Sortie si la clôture repasse le bord de zone ou le VWAP, et à 16 h (New York) au plus tard.
-- Pas de levier ni de taille variable (l'étude en utilise). Coût : 1 point de base à l'entrée et à la sortie.
+Fin de mois (6 indices) : achat à la clôture de l'avant-dernier jour de bourse du mois,
+vente à la clôture du 3e jour de bourse du mois suivant.
 
-Piste 3, heure de la journée sur les devises (d'après Breedon et Ranaldo) :
-- Une monnaie baisse pendant les heures de bureau de son pays. Heures sans chevauchement, sans stop.
-- EURUSD, GBPUSD : vente de 7 h à 12 h (Londres), achat de 16 h à 21 h (Londres).
-- USDJPY : achat de 9 h à 15 h (Tokyo), vente de 16 h à 21 h (Londres).
+Tendance (indices, or, argent, devises) : clôture au-dessus du plus haut des 50 clôtures précédentes = achat
+à l'ouverture suivante (en dessous du plus bas = vente). Stop à 2 ATR(20). Sortie sur cassure inverse de 20 jours.
+
+Filtre de régime : pas d'entrée si la volatilité sur 20 jours dépasse son 80e centile des 252 jours précédents.
+
+Coûts : spread à l'aller-retour, plus des frais de nuit supposés à 6 % par an (à comparer avec ton courtier).
+Critère de réussite : positif sur les deux périodes, et moyenne récente supérieure à 2 fois sa marge d'erreur.
 """
 import os
+from datetime import datetime, timezone
 
+import numpy as np
 import pandas as pd
 
 import engine as e
 
-COST = 0.0001  # piste 1 : par entrée et par sortie
-LOOKBACK = 14
-SPREAD = {"EURUSD": 0.00008, "GBPUSD": 0.00012, "USDJPY": 0.012}
-# (nom, fuseau, heure de début, heure de fin, sens)
-WINDOWS = {
-    "EURUSD": [("vente Europe", "Europe/London", 7, 12, -1), ("achat États-Unis", "Europe/London", 16, 21, 1)],
-    "GBPUSD": [("vente Europe", "Europe/London", 7, 12, -1), ("achat États-Unis", "Europe/London", 16, 21, 1)],
-    "USDJPY": [("achat Japon", "Asia/Tokyo", 9, 15, 1), ("vente États-Unis", "Europe/London", 16, 21, -1)],
-}
+INDICES = {"S&P 500": "^GSPC", "Nasdaq": "^IXIC", "DAX": "^GDAXI", "CAC 40": "^FCHI",
+           "FTSE 100": "^FTSE", "Nikkei": "^N225"}
+OTHERS = {"Or": "GC=F", "Argent": "SI=F", "EURUSD": "EURUSD=X", "GBPUSD": "GBPUSD=X", "USDJPY": "USDJPY=X"}
+COST = {"Or": 1.0, "Argent": 5.0, "EURUSD": 1.0, "GBPUSD": 1.2, "USDJPY": 1.0}  # pb ; indices : 2
+NIGHT = 600 / 365  # pb par nuit civile
+START, SPLIT = "2000-01-01", "2018-01-01"
 
 
-def load(ticker, period, interval, zone):
-    df = e.dl(ticker, period, interval)
-    if len(df):
-        df.index = pd.to_datetime(df.index, utc=True).tz_convert(zone)
-        df = df[~df.index.duplicated()].sort_index()
-    return df
+def load(ticker):
+    df = e.dl(ticker, "max", "1d")
+    if not len(df):
+        return df
+    df = df[["Open", "High", "Low", "Close"]].astype(float)
+    idx = pd.to_datetime(df.index)
+    df.index = idx.tz_localize(None) if idx.tz is not None else idx
+    df = df[~df.index.duplicated()].sort_index()
+    today = pd.Timestamp(datetime.now(timezone.utc).date())
+    return df[(df.index < today) & (df.index >= START) & (df > 0).all(axis=1)]
 
 
-def momentum_days(df):
-    """Liste (date, rendement net du jour, nombre de trades)."""
-    df = df.between_time("09:30", "16:00", inclusive="left")
-    days = [(d, x) for d, x in df.groupby(df.index.date) if d < pd.Timestamp.now(tz="America/New_York").date()]
-    moves, out, previous = [], [], None
-    for date, day in days:
-        opening = day["Open"].iloc[0]
-        labels = [t.strftime("%H:%M") for t in day.index]
-        today = dict(zip(labels, (day["Close"] / opening - 1).abs()))
-        if len(moves) >= LOOKBACK and previous is not None:
-            typical = (day["High"] + day["Low"] + day["Close"]) / 3
-            volume = day["Volume"].cumsum()
-            vwap = (typical * day["Volume"]).cumsum() / volume.where(volume > 0)
-            position, entry, result, count = 0, 0.0, 0.0, 0
-            for i, (label, price) in enumerate(zip(labels, day["Close"])):
-                past = [m[label] for m in moves[-LOOKBACK:] if label in m]
-                if len(past) < LOOKBACK // 2:
-                    continue
-                sigma = sum(past) / len(past)
-                upper = max(opening, previous) * (1 + sigma)
-                lower = min(opening, previous) * (1 - sigma)
-                last = i == len(day) - 1
-                v = vwap.iloc[i]
-                if position:
-                    stop = max(upper, v) if position > 0 else min(lower, v)
-                    if pd.isna(stop):
-                        stop = upper if position > 0 else lower
-                    if last or (price - stop) * position < 0:
-                        result += position * (price / entry - 1) - 2 * COST
-                        position = 0
-                if not position and not last:
-                    g = 1 if price > upper else -1 if price < lower else 0
-                    if g:
-                        position, entry, count = g, price, count + 1
-            if position:  # dernière bougie sans repère : sortie à sa clôture
-                result += position * (day["Close"].iloc[-1] / entry - 1) - 2 * COST
-            out.append((date, float(result), count))
-        moves.append(today)
-        previous = day["Close"].iloc[-1]
-    return out
+def calm(df):
+    """Vrai si la volatilité connue à la clôture du jour n'est pas extrême."""
+    vol = df["Close"].pct_change().rolling(20).std()
+    limit = vol.shift(1).rolling(252).quantile(0.8)
+    return ((vol <= limit) | limit.isna()).to_numpy()
 
 
-def window_trades(df, zone, start, end, g, spread):
-    """Liste (date, résultat brut, résultat net) en points de base."""
-    local = df.tz_convert(zone)
-    local = local[(local.index.hour >= start) & (local.index.hour < end) & (local.index.dayofweek < 5)]
+def month_trades(df, cost):
+    """(date d'entrée, rendement net en pb, rendement brut moins une fenêtre ordinaire, calme)."""
+    c, idx, ok = df["Close"].to_numpy(), df.index, calm(df)
+    month = idx.year * 12 + idx.month
+    usual = np.nanmean(c[4:] / c[:-4] - 1) * 1e4  # fenêtre ordinaire de 4 séances
     out = []
-    for date, day in local.groupby(local.index.date):
-        if len(day) < end - start - 1 or day.index[0].hour != start or day.index[-1].hour != end - 1:
+    for i in range(1, len(df) - 3):
+        if month[i] == month[i - 1] or i < 2:
             continue
-        entry, exit_ = day["Open"].iloc[0], day["Close"].iloc[-1]
-        gross = g * (exit_ / entry - 1) * 1e4
-        out.append((date, float(gross), float(gross - spread / entry * 1e4)))
+        a, b = i - 2, i + 2  # avant-dernier jour du mois, 3e jour du suivant
+        if month[b] != month[i] or month[a] != month[i - 1]:
+            continue
+        gross = (c[b] / c[a] - 1) * 1e4
+        net = gross - cost - NIGHT * (idx[b] - idx[a]).days
+        out.append((idx[a], net, gross - usual, bool(ok[a])))
     return out
 
 
-def stats(values):
-    s = pd.Series(values, dtype=float)
-    half = len(s) // 2
-    return s, s[:half].mean(), s[half:].mean(), 2 * s.std() / len(s) ** 0.5
-
-
-def momentum_report():
-    out = ["## Piste 1 : momentum dans la journée", ""]
-    for title, period, interval in (("Bougies 1 h, environ 2 ans (approximation)", "730d", "1h"),
-                                    ("Bougies 30 min, 60 jours (proche de l'étude, très court)", "60d", "30m")):
-        out += [f"### {title}", "",
-                "| Fonds | Jours | Trades | Total | Par jour avec trade (pb, marge) | 1re moitié | 2e moitié | Pire recul |",
-                "|---|---|---|---|---|---|---|---|"]
-        passed = []
-        for ticker in ("SPY", "QQQ"):
-            days = momentum_days(load(ticker, period, interval, "America/New_York"))
-            active = [r * 1e4 for _, r, n in days if n]
-            if len(active) < 4:
-                out.append(f"| {ticker} | {len(days)} | - | données insuffisantes | | | | |")
-                passed.append(False)
-                continue
-            returns = pd.Series([r for _, r, _ in days])
-            equity = (1 + returns).cumprod()
-            drawdown = (equity / equity.cummax().clip(lower=1) - 1).min()
-            s, m1, m2, margin = stats(active)
-            passed.append(equity.iloc[-1] > 1 and m1 > 0 and m2 > 0)
-            out.append(f"| {ticker} | {len(days)} | {sum(n for _, _, n in days)} | {100 * (equity.iloc[-1] - 1):+.1f} % | "
-                       f"{s.mean():+.1f} (±{margin:.1f}) | {m1:+.1f} | {m2:+.1f} | {100 * drawdown:.1f} % |")
-        out += ["", f"**Verdict : {'passe' if all(passed) else 'échoue'}** (il faut les deux fonds positifs, "
-                    "au total et sur les deux moitiés).", ""]
+def trend_trades(df, cost, filtered):
+    """(date d'entrée, résultat net en R)."""
+    o, h, l, c = (df[k].to_numpy() for k in ("Open", "High", "Low", "Close"))
+    prev = df["Close"].shift(1)
+    tr = pd.concat([df["High"] - df["Low"], (df["High"] - prev).abs(), (df["Low"] - prev).abs()], axis=1).max(axis=1)
+    atr = tr.rolling(20).mean().to_numpy()
+    hi50, lo50 = (getattr(prev.rolling(50), f)().to_numpy() for f in ("max", "min"))
+    hi20, lo20 = (getattr(prev.rolling(20), f)().to_numpy() for f in ("max", "min"))
+    ok, idx, out, i = calm(df), df.index, [], 50
+    while i < len(df) - 1:
+        g = 1 if c[i] > hi50[i] else -1 if c[i] < lo50[i] else 0
+        if not g or not atr[i] > 0 or (filtered and not ok[i]):
+            i += 1
+            continue
+        j = i + 1
+        entry, risk = o[j], 2 * atr[i]
+        stop, price = entry - g * risk, None
+        while j < len(df):
+            if (l[j] <= stop) if g > 0 else (h[j] >= stop):
+                price = min(o[j], stop) if g > 0 else max(o[j], stop)
+                break
+            if (c[j] < lo20[j]) if g > 0 else (c[j] > hi20[j]):
+                if j + 1 < len(df):
+                    j += 1
+                    price = o[j]
+                break
+            j += 1
+        if price is None:
+            break  # trade encore ouvert : non compté
+        fees = entry * (cost + NIGHT * (idx[j] - idx[i + 1]).days) / 1e4
+        out.append((idx[i + 1], ((price - entry) * g - fees) / risk))
+        i = j
     return out
 
 
-def fx_report():
-    out = ["## Piste 3 : heure de la journée sur les devises", "",
-           "| Paire et créneau | Jours | Avant frais (pb) | Après frais (pb, marge) | 1re moitié | 2e moitié |",
-           "|---|---|---|---|---|---|"]
-    everything, positive = [], 0
-    for sym, windows in WINDOWS.items():
-        df = load(e.ASSETS[sym]["ticker"], "730d", "1h", "UTC")
-        pair_total = 0.0
-        for name, zone, start, end, g in windows:
-            rows = window_trades(df, zone, start, end, g, SPREAD[sym]) if len(df) else []
-            if len(rows) < 4:
-                out.append(f"| {sym}, {name} | {len(rows)} | données insuffisantes | | | |")
-                continue
-            net, m1, m2, margin = stats([n for _, _, n in rows])
-            gross = sum(x for _, x, _ in rows) / len(rows)
-            pair_total += net.sum()
-            everything += [(d, sym, n) for d, _, n in rows]
-            out.append(f"| {sym}, {name} | {len(rows)} | {gross:+.2f} | {net.mean():+.2f} (±{margin:.2f}) | "
-                       f"{m1:+.2f} | {m2:+.2f} |")
-        positive += pair_total > 0
-    if len(everything) >= 4:
-        everything.sort()
-        net, m1, m2, margin = stats([n for _, _, n in everything])
-        ok = net.sum() > 0 and m1 > 0 and m2 > 0 and positive >= 2
-        out += ["", f"Ensemble, après frais : {net.mean():+.2f} pb (±{margin:.2f}) par trade, "
-                    f"moitiés {m1:+.2f} et {m2:+.2f}, {positive} paires positives sur 3.", "",
-                f"**Verdict : {'passe' if ok else 'échoue'}** (il faut être positif au total, sur les deux moitiés "
-                "et sur au moins 2 paires)."]
-    return out + [""]
+def measure(rows):
+    """Moyenne et marge d'erreur ; les trades d'un même mois sont regroupés car ils se ressemblent."""
+    if not rows:
+        return 0, float("nan"), float("nan")
+    s = pd.DataFrame(rows, columns=["d", "v"])
+    mean = s["v"].mean()
+    sums = (s["v"] - mean).groupby(s["d"].dt.to_period("M")).sum()
+    k = len(sums)
+    err = float(np.sqrt((sums ** 2).sum() * k / max(k - 1, 1)) / len(s))
+    return len(s), float(mean), err
+
+
+def line(name, rows, unit):
+    old = measure([r for r in rows if r[0] < pd.Timestamp(SPLIT)])
+    new = measure([r for r in rows if r[0] >= pd.Timestamp(SPLIT)])
+    ok = old[1] > 0 and new[1] > 0 and new[1] > 2 * new[2]
+    cell = lambda m: f"{m[1]:+.2f} {unit} (±{m[2]:.2f}, {m[0]} trades)"
+    return f"| {name} | {cell(old)} | {cell(new)} | {'OUI' if ok else 'non'} |"
 
 
 def main():
-    text = "\n".join(["# Deux pistes de la recherche", "",
-                      "1 pb (point de base) = 0,01 %. Une marge plus grande que le résultat veut dire : peut-être du hasard.",
-                      ""] + momentum_report() + fx_report())
-    print(text)
+    head = ["| Test | 2000-2017 | 2018-aujourd'hui | Réussi ? |", "|---|---|---|---|"]
+    data = {n: load(t) for n, t in {**INDICES, **OTHERS}.items()}
+    missing = [n for n, d in data.items() if len(d) < 300]
+    data = {n: d for n, d in data.items() if n not in missing}
+    text = ["# Fin de mois et tendance journalière"]
+    if missing:
+        text.append(f"**Données manquantes : {', '.join(missing)}**")
+
+    tom = [t for n, d in data.items() if n in INDICES for t in month_trades(d, 2.0)]
+    text += ["## Fin de mois (points de base par trade, 1 pb = 0,01 %)"] + head
+    for label, keep in (("Sans filtre", tom), ("Avec filtre", [t for t in tom if t[3]])):
+        text.append(line(f"{label}, net de frais", [(d, n) for d, n, _, _ in keep], "pb"))
+        text.append(line(f"{label}, avantage sur 4 jours ordinaires", [(d, x) for d, _, x, _ in keep], "pb"))
+    text.append("Pour conclure, les deux lignes (net et avantage) doivent réussir.")
+
+    text += ["## Tendance journalière (R par trade)"] + head
+    for label, filtered in (("Sans filtre", False), ("Avec filtre", True)):
+        groups = {"tous": list(data), "indices": list(INDICES), "or et argent": ["Or", "Argent"],
+                  "devises": ["EURUSD", "GBPUSD", "USDJPY"]}
+        trades = {n: trend_trades(d, COST.get(n, 2.0), filtered) for n, d in data.items()}
+        for g, names in groups.items():
+            text.append(line(f"{label}, {g}", [t for n in names if n in trades for t in trades[n]], "R"))
+    text.append("Huit lignes testées : une réussite isolée peut venir du hasard.")
+
+    report = "\n".join(text)
+    print(report)
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if path:
         with open(path, "a", encoding="utf-8") as f:
-            f.write(text + "\n")
+            f.write(report + "\n")
 
 
 if __name__ == "__main__":
