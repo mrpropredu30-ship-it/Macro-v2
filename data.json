@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-26T17:10:32.851860+00:00",
-  "generated_at": "2026-12-26T17:10:32.851860+00:00",
+  "updated_at": "2026-12-26T18:00:02.989832+00:00",
+  "generated_at": "2026-12-26T18:00:02.989832+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -1942,10 +1942,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 49354.0,
+      "price": 49349.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 49354.0,
+        "price": 49349.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -2011,10 +2011,10 @@
           },
           {
             "kind": "support",
-            "lo": 43520.0,
-            "hi": 43922.0,
-            "low": 43520.0,
-            "high": 43922.0,
+            "lo": 43519.0,
+            "hi": 43923.0,
+            "low": 43519.0,
+            "high": 43923.0,
             "n": 2,
             "age": 49
           }
@@ -2140,11 +2140,11 @@
         ],
         "liquidity": {
           "above": [
-            49361.0,
+            49349.0,
             49852.0
           ],
           "below": [
-            49317.0,
+            49338.0,
             48662.0
           ]
         },
@@ -2181,27 +2181,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-25T18:45:00+00:00",
-            49441.0,
-            49467.0,
-            49409.0,
-            49460.0
-          ],
-          [
-            "2026-12-25T19:00:00+00:00",
-            49446.0,
-            49454.0,
-            49331.0,
-            49374.0
-          ],
-          [
-            "2026-12-25T19:15:00+00:00",
-            49377.0,
-            49418.0,
-            49344.0,
-            49376.0
-          ],
           [
             "2026-12-25T19:30:00+00:00",
             49376.0,
@@ -2807,18 +2786,39 @@
           [
             "2026-12-26T17:00:00+00:00",
             49317.0,
-            49370.0,
+            49406.0,
             49317.0,
-            49354.0
+            49384.0
+          ],
+          [
+            "2026-12-26T17:15:00+00:00",
+            49386.0,
+            49397.0,
+            49354.0,
+            49379.0
+          ],
+          [
+            "2026-12-26T17:30:00+00:00",
+            49384.0,
+            49402.0,
+            49338.0,
+            49365.0
+          ],
+          [
+            "2026-12-26T17:45:00+00:00",
+            49368.0,
+            49408.0,
+            49309.0,
+            49349.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_50394.0_48662.0",
         "pair": "H4/M15",
-        "price": 49354.0,
+        "price": 49349.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": 1.06,
+        "distance_entry_pct": 1.07,
         "bias": "BEARISH",
         "confidence_score": 45,
         "raw_confidence_score": 45,
@@ -2835,14 +2835,14 @@
           "low": 49302.0,
           "high": 49345.0,
           "liq_above": [
-            49361.0,
+            49349.0,
             49456.0,
             49558.0
           ],
           "liq_below": [
-            49317.0,
-            49213.0,
-            49084.0
+            49338.0,
+            49249.0,
+            49153.0
           ],
           "entry_ref": 49878.0,
           "sl_ref": 50394.0,
@@ -2868,14 +2868,14 @@
         "1 h": {
           "structure": "Baissière",
           "elan": "Haussier",
-          "rsi": 51.1,
+          "rsi": 51.0,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         },
         "15 min": {
           "structure": "Baissière",
-          "elan": "Neutre",
-          "rsi": 55.9,
+          "elan": "Haussier",
+          "rsi": 54.6,
           "volatilite": "Faible",
           "ma200": "En dessous"
         }
@@ -5789,9 +5789,9 @@
     "BTCUSD": {
       "setup_id": "BEARISH_50394.0_48662.0",
       "pair": "H4/M15",
-      "price": 49354.0,
+      "price": 49349.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": 1.06,
+      "distance_entry_pct": 1.07,
       "bias": "BEARISH",
       "confidence_score": 45,
       "raw_confidence_score": 45,
@@ -5808,14 +5808,14 @@
         "low": 49302.0,
         "high": 49345.0,
         "liq_above": [
-          49361.0,
+          49349.0,
           49456.0,
           49558.0
         ],
         "liq_below": [
-          49317.0,
-          49213.0,
-          49084.0
+          49338.0,
+          49249.0,
+          49153.0
         ],
         "entry_ref": 49878.0,
         "sl_ref": 50394.0,
@@ -6074,6 +6074,16 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "Brazil’s Lula to return to Davos after 20 years, push for multilateralism",
+      "published": "26/12 17:30 UTC",
+      "source": "Macro/Market"
+    },
+    {
+      "title": "The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1",
+      "published": "26/12 17:01 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "Analysts See 69% Upside for Coinbase Stock by 2027",
       "published": "26/12 16:33 UTC",
       "source": "Macro/Market"
@@ -6122,16 +6132,6 @@
       "title": "Peter Schiff Nearly Nailed Bitcoin’s 2026 Crash — Who Else Saw It Coming?",
       "published": "26/12 10:12 UTC",
       "source": "Macro/Market"
-    },
-    {
-      "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash",
-      "published": "26/12 09:23 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "Ethiopia rejects claims of RSF attacks launched from its territory",
-      "published": "26/12 08:05 UTC",
-      "source": "Macro/Market"
     }
   ],
   "events": [],
@@ -6167,11 +6167,11 @@
       "points": 0
     }
   },
-  "ai_last_attempt_at": "2026-12-26T14:34:30.804125+00:00",
+  "ai_last_attempt_at": "2026-12-26T18:00:02.989832+00:00",
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
-    "summary": "Synthèse générée le 26/12 à 15:34 (heure de Paris)\n\nEn tant qu'analyste quantitatif et macro-technique, voici la synthèse structurée des données fournies. *Aucun trade présenté ici ne constitue une garantie de succès.*\n\n### 1. Risques Macro et Géopolitiques & Menaces sur les Setups\n* **Tensions géopolitiques majeures :** Incidents au détroit d'Ormuz (pétroliers touchés par des mines, impliquant l'armée iranienne) et déploiement de navires de guerre américains au large de Cuba.\n* **Course aux armements / Sécurité :** L'Éthiopie rejette des accusations d'attaques (RSF) et la Corée du Sud initie la conception de sous-marins nucléaires.\n* **Menaces sur les setups :** Ces foyers de tension géopolitique menacent directement les setups **MACRO_CONTRE** (notamment les actifs à risque comme le **NAS100**, ainsi que les positions haussières sur **XAUUSD**, **EURUSD** et **USDJPY**), car un choc d'aversion au risque ou une flambée des matières premières pourrait invalider les confluences techniques haussières ou de range.\n\n---\n\n### 2. Régime de Marché et Statistiques Clés\n* **Régime de marché :** Transition / Mixte.\n* **Indicateurs macro-économiques :** \n  * DXY : 106.064 (-0.24%)\n  * US10Y : 5.028% (-0.08%)\n  * VIX : 14.82 (-6.38%)\n* **Statistiques de performance globale :**\n  * Total tradé / loggé : 5 trades clôturés sur 7 enregistrés.\n  * Winrate global (scores $\\ge$ 70) : 50.0% (1 victoire, 1 défaite sur les trades évalués).\n  * Résultat cumulé : +1.0 R.\n\n---\n\n### 3. Opportunités et Setups Techniques (Par Actif)\n\n* **XAUUSD (H4/M15) — *BULLISH*** \n  * Prix : 3644.8 | Confiance : 94%\n  * Confluences : OTE, FVG_H1, **MACRO_CONTRE**\n  * Entrée ref : 3605.98 | SL : 3581.6 | TP1 : 3642.55 (RR 1.5)\n* **NAS100 (H4/M15) — *BULLISH***\n  * Prix : 28277.0 | Confiance : 94%\n  * Confluences : OTE, FVG_H1, SUPPORT, **MACRO_CONTRE**\n  * Entrée ref : 27824.8 | SL : 27585.0 | TP1 : 28184.5 (RR 1.5)\n* **BTCUSD (H4/M15) — *BEARISH***\n  * Prix : 49332.0 | Confiance : 67%\n  * Confluences : OTE, FVG_H1, OB, **MACRO_POUR**\n  * Entrée ref : 49878.0 | SL : 50394.0 | TP1 : 49104.0 (RR 1.5)\n* **EURUSD (H4/M15) — *BULLISH***\n  * Prix : 1.07043 | Confiance : 82%\n  * Confluences : OTE, FVG_H1, LIQ_BELOW, **MACRO_CONTRE**\n  * Entrée ref : 1.06895 | SL : 1.06769 | TP1 : 1.07084 (RR 1.5)\n* **GBPUSD (H4/M15) — *BEARISH***\n  * Prix : 1.27964 | Confiance : 79%\n  * Confluences : OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, **MACRO_POUR**\n  * Entrée ref : 1.2788 | SL : 1.28125 | TP1 : 1.27512 (RR 1.5)\n* **USDJPY (H4/M15) — *BEARISH***\n  * Prix : 161.80 | Confiance : 94%\n  * Confluences : OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, LIQ_BELOW, **MACRO_CONTRE**\n  * Entrée ref : 161.94 | SL : 162.034 | TP1 : 1.61799 (RR 1.5)",
-    "last_ok_at": "2026-12-26T14:34:30.804125+00:00"
+    "summary": "Synthèse générée le 26/12 à 19:00 (heure de Paris)\n\nEn tant qu'analyste quantitatif et macro-technique, voici le résumé structuré, factuel et concis des données fournies. Aucun trade n'est garanti.\n\n### 1. Risques Macro et Géopolitiques & Menaces sur les Setups\nD'après les actualités et les événements récents :\n* **Risque géopolitique majeur (Pétrole / Énergie) :** *« Four tankers catch fire after hitting mines near Strait »* (L'armée iranienne signale quatre pétroliers en feu après avoir touché des mines près du détroit). \n* **Risques macroéconomiques :** Persistance de sorties massives sur les ETF Bitcoin au comptant (7,45 milliards de sorties nettes, première année de flux négatifs) et pressions sur le support clé des 50 000 $ pour le BTC.\n* **Setups menacés :** \n  * Les tensions géopolitiques et le climat d'incertitude menacent directement les actifs risqués (comme le **NAS100**).\n  * Les flux négatifs sur le Bitcoin et le risque de rupture des supports menacent les perspectives haussières globales sur la classe d'actifs crypto.\n\n---\n\n### 2. Régime de Marché et Statistiques Clés\n* **Régime de marché :** Transition / Mixte.\n* **Statistiques macroéconomiques :**\n  * DXY : 106,06 (-0,24 %)\n  * US10Y : 5,028 % (-0,08 %)\n  * VIX : 14,82 (-6,38 %)\n* **Statistiques de trading (Historique) :**\n  * Total tradé / loggé : 7 (5 clôturés)\n  * Winrate global : 50,0 % (1 victoire, 1 défaite sur les trades soldés)\n  * Résultat cumulé : +1,0 R\n\n---\n\n### 3. Opportunités et Setups (avec signalement MACRO_CONTRE)\n*Note : Aucun trade n'est présenté comme sûr.*\n\n* **XAUUSD (Or) — Biais : BULLISH** *(Confiance : 94)*\n  * *Prix actuel :* 3644.8 | *Distance d'entrée :* -1.07%\n  * *Confluences :* OTE, FVG_H1, **MACRO_CONTRE**\n\n* **NAS100 — Biais : BULLISH** *(Confiance : 94)*\n  * *Prix actuel :* 28277.0 | *Distance d'entrée :* -1.60%\n  * *Confluences :* OTE, FVG_H1, SUPPORT, **MACRO_CONTRE**\n\n* **EURUSD — Biais : BULLISH** *(Confiance : 82)*\n  * *Prix actuel :* 1.07043 | *Distance d'entrée :* -0.14%\n  * *Confluences :* OTE, FVG_H1, LIQ_BELOW, **MACRO_CONTRE**\n\n* **USDJPY — Biais : BEARISH** *(Confiance : 94)*\n  * *Prix actuel :* 161.80 | *Distance d'entrée :* +0.09%\n  * *Confluences :* OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, LIQ_BELOW, **MACRO_CONTRE**\n\n* **GBPUSD — Biais : BEARISH** *(Confiance : 79)*\n  * *Prix actuel :* 1.27964 | *Distance d'entrée :* -0.07%\n  * *Confluences :* OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR\n\n* **BTCUSD — Biais : BEARISH** *(Confiance : 45)*\n  * *Prix actuel :* 49349.0 | *Distance d'entrée :* +1.07%\n  * *Confluences :* OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR",
+    "last_ok_at": "2026-12-26T18:00:02.989832+00:00"
   }
 }
