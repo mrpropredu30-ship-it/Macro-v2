@@ -3188,7 +3188,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": null,
+      "last_eval_at": "2026-12-26T19:36:41.100785+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 45,
