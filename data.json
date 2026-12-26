@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-26T22:04:53.142478+00:00",
-  "generated_at": "2026-12-26T22:04:53.142478+00:00",
+  "updated_at": "2026-12-26T22:36:50.637040+00:00",
+  "generated_at": "2026-12-26T22:36:50.637040+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -1942,10 +1942,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 49311.0,
+      "price": 49087.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 49311.0,
+        "price": 49087.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -1957,7 +1957,7 @@
           "dir": "BEARISH",
           "lo": 48662.0,
           "hi": 50394.0,
-          "pos": 0.37,
+          "pos": 0.25,
           "ote": [
             49732.0,
             50023.0
@@ -1966,55 +1966,55 @@
         "zones": [
           {
             "kind": "en_cours",
-            "lo": 48557.0,
-            "hi": 49578.0,
-            "low": 48557.0,
-            "high": 49578.0,
+            "lo": 49024.0,
+            "hi": 49579.0,
+            "low": 49024.0,
+            "high": 49579.0,
+            "n": 2,
+            "age": 8
+          },
+          {
+            "kind": "support",
+            "lo": 48019.0,
+            "hi": 48832.0,
+            "low": 48019.0,
+            "high": 48832.0,
             "n": 5,
             "age": 3
           },
           {
-            "kind": "support",
-            "lo": 48020.0,
-            "hi": 48346.0,
-            "low": 48020.0,
-            "high": 48346.0,
-            "n": 2,
-            "age": 85
-          },
-          {
             "kind": "resistance",
-            "lo": 50550.0,
-            "hi": 51119.0,
-            "low": 50550.0,
-            "high": 51119.0,
+            "lo": 50549.0,
+            "hi": 51120.0,
+            "low": 50549.0,
+            "high": 51120.0,
             "n": 3,
             "age": 9
           },
           {
             "kind": "support",
-            "lo": 47146.0,
-            "hi": 47524.0,
-            "low": 47146.0,
-            "high": 47524.0,
+            "lo": 47145.0,
+            "hi": 47525.0,
+            "low": 47145.0,
+            "high": 47525.0,
             "n": 4,
             "age": 38
           },
           {
             "kind": "support",
-            "lo": 45535.0,
-            "hi": 46543.0,
-            "low": 45535.0,
-            "high": 46543.0,
+            "lo": 45534.0,
+            "hi": 46544.0,
+            "low": 45534.0,
+            "high": 46544.0,
             "n": 8,
             "age": 20
           },
           {
             "kind": "support",
-            "lo": 43529.0,
-            "hi": 43913.0,
-            "low": 43529.0,
-            "high": 43913.0,
+            "lo": 43528.0,
+            "hi": 43914.0,
+            "low": 43528.0,
+            "high": 43914.0,
             "n": 2,
             "age": 50
           }
@@ -2132,20 +2132,20 @@
         "ob": [
           {
             "dir": "BEARISH",
-            "lo": 49247.0,
-            "hi": 50220.0,
-            "low": 49247.0,
-            "high": 50220.0
+            "lo": 49153.0,
+            "hi": 49495.0,
+            "low": 49153.0,
+            "high": 49495.0
           }
         ],
         "liquidity": {
           "above": [
-            49313.0,
-            49919.0
+            49183.0,
+            49852.0
           ],
           "below": [
-            49309.0,
-            48712.0
+            49078.0,
+            48284.0
           ]
         },
         "pivots": {
@@ -2181,20 +2181,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-25T23:45:00+00:00",
-            49922.0,
-            49976.0,
-            49845.0,
-            49860.0
-          ],
-          [
-            "2026-12-26T00:00:00+00:00",
-            49860.0,
-            49870.0,
-            49700.0,
-            49700.0
-          ],
           [
             "2026-12-26T00:15:00+00:00",
             49699.0,
@@ -2807,42 +2793,55 @@
           [
             "2026-12-26T22:00:00+00:00",
             49189.0,
-            49335.0,
+            49361.0,
             49189.0,
-            49311.0
+            49226.0
+          ],
+          [
+            "2026-12-26T22:15:00+00:00",
+            49239.0,
+            49282.0,
+            48994.0,
+            49101.0
+          ],
+          [
+            "2026-12-26T22:30:00+00:00",
+            49077.0,
+            49087.0,
+            48984.0,
+            49087.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_50394.0_48662.0",
         "pair": "H4/M15",
-        "price": 49311.0,
+        "price": 49087.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": 1.15,
+        "distance_entry_pct": 1.61,
         "bias": "BEARISH",
-        "confidence_score": 57,
-        "raw_confidence_score": 57,
+        "confidence_score": 79,
+        "raw_confidence_score": 79,
         "adaptive_delta": 0,
         "entry_confluences": [
           "OTE",
           "FVG_H1",
-          "OB",
           "LIQ_ABOVE",
           "MACRO_POUR"
         ],
         "ob": {
           "type": "OB Baissier",
-          "low": 49384.0,
-          "high": 49438.0,
+          "low": 49732.0,
+          "high": 50023.0,
           "liq_above": [
-            49313.0,
-            49402.0,
-            49495.0
+            49183.0,
+            49278.0,
+            49370.0
           ],
           "liq_below": [
-            49309.0,
-            49213.0,
-            49094.0
+            49078.0,
+            48984.0,
+            48894.0
           ],
           "entry_ref": 49878.0,
           "sl_ref": 50394.0,
@@ -2854,28 +2853,28 @@
         "Journalier": {
           "structure": "Range",
           "elan": "Haussier fort",
-          "rsi": 47.8,
+          "rsi": 47.2,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Compression",
-          "elan": "Haussier",
-          "rsi": 57.9,
+          "elan": "Neutre",
+          "rsi": 55.8,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Haussière",
-          "elan": "Neutre",
-          "rsi": 49.5,
+          "elan": "Baissier",
+          "rsi": 44.1,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         },
         "15 min": {
-          "structure": "Range",
-          "elan": "Baissier",
-          "rsi": 48.0,
+          "structure": "Baissière",
+          "elan": "Baissier, s'essouffle",
+          "rsi": 35.0,
           "volatilite": "Faible",
           "ma200": "En dessous"
         }
@@ -5789,33 +5788,32 @@
     "BTCUSD": {
       "setup_id": "BEARISH_50394.0_48662.0",
       "pair": "H4/M15",
-      "price": 49311.0,
+      "price": 49087.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": 1.15,
+      "distance_entry_pct": 1.61,
       "bias": "BEARISH",
-      "confidence_score": 57,
-      "raw_confidence_score": 57,
+      "confidence_score": 79,
+      "raw_confidence_score": 79,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE",
         "FVG_H1",
-        "OB",
         "LIQ_ABOVE",
         "MACRO_POUR"
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 49384.0,
-        "high": 49438.0,
+        "low": 49732.0,
+        "high": 50023.0,
         "liq_above": [
-          49313.0,
-          49402.0,
-          49495.0
+          49183.0,
+          49278.0,
+          49370.0
         ],
         "liq_below": [
-          49309.0,
-          49213.0,
-          49094.0
+          49078.0,
+          48984.0,
+          48894.0
         ],
         "entry_ref": 49878.0,
         "sl_ref": 50394.0,
@@ -6074,6 +6072,11 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "Crypto Market Today, Dec. 26: Crypto Markets Show Signs of Life as Bitcoin Holds Near $50,000 Heading Into 2027",
+      "published": "26/12 22:16 UTC",
+      "source": "Macro/Market"
+    },
+    {
       "title": "5 Bullish Developments for Hyperliquid Heading Into 2027",
       "published": "26/12 19:02 UTC",
       "source": "Macro/Market"
@@ -6116,11 +6119,6 @@
     {
       "title": "Is Wall Street too bullish for 2027?",
       "published": "26/12 15:51 UTC",
-      "source": "Macro/Market"
-    },
-    {
-      "title": "XRP Price Prediction for January 2027",
-      "published": "26/12 15:39 UTC",
       "source": "Macro/Market"
     },
     {
