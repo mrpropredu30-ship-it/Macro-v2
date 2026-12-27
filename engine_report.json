@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated_at": "2026-12-27T00:56:26.315018+00:00",
+  "generated_at": "2026-12-27T01:55:37.743444+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -1941,10 +1941,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 49263.0,
+      "price": 49245.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 49263.0,
+        "price": 49245.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -1956,7 +1956,7 @@
           "dir": "BEARISH",
           "lo": 48662.0,
           "hi": 50397.0,
-          "pos": 0.35,
+          "pos": 0.34,
           "ote": [
             49734.0,
             50026.0
@@ -1964,58 +1964,58 @@
         },
         "zones": [
           {
-            "kind": "support",
-            "lo": 48556.0,
-            "hi": 49229.0,
-            "low": 48556.0,
-            "high": 49229.0,
-            "n": 4,
-            "age": 3
+            "kind": "en_cours",
+            "lo": 49033.0,
+            "hi": 49784.0,
+            "low": 49033.0,
+            "high": 49784.0,
+            "n": 3,
+            "age": 2
           },
           {
             "kind": "support",
-            "lo": 48026.0,
-            "hi": 48345.0,
-            "low": 48026.0,
-            "high": 48345.0,
+            "lo": 48566.0,
+            "hi": 48815.0,
+            "low": 48566.0,
+            "high": 48815.0,
+            "n": 3,
+            "age": 4
+          },
+          {
+            "kind": "support",
+            "lo": 48036.0,
+            "hi": 48335.0,
+            "low": 48036.0,
+            "high": 48335.0,
             "n": 2,
-            "age": 85
+            "age": 86
           },
           {
             "kind": "resistance",
-            "lo": 50546.0,
-            "hi": 51116.0,
-            "low": 50546.0,
-            "high": 51116.0,
+            "lo": 50555.0,
+            "hi": 51106.0,
+            "low": 50555.0,
+            "high": 51106.0,
             "n": 3,
-            "age": 9
+            "age": 10
           },
           {
             "kind": "support",
-            "lo": 47102.0,
-            "hi": 47522.0,
-            "low": 47102.0,
-            "high": 47522.0,
+            "lo": 47112.0,
+            "hi": 47512.0,
+            "low": 47112.0,
+            "high": 47512.0,
             "n": 4,
-            "age": 38
+            "age": 39
           },
           {
             "kind": "support",
-            "lo": 45536.0,
-            "hi": 46541.0,
-            "low": 45536.0,
-            "high": 46541.0,
-            "n": 8,
-            "age": 20
-          },
-          {
-            "kind": "support",
-            "lo": 43535.0,
-            "hi": 43912.0,
-            "low": 43535.0,
-            "high": 43912.0,
+            "lo": 46345.0,
+            "hi": 46612.0,
+            "low": 46345.0,
+            "high": 46612.0,
             "n": 2,
-            "age": 50
+            "age": 56
           }
         ],
         "fvg": [
@@ -2026,7 +2026,7 @@
             "hi": 47499.0,
             "low": 47226.0,
             "high": 47499.0,
-            "age": 63
+            "age": 68
           },
           {
             "tf": "H1",
@@ -2035,7 +2035,7 @@
             "hi": 47997.0,
             "low": 47827.0,
             "high": 47997.0,
-            "age": 60
+            "age": 65
           },
           {
             "tf": "H1",
@@ -2044,7 +2044,7 @@
             "hi": 48994.0,
             "low": 48702.0,
             "high": 48994.0,
-            "age": 54
+            "age": 59
           },
           {
             "tf": "H1",
@@ -2053,7 +2053,7 @@
             "hi": 49329.0,
             "low": 49094.0,
             "high": 49329.0,
-            "age": 53
+            "age": 58
           },
           {
             "tf": "H1",
@@ -2062,7 +2062,7 @@
             "hi": 49432.0,
             "low": 48695.0,
             "high": 49432.0,
-            "age": 50
+            "age": 55
           },
           {
             "tf": "H1",
@@ -2071,7 +2071,7 @@
             "hi": 49000.0,
             "low": 48583.0,
             "high": 49000.0,
-            "age": 46
+            "age": 51
           },
           {
             "tf": "H1",
@@ -2080,7 +2080,7 @@
             "hi": 49649.0,
             "low": 49381.0,
             "high": 49649.0,
-            "age": 39
+            "age": 44
           },
           {
             "tf": "H1",
@@ -2089,7 +2089,7 @@
             "hi": 50232.0,
             "low": 50078.0,
             "high": 50232.0,
-            "age": 35
+            "age": 40
           },
           {
             "tf": "H1",
@@ -2098,7 +2098,7 @@
             "hi": 50148.0,
             "low": 49861.0,
             "high": 50148.0,
-            "age": 31
+            "age": 36
           },
           {
             "tf": "H1",
@@ -2107,7 +2107,7 @@
             "hi": 49682.0,
             "low": 49461.0,
             "high": 49682.0,
-            "age": 23
+            "age": 28
           },
           {
             "tf": "H1",
@@ -2116,7 +2116,7 @@
             "hi": 49760.0,
             "low": 49580.0,
             "high": 49760.0,
-            "age": 18
+            "age": 23
           },
           {
             "tf": "H1",
@@ -2125,7 +2125,7 @@
             "hi": 49439.0,
             "low": 49067.0,
             "high": 49439.0,
-            "age": 17
+            "age": 22
           }
         ],
         "ob": [
@@ -2139,11 +2139,12 @@
         ],
         "liquidity": {
           "above": [
-            49279.0,
-            49920.0
+            49253.0,
+            49848.0
           ],
           "below": [
-            49262.0,
+            49243.0,
+            48852.0,
             48282.0
           ]
         },
@@ -2180,146 +2181,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-25T22:30:00+00:00",
-            49832.0,
-            49965.0,
-            49789.0,
-            49865.0
-          ],
-          [
-            "2026-12-25T22:45:00+00:00",
-            49874.0,
-            49911.0,
-            49682.0,
-            49909.0
-          ],
-          [
-            "2026-12-25T23:00:00+00:00",
-            49899.0,
-            50063.0,
-            49864.0,
-            49987.0
-          ],
-          [
-            "2026-12-25T23:15:00+00:00",
-            49987.0,
-            49987.0,
-            49810.0,
-            49836.0
-          ],
-          [
-            "2026-12-25T23:30:00+00:00",
-            49836.0,
-            49954.0,
-            49810.0,
-            49922.0
-          ],
-          [
-            "2026-12-25T23:45:00+00:00",
-            49927.0,
-            49976.0,
-            49851.0,
-            49860.0
-          ],
-          [
-            "2026-12-26T00:00:00+00:00",
-            49864.0,
-            49869.0,
-            49700.0,
-            49700.0
-          ],
-          [
-            "2026-12-26T00:15:00+00:00",
-            49699.0,
-            49795.0,
-            49687.0,
-            49768.0
-          ],
-          [
-            "2026-12-26T00:30:00+00:00",
-            49774.0,
-            49915.0,
-            49774.0,
-            49882.0
-          ],
-          [
-            "2026-12-26T00:45:00+00:00",
-            49883.0,
-            49998.0,
-            49845.0,
-            49876.0
-          ],
-          [
-            "2026-12-26T01:00:00+00:00",
-            49878.0,
-            49879.0,
-            49760.0,
-            49814.0
-          ],
-          [
-            "2026-12-26T01:15:00+00:00",
-            49807.0,
-            50004.0,
-            49807.0,
-            49980.0
-          ],
-          [
-            "2026-12-26T01:30:00+00:00",
-            49990.0,
-            50050.0,
-            49970.0,
-            49971.0
-          ],
-          [
-            "2026-12-26T01:45:00+00:00",
-            49968.0,
-            50030.0,
-            49943.0,
-            49972.0
-          ],
-          [
-            "2026-12-26T02:00:00+00:00",
-            49975.0,
-            50020.0,
-            49905.0,
-            49918.0
-          ],
-          [
-            "2026-12-26T02:15:00+00:00",
-            49913.0,
-            50050.0,
-            49910.0,
-            50000.0
-          ],
-          [
-            "2026-12-26T02:30:00+00:00",
-            50011.0,
-            50074.0,
-            49745.0,
-            49755.0
-          ],
-          [
-            "2026-12-26T02:45:00+00:00",
-            49781.0,
-            49796.0,
-            49439.0,
-            49502.0
-          ],
-          [
-            "2026-12-26T03:00:00+00:00",
-            49495.0,
-            49580.0,
-            49283.0,
-            49321.0
-          ],
-          [
-            "2026-12-26T03:15:00+00:00",
-            49329.0,
-            49464.0,
-            49321.0,
-            49394.0
-          ],
           [
             "2026-12-26T03:30:00+00:00",
             49397.0,
@@ -2783,6 +2644,118 @@
             49463.0
           ],
           [
+            "2026-12-26T20:00:00+00:00",
+            49459.0,
+            49459.0,
+            49302.0,
+            49349.0
+          ],
+          [
+            "2026-12-26T20:15:00+00:00",
+            49344.0,
+            49385.0,
+            49322.0,
+            49383.0
+          ],
+          [
+            "2026-12-26T20:30:00+00:00",
+            49402.0,
+            49438.0,
+            49387.0,
+            49412.0
+          ],
+          [
+            "2026-12-26T20:45:00+00:00",
+            49412.0,
+            49424.0,
+            49379.0,
+            49408.0
+          ],
+          [
+            "2026-12-26T21:00:00+00:00",
+            49407.0,
+            49407.0,
+            49345.0,
+            49370.0
+          ],
+          [
+            "2026-12-26T21:15:00+00:00",
+            49370.0,
+            49370.0,
+            49142.0,
+            49176.0
+          ],
+          [
+            "2026-12-26T21:30:00+00:00",
+            49181.0,
+            49183.0,
+            49094.0,
+            49162.0
+          ],
+          [
+            "2026-12-26T21:45:00+00:00",
+            49155.0,
+            49218.0,
+            49137.0,
+            49185.0
+          ],
+          [
+            "2026-12-26T22:00:00+00:00",
+            49189.0,
+            49361.0,
+            49189.0,
+            49226.0
+          ],
+          [
+            "2026-12-26T22:15:00+00:00",
+            49240.0,
+            49285.0,
+            49026.0,
+            49101.0
+          ],
+          [
+            "2026-12-26T22:30:00+00:00",
+            49101.0,
+            49149.0,
+            48986.0,
+            49136.0
+          ],
+          [
+            "2026-12-26T22:45:00+00:00",
+            49138.0,
+            49253.0,
+            49138.0,
+            49221.0
+          ],
+          [
+            "2026-12-26T23:00:00+00:00",
+            49220.0,
+            49320.0,
+            49199.0,
+            49203.0
+          ],
+          [
+            "2026-12-26T23:15:00+00:00",
+            49213.0,
+            49278.0,
+            49213.0,
+            49274.0
+          ],
+          [
+            "2026-12-26T23:30:00+00:00",
+            49270.0,
+            49301.0,
+            49246.0,
+            49284.0
+          ],
+          [
+            "2026-12-26T23:45:00+00:00",
+            49282.0,
+            49301.0,
+            49231.0,
+            49301.0
+          ],
+          [
             "2026-12-27T00:00:00+00:00",
             49299.0,
             49393.0,
@@ -2807,20 +2780,48 @@
             "2026-12-27T00:45:00+00:00",
             49328.0,
             49349.0,
-            49263.0,
-            49263.0
+            49192.0,
+            49194.0
+          ],
+          [
+            "2026-12-27T01:00:00+00:00",
+            49210.0,
+            49215.0,
+            49135.0,
+            49178.0
+          ],
+          [
+            "2026-12-27T01:15:00+00:00",
+            49176.0,
+            49304.0,
+            49146.0,
+            49278.0
+          ],
+          [
+            "2026-12-27T01:30:00+00:00",
+            49276.0,
+            49298.0,
+            49223.0,
+            49255.0
+          ],
+          [
+            "2026-12-27T01:45:00+00:00",
+            49255.0,
+            49284.0,
+            49210.0,
+            49245.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_50397.0_48662.0",
         "pair": "H4/M15",
-        "price": 49263.0,
+        "price": 49245.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": 1.25,
+        "distance_entry_pct": 1.29,
         "bias": "BEARISH",
-        "confidence_score": 45,
-        "raw_confidence_score": 45,
+        "confidence_score": 79,
+        "raw_confidence_score": 79,
         "adaptive_delta": 0,
         "entry_confluences": [
           "OTE",
@@ -2831,17 +2832,17 @@
         ],
         "ob": {
           "type": "OB Baissier",
-          "low": 49394.0,
-          "high": 49481.0,
+          "low": 49734.0,
+          "high": 50026.0,
           "liq_above": [
-            49279.0,
-            49383.0,
-            49481.0
+            49253.0,
+            49345.0,
+            49438.0
           ],
           "liq_below": [
-            49262.0,
-            49171.0,
-            49076.0
+            49243.0,
+            49154.0,
+            49026.0
           ],
           "entry_ref": 49880.0,
           "sl_ref": 50397.0,
@@ -2858,23 +2859,23 @@
           "ma200": null
         },
         "4 h": {
-          "structure": "Compression",
-          "elan": "Haussier",
-          "rsi": 57.5,
-          "volatilite": "Normale",
+          "structure": "Baissière",
+          "elan": "Neutre",
+          "rsi": 57.2,
+          "volatilite": "Faible",
           "ma200": "En dessous"
         },
         "1 h": {
-          "structure": "Haussière",
-          "elan": "Neutre",
-          "rsi": 48.3,
+          "structure": "Range",
+          "elan": "Baissier",
+          "rsi": 48.1,
           "volatilite": "Faible",
           "ma200": "Au-dessus"
         },
         "15 min": {
-          "structure": "Range",
-          "elan": "Baissier, s'essouffle",
-          "rsi": 41.9,
+          "structure": "Haussière",
+          "elan": "Baissier",
+          "rsi": 47.1,
           "volatilite": "Faible",
           "ma200": "En dessous"
         }
@@ -5788,12 +5789,12 @@
     "BTCUSD": {
       "setup_id": "BEARISH_50397.0_48662.0",
       "pair": "H4/M15",
-      "price": 49263.0,
+      "price": 49245.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": 1.25,
+      "distance_entry_pct": 1.29,
       "bias": "BEARISH",
-      "confidence_score": 45,
-      "raw_confidence_score": 45,
+      "confidence_score": 79,
+      "raw_confidence_score": 79,
       "adaptive_delta": 0,
       "entry_confluences": [
         "OTE",
@@ -5804,17 +5805,17 @@
       ],
       "ob": {
         "type": "OB Baissier",
-        "low": 49394.0,
-        "high": 49481.0,
+        "low": 49734.0,
+        "high": 50026.0,
         "liq_above": [
-          49279.0,
-          49383.0,
-          49481.0
+          49253.0,
+          49345.0,
+          49438.0
         ],
         "liq_below": [
-          49262.0,
-          49171.0,
-          49076.0
+          49243.0,
+          49154.0,
+          49026.0
         ],
         "entry_ref": 49880.0,
         "sl_ref": 50397.0,
@@ -6116,7 +6117,7 @@
     "Resource Growth Might Change The Case For Investing In Capricorn Metals (ASX:CMM)"
   ],
   "upcoming_events": [],
-  "english_report": "=== QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===\nGenerated At (UTC): 2026-12-27T00:56:26.315018+00:00\nMarket Regime: Transition / Mixte\n\n[Macro Context]\n  - DXY: price=106.064 | 24h=-0.24%\n  - US10Y: price=5.032 | 24h=0.08%\n  - VIX: price=14.82 | 24h=-6.38%\n\n[Central Banks Next Meetings]\n  - FED (USD): next_meeting=2027-01-27\n  - ECB (EUR): next_meeting=2027-02-04\n  - BOE (GBP): next_meeting=2027-02-04\n  - BOJ (JPY): next_meeting=2027-01-22\n\n[Setups]\n  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]\n  - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]\n  - BTCUSD (BEARISH): entry=49880.0 | sl=50397.0 | tp1=49104.0 | tp2=48588.0 | RR1=1.5 | score=45 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]\n  - EURUSD (BULLISH): entry=1.06895 | sl=1.06769 | tp1=1.07084 | tp2=1.0721 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, LIQ_BELOW, MACRO_CONTRE]\n  - GBPUSD (BEARISH): entry=1.2788 | sl=1.28125 | tp1=1.27512 | tp2=1.27267 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]\n  - USDJPY (BEARISH): entry=161.94 | sl=162.034 | tp1=161.799 | tp2=161.705 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, LIQ_BELOW, MACRO_CONTRE]\n\n[Performance Summary]\n  - Logged=8 | Closed=6 | Wins=1 | Losses=1 | Winrate=50.0%\n\n[Correction Notes]\n  - Résultat cumulé : +1.0 R (1 R = le risque d'un trade).\n  - Cerveau · LIQ_BELOW : +2.00 R par trade sur 1 (en observation 1/20).\n  - Cerveau · OTE : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · FVG_H1 : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · OB : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · LIQ_ABOVE : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · MACRO_POUR : +0.50 R par trade sur 2 (en observation 2/20).\n\n[Improvement Suggestions — Review Before Any Code Change]\n  - No new suggestions at this stage.",
+  "english_report": "=== QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===\nGenerated At (UTC): 2026-12-27T01:55:37.743444+00:00\nMarket Regime: Transition / Mixte\n\n[Macro Context]\n  - DXY: price=106.064 | 24h=-0.24%\n  - US10Y: price=5.032 | 24h=0.08%\n  - VIX: price=14.82 | 24h=-6.38%\n\n[Central Banks Next Meetings]\n  - FED (USD): next_meeting=2027-01-27\n  - ECB (EUR): next_meeting=2027-02-04\n  - BOE (GBP): next_meeting=2027-02-04\n  - BOJ (JPY): next_meeting=2027-01-22\n\n[Setups]\n  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]\n  - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]\n  - BTCUSD (BEARISH): entry=49880.0 | sl=50397.0 | tp1=49104.0 | tp2=48588.0 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]\n  - EURUSD (BULLISH): entry=1.06895 | sl=1.06769 | tp1=1.07084 | tp2=1.0721 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, LIQ_BELOW, MACRO_CONTRE]\n  - GBPUSD (BEARISH): entry=1.2788 | sl=1.28125 | tp1=1.27512 | tp2=1.27267 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]\n  - USDJPY (BEARISH): entry=161.94 | sl=162.034 | tp1=161.799 | tp2=161.705 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, LIQ_BELOW, MACRO_CONTRE]\n\n[Performance Summary]\n  - Logged=8 | Closed=6 | Wins=1 | Losses=1 | Winrate=50.0%\n\n[Correction Notes]\n  - Résultat cumulé : +1.0 R (1 R = le risque d'un trade).\n  - Cerveau · LIQ_BELOW : +2.00 R par trade sur 1 (en observation 1/20).\n  - Cerveau · OTE : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · FVG_H1 : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · OB : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · LIQ_ABOVE : +0.50 R par trade sur 2 (en observation 2/20).\n  - Cerveau · MACRO_POUR : +0.50 R par trade sur 2 (en observation 2/20).\n\n[Improvement Suggestions — Review Before Any Code Change]\n  - No new suggestions at this stage.",
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.5-flash-lite",
