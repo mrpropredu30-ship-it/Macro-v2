@@ -3327,15 +3327,15 @@
         "LIQ_BELOW",
         "MACRO_CONTRE"
       ],
-      "status": "pending",
-      "result": null,
-      "triggered": false,
-      "outcome": "EN_COURS",
+      "status": "closed",
+      "result": "SL",
+      "triggered": true,
+      "outcome": "PERDANT",
       "created_at": "2026-12-27T22:39:21.939048+00:00",
-      "entered_at": null,
+      "entered_at": "2026-12-27T22:40:00+00:00",
       "tp1_at": null,
-      "closed_at": null,
-      "last_eval_at": null,
+      "closed_at": "2026-12-27T23:30:00+00:00",
+      "last_eval_at": "2026-12-27T23:33:11.442995+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 70,
@@ -3607,8 +3607,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
-        "last_seen_at": "2026-12-27T22:39:21.939048+00:00",
-        "hours_since_event": -68.34
+        "last_seen_at": "2026-12-27T23:33:11.442995+00:00",
+        "hours_since_event": -67.45
       }
     }
   },
