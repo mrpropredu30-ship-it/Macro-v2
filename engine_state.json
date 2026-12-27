@@ -3305,6 +3305,87 @@
           }
         }
       }
+    },
+    "BTCUSD_BULLISH_50296.0_48986.0": {
+      "id": "BTCUSD_BULLISH_50296.0_48986.0",
+      "sym": "BTCUSD",
+      "setup_id": "BULLISH_50296.0_48986.0",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 49376.0,
+      "sl": 48986.0,
+      "tp1": 49961.0,
+      "tp2": 50351.0,
+      "rr_tp1": 1.5,
+      "confidence_score": 70,
+      "raw_confidence_score": 70,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_BELOW",
+        "MACRO_CONTRE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-27T22:39:21.939048+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 70,
+        "raw_confidence_score": 70,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.064,
+            "change_24h": -0.24
+          },
+          "US10Y": {
+            "price": 5.032,
+            "change_24h": 0.08
+          },
+          "VIX": {
+            "price": 14.82,
+            "change_24h": -6.38
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES",
+            "GEOPOLITIQUE"
+          ],
+          "headlines_sample": [
+            "Crypto Market Today, Dec. 27: Bitcoin Holds Near $50,000 as Crypto Markets Search for Direction Ahead of 2027",
+            "What Would Bitcoin Have to Reach to Make 1 Million Satoshis Worth $10,000?",
+            "Gold Hit a Record Near $5,600 in January and Has Fallen by About a Third Since. These 2 ETFs Let a Retiree Own a Little Without a Safe",
+            "5 Events That Could Move Bitcoin, Gold and Stocks in the Final Week of 2026"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "FOMC Meeting Minutes",
+                  "country": "USD",
+                  "date": "2026-12-30T14:00:00-05:00",
+                  "hours_since_event": -68.34
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -3526,8 +3607,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
-        "last_seen_at": "2026-12-27T22:05:14.042542+00:00",
-        "hours_since_event": -68.91
+        "last_seen_at": "2026-12-27T22:39:21.939048+00:00",
+        "hours_since_event": -68.34
       }
     }
   },
