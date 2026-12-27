@@ -3438,6 +3438,16 @@
         "first_seen_at": "2026-12-24T03:50:48.515355+00:00",
         "last_seen_at": "2026-12-24T03:50:48.515355+00:00",
         "hours_since_event": -0.74
+      },
+      "USD_FOMC Meeting Minutes_2026-12-30T14:00:00-05:00": {
+        "title": "FOMC Meeting Minutes",
+        "country": "USD",
+        "date": "2026-12-30T14:00:00-05:00",
+        "forecast": "",
+        "previous": "",
+        "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
+        "last_seen_at": "2026-12-27T05:43:06.796500+00:00",
+        "hours_since_event": -85.28
       }
     }
   },
