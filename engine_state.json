@@ -3225,6 +3225,86 @@
           "central_banks": {}
         }
       }
+    },
+    "BTCUSD_BULLISH_50087.0_48984.0": {
+      "id": "BTCUSD_BULLISH_50087.0_48984.0",
+      "sym": "BTCUSD",
+      "setup_id": "BULLISH_50087.0_48984.0",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 49312.0,
+      "sl": 48984.0,
+      "tp1": 49804.0,
+      "tp2": 50132.0,
+      "rr_tp1": 1.5,
+      "confidence_score": 94,
+      "raw_confidence_score": 94,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "MACRO_CONTRE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-27T13:46:17.452838+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Transition / Mixte",
+        "confidence_score": 94,
+        "raw_confidence_score": 94,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.064,
+            "change_24h": -0.24
+          },
+          "US10Y": {
+            "price": 5.028,
+            "change_24h": -0.08
+          },
+          "VIX": {
+            "price": 14.82,
+            "change_24h": -6.38
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "Israel’s central bank governor Amir Yaron announces his resignation",
+            "Goldman’s 10 questions for 2026: What they predicted vs. what actually happened",
+            "Bit Digital Q3: What Investors Should Know",
+            "Bitcoin Is Down Nearly 19% in a Month. Why Are Ethereum and Dogecoin Holding Up Better Than BTC?"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "FOMC Meeting Minutes",
+                  "country": "USD",
+                  "date": "2026-12-30T14:00:00-05:00",
+                  "hours_since_event": -77.23
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -3446,8 +3526,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
-        "last_seen_at": "2026-12-27T12:53:29.902093+00:00",
-        "hours_since_event": -78.11
+        "last_seen_at": "2026-12-27T13:46:17.452838+00:00",
+        "hours_since_event": -77.23
       }
     }
   },
