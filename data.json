@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2026-12-27T18:01:32.533991+00:00",
-  "generated_at": "2026-12-27T18:01:32.533991+00:00",
+  "updated_at": "2026-12-27T18:42:10.976392+00:00",
+  "generated_at": "2026-12-27T18:42:10.976392+00:00",
   "regime": "Transition / Mixte",
   "macro": {
     "DXY": {
@@ -27,7 +27,7 @@
           "title": "FOMC Meeting Minutes",
           "country": "USD",
           "date": "2026-12-30T14:00:00-05:00",
-          "hours_since_event": -72.97
+          "hours_since_event": -72.3
         }
       ],
       "recent_headlines": []
@@ -1949,10 +1949,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 50102.0,
+      "price": 50094.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 50102.0,
+        "price": 50094.0,
         "trend": "BULLISH",
         "signal": {
           "kind": "CHoCH",
@@ -1964,7 +1964,7 @@
           "dir": "BULLISH",
           "lo": 48984.0,
           "hi": 50302.0,
-          "pos": 0.85,
+          "pos": 0.84,
           "ote": [
             49266.0,
             49487.0
@@ -2147,11 +2147,11 @@
         ],
         "liquidity": {
           "above": [
-            50133.0,
+            50098.0,
             50654.0
           ],
           "below": [
-            50062.0,
+            50073.0,
             49577.0
           ]
         },
@@ -2188,20 +2188,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2026-12-26T19:45:00+00:00",
-            49410.0,
-            49481.0,
-            49394.0,
-            49463.0
-          ],
-          [
-            "2026-12-26T20:00:00+00:00",
-            49463.0,
-            49463.0,
-            49300.0,
-            49349.0
-          ],
           [
             "2026-12-26T20:15:00+00:00",
             49350.0,
@@ -2814,18 +2800,32 @@
           [
             "2026-12-27T18:00:00+00:00",
             50143.0,
-            50143.0,
+            50207.0,
             50062.0,
-            50102.0
+            50188.0
+          ],
+          [
+            "2026-12-27T18:15:00+00:00",
+            50188.0,
+            50294.0,
+            50147.0,
+            50148.0
+          ],
+          [
+            "2026-12-27T18:30:00+00:00",
+            50149.0,
+            50192.0,
+            50073.0,
+            50094.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BULLISH_50302.0_48984.0",
         "pair": "H4/M15",
-        "price": 50102.0,
+        "price": 50094.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": -1.45,
+        "distance_entry_pct": -1.43,
         "bias": "BULLISH",
         "confidence_score": 94,
         "raw_confidence_score": 94,
@@ -2842,12 +2842,12 @@
           "low": 49266.0,
           "high": 49487.0,
           "liq_above": [
-            50133.0,
-            50302.0,
-            50394.0
+            50098.0,
+            50192.0,
+            50294.0
           ],
           "liq_below": [
-            50062.0,
+            50073.0,
             49926.0,
             49819.0
           ],
@@ -2861,28 +2861,28 @@
         "Journalier": {
           "structure": "Haussière",
           "elan": "Haussier, s'essouffle",
-          "rsi": 50.0,
+          "rsi": 49.9,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Range",
           "elan": "Haussier fort",
-          "rsi": 63.5,
+          "rsi": 63.4,
           "volatilite": "Faible",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Haussière",
           "elan": "Haussier fort",
-          "rsi": 63.3,
+          "rsi": 63.0,
           "volatilite": "Normale",
           "ma200": "Au-dessus"
         },
         "15 min": {
           "structure": "Haussière",
           "elan": "Haussier fort",
-          "rsi": 61.8,
+          "rsi": 60.0,
           "volatilite": "Normale",
           "ma200": "Au-dessus"
         }
@@ -5796,9 +5796,9 @@
     "BTCUSD": {
       "setup_id": "BULLISH_50302.0_48984.0",
       "pair": "H4/M15",
-      "price": 50102.0,
+      "price": 50094.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": -1.45,
+      "distance_entry_pct": -1.43,
       "bias": "BULLISH",
       "confidence_score": 94,
       "raw_confidence_score": 94,
@@ -5815,12 +5815,12 @@
         "low": 49266.0,
         "high": 49487.0,
         "liq_above": [
-          50133.0,
-          50302.0,
-          50394.0
+          50098.0,
+          50192.0,
+          50294.0
         ],
         "liq_below": [
-          50062.0,
+          50073.0,
           49926.0,
           49819.0
         ],
