@@ -1,19 +1,11 @@
-"""EMA 50/200, VWAP, niveaux de la veille, RSI et ATR sur XAUUSD, NAS100 et BTCUSD. Aucune écriture dans le dépôt.
+"""Une IA qui apprend à prendre ou ignorer les signaux de plusieurs méthodes. Aucune écriture dans le dépôt.
 
-Règles fixées avant de voir le résultat, sans aucun réglage.
-- Tendance : EMA 50 au-dessus de l'EMA 200 pour acheter (inverse pour vendre).
-- VWAP du jour : clôture au-dessus pour acheter, en dessous pour vendre.
-- Niveau : première clôture qui franchit le plus haut (achat) ou le plus bas (vente) de la veille.
-  Sans ce filtre, l'entrée se fait quand les autres conditions deviennent toutes vraies.
-- RSI 14 : entre 50 et 70 à l'achat, entre 30 et 50 à la vente.
-- ATR 14 : stop à 1,5 ATR, objectif à 3 ATR (2 R), sortie forcée après 48 bougies.
-- Entrée à l'ouverture suivante, un seul trade à la fois par actif, stop prioritaire, spread déduit
-  (glissement et frais de nuit non comptés).
-- Hasard : même entrée, mêmes distances, mêmes frais, sens à pile ou face.
-- H1 sur environ 2 ans, M15 sur 60 jours (trop court pour conclure).
-
-Une variante « passe » si, les 3 actifs réunis : au moins 100 trades, résultat après frais et écart au hasard
-positifs sur les deux moitiés, et écart supérieur à 2,5 erreurs types (plusieurs variantes sont testées).
+Forme la plus simple d'apprentissage par renforcement (« bandit contextuel ») : à chaque signal, elle choisit
+prendre ou ignorer, puis apprend du résultat en R. Règles fixées avant de voir le résultat.
+- H1, 6 actifs, environ 2 ans, TP 2 R, spread déduit, SL prioritaire (glissement non compté).
+- Elle décide avec les seuls trades déjà terminés à cet instant. Elle prend si le résultat prévu est positif.
+- Les premiers 40 % de la période servent à apprendre et ne sont pas notés.
+- Comparaison : tous les signaux, et le même nombre de signaux choisis au hasard dans chaque méthode.
 """
 import os
 
@@ -22,15 +14,103 @@ import pandas as pd
 
 import engine as e
 
-SPREAD = {"XAUUSD": 0.46, "NAS100": 2.0, "BTCUSD": 30.0}
-MAX_BARS = 48
-VARIANTS = [  # (nom, filtres actifs en plus de l'EMA et de l'ATR)
-    ("A. Les 5", ("vwap", "level", "rsi")),
-    ("B. Sans RSI", ("vwap", "level")),
-    ("C. Sans VWAP", ("level", "rsi")),
-    ("D. EMA + niveau + ATR", ("level",)),
-    ("E. Sans niveau", ("vwap", "rsi")),
-]
+SPREAD = {"XAUUSD": 0.46, "NAS100": 2.0, "BTCUSD": 30.0, "EURUSD": 0.00008,
+          "GBPUSD": 0.00012, "USDJPY": 0.012}
+SWEEP_LOOKBACK, SWEEP_VALID, ORDER_VALID = 20, 12, 24
+WARMUP, RIDGE, DRAWS = 0.4, 50.0, 2000
+HOUR = pd.Timedelta(hours=1)
+METHODS = ["Cassure asiatique", "Balayage asiatique", "Ta méthode (H4/H1)", "EMA, VWAP, niveaux, RSI",
+           "Inside bar", "Avalement", "Retour RSI 30/70"]
+
+
+def trend_context(high_tf, step):
+    """Pour chaque bougie de tendance clôturée : sens de structure, zone Fibo et moyennes."""
+    ema50 = high_tf["Close"].ewm(span=50, adjust=False).mean()
+    ema200 = high_tf["Close"].ewm(span=200, adjust=False).mean()
+    rows, times = [], []
+    for i in range(210, len(high_tf)):
+        sub = high_tf.iloc[max(0, i - 299):i + 1]
+        trend, events, _, _ = e.detect_structure(sub)
+        row = None
+        if events:
+            origin = events[-1]["origin_i"]
+            leg = sub.iloc[origin:]
+            if events[-1]["dir"] == "BULLISH":
+                lo, hi = float(sub["Low"].iloc[origin]), float(leg["High"].max())
+                g, zone = 1, (hi - 0.786 * (hi - lo), hi - 0.618 * (hi - lo))
+            else:
+                hi, lo = float(sub["High"].iloc[origin]), float(leg["Low"].min())
+                g, zone = -1, (lo + 0.618 * (hi - lo), lo + 0.786 * (hi - lo))
+            price = float(high_tf["Close"].iloc[i])
+            row = {"g": g, "zone": zone,
+                   "cross": 1 if ema50.iloc[i] > ema200.iloc[i] else -1,
+                   "price": 1 if price > ema200.iloc[i] else -1}
+        rows.append(row)
+        times.append(high_tf.index[i] + step)  # disponible seulement après la clôture
+    return times, rows
+
+
+def run(sym, low_tf, context, ma, target=2):
+    """Rejoue les bougies d'entrée une par une."""
+    times, rows = context
+    o, h, l, c = (low_tf[k].to_numpy(dtype=float) for k in ("Open", "High", "Low", "Close"))
+    atr = e.atr_series(low_tf).to_numpy(dtype=float)
+    idx = low_tf.index
+    step = idx.to_series().diff().median()
+    where = pd.DatetimeIndex(times).searchsorted(idx + step, side="right") - 1
+    done, sweep, order, pos = [], None, None, None
+    for i in range(SWEEP_LOOKBACK + 1, len(low_tf)):
+        if pos:
+            g = pos["g"]
+            if ((l[i] if g > 0 else h[i]) - pos["sl"]) * g <= 0:
+                done.append(dict(pos, result="SL", closed_at=idx[i].isoformat()))
+                pos = None
+            elif ((h[i] if g > 0 else l[i]) - pos["tp1"]) * g >= 0:
+                done.append(dict(pos, result="TP2", closed_at=idx[i].isoformat()))
+                pos = None
+            continue
+        ctx = rows[where[i]] if where[i] >= 0 else None
+        if not ctx or (ma and ctx[ma] != ctx["g"]):
+            sweep = order = None
+            continue
+        g = ctx["g"]
+        adverse, favour = (l[i], h[i]) if g > 0 else (h[i], l[i])
+        if order:
+            if order["g"] != g or i - order["i"] > ORDER_VALID:
+                order = None
+            elif (adverse - order["entry"]) * g <= 0:
+                pos = dict(order, created_at=idx[i].isoformat())
+                order = None
+                if (adverse - pos["sl"]) * g <= 0:  # stop touché sur la bougie d'entrée
+                    done.append(dict(pos, result="SL", closed_at=idx[i].isoformat()))
+                    pos = None
+                continue
+            elif (favour - order["tp1"]) * g >= 0:
+                order = None  # parti sans nous
+        zlo, zhi = ctx["zone"]
+        before = l[i - SWEEP_LOOKBACK:i].min() if g > 0 else h[i - SWEEP_LOOKBACK:i].max()
+        if l[i] <= zhi and h[i] >= zlo and (adverse - before) * g < 0:
+            sweep = {"g": g, "i": i}
+        if not sweep or sweep["g"] != g or i - sweep["i"] > SWEEP_VALID or i == sweep["i"]:
+            continue
+        # Confirmation : bougie dans le bon sens qui clôture au-delà de la précédente.
+        previous = h[i - 1] if g > 0 else l[i - 1]
+        if (c[i] - o[i]) * g <= 0 or (c[i] - previous) * g <= 0:
+            continue
+        # Order block : dernière bougie contraire avant la confirmation.
+        for j in range(i - 1, max(sweep["i"] - 4, 0), -1):
+            if (c[j] - o[j]) * g < 0:
+                entry = h[j] if g > 0 else l[j]
+                sl = l[j] if g > 0 else h[j]
+                floor = 0.5 * atr[i]  # évite un stop plus petit que le bruit
+                if pd.notna(floor) and abs(entry - sl) < floor:
+                    sl = entry - g * floor
+                if (c[i] - entry) * g > 0 and abs(entry - sl) > 0:
+                    order = {"sym": sym, "g": g, "i": i, "entry": entry, "sl": sl,
+                             "tp1": entry + target * (entry - sl), "tp2": entry + target * (entry - sl)}
+                    sweep = None
+                break
+    return done
 
 
 def indicators(df):
@@ -41,140 +121,222 @@ def indicators(df):
     prev = c.shift()
     tr = pd.concat([h - l, (h - prev).abs(), (l - prev).abs()], axis=1).max(axis=1)
     df["atr"] = tr.rolling(14).mean()
+    df["calm"] = df["atr"] / df["atr"].rolling(200).mean()
     move = c.diff()
     up = move.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
     down = (-move).clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
     df["rsi"] = 100 * up / (up + down)
-
-    # journée décalée de 2 h : la reprise du dimanche soir compte avec le lundi
     day = pd.Series((df.index + pd.Timedelta(hours=2)).date, index=df.index)
-    vol = df["Volume"].fillna(0).astype(float)
-    flat = (vol <= 0).mean() > 0.2  # volume inexploitable : moyenne simple du jour
-    if flat:
+    vol = df["Volume"].fillna(0).astype(float) if "Volume" in df else pd.Series(0.0, index=df.index)
+    if (vol <= 0).mean() > 0.2:
         vol = pd.Series(1.0, index=df.index)
-    typical = (h + l + c) / 3
     total = vol.groupby(day).cumsum()
-    df["vwap"] = (typical * vol).groupby(day).cumsum() / total.where(total > 0)
+    df["vwap"] = ((h + l + c) / 3 * vol).groupby(day).cumsum() / total.where(total > 0)
     levels = pd.DataFrame({"high": h.groupby(day).max(), "low": l.groupby(day).min()}).shift()
-    df["ph"] = day.map(levels["high"])
-    df["pl"] = day.map(levels["low"])
-    return df, flat
+    df["ph"], df["pl"] = day.map(levels["high"]), day.map(levels["low"])
+    return df
 
 
-def signals(df, filters):
-    """+1 achat, -1 vente, 0 rien, à la clôture de chaque bougie."""
-    c, prev = df["Close"], df["Close"].shift()
-    out = pd.Series(0, index=df.index)
-    for g in (1, -1):
-        ok = (df["fast"] - df["slow"]) * g > 0
-        if "vwap" in filters:
-            ok &= (c - df["vwap"]) * g > 0
-        if "rsi" in filters:
-            ok &= ((df["rsi"] - 50) * g > 0) & ((df["rsi"] - 50) * g <= 20)
-        if "level" in filters:
-            level = df["ph"] if g > 0 else df["pl"]
-            ok &= ((c - level) * g > 0) & ((prev - level) * g <= 0)
-        else:
-            ok &= ~ok.shift(fill_value=False)
-        out[ok] = g
-    return out.to_numpy()
-
-
-def outcome(o, h, l, c, start, g, risk, spread):
-    """(résultat net en R, bougie de sortie) ou None si le trade est encore ouvert."""
-    entry = o[start]
-    sl, tp = entry - g * risk, entry + g * 2 * risk
-    for j in range(start, min(start + MAX_BARS, len(c))):
-        if (l[j] <= sl) if g > 0 else (h[j] >= sl):
-            price = min(o[j], sl) if g > 0 else max(o[j], sl)
-        elif (h[j] >= tp) if g > 0 else (l[j] <= tp):
+def follow(df, start, g, entry, sl, last):
+    """Résultat en R et heure de fin, à partir de la bougie `start`. None si non terminé."""
+    risk = abs(entry - sl)
+    tp = entry + g * 2 * risk
+    o, h, l, c = (df[k].to_numpy(dtype=float) for k in ("Open", "High", "Low", "Close"))
+    for i in range(start, len(df)):
+        if ((l[i] if g > 0 else h[i]) - sl) * g <= 0:
+            price = min(o[i], sl) if g > 0 else max(o[i], sl)
+        elif ((h[i] if g > 0 else l[i]) - tp) * g >= 0:
             price = tp
-        elif j == start + MAX_BARS - 1:
-            price = c[j]
+        elif last is not None and i >= last:
+            price = c[i]
         else:
             continue
-        return ((price - entry) * g - spread) / risk, j
+        return (price - entry) * g / risk, df.index[i] + HOUR
     return None
 
 
-def trades(df, filters, spread):
-    """[(date, net, écart au hasard)]"""
-    sig = signals(df, filters)
-    o, h, l, c, atr = (df[k].to_numpy(dtype=float) for k in ("Open", "High", "Low", "Close", "atr"))
-    rows, free = [], 0
-    for i in range(600, len(c) - 1):  # 600 bougies pour stabiliser l'EMA 200
-        if i < free or sig[i] == 0 or not atr[i] > 0:
+def make(df, method, sym, known, g, entry, sl, result):
+    """Un signal et ce que l'IA sait à la clôture de la bougie `known`."""
+    risk = abs(entry - sl)
+    if result is None or risk < 3 * SPREAD[sym]:
+        return None
+    row = df.iloc[known]
+    atr = row["atr"]
+    if not atr > 0 or pd.isna(row["calm"]):
+        return None
+    when = df.index[known] + HOUR
+    clip = lambda x: float(np.clip(x, -2, 2))
+    facts = [1.0 if (row["fast"] - row["slow"]) * g > 0 else -1.0,
+             clip((row["Close"] - row["slow"]) * g / atr / 5),
+             clip((row["rsi"] - 50) * g / 25),
+             clip(row["calm"] - 1),
+             clip(risk / atr - 1),
+             clip(SPREAD[sym] / risk * 10),
+             float(np.sin(2 * np.pi * when.hour / 24)), float(np.cos(2 * np.pi * when.hour / 24)),
+             float(when.dayofweek == 0), float(when.dayofweek == 4)]
+    return {"method": method, "sym": sym, "time": when, "end": result[1],
+            "r": float(result[0] - SPREAD[sym] / risk), "facts": facts}
+
+
+def asia(df, sym):
+    out = []
+    local = df.index.tz_convert("Europe/London")
+    positions = pd.Series(range(len(df)), index=df.index)
+    for _, day in positions.groupby(local.date):
+        idx = day.to_numpy()
+        hours = local[idx].hour
+        night, session = idx[hours < 7], idx[(hours >= 7) & (hours < 20)]
+        if len(night) < 5 or not len(session):
             continue
-        g, risk = int(sig[i]), 1.5 * atr[i]
-        if risk < 3 * spread:
-            continue
-        same = outcome(o, h, l, c, i + 1, g, risk, spread)
-        other = outcome(o, h, l, c, i + 1, -g, risk, spread)
-        if not same or not other:
-            continue
-        rows.append((df.index[i + 1], same[0], (same[0] - other[0]) / 2))
-        free = same[1]
-    return rows
+        high, low = df["High"].iloc[night].max(), df["Low"].iloc[night].min()
+        done = set()
+        for i in session:
+            if local[i].hour >= 12:
+                break
+            h, l, c = df["High"].iloc[i], df["Low"].iloc[i], df["Close"].iloc[i]
+            found = []
+            g = 1 if c > high else -1 if c < low else 0
+            if g:
+                found.append((METHODS[0], g, (high + low) / 2))
+            if (h > high) != (l < low) and low <= c <= high:
+                found.append((METHODS[1], -1 if h > high else 1, h if h > high else l))
+            for method, g, sl in found:
+                if method in done or (c - sl) * g <= 0 or i + 1 > session[-1]:
+                    continue
+                done.add(method)
+                out.append(make(df, method, sym, i, g, c, sl, follow(df, i + 1, g, c, sl, session[-1])))
+    return out
 
 
-def measure(rows, cut):
-    df = pd.DataFrame(rows, columns=["d", "net", "gap"])
-    a, b = df[df["d"] < cut], df[df["d"] >= cut]
-    sums = (df["gap"] - df["gap"].mean()).groupby(df["d"].dt.date).sum()  # trades d'un même jour regroupés
-    k = len(sums)
-    err = float((sums ** 2).sum() * k / max(k - 1, 1)) ** 0.5 / len(df)
-    z = df["gap"].mean() / err if err > 0 else 0.0
-    ok = (len(df) >= 100 and z > 2.5 and min(len(a), len(b)) > 0
-          and min(a["net"].mean(), b["net"].mean(), a["gap"].mean(), b["gap"].mean()) > 0)
-    return {"n": len(df), "win": (df["net"] > 0).mean(), "total": df["net"].sum(), "net": df["net"].mean(),
-            "z": z, "a": a["net"].mean(), "b": b["net"].mean(), "ok": ok}
+def yours(df, sym):
+    h4 = df[["Open", "High", "Low", "Close"]].resample("4h").agg(
+        {"Open": "first", "High": "max", "Low": "min", "Close": "last"}).dropna()
+    out = []
+    for t in run(sym, df, trend_context(h4, pd.Timedelta(hours=4)), None, 2):
+        known = t["i"]  # bougie de confirmation : tout est connu à sa clôture
+        start = df.index.get_loc(pd.Timestamp(t["created_at"]))
+        end = df.index.get_loc(pd.Timestamp(t["closed_at"]))
+        r = -1.0 if t["result"] == "SL" else 2.0
+        out.append(make(df, METHODS[2], sym, known, t["g"], t["entry"], t["sl"], (r, df.index[end] + HOUR)))
+    return out
 
 
-def line(name, r, verdict):
-    return (f"| {name} | {r['n']} | {r['win']:.0%} | {r['net']:+.3f} | {r['total']:+.1f} | {r['z']:+.1f} | "
-            f"{r['a']:+.2f} / {r['b']:+.2f} | {verdict} |")
+def others(df, sym):
+    """Entrée à l'ouverture suivante, sortie forcée après 48 bougies, un trade à la fois par méthode."""
+    o, h, l, c = (df[k].to_numpy(dtype=float) for k in ("Open", "High", "Low", "Close"))
+    fast, slow, rsi, atr, vwap, ph, pl = (df[k].to_numpy(dtype=float)
+                                          for k in ("fast", "slow", "rsi", "atr", "vwap", "ph", "pl"))
+    out, busy = [], {}
+    for i in range(210, len(df) - 1):
+        found = []
+        for g, level in ((1, ph[i]), (-1, pl[i])):
+            if ((fast[i] - slow[i]) * g > 0 and (c[i] - vwap[i]) * g > 0 and 0 < (rsi[i] - 50) * g <= 20
+                    and (c[i] - level) * g > 0 and (c[i - 1] - level) * g <= 0):
+                found.append((METHODS[3], g, 1.5 * atr[i]))
+        if h[i - 1] <= h[i - 2] and l[i - 1] >= l[i - 2]:  # bougie précédente contenue
+            g = 1 if c[i] > h[i - 2] else -1 if c[i] < l[i - 2] else 0
+            if g:
+                found.append((METHODS[4], g, 1.5 * atr[i]))
+        for g in (1, -1):
+            if ((c[i - 1] - o[i - 1]) * g < 0 and (c[i] - o[i]) * g > 0
+                    and (c[i] - o[i - 1]) * g > 0 and (o[i] - c[i - 1]) * g <= 0):
+                found.append((METHODS[5], g, 1.5 * atr[i]))
+        if rsi[i - 1] < 30 <= rsi[i]:
+            found.append((METHODS[6], 1, 1.5 * atr[i]))
+        if rsi[i - 1] > 70 >= rsi[i]:
+            found.append((METHODS[6], -1, 1.5 * atr[i]))
+        for method, g, dist in found:
+            if not dist > 0 or i < busy.get(method, 0):
+                continue
+            entry = o[i + 1]
+            result = follow(df, i + 1, g, entry, entry - g * dist, i + 48 if i + 48 < len(df) else None)
+            busy[method] = df.index.get_loc(result[1] - HOUR) + 1 if result else len(df)
+            out.append(make(df, method, sym, i, g, entry, entry - g * dist, result))
+    return out
 
 
-def clean(df):
-    df = df.copy()
-    df.index = pd.to_datetime(df.index, utc=True)
-    return df[~df.index.duplicated()].sort_index().astype(float)
+def features(s):
+    method = [1.0 if s["method"] == m else 0.0 for m in METHODS]
+    asset = [1.0 if s["sym"] == a else 0.0 for a in SPREAD]
+    trend = [s["facts"][0] * x for x in method]  # chaque méthode peut réagir différemment à la tendance
+    return np.array([1.0] + method + asset + s["facts"] + trend)
+
+
+def learn_and_decide(signals):
+    """Parcourt le temps : apprend les trades terminés, puis décide. Ajoute s['take']."""
+    signals.sort(key=lambda s: (s["time"], s["sym"], s["method"]))
+    by_end = sorted(signals, key=lambda s: s["end"])
+    size = len(features(signals[0]))
+    a, b, k = RIDGE * np.eye(size), np.zeros(size), 0
+    for s in signals:
+        while k < len(by_end) and by_end[k]["end"] <= s["time"]:
+            x = features(by_end[k])
+            a += np.outer(x, x)
+            b += x * by_end[k]["r"]
+            k += 1
+        s["take"] = bool(features(s) @ np.linalg.solve(a, b) > 0)
+
+
+def describe(rows):
+    if len(rows) < 2:
+        return f"{len(rows)} | -"
+    r = pd.Series([s["r"] for s in rows])
+    return f"{len(r)} | {r.mean():+.3f} R (±{2 * r.std() / len(r) ** 0.5:.3f})"
+
+
+def beats_random(test, taken, rng):
+    """Part des sélections au hasard (même nombre par méthode) que l'IA dépasse."""
+    totals = np.zeros(DRAWS)
+    for m in METHODS:
+        pool = np.array([s["r"] for s in test if s["method"] == m])
+        n = sum(s["method"] == m for s in taken)
+        if n:
+            totals += [rng.choice(pool, n, replace=False).sum() for _ in range(DRAWS)]
+    return float((sum(s["r"] for s in taken) > totals).mean()), float(totals.mean() / max(len(taken), 1))
+
+
+def report(signals):
+    learn_and_decide(signals)
+    first, last = signals[0]["time"], signals[-1]["time"]
+    cut = first + (last - first) * WARMUP
+    test = [s for s in signals if s["time"] >= cut]
+    taken = [s for s in test if s["take"]]
+    out = ["# L'IA choisit-elle mieux que le hasard ?", "",
+           f"Noté du {cut:%d/%m/%Y} au {last:%d/%m/%Y}, sur des trades que l'IA n'avait pas encore vus.", "",
+           "| Méthode | Tous : trades | Tous : par trade (marge) | IA : trades | IA : par trade (marge) |",
+           "|---|---|---|---|---|"]
+    for m in METHODS:
+        out.append(f"| {m} | {describe([s for s in test if s['method'] == m])} | "
+                   f"{describe([s for s in taken if s['method'] == m])} |")
+    out += [f"| **Ensemble** | {describe(test)} | {describe(taken)} |", ""]
+    if len(taken) < 100:
+        return out + [f"**Verdict : échoue** (l'IA n'a pris que {len(taken)} trades, il en faut 100)."]
+    share, chance = beats_random(test, taken, np.random.default_rng(1))
+    half = len(taken) // 2
+    m1, m2 = (np.mean([s["r"] for s in part]) for part in (taken[:half], taken[half:]))
+    ok = m1 > 0 and m2 > 0 and share >= 0.95 and sum(s["r"] for s in taken) > 0
+    return out + [f"- Hasard, même nombre de trades : {chance:+.3f} R par trade.",
+                  f"- L'IA fait mieux que {100 * share:.0f} % des sélections au hasard (il en faut 95 %).",
+                  f"- Ses deux moitiés : {m1:+.3f} R puis {m2:+.3f} R (il faut les deux positives).", "",
+                  f"**Verdict : {'passe' if ok else 'échoue'}**"]
 
 
 def main():
-    out = ["# EMA, VWAP, niveaux, RSI, ATR", ""]
-    head = ["| Test | Trades | Réussite | Par trade (R) | Total (R) | Écart au hasard (force) | 1re / 2e moitié | Verdict |",
-            "|---|---|---|---|---|---|---|---|"]
-    for tf, interval, period, minutes in (("H1", "1h", "730d", 60), ("M15", "15m", "60d", 15)):
-        frames = {}
-        for sym in SPREAD:
-            raw = e.dl(e.ASSETS[sym]["ticker"], period, interval)
-            if len(raw) < 1000 or "Volume" not in raw:
-                out.append(f"- {tf} {sym} : données insuffisantes")
-                continue
-            raw = clean(raw)
-            raw = raw[raw.index + pd.Timedelta(minutes=minutes) <= pd.Timestamp.now(tz="UTC")]
-            frames[sym], flat = indicators(raw)
-            out.append(f"- {tf} {sym} : {raw.index[0]:%d/%m/%Y} au {raw.index[-1]:%d/%m/%Y}"
-                       + (" (pas de volume fiable : VWAP remplacé par la moyenne du jour)" if flat else ""))
-        if not frames:
+    signals, notes = [], []
+    for sym, cfg in e.ASSETS.items():
+        print(f"Test {sym}...", flush=True)
+        df = e.dl(cfg["ticker"], "730d", "1h")
+        if len(df) < 1500:
+            notes.append(f"{sym} : données insuffisantes ({len(df)} H1)")
             continue
-        pooled_lines, asset_lines = [], []
-        for name, filters in VARIANTS:
-            per = {sym: trades(df, filters, SPREAD[sym]) for sym, df in frames.items()}
-            every = sorted(r for rows in per.values() for r in rows)
-            if not every:
-                pooled_lines.append(f"| {name} | 0 | | | | | | aucun trade |")
-                continue
-            cut = every[len(every) // 2][0]
-            r = measure(every, cut)
-            pooled_lines.append(line(name, r, "PASSE" if r["ok"] else "échoue"))
-            asset_lines += [line(f"{name} · {sym}", measure(rows, cut), "indicatif")
-                            for sym, rows in per.items() if rows]
-        note = " (60 jours : non concluant)" if tf == "M15" else ""
-        out += ["", f"## {tf}, les 3 actifs réunis{note}"] + head + pooled_lines
-        out += ["", f"## {tf}, par actif"] + head + asset_lines + [""]
-    text = "\n".join(out)
+        df.index = pd.to_datetime(df.index, utc=True)
+        df = indicators(df[df.index + HOUR <= pd.Timestamp.now(tz="UTC")])
+        for source in (asia, yours, others):
+            signals += [s for s in source(df, sym) if s]
+        notes.append(f"{sym} : H1 depuis le {df.index[0]:%d/%m/%Y}")
+    if len(signals) < 500:
+        raise SystemExit("Trop peu de signaux : données indisponibles ?\n" + "\n".join(notes))
+    text = "\n".join(report(signals) + ["", "## Données utilisées", ""] + [f"- {n}" for n in notes])
     print(text)
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if path:
