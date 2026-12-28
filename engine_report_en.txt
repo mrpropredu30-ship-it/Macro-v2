@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-28T17:47:19.311564+00:00
+Generated At (UTC): 2026-12-28T18:49:35.808129+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
-  - DXY: price=106.47 | 24h=0.3%
+  - DXY: price=106.458 | 24h=0.29%
   - US10Y: price=5.04 | 24h=0.42%
-  - VIX: price=15.92 | 24h=-6.74%
+  - VIX: price=15.69 | 24h=-8.08%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27

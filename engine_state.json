@@ -3039,7 +3039,7 @@
       "entered_at": "2026-12-24T14:05:00+00:00",
       "tp1_at": "2026-12-28T04:00:00+00:00",
       "closed_at": null,
-      "last_eval_at": "2026-12-28T17:47:19.311564+00:00",
+      "last_eval_at": "2026-12-28T18:49:35.808129+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 67,
@@ -3416,7 +3416,7 @@
       "entered_at": "2026-12-28T03:25:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-28T17:47:19.311564+00:00",
+      "last_eval_at": "2026-12-28T18:49:35.808129+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 45,
@@ -3500,7 +3500,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-28T17:47:19.311564+00:00",
+      "last_eval_at": "2026-12-28T18:49:35.808129+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 45,
@@ -3586,7 +3586,7 @@
       "entered_at": "2026-12-28T13:10:00+00:00",
       "tp1_at": "2026-12-28T16:55:00+00:00",
       "closed_at": null,
-      "last_eval_at": "2026-12-28T17:47:19.311564+00:00",
+      "last_eval_at": "2026-12-28T18:49:35.808129+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 82,
@@ -3857,8 +3857,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
-        "last_seen_at": "2026-12-28T17:47:19.311564+00:00",
-        "hours_since_event": -49.21
+        "last_seen_at": "2026-12-28T18:49:35.808129+00:00",
+        "hours_since_event": -48.17
       }
     }
   },
