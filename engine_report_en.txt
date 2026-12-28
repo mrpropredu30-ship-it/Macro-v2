@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-28T00:03:51.132939+00:00
+Generated At (UTC): 2026-12-28T01:05:01.215338+00:00
 Market Regime: Transition / Mixte
 
 [Macro Context]
-  - DXY: price=106.148 | 24h=0.0%
+  - DXY: price=106.115 | 24h=-0.03%
   - US10Y: price=5.032 | 24h=0.08%
   - VIX: price=14.82 | 24h=-6.38%
 
@@ -14,12 +14,12 @@ Market Regime: Transition / Mixte
   - BOJ (JPY): next_meeting=2027-01-22
 
 [Setups]
-  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=84 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]
+  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]
   - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
-  - BTCUSD (BULLISH): entry=49376.0 | sl=48986.0 | tp1=49961.0 | tp2=50351.0 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_CONTRE]
-  - EURUSD (BULLISH): entry=1.06895 | sl=1.06769 | tp1=1.07084 | tp2=1.0721 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, LIQ_BELOW, MACRO_CONTRE]
+  - BTCUSD (BULLISH): entry=49376.0 | sl=48986.0 | tp1=49961.0 | tp2=50351.0 | RR1=1.5 | score=50 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_CONTRE]
+  - EURUSD (BULLISH): entry=1.06895 | sl=1.06769 | tp1=1.07084 | tp2=1.0721 | RR1=1.5 | score=84 (delta=+0) | conf=[OTE, FVG_H1, LIQ_BELOW, MACRO_CONTRE]
   - GBPUSD (BEARISH): entry=1.2788 | sl=1.28125 | tp1=1.27512 | tp2=1.27267 | RR1=1.5 | score=84 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]
-  - USDJPY (BEARISH): entry=161.94 | sl=162.034 | tp1=161.799 | tp2=161.705 | RR1=1.5 | score=84 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, LIQ_BELOW, MACRO_CONTRE]
+  - USDJPY (BEARISH): entry=161.94 | sl=162.034 | tp1=161.799 | tp2=161.705 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, LIQ_BELOW, MACRO_CONTRE]
 
 [Performance Summary]
   - Logged=10 | Closed=8 | Wins=1 | Losses=2 | Winrate=33.3%
