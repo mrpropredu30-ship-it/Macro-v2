@@ -1,10 +1,10 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-28T04:39:34.502478+00:00
+Generated At (UTC): 2026-12-28T05:58:57.749852+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
-  - DXY: price=106.364 | 24h=0.2%
-  - US10Y: price=5.028 | 24h=-0.08%
+  - DXY: price=106.339 | 24h=0.18%
+  - US10Y: price=5.032 | 24h=0.08%
   - VIX: price=14.82 | 24h=-6.38%
 
 [Central Banks Next Meetings]
@@ -14,12 +14,12 @@ Market Regime: Consolidation / Range
   - BOJ (JPY): next_meeting=2027-01-22
 
 [Setups]
-  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=67 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, LIQ_BELOW, MACRO_CONTRE]
+  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=45 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]
   - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=45 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
-  - BTCUSD (BEARISH): entry=49676.0 | sl=50302.0 | tp1=48737.0 | tp2=48111.0 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
+  - BTCUSD (BEARISH): entry=49666.0 | sl=50296.0 | tp1=48721.0 | tp2=48091.0 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
   - EURUSD (BEARISH): entry=1.07045 | sl=1.07158 | tp1=1.06875 | tp2=1.06762 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
   - GBPUSD (BEARISH): entry=1.27863 | sl=1.27982 | tp1=1.27684 | tp2=1.27565 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=161.887 | sl=161.717 | tp1=162.142 | tp2=162.312 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT, LIQ_BELOW, MACRO_POUR]
+  - USDJPY (BULLISH): entry=161.944 | sl=161.717 | tp1=162.284 | tp2=162.511 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT, LIQ_BELOW, MACRO_POUR]
 
 [Performance Summary]
   - Logged=11 | Closed=9 | Wins=1 | Losses=3 | Winrate=25.0%
