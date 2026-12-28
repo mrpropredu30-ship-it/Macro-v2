@@ -1,0 +1,28 @@
+name: Terminal IA
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: terminal-ia
+jobs:
+  ia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install feedparser numpy pandas requests yfinance
+      - run: python ia.py
+      - run: |
+          git config user.email "action@github.com"
+          git config user.name "GitHub Action"
+          git add ia_journal.json ia.html
+          git diff --staged --quiet && exit 0
+          git commit -m "terminal ia"
+          git pull --rebase origin main
+          git push
