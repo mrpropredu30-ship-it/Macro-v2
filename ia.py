@@ -446,6 +446,17 @@ def lab_table(brain):
             f"{rows or '<tr><td colspan=4>Aucune variante ne tient sur le passé pour le moment.</td></tr>'}</table>")
 
 
+def beats_random(test, taken, rng):
+    """Part des sélections au hasard (même nombre par méthode) que l'IA dépasse."""
+    totals = np.zeros(DRAWS)
+    for m in METHODS:
+        pool = np.array([s["r"] for s in test if s["method"] == m])
+        n = sum(s["method"] == m for s in taken)
+        if n:
+            totals += [rng.choice(pool, n, replace=False).sum() for _ in range(DRAWS)]
+    return float((sum(s["r"] for s in taken) > totals).mean()), float(totals.mean() / max(len(taken), 1))
+
+
 def cell(rows):
     if not rows:
         return "0 | -"
