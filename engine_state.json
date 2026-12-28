@@ -3039,7 +3039,7 @@
       "entered_at": "2026-12-24T14:05:00+00:00",
       "tp1_at": "2026-12-28T04:00:00+00:00",
       "closed_at": null,
-      "last_eval_at": "2026-12-28T11:48:42.057244+00:00",
+      "last_eval_at": "2026-12-28T12:56:42.421210+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 67,
@@ -3416,7 +3416,7 @@
       "entered_at": "2026-12-28T03:25:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-28T11:48:42.057244+00:00",
+      "last_eval_at": "2026-12-28T12:56:42.421210+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 45,
@@ -3500,7 +3500,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-28T11:48:42.057244+00:00",
+      "last_eval_at": "2026-12-28T12:56:42.421210+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 45,
@@ -3551,6 +3551,87 @@
                 "Gold prices slip as Fed rate hike bets, firm dollar weigh",
                 "Investors eye Fed minutes to close out volatile US stocks year"
               ]
+            }
+          }
+        }
+      }
+    },
+    "GBPUSD_BEARISH_1.27982_1.27525": {
+      "id": "GBPUSD_BEARISH_1.27982_1.27525",
+      "sym": "GBPUSD",
+      "setup_id": "BEARISH_1.27982_1.27525",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 1.27846,
+      "sl": 1.27982,
+      "tp1": 1.27642,
+      "tp2": 1.27506,
+      "rr_tp1": 1.5,
+      "confidence_score": 82,
+      "raw_confidence_score": 82,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE",
+        "LIQ_BELOW",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-28T12:56:42.421210+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 82,
+        "raw_confidence_score": 82,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.421,
+            "change_24h": 0.25
+          },
+          "US10Y": {
+            "price": 5.028,
+            "change_24h": -0.08
+          },
+          "VIX": {
+            "price": 17.25,
+            "change_24h": 1.05
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH"
+          ],
+          "headlines_sample": [
+            "US launches 'precision strike' against Cuba, stock futures fall",
+            "Is Bitcoin a Buy in 2027?",
+            "US stock futures dip as China chip curbs, strikes on Cuba weigh",
+            "Wondering Why IREN Fell 68%? Here's What Investors Missed"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "FOMC Meeting Minutes",
+                  "country": "USD",
+                  "date": "2026-12-30T14:00:00-05:00",
+                  "hours_since_event": -54.05
+                }
+              ],
+              "headlines": []
             }
           }
         }
@@ -3776,8 +3857,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
-        "last_seen_at": "2026-12-28T11:48:42.057244+00:00",
-        "hours_since_event": -55.19
+        "last_seen_at": "2026-12-28T12:56:42.421210+00:00",
+        "hours_since_event": -54.05
       }
     }
   },
