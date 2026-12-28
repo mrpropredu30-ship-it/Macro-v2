@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-28T07:23:22.343124+00:00
+Generated At (UTC): 2026-12-28T08:45:08.410738+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
-  - DXY: price=106.391 | 24h=0.23%
+  - DXY: price=106.414 | 24h=0.25%
   - US10Y: price=5.032 | 24h=0.08%
-  - VIX: price=14.82 | 24h=-6.38%
+  - VIX: price=17.13 | 24h=0.0%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -14,12 +14,12 @@ Market Regime: Consolidation / Range
   - BOJ (JPY): next_meeting=2027-01-22
 
 [Setups]
-  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=45 (delta=+0) | conf=[OTE, FVG_H1, LIQ_BELOW, MACRO_CONTRE]
-  - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=45 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
-  - BTCUSD (BEARISH): entry=49524.0 | sl=50296.0 | tp1=48366.0 | tp2=47594.0 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
+  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=67 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]
+  - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=55 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]
+  - BTCUSD (BEARISH): entry=49518.0 | sl=50296.0 | tp1=48351.0 | tp2=47573.0 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
   - EURUSD (BEARISH): entry=1.07045 | sl=1.07158 | tp1=1.06875 | tp2=1.06762 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.27863 | sl=1.27982 | tp1=1.27684 | tp2=1.27565 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=161.979 | sl=161.717 | tp1=162.372 | tp2=162.634 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, SUPPORT, LIQ_BELOW, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.27855 | sl=1.27982 | tp1=1.27665 | tp2=1.27538 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
+  - USDJPY (BULLISH): entry=162.06 | sl=161.717 | tp1=162.575 | tp2=162.917 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW, MACRO_POUR]
 
 [Performance Summary]
   - Logged=12 | Closed=9 | Wins=1 | Losses=3 | Winrate=25.0%
