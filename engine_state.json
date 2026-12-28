@@ -3039,7 +3039,7 @@
       "entered_at": "2026-12-24T14:05:00+00:00",
       "tp1_at": "2026-12-28T04:00:00+00:00",
       "closed_at": null,
-      "last_eval_at": "2026-12-28T22:43:18.139769+00:00",
+      "last_eval_at": "2026-12-28T23:40:21.885338+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 67,
@@ -3416,7 +3416,7 @@
       "entered_at": "2026-12-28T03:25:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-28T22:43:18.139769+00:00",
+      "last_eval_at": "2026-12-28T23:40:21.885338+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 45,
@@ -3586,7 +3586,7 @@
       "entered_at": "2026-12-28T13:10:00+00:00",
       "tp1_at": "2026-12-28T16:55:00+00:00",
       "closed_at": null,
-      "last_eval_at": "2026-12-28T22:43:18.139769+00:00",
+      "last_eval_at": "2026-12-28T23:40:21.885338+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 82,
@@ -3629,6 +3629,86 @@
                   "country": "USD",
                   "date": "2026-12-30T14:00:00-05:00",
                   "hours_since_event": -54.05
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
+    },
+    "BTCUSD_BEARISH_50302.0_47683.0": {
+      "id": "BTCUSD_BEARISH_50302.0_47683.0",
+      "sym": "BTCUSD",
+      "setup_id": "BEARISH_50302.0_47683.0",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 49521.0,
+      "sl": 50302.0,
+      "tp1": 48350.0,
+      "tp2": 47568.0,
+      "rr_tp1": 1.5,
+      "confidence_score": 82,
+      "raw_confidence_score": 82,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "RESISTANCE",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-28T23:40:21.885338+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 82,
+        "raw_confidence_score": 82,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.422,
+            "change_24h": 0.25
+          },
+          "US10Y": {
+            "price": 5.036,
+            "change_24h": 0.34
+          },
+          "VIX": {
+            "price": 15.43,
+            "change_24h": -9.61
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "ENERGIE_MATIERES"
+          ],
+          "headlines_sample": [
+            "US stock bull market under pressure as 2027 kicks off",
+            "Crypto Market Today, Dec. 28: Bitcoin and Ethereum Slide as U.S. Strikes on Cuba Heighten Geopolitical Tensions Further",
+            "Underdog coin outperforms Bitcoin in 2026",
+            "Stock Market Today, Dec. 28: Stocks Slip as Tensions with Cuba and New AI Chip Export Curbs Weigh on Tech"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "FOMC Meeting Minutes",
+                  "country": "USD",
+                  "date": "2026-12-30T14:00:00-05:00",
+                  "hours_since_event": -43.33
                 }
               ],
               "headlines": []
@@ -3857,8 +3937,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
-        "last_seen_at": "2026-12-28T22:43:18.139769+00:00",
-        "hours_since_event": -44.28
+        "last_seen_at": "2026-12-28T23:40:21.885338+00:00",
+        "hours_since_event": -43.33
       }
     }
   },
