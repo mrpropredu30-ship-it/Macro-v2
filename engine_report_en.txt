@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-29T18:50:59.241916+00:00
+Generated At (UTC): 2026-12-29T19:51:26.948254+00:00
 Market Regime: Tendance baissière dominante
 
 [Macro Context]
-  - DXY: price=106.78 | 24h=0.32%
-  - US10Y: price=5.06 | 24h=0.6%
-  - VIX: price=15.99 | 24h=1.78%
+  - DXY: price=106.815 | 24h=0.39%
+  - US10Y: price=5.062 | 24h=0.52%
+  - VIX: price=15.85 | 24h=1.67%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -14,11 +14,11 @@ Market Regime: Tendance baissière dominante
   - BOJ (JPY): next_meeting=2027-01-22
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3614.64 | sl=3637.7 | tp1=3580.05 | tp2=3556.99 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_POUR]
+  - XAUUSD (BEARISH): entry=3611.62 | sl=3637.7 | tp1=3572.5 | tp2=3546.42 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
   - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=67 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
   - BTCUSD (BEARISH): entry=49521.0 | sl=50302.0 | tp1=48350.0 | tp2=47568.0 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.069 | sl=1.07158 | tp1=1.06513 | tp2=1.06255 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.27819 | sl=1.28059 | tp1=1.27459 | tp2=1.27219 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.06887 | sl=1.07158 | tp1=1.06481 | tp2=1.0621 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.27816 | sl=1.28059 | tp1=1.27452 | tp2=1.27209 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
   - USDJPY (BULLISH): entry=162.073 | sl=161.717 | tp1=162.607 | tp2=162.963 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW, MACRO_POUR]
 
 [Performance Summary]
