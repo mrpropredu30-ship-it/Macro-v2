@@ -1,0 +1,29 @@
+name: Alpha Agent
+on:
+  schedule:
+    - cron: "27 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: alpha-agent
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install feedparser numpy pandas requests yfinance
+      - run: python agent.py
+      - run: |
+          git config user.email "action@github.com"
+          git config user.name "GitHub Action"
+          git add agent_memory.json agent.html
+          git diff --staged --quiet && exit 0
+          git commit -m "alpha agent"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 10; done; exit 1
