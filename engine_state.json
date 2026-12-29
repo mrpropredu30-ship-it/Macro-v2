@@ -3039,7 +3039,7 @@
       "entered_at": "2026-12-24T14:05:00+00:00",
       "tp1_at": "2026-12-28T04:00:00+00:00",
       "closed_at": null,
-      "last_eval_at": "2026-12-29T12:18:44.055201+00:00",
+      "last_eval_at": "2026-12-29T13:38:26.183743+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 67,
@@ -3416,7 +3416,7 @@
       "entered_at": "2026-12-28T03:25:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-29T12:18:44.055201+00:00",
+      "last_eval_at": "2026-12-29T13:38:26.183743+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 45,
@@ -3716,6 +3716,89 @@
           }
         }
       }
+    },
+    "GBPUSD_BULLISH_1.28059_1.27564": {
+      "id": "GBPUSD_BULLISH_1.28059_1.27564",
+      "sym": "GBPUSD",
+      "setup_id": "BULLISH_1.28059_1.27564",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 1.27712,
+      "sl": 1.27564,
+      "tp1": 1.27934,
+      "tp2": 1.28082,
+      "rr_tp1": 1.5,
+      "confidence_score": 67,
+      "raw_confidence_score": 67,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "OB",
+        "LIQ_ABOVE",
+        "LIQ_BELOW",
+        "MACRO_CONTRE"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-29T13:38:26.183743+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Consolidation / Range",
+        "confidence_score": 67,
+        "raw_confidence_score": 67,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.475,
+            "change_24h": 0.06
+          },
+          "US10Y": {
+            "price": 5.06,
+            "change_24h": 0.82
+          },
+          "VIX": {
+            "price": 15.78,
+            "change_24h": -6.96
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "ENERGIE_MATIERES",
+            "BANQUES_CENTRALES",
+            "CRYPTO_TECH"
+          ],
+          "headlines_sample": [
+            "UK says it cannot support U.S. military strikes on Cuba",
+            "Rio Grande Resources Secures Federal and State Permits for Inaugural 4,000 m Drill Program at Poverty Creek Gold-Silver Project, New Mexico",
+            "Wall Street Futures Lean Lower Amid Higher Bond Yields",
+            "Did Caledonia Mining (CMCL)'s Fall Catch You Out? What Investors Missed"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "FOMC Meeting Minutes",
+                  "country": "USD",
+                  "date": "2026-12-30T14:00:00-05:00",
+                  "hours_since_event": -29.36
+                }
+              ],
+              "headlines": []
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -3937,8 +4020,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
-        "last_seen_at": "2026-12-29T12:18:44.055201+00:00",
-        "hours_since_event": -30.69
+        "last_seen_at": "2026-12-29T13:38:26.183743+00:00",
+        "hours_since_event": -29.36
       }
     }
   },
