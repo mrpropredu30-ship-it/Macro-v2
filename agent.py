@@ -35,6 +35,10 @@ SPREAD = {"XAUUSD": 0.46, "NAS100": 2.0, "BTCUSD": 30.0, "EURUSD": 0.00008,
 DOLLAR = {"XAUUSD": -1, "NAS100": -1, "BTCUSD": -1, "EURUSD": -1, "GBPUSD": -1, "USDJPY": 1}
 STEP = {"H1": pd.Timedelta(hours=1), "H4": pd.Timedelta(hours=4), "D1": pd.Timedelta(days=1)}
 HOLD = 48
+# coûts en plus du spread : glissement (part du spread) et swap par nuit, en unités de prix (achat, vente).
+# Le swap reste à 0 tant que les chiffres de ton MT5 ne sont pas saisis ici.
+SLIPPAGE = 0.5
+SWAP = {sym: (0.0, 0.0) for sym in SPREAD}
 EXITS = [(1.0, 1.0), (1.0, 2.0), (1.5, 1.5), (1.5, 2.0), (1.5, 3.0), (2.0, 2.0)]  # (stop en ATR, TP en R)
 BUDGET = float(os.environ.get("AGENT_BUDGET", "420"))  # secondes de recherche par passage
 DEMO_TRADES, MAX_DEMO = 100, 30
@@ -54,6 +58,7 @@ def load_prices(now):
                 raise ValueError(f"historique trop court ({len(h1)} H1, {len(d1)} D1)")
             h1 = real_volume(h1, sym, "730d", "1h", "h")
             d1 = real_volume(d1, sym, "10y", "1d", "D")
+            h1 = keep_history(sym, h1[h1.index + STEP["H1"] <= now])
             h4 = h1.resample("4h").agg({"Open": "first", "High": "max", "Low": "min",
                                         "Close": "last", "Volume": "sum"}).dropna()
             for tf, df in (("H1", h1), ("H4", h4), ("D1", d1)):
@@ -61,6 +66,26 @@ def load_prices(now):
         except Exception as exc:
             print(f"{sym} : données indisponibles ({exc})")
     return frames
+
+
+HISTORY = HERE / "history"
+
+
+def keep_history(sym, df):
+    """Garde les bougies H1 un mois par fichier : Yahoo oublie au-delà d'environ deux ans, pas nous."""
+    HISTORY.mkdir(exist_ok=True)
+    cols = ["Open", "High", "Low", "Close", "Volume"]
+    old = [pd.read_csv(f, index_col=0) for f in sorted(HISTORY.glob(f"{sym}-*.csv"))]
+    if old:
+        old = pd.concat(old)
+        old.index = pd.to_datetime(old.index, utc=True, format="ISO8601")
+        df = pd.concat([old, df[cols]])
+        df = df[~df.index.duplicated(keep="last")].sort_index()  # la donnée fraîche l'emporte
+    for month, part in df[cols].groupby(df.index.strftime("%Y-%m")):
+        path, text = HISTORY / f"{sym}-{month}.csv", part.to_csv(float_format="%.10g")
+        if not path.exists() or path.read_text() != text:
+            path.write_text(text)
+    return df
 
 
 def clean(df):
@@ -472,10 +497,13 @@ def outcomes(df, sym, atr, k, tp):
         lost, won = (i < HOLD) & (i <= j), (j < HOLD) & (j < i)
         timed = ~lost & ~won & ~np.isnan(wc[:, -1])
         price = np.where(lost, stopped, np.where(won, target, np.where(timed, wc[:, -1], np.nan)))
-        with np.errstate(invalid="ignore", divide="ignore"):
-            r = ((price - entry) * g - SPREAD[sym]) / risk
-            r[~(risk > 3 * SPREAD[sym])] = np.nan
         end = rows + 1 + np.where(lost, i, np.where(won, j, HOLD - 1))
+        day = np.asarray((df.index.normalize() - df.index[0].normalize()).days)
+        nights = day[np.minimum(end, n - 1)] - day[np.minimum(rows + 1, n - 1)]
+        cost = SPREAD[sym] * (1 + SLIPPAGE) + SWAP[sym][0 if g > 0 else 1] * nights
+        with np.errstate(invalid="ignore", divide="ignore"):
+            r = ((price - entry) * g - cost) / risk
+            r[~(risk > 3 * SPREAD[sym])] = np.nan
         out.append((r, end, entry, sl, target))
     return out
 
@@ -938,6 +966,101 @@ def suggestions(mem, snapshot, report, frames, stats, now):
     return out
 
 
+# ====================================================================== entrées du terminal et bilan
+def follow_setup(bars, t, entry):
+    """R obtenu avec cette entrée, même SL et TP1. 0 si jamais entré, None si pas encore tranché."""
+    g = 1 if t["bias"] == "BULLISH" else -1
+    sl, tp = float(t["sl"]), float(t["tp1"])
+    born = pd.Timestamp(t["created_at"])
+    after = bars[bars.index >= born]
+    inside = None
+    for when_, high, low, close in zip(after.index, after["High"], after["Low"], after["Close"]):
+        adverse, favour = (low, high) if g > 0 else (high, low)
+        if inside is None:
+            if (adverse - entry) * g <= 0:
+                inside = when_
+                if (adverse - sl) * g <= 0:
+                    return -1.0, True
+            elif (favour - tp) * g >= 0 or when_ - born > pd.Timedelta(hours=72):
+                return 0.0, False
+            continue
+        if (adverse - sl) * g <= 0:
+            return -1.0, True
+        if (favour - tp) * g >= 0:
+            return (tp - entry) * g / abs(entry - sl), True
+        if when_ - inside > pd.Timedelta(hours=120):
+            return (close - entry) * g / abs(entry - sl), True
+    return None
+
+
+def compare_entries(mem, now):
+    """Sur les setups du terminal : entrée prévue contre entrée à mi-chemin du prix, sur papier."""
+    done = mem.setdefault("entries", {})
+    log = read_json("engine_state.json").get("trade_log") or {}
+    cache = {}
+    for uid, t in log.items():
+        key = f"{uid}|{t.get('created_at')}"
+        if key in done or t.get("sym") not in e.ASSETS:
+            continue
+        try:
+            sym = t["sym"]
+            if sym not in cache:
+                bars = clean(e.dl(e.ASSETS[sym]["ticker"], "60d", "15m"))
+                cache[sym] = bars[bars.index + pd.Timedelta(minutes=15) <= now]
+            bars = cache[sym]
+            born = pd.Timestamp(t["created_at"])
+            seen = bars[bars.index + pd.Timedelta(minutes=15) <= born]
+            if seen.empty:
+                continue
+            entry, price = float(t["entry"]), float(seen["Close"].iloc[-1])
+            close = entry + 0.5 * (price - entry)
+            a, b = follow_setup(bars, t, entry), follow_setup(bars, t, close)
+            if a and b:
+                done[key] = {"planned": [round(a[0], 3), a[1]], "closer": [round(b[0], 3), b[1]]}
+        except (KeyError, ValueError, TypeError, ZeroDivisionError) as exc:
+            print(f"entrées {uid} : {exc}")
+
+
+def demo_results():
+    """Rassemble les résultats en R de toutes les démos à partir de leurs journaux."""
+    groups = {}
+
+    def walk(node, label):
+        if isinstance(node, dict):
+            r = node.get("r")
+            if isinstance(r, (int, float)):
+                if node.get("status", "closed") == "closed" and node.get("take", True):
+                    name = f"{label} · {node['var']}" if node.get("var") else label
+                    groups.setdefault(name, []).append((str(node.get("time", "")), float(r)))
+                return
+            for k, v in node.items():
+                # un nom de variante (or2) précise le groupe
+                walk(v, f"{label} · {k}" if k[1:3] == ". " else label)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v, label)
+
+    for name, label in (("or_journal.json", "Démo 1"), ("or2_journal.json", "Démo 2"), ("or3_journal.json", "Démo 3"),
+                        ("or5_journal.json", "Démo 5"), ("or6_journal.json", "Démo 6"),
+                        ("ia_journal.json", "Terminal IA (pris)")):
+        data = read_json(name)
+        walk(data.get("closed") if name == "ia_journal.json" else data.get("trades", data), label)
+    return groups
+
+
+def record(values):
+    """Total, pire série de pertes et pire recul, en R."""
+    total = peak = drop = 0.0
+    streak = worst = 0
+    for r in values:
+        total += r
+        peak = max(peak, total)
+        drop = max(drop, peak - total)
+        streak = streak + 1 if r < 0 else 0
+        worst = max(worst, streak)
+    return f"{len(values)} trades · total {total:+.1f} R · pire série {worst} pertes · pire recul {drop:.1f} R"
+
+
 # ====================================================================== page
 def esc(x):
     return html.escape(str(x))
@@ -964,7 +1087,7 @@ background:var(--card-2);color:var(--text);text-decoration:none}
 .box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
 .val{font-size:.92rem;font-weight:700}.pos{color:var(--green)}.neg{color:var(--red)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.tab-btn{flex:1 1 calc(33.33% - 6px);min-width:92px;background:var(--card);color:var(--muted);
+.tab-btn{flex:1 1 calc(25% - 6px);min-width:80px;background:var(--card);color:var(--muted);
 border:1px solid var(--border);border-radius:10px;padding:9px 6px;font-size:.75rem;font-weight:700}
 .tab-btn.active{background:var(--card-2);color:var(--accent);border-color:var(--accent)}
 .panel{display:none}.panel.active{display:block}
@@ -1062,10 +1185,15 @@ def page(mem, snap, report, ideas, stats, now):
                       f'<div class="pills">{trends}</div>')
 
     methods = ""
-    for s in sorted(lab["found"].values(), key=lambda s: (s["state"] != "confirmée", s["state"] != "démo", s["state"])):
+    for key, s in sorted(lab["found"].items(),
+                         key=lambda kv: (kv[1]["state"] != "confirmée", kv[1]["state"] != "démo", kv[1]["state"])):
         values = list(s["forward"].values())
         live = f"{np.mean(values):+.2f} R sur {len(values)}" if values else "rien encore"
-        methods += card(f'<div class="row"><span class="sym">{s["tf"]} · {esc(s["trigger"])}</span>{pill(s["state"])}</div>'
+        paper_r = [t["r"] for t in sorted(book["trades"], key=lambda t: t["time"])
+                   if t["key"] == key and t["r"] is not None]
+        sheet = record(paper_r) if paper_r else "aucun trade papier terminé"
+        methods += card(f'<p class="n">Fiche papier : {sheet}</p>' +
+                        f'<div class="row"><span class="sym">{s["tf"]} · {esc(s["trigger"])}</span>{pill(s["state"])}</div>'
                         f'<p class="n">{esc(", ".join(s["filters"]) or "sans filtre")} · stop {s["k"]} ATR · TP {s["tp"]} R</p>'
                         f'<p>Examen : {s["exam"]["mean"]:+.2f} R sur {s["exam"]["n"]}<br>Démo : {live}</p>')
     test = card(f'<div class="row"><div><div class="stat">{lab["tried"]:,}</div><div class="n">méthodes essayées</div></div>'
@@ -1110,7 +1238,25 @@ def page(mem, snap, report, ideas, stats, now):
     advice += card("<h3>Données utilisées</h3>" + "".join(
         f"<p><b>{esc(k)}</b><br><span class=n>{esc(v)}</span></p>" for k, v in snap.get("donnees", {}).items()))
 
-    tabs = [("watch", "Veilleur", watch), ("test", "Testeur", test), ("exec", "Exécuteur", paper),
+    rows = ""
+    for name, trades in sorted(demo_results().items()):
+        values = [r for _, r in sorted(trades)]
+        mean = np.mean(values)
+        rows += card(f'<div class="row"><b>{esc(name)}</b><b class="{"pos" if mean > 0 else "neg"}">{mean:+.2f} R</b></div>'
+                     f'<p class="n">{record(values)}</p>')
+    bilan = card('<h3>Toutes les démos</h3><p class="n">Gain moyen par trade. Avec peu de trades, un bon chiffre ne '
+                 'prouve rien. La démo 4 n\'enregistre pas ses trades : voir <a href="or4.html">sa page</a>.</p>')
+    bilan += rows or card('<p class="n">Aucun trade terminé.</p>')
+    seen = list(mem.get("entries", {}).values())
+    if seen:
+        lines = "".join(f'<p><b>{label}</b> : entré {sum(x[k][1] for x in seen)} fois sur {len(seen)} · '
+                        f'{np.mean([x[k][0] for x in seen]):+.2f} R par setup</p>'
+                        for k, label in (("planned", "Entrée prévue"), ("closer", "Entrée à mi-chemin")))
+        bilan += card("<h3>Entrées du terminal (papier)</h3>" + lines +
+                      '<p class="n">Même SL, sortie à TP1. Un setup sans entrée compte 0 R. Il faut au moins '
+                      '100 setups avant de conclure.</p>')
+
+    tabs = [("watch", "Veilleur", watch), ("bilan", "Bilan", bilan), ("test", "Testeur", test), ("exec", "Exécuteur", paper),
             ("ana", "Analyste", analysis), ("news", "News & Eco", news), ("imp", "Améliorations", advice)]
     buttons = "".join(f'<button class="tab-btn" data-tab="{i}">{esc(n)}</button>' for i, n, _ in tabs)
     panels = "".join(f'<div class="panel" id="{i}">{body}</div>' for i, _, body in tabs)
@@ -1159,6 +1305,7 @@ def main():
     recover_candidates(mem, markets)
     repair(mem, markets, REPAIR_BUDGET, random.Random())
     executor(mem, markets, snapshot, now)
+    compare_entries(mem, now)
     report = analyst(mem, snapshot)
     ideas = suggestions(mem, snapshot, report, frames, stats, now)
     tmp = MEMORY.with_suffix(".tmp")
