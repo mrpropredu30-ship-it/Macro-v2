@@ -35,10 +35,15 @@ SPREAD = {"XAUUSD": 0.46, "NAS100": 2.0, "BTCUSD": 30.0, "EURUSD": 0.00008,
 DOLLAR = {"XAUUSD": -1, "NAS100": -1, "BTCUSD": -1, "EURUSD": -1, "GBPUSD": -1, "USDJPY": 1}
 STEP = {"H1": pd.Timedelta(hours=1), "H4": pd.Timedelta(hours=4), "D1": pd.Timedelta(days=1)}
 HOLD = 48
-# coûts en plus du spread : glissement (part du spread) et swap par nuit, en unités de prix (achat, vente).
-# Le swap reste à 0 tant que les chiffres de ton MT5 ne sont pas saisis ici.
+# coûts relevés dans le MT5 le 30/12/2026, en unités de prix pour 1 unité. Glissement : part supposée du spread.
 SLIPPAGE = 0.5
-SWAP = {sym: (0.0, 0.0) for sym in SPREAD}
+# swap par nuit (achat, vente) : positif = coût, négatif = crédit
+SWAP = {"XAUUSD": (0.5534, 0.233), "NAS100": (6.0096, -0.7469), "BTCUSD": (30.0135, 28.1295),
+        "EURUSD": (0.0000802, -0.0000061), "GBPUSD": (0.0000507, 0.0000372), "USDJPY": (-0.00797, 0.01689)}
+# commission à l'ouverture : (montant fixe, part du prix)
+COMMISSION = {"XAUUSD": (0.05, 0), "NAS100": (0, 0), "BTCUSD": (0, 0.0004),
+              "EURUSD": (0.00005, 0), "GBPUSD": (0.00005, 0), "USDJPY": (0, 0.00005)}
+COSTS_VERSION = 2
 EXITS = [(1.0, 1.0), (1.0, 2.0), (1.5, 1.5), (1.5, 2.0), (1.5, 3.0), (2.0, 2.0)]  # (stop en ATR, TP en R)
 BUDGET = float(os.environ.get("AGENT_BUDGET", "420"))  # secondes de recherche par passage
 DEMO_TRADES, MAX_DEMO = 100, 30
@@ -500,7 +505,8 @@ def outcomes(df, sym, atr, k, tp):
         end = rows + 1 + np.where(lost, i, np.where(won, j, HOLD - 1))
         day = np.asarray((df.index.normalize() - df.index[0].normalize()).days)
         nights = day[np.minimum(end, n - 1)] - day[np.minimum(rows + 1, n - 1)]
-        cost = SPREAD[sym] * (1 + SLIPPAGE) + SWAP[sym][0 if g > 0 else 1] * nights
+        fixed, rate = COMMISSION[sym]
+        cost = SPREAD[sym] * (1 + SLIPPAGE) + fixed + rate * entry + SWAP[sym][0 if g > 0 else 1] * nights
         with np.errstate(invalid="ignore", divide="ignore"):
             r = ((price - entry) * g - cost) / risk
             r[~(risk > 3 * SPREAD[sym])] = np.nan
@@ -772,6 +778,22 @@ def add_candidate(lab, s, key, exam, need):
     base = {k: s[k] for k in ("tf", "trigger", "filters", "k", "tp")}
     lab["found"][key] = dict(base, state="candidate", cand=True, born=datetime.now(timezone.utc).isoformat(),
                              exam=exam, forward={})
+
+
+def recheck_costs(mem, markets_by_tf):
+    """Quand les coûts changent, les méthodes retenues sont renotées ; celles qui ne tiennent plus sortent."""
+    lab = mem["lab"]
+    if lab.get("costs") == COSTS_VERSION or any(len(markets_by_tf.get(tf, [])) < len(e.ASSETS) for tf in STEP):
+        return
+    for s in lab["found"].values():
+        if s["state"] not in ("démo", "candidate"):
+            continue
+        _, _, cut2, end = [pd.Timestamp(x) for x in lab["cuts"][s["tf"]]]
+        exam = evaluate(markets_by_tf[s["tf"]], s, cut2, end)
+        s["exam"] = exam
+        if exam["mean"] <= 0 or exam["z"] < CAND_Z:
+            s["state"] = "écartée avec les vrais coûts"
+    lab["costs"] = COSTS_VERSION
 
 
 def recover_candidates(mem, markets_by_tf):
@@ -1271,7 +1293,7 @@ def page(mem, snap, report, ideas, stats, now):
 <div class="row"><a class="badge" href="index.html">← Alpha Terminal</a><a class="badge" href="ia.html">Terminal IA</a></div></div>
 <div class="strip">{boxes}</div>
 <div class="tabs">{buttons}</div>{panels}
-<p class="n">Prix Yahoo, différents de ton MT5. Spread déduit, glissement et swap non comptés.</p>
+<p class="n">Prix Yahoo, différents de ton MT5. Spread, commissions et swaps de ton MT5 déduits ; glissement supposé d\'un demi-spread.</p>
 <script>{JS}</script></body></html>"""
 
 
@@ -1303,6 +1325,7 @@ def main():
     snapshot["donnees"] = status
     stats = tester(mem, markets, BUDGET, random.Random())
     recover_candidates(mem, markets)
+    recheck_costs(mem, markets)
     repair(mem, markets, REPAIR_BUDGET, random.Random())
     executor(mem, markets, snapshot, now)
     compare_entries(mem, now)
