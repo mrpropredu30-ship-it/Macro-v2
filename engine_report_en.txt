@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-29T07:17:44.237366+00:00
+Generated At (UTC): 2026-12-29T08:31:58.447500+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
-  - DXY: price=106.435 | 24h=0.05%
+  - DXY: price=106.346 | 24h=-0.1%
   - US10Y: price=5.036 | 24h=0.34%
-  - VIX: price=15.43 | 24h=-9.61%
+  - VIX: price=15.55 | 24h=-8.9%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -14,15 +14,15 @@ Market Regime: Consolidation / Range
   - BOJ (JPY): next_meeting=2027-01-22
 
 [Setups]
-  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=57 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW, MACRO_CONTRE]
-  - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
-  - BTCUSD (BEARISH): entry=49521.0 | sl=50302.0 | tp1=48350.0 | tp2=47568.0 | RR1=1.5 | score=60 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.07015 | sl=1.07158 | tp1=1.068 | tp2=1.06657 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.27846 | sl=1.27982 | tp1=1.27642 | tp2=1.27506 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]
-  - USDJPY (BULLISH): entry=162.073 | sl=161.717 | tp1=162.607 | tp2=162.963 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW, MACRO_POUR]
+  - XAUUSD (BULLISH): entry=3605.98 | sl=3581.6 | tp1=3642.55 | tp2=3666.93 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW, MACRO_CONTRE]
+  - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, MACRO_CONTRE]
+  - BTCUSD (BEARISH): entry=49518.0 | sl=50296.0 | tp1=48351.0 | tp2=47573.0 | RR1=1.5 | score=57 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.07005 | sl=1.07158 | tp1=1.06776 | tp2=1.06622 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.27846 | sl=1.27982 | tp1=1.27642 | tp2=1.27506 | RR1=1.5 | score=55 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]
+  - USDJPY (BULLISH): entry=162.073 | sl=161.717 | tp1=162.607 | tp2=162.963 | RR1=1.5 | score=67 (delta=+0) | conf=[OTE, FVG_H1, SUPPORT, LIQ_BELOW, MACRO_POUR]
 
 [Performance Summary]
-  - Logged=14 | Closed=10 | Wins=1 | Losses=3 | Winrate=25.0%
+  - Logged=14 | Closed=11 | Wins=1 | Losses=3 | Winrate=25.0%
 
 [Correction Notes]
   - Résultat cumulé : -1.0 R (1 R = le risque d'un trade).
@@ -36,4 +36,4 @@ Market Regime: Consolidation / Range
   - Cerveau · MACRO_CONTRE : -1.00 R par trade sur 2 (en observation 2/20).
 
 [Improvement Suggestions — Review Before Any Code Change]
-  - [execution_levels] 6/10 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.
+  - [execution_levels] 7/11 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.
