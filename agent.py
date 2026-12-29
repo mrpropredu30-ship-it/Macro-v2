@@ -23,6 +23,8 @@ import numpy as np
 import pandas as pd
 from numpy.lib.stride_tricks import sliding_window_view
 
+import requests
+
 import engine as e
 
 HERE = Path(__file__).resolve().parent
@@ -49,6 +51,8 @@ def load_prices(now):
             d1 = clean(e.dl(cfg["ticker"], "10y", "1d"))
             if len(h1) < 1500 or len(d1) < 700:
                 raise ValueError(f"historique trop court ({len(h1)} H1, {len(d1)} D1)")
+            h1 = real_volume(h1, sym, "730d", "1h", "h")
+            d1 = real_volume(d1, sym, "10y", "1d", "D")
             h4 = h1.resample("4h").agg({"Open": "first", "High": "max", "Low": "min",
                                         "Close": "last", "Volume": "sum"}).dropna()
             for tf, df in (("H1", h1), ("H4", h4), ("D1", d1)):
@@ -90,6 +94,197 @@ def asof(series, when):
     pos = series.index.searchsorted(when, side="right") - 1
     values = series.to_numpy(dtype=float)
     return np.where(pos >= 0, values[np.clip(pos, 0, None)], np.nan)
+
+
+# ====================================================================== nouvelles données
+# Volume réel : les devises au comptant n'en ont pas, on prend celui du contrat à terme CME.
+FUTURES = {"EURUSD": "6E=F", "GBPUSD": "6B=F", "USDJPY": "6J=F"}
+# Rapport COT (CFTC) : code du contrat de chaque actif
+COT_CODES = {"XAUUSD": "088691", "NAS100": "209742", "BTCUSD": "133741",
+             "EURUSD": "099741", "GBPUSD": "096742", "USDJPY": "097741"}
+COT_URL = "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
+# Surprises économiques : archive publique (2007 à avril 2025) puis calendrier gratuit récent
+ARCHIVE_URL = ("https://huggingface.co/datasets/Ehsanrs2/Forex_Factory_Calendar/"
+               "resolve/main/forex_factory_cache.csv")
+CAL_URL = "https://biquote.io/api/calendar"
+# effet d'une bonne surprise d'une devise sur l'actif
+WEIGHTS = {"XAUUSD": {"USD": -1}, "NAS100": {"USD": -1}, "BTCUSD": {"USD": -1},
+           "EURUSD": {"USD": -1, "EUR": 1}, "GBPUSD": {"USD": -1, "GBP": 1}, "USDJPY": {"USD": 1, "JPY": -1}}
+
+
+def real_volume(df, sym, period, interval, key):
+    if sym not in FUTURES or df.empty:
+        return df
+    try:
+        fut = clean(e.dl(FUTURES[sym], period, interval))
+        vol = fut["Volume"].groupby(fut.index.floor(key)).sum()
+        df = df.copy()
+        df["Volume"] = vol.reindex(df.index.floor(key)).fillna(0).to_numpy()
+    except Exception as exc:
+        print(f"{sym} : volume indisponible ({exc})")
+    return df
+
+
+def load_cot(status):
+    out = {}
+    for sym, code in COT_CODES.items():
+        try:
+            r = requests.get(COT_URL, timeout=40, params={
+                "$where": f"cftc_contract_market_code='{code}'", "$limit": 5000,
+                "$order": "report_date_as_yyyy_mm_dd"})
+            r.raise_for_status()
+            df = pd.DataFrame(r.json())
+            num = lambda k: pd.to_numeric(df[k], errors="coerce")
+            net = (num("noncomm_positions_long_all") - num("noncomm_positions_short_all")) / num("open_interest_all")
+            # arrêté le mardi, publié le vendredi : on attend le lundi pour ne jamais tricher
+            net.index = pd.to_datetime(df["report_date_as_yyyy_mm_dd"], utc=True) + pd.Timedelta(days=6)
+            net = net.dropna().sort_index()
+            if len(net) < 60:
+                raise ValueError(f"{len(net)} rapports")
+            out[sym] = {"net": net, "change": net - net.shift(4),
+                        "rank": net.rolling(156, min_periods=52).rank(pct=True)}
+        except Exception as exc:
+            print(f"COT {sym} : indisponible ({exc})")
+    status["Positions des traders (COT)"] = (
+        f"{len(out)}/6 actifs, dernier rapport connu depuis le "
+        f"{max(v['net'].index[-1] for v in out.values()):%d/%m/%Y}" if out else "indisponible à ce passage")
+    return out
+
+
+def number(x):
+    text = str(x).strip().replace(",", "").replace("%", "").replace("<", "").replace(">", "").split("|")[0]
+    scale = {"K": 1e3, "M": 1e6, "B": 1e9, "T": 1e12}.get(text[-1:].upper(), 1)
+    try:
+        value = float(text[:-1] if scale != 1 else text) * scale
+    except ValueError:
+        return None
+    return value if np.isfinite(value) else None
+
+
+def release(when_, currency, name, actual, forecast):
+    """[heure, devise, nom, sens] : sens +1 si le chiffre est meilleur que prévu pour la devise."""
+    a, f = number(actual), number(forecast)
+    if a is None or f is None or currency not in ("USD", "EUR", "GBP", "JPY"):
+        return None
+    sign = int(np.sign(a - f))
+    if any(w in str(name) for w in ("Unemployment", "Jobless", "Claims")):
+        sign = -sign
+    return [pd.Timestamp(when_).tz_convert("UTC").isoformat(), currency, str(name)[:60], sign]
+
+
+def recent_releases(now):
+    """Calendrier récent. Les réponses inattendues sont ignorées plutôt que devinées."""
+    found, ids = [], {}
+
+    def read(items, currency=None, name=None):
+        if isinstance(items, dict):
+            items = items.get("data") or items.get("events") or items.get("history") or []
+        for x in items if isinstance(items, list) else []:
+            try:
+                cur, title = x.get("currency") or currency, x.get("name") or name
+                row = release(pd.to_datetime(x["time"], utc=True), cur, title,
+                              x.get("actual"), x.get("forecast"))
+                if row and pd.Timestamp(row[0]) <= now:
+                    found.append(row)
+                if x.get("eventId") and str(x.get("importance", "high")).lower() == "high":
+                    ids[x["eventId"]] = (cur, title)
+            except (KeyError, ValueError, TypeError, AttributeError):
+                continue
+
+    def get(url, **params):
+        r = requests.get(url, params=params, timeout=30)
+        r.raise_for_status()
+        return r.json()
+
+    for back in range(0, 100, 10):
+        try:
+            read(get(CAL_URL, importance="high", countries="US,EU,GB,JP",
+                     **{"from": f"{now - pd.Timedelta(days=back + 10):%Y-%m-%d}",
+                        "to": f"{now - pd.Timedelta(days=back):%Y-%m-%d}"}))
+        except Exception as exc:
+            print(f"calendrier : {exc}")
+            break
+    return found, ids, get, read
+
+
+def load_surprises(mem, now, status):
+    box = mem.setdefault("releases", {"rows": [], "history_day": None})
+    found, ids, get, read = recent_releases(now)
+    # historique de chaque série, une fois par jour, pour combler le trou depuis avril 2025
+    if box["history_day"] != now.date().isoformat() and ids:
+        for event_id, (cur, title) in list(ids.items())[:60]:
+            try:
+                read(get(f"{CAL_URL}/{event_id}/history"), cur, title)
+            except Exception as exc:
+                print(f"historique {title} : {exc}")
+                break
+        box["history_day"] = now.date().isoformat()
+    merged = {(r[0], r[1], r[2]): r for r in box["rows"] + found}
+    box["rows"] = sorted(merged.values())
+    rows = list(box["rows"])
+    try:
+        old = pd.read_csv(ARCHIVE_URL, usecols=["DateTime", "Currency", "Impact", "Event", "Actual", "Forecast"],
+                          dtype=str)
+        old = old[old["Impact"].str.contains("High", na=False)].dropna(subset=["Actual", "Forecast"])
+        times = pd.to_datetime(old["DateTime"], utc=True, errors="coerce", format="ISO8601")
+        old = old[times >= now - pd.Timedelta(days=3700)]
+        for t, x in zip(times[times >= now - pd.Timedelta(days=3700)], old.itertuples()):
+            row = release(t, x.Currency, x.Event, x.Actual, x.Forecast)
+            if row:
+                rows.append(row)
+    except Exception as exc:
+        print(f"archive des surprises : indisponible ({exc})")
+    if not rows:
+        status["Surprises économiques"] = "indisponibles à ce passage"
+        return None
+    df = pd.DataFrame(rows, columns=["time", "cur", "name", "sign"])
+    df["time"] = pd.to_datetime(df["time"], utc=True, format="ISO8601")
+    df = df.sort_values("time").reset_index(drop=True)
+    # couvert = au moins une publication connue dans les 10 jours précédents
+    days = pd.date_range(now - pd.Timedelta(days=730), now, freq="D")
+    share = np.mean(covered(df, days))
+    status["Surprises économiques"] = (f"{len(df)} chiffres ; {share:.0%} des deux dernières années couvertes"
+                                       + (" (le reste n'est pas testé)" if share < 0.95 else ""))
+    return df
+
+
+def covered(df, when_):
+    known = pd.DatetimeIndex(df["time"]) + pd.Timedelta(hours=1)
+    pos = known.searchsorted(when_, side="right") - 1
+    last = known[np.clip(pos, 0, None)]
+    return (pos >= 0) & np.asarray((when_ - last) <= pd.Timedelta(days=10))
+
+
+def surprise_filters(df, sym, closes):
+    weight = df["cur"].map(WEIGHTS[sym]).fillna(0).to_numpy(float) * df["sign"].to_numpy(float)
+    known = pd.DatetimeIndex(df["time"]) + pd.Timedelta(hours=1)  # marge de sécurité d'une heure
+    total = np.concatenate([[0.0], np.cumsum(weight)])
+    count = np.concatenate([[0.0], np.cumsum(np.abs(weight))])
+    now_ = known.searchsorted(closes, side="right")
+    day = known.searchsorted(closes - pd.Timedelta(days=1), side="right")
+    week = known.searchsorted(closes - pd.Timedelta(days=5), side="right")
+    ok = covered(df, closes)
+    d, w = total[now_] - total[day], total[now_] - total[week]
+    quiet = ok & (count[now_] - count[day] == 0)
+    return {"surprises du jour favorables": (ok & (d > 0), ok & (d < 0)),
+            "surprises de la semaine favorables": (ok & (w > 0), ok & (w < 0)),
+            "surprises de la semaine contraires": (ok & (w < 0), ok & (w > 0)),
+            "pas de surprise depuis 24 h": (quiet, quiet)}
+
+
+def cot_filters(data, sym, closes):
+    side = -1 if sym == "USDJPY" else 1  # le contrat à terme est le yen
+    values = {k: asof(v, closes) for k, v in data.items()}
+    # un rapport de plus de 3 semaines ne compte plus
+    pos = data["net"].index.searchsorted(closes, side="right") - 1
+    stale = np.asarray(closes - data["net"].index[np.clip(pos, 0, None)]) > np.timedelta64(21, "D")
+    for v in values.values():
+        v[stale] = np.nan
+    net, change = values["net"] * side, values["change"] * side
+    rank = values["rank"] if side > 0 else 1 - values["rank"]
+    return {"COT : spéculateurs du même côté": (net > 0, net < 0),
+            "COT : position en hausse sur 4 semaines": (change > 0, change < 0),
+            "COT : contre une position extrême": (rank < 0.2, rank > 0.8)}
 
 
 # ====================================================================== briques
@@ -243,6 +438,15 @@ def bricks(df, tf, sym, macro):
         vix = asof(macro["VIX"][1], closes)
         filt["VIX bas"] = (vix < 18, vix < 18)
         filt["VIX haut"] = (vix > 22, vix > 22)
+    if "volume fort" in filt:
+        usual = v.rolling(20).mean()
+        filt["volume faible"] = both(v < 0.7 * usual)
+        spike = v > 2 * usual.shift()
+        trig["Pic de volume"] = ((spike & (body > 0)).to_numpy(bool), (spike & (body < 0)).to_numpy(bool))
+    if sym in macro.get("COT", {}):
+        filt.update(cot_filters(macro["COT"][sym], sym, closes))
+    if macro.get("SURPRISE") is not None:
+        filt.update(surprise_filters(macro["SURPRISE"], sym, closes))
     return trig, filt, atr.to_numpy(float)
 
 
@@ -549,8 +753,8 @@ def suggestions(mem, snapshot, report, frames, stats, now):
     lab = mem["lab"]
     demo = [s for s in lab["found"].values() if s["state"] == "démo"]
     if lab["tried"] > 3000 and not lab["found"]:
-        add("Testeur", "Aucune méthode n'a passé l'examen final. Ajouter de nouvelles données (volume réel, "
-                       "positions des traders, surprises économiques) serait plus utile que plus de combinaisons.")
+        add("Testeur", "Aucune méthode n'a passé l'examen final, y compris avec volume réel, positions des "
+                       "traders et surprises économiques (voir « Données utilisées »).")
     if demo:
         add("Testeur", f"{len(demo)} méthode(s) en démo : attendre {DEMO_TRADES} trades chacune avant de conclure.")
     if lab["exams"] > 200:
@@ -698,6 +902,8 @@ def page(mem, snap, report, ideas, stats, now):
 
     advice = "".join(card(f'<h3>{esc(w)}</h3><p>{esc(t)}</p>') for w, t in ideas)
     advice = advice or card('<p class="n">Rien à signaler.</p>')
+    advice += card("<h3>Données utilisées</h3>" + "".join(
+        f"<p><b>{esc(k)}</b><br><span class=n>{esc(v)}</span></p>" for k, v in snap.get("donnees", {}).items()))
 
     tabs = [("watch", "Veilleur", watch), ("test", "Testeur", test), ("exec", "Exécuteur", paper),
             ("ana", "Analyste", analysis), ("news", "News & Eco", news), ("imp", "Améliorations", advice)]
@@ -728,15 +934,22 @@ def main():
     frames, macro = load_prices(now), load_macro()
     if len(frames["H1"]) < 4:
         raise SystemExit("Données incomplètes, on réessaiera au prochain passage")
+    status = {}
+    ready = all(k in macro for k in e.MACRO_TICKERS)
+    macro["COT"] = load_cot(status)
+    macro["SURPRISE"] = load_surprises(mem, now, status)
     markets = {tf: [Market(tf, sym, df, macro) for sym, df in by.items()] for tf, by in frames.items()}
     # les périodes sont fixées une seule fois : l'examen reste toujours hors de la recherche
-    complete = all(len(by) == len(e.ASSETS) for by in frames.values()) and len(macro) == len(e.MACRO_TICKERS)
+    complete = all(len(by) == len(e.ASSETS) for by in frames.values()) and ready
     if not mem["lab"]["cuts"] and complete:
         for tf, ms in markets.items():
             first = max(min(m.times[200] for m in ms), now - pd.Timedelta(days=3650))
             span = now - first
             mem["lab"]["cuts"][tf] = [x.isoformat() for x in (first, first + 0.6 * span, first + 0.8 * span, now)]
+    with_volume = [m.sym for m in markets["H1"] if "volume fort" in m.filt]
+    status["Volume réel"] = "disponible pour " + (", ".join(with_volume) or "aucun actif à ce passage")
     snapshot = watcher(frames, now)
+    snapshot["donnees"] = status
     stats = tester(mem, markets, BUDGET, random.Random())
     executor(mem, markets, snapshot, now)
     report = analyst(mem, snapshot)
