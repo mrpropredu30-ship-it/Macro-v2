@@ -3031,15 +3031,15 @@
         "LIQ_ABOVE",
         "MACRO_POUR"
       ],
-      "status": "tp1",
-      "result": null,
+      "status": "closed",
+      "result": "TP2",
       "triggered": true,
-      "outcome": "EN_COURS",
+      "outcome": "GAGNANT",
       "created_at": "2026-12-24T11:47:06.955686+00:00",
       "entered_at": "2026-12-24T14:05:00+00:00",
       "tp1_at": "2026-12-28T04:00:00+00:00",
-      "closed_at": null,
-      "last_eval_at": "2026-12-29T15:49:15.037412+00:00",
+      "closed_at": "2026-12-29T16:00:00+00:00",
+      "last_eval_at": "2026-12-29T16:48:49.133816+00:00",
       "entry_context": {
         "regime": "Transition / Mixte",
         "confidence_score": 67,
@@ -4020,8 +4020,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
-        "last_seen_at": "2026-12-29T15:49:15.037412+00:00",
-        "hours_since_event": -27.18
+        "last_seen_at": "2026-12-29T16:48:49.133816+00:00",
+        "hours_since_event": -26.19
       }
     }
   },
