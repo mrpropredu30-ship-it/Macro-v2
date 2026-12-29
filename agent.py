@@ -38,6 +38,7 @@ HOLD = 48
 EXITS = [(1.0, 1.0), (1.0, 2.0), (1.5, 1.5), (1.5, 2.0), (1.5, 3.0), (2.0, 2.0)]  # (stop en ATR, TP en R)
 BUDGET = float(os.environ.get("AGENT_BUDGET", "420"))  # secondes de recherche par passage
 DEMO_TRADES, MAX_DEMO = 100, 30
+CAND_Z, MAX_CAND = 2.0, 30  # « candidate » : suivie sur papier, non prouvée
 # compte papier
 CAPITAL, RISK, MAX_OPEN, DAY_LOSS = 100_000.0, 0.0025, 3, 0.02
 
@@ -564,6 +565,125 @@ def invent(rng, markets_by_tf, pool):
             "k": k, "tp": tp}
 
 
+def passes(lab, stage, res, need, bar):
+    """Compte chaque étape de l'entonnoir et la première raison d'échec."""
+    box = lab.setdefault("funnel", {}).setdefault(stage, {"trades": 0, "loss": 0, "random": 0, "ok": 0})
+    why = "trades" if res["n"] < need else "loss" if res["mean"] <= 0 else "random" if res["z"] < bar else "ok"
+    box[why] += 1
+    return why == "ok"
+
+
+REASONS = {"trades": "pas assez de trades", "loss": "perdante après spread",
+           "random": "pas assez mieux que le hasard"}
+REPAIR_BUDGET, REPAIR_DEPTH, REPAIR_EXAMS = 60.0, 3, 5
+
+
+def diagnose(res, need, bar):
+    return "trades" if res["n"] < need else "loss" if res["mean"] <= 0 else "random"
+
+
+def enqueue(lab, s, stage, why, gen, score):
+    if gen >= REPAIR_DEPTH:
+        return
+    base = {k: s[k] for k in ("tf", "trigger", "filters", "k", "tp")}
+    queue = [q for q in lab.get("queue", []) if key_of(q["s"]) != key_of(base)]
+    queue.append({"s": base, "stage": stage, "why": why, "gen": gen, "score": score})
+    lab["queue"] = sorted(queue, key=lambda q: (q["gen"], -q["score"]))[:80]
+
+
+def variants(s, why, filt):
+    """Une seule modification à la fois, choisie selon la raison de l'échec."""
+    out = []
+
+    def add(change, **new):
+        out.append((change, dict(s, **new)))
+
+    for f in s["filters"]:
+        add(f"retirer « {f} »", filters=[x for x in s["filters"] if x != f])
+    if why != "trades":
+        for f in filt:
+            if f in s["filters"]:
+                continue
+            if len(s["filters"]) < 3:
+                add(f"ajouter « {f} »", filters=sorted(s["filters"] + [f]))
+            else:
+                for old in s["filters"]:
+                    add(f"remplacer « {old} » par « {f} »",
+                        filters=sorted([x for x in s["filters"] if x != old] + [f]))
+    if why != "random":
+        for k, tp in EXITS:
+            if (k, tp) != (s["k"], s["tp"]):
+                add(f"stop {k} ATR et TP {tp} R", k=k, tp=tp)
+    return out
+
+
+def repair(mem, markets_by_tf, budget, rng):
+    """Modifie les méthodes qui ont échoué, puis leur fait repasser les trois étapes depuis le début."""
+    lab = mem["lab"]
+    if not lab.get("queue_seeded"):
+        for p in lab["pool"][:40]:
+            enqueue(lab, p, "validation", "random", 0, p["score"])
+        lab["queue_seeded"] = True
+    examined = set(lab.setdefault("examined", []))
+    done_before = set(lab.setdefault("repaired", []))
+    stop, exams = time.time() + budget, 0
+    while lab.get("queue") and time.time() < stop:
+        item = lab["queue"].pop(0)
+        s, tf = item["s"], item["s"]["tf"]
+        markets = markets_by_tf.get(tf)
+        if not markets or tf not in lab["cuts"]:
+            continue
+        start, cut1, cut2, end = [pd.Timestamp(x) for x in lab["cuts"][tf]]
+        need = 80 if tf == "D1" else 150
+        options = variants(s, item["why"], sorted({k for m in markets for k in m.filt}))
+        rng.shuffle(options)
+        best = []
+        for change, child in options[:40]:
+            if key_of(child) in examined or key_of(child) in done_before:
+                continue
+            train = evaluate(markets, child, start, cut1)  # étape 1
+            if train["n"] >= need and train["mean"] > 0 and train["z"] >= 2:
+                best.append((train["z"], change, child, train))
+        best.sort(key=lambda x: -x[0])
+        entry = {"key": key_of(s), "stage": item["stage"], "why": item["why"], "change": None,
+                 "result": "aucune modification ne passe la recherche"}
+        for score, change, child, train in best[:3]:
+            key = key_of(child)
+            done_before.add(key)
+            lab["repaired"].append(key)
+            valid = evaluate(markets, child, cut1, cut2)  # étape 2
+            entry["change"] = change
+            if valid["n"] < need // 3 or valid["mean"] <= 0 or valid["z"] < 1.5:
+                why = diagnose(valid, need // 3, 1.5)
+                entry["result"] = f"échoue à la validation : {REASONS[why]}"
+                if score == best[0][0]:
+                    enqueue(lab, child, "validation", why, item["gen"] + 1, score)
+                continue
+            if exams >= REPAIR_EXAMS:  # on garde l'examen pour un prochain passage
+                enqueue(lab, s, item["stage"], item["why"], item["gen"], item["score"])
+                lab["repaired"].remove(key)
+                entry["result"] = "passe la validation, examen remis à plus tard"
+                break
+            exams += 1
+            lab["exams"] += 1
+            examined.add(key)
+            lab["examined"].append(key)
+            exam = evaluate(markets, child, cut2, end)  # étape 3
+            bar = NormalDist().inv_cdf(1 - 0.05 / max(lab["exams"], 20))
+            why = diagnose(exam, need // 3, bar)
+            # retouchée d'après les tests : jamais mieux que « candidate », seule la démo tranche
+            add_candidate(lab, child, key, exam, need)
+            if key in lab["found"]:
+                lab["found"][key]["repaired"] = True
+                entry["result"] = "a repassé les trois étapes : candidate à observer"
+            else:
+                entry["result"] = f"échoue à l'examen : {REASONS[why]}"
+                enqueue(lab, child, "examen", why, item["gen"] + 1, score)
+            break
+        lab["journal"] = ([entry] + lab.get("journal", []))[:25]
+    lab["repaired"] = lab["repaired"][-3000:]
+
+
 def tester(mem, markets_by_tf, budget, rng):
     lab = mem["lab"]
     seen = dict.fromkeys(lab["seen"])  # empreintes courtes, dans l'ordre d'arrivée
@@ -584,12 +704,16 @@ def tester(mem, markets_by_tf, budget, rng):
         markets, (start, cut1, cut2, end) = markets_by_tf[s["tf"]], [pd.Timestamp(x) for x in lab["cuts"][s["tf"]]]
         need = 80 if s["tf"] == "D1" else 150
         train = evaluate(markets, s, start, cut1)
-        if train["n"] < need or train["mean"] <= 0 or train["z"] < 2:
+        if not passes(lab, "search", train, need, 2):
             continue
         lab["pool"] = sorted([p for p in lab["pool"] if key_of(p) != key] + [dict(s, score=train["z"])],
                              key=lambda p: -p["score"])[:60]
         valid = evaluate(markets, s, cut1, cut2)
-        if valid["n"] < need // 3 or valid["mean"] <= 0 or valid["z"] < 1.5:
+        if not passes(lab, "valid", valid, need // 3, 1.5):
+            near = [x for x in lab["funnel"].get("near", []) if x["key"] != key]
+            near.append({"key": key, "train": train, "valid": valid})
+            lab["funnel"]["near"] = sorted(near, key=lambda x: -x["train"]["z"])[:5]
+            enqueue(lab, s, "validation", diagnose(valid, need // 3, 1.5), 0, train["z"])
             continue
         twin = any(x["tf"] == s["tf"] and x["trigger"] == s["trigger"] for x in lab["found"].values()
                    if x["state"] in ("démo", "confirmée"))
@@ -600,11 +724,43 @@ def tester(mem, markets_by_tf, budget, rng):
         lab["examined"].append(key)
         exam = evaluate(markets, s, cut2, end)
         bar = NormalDist().inv_cdf(1 - 0.05 / max(lab["exams"], 20))
+        passes(lab, "exam", exam, need // 3, bar)
         if exam["n"] >= need // 3 and exam["mean"] > 0 and exam["z"] >= bar:
             lab["found"][key] = dict(s, state="démo", born=datetime.now(timezone.utc).isoformat(),
                                      train=train, valid=valid, exam=exam, forward={})
+        else:
+            add_candidate(lab, s, key, exam, need)
+            enqueue(lab, s, "examen", diagnose(exam, need // 3, bar), 0, train["z"])
     lab["seen"] = list(seen)[-30000:]
     return {"nouvelles": done, "examens": lab["exams"] - before}
+
+
+def add_candidate(lab, s, key, exam, need):
+    """Score correct mais sous la barre : observée à part, sans être comptée comme une réussite."""
+    cands = [x for x in lab["found"].values() if x["state"] == "candidate"]
+    if (exam["n"] < need // 3 or exam["mean"] <= 0 or exam["z"] < CAND_Z or len(cands) >= MAX_CAND
+            or any(x["tf"] == s["tf"] and x["trigger"] == s["trigger"] for x in cands) or key in lab["found"]):
+        return
+    base = {k: s[k] for k in ("tf", "trigger", "filters", "k", "tp")}
+    lab["found"][key] = dict(base, state="candidate", cand=True, born=datetime.now(timezone.utc).isoformat(),
+                             exam=exam, forward={})
+
+
+def recover_candidates(mem, markets_by_tf):
+    """Une seule fois : repêche les candidates parmi les examens déjà passés (sans nouvel examen)."""
+    lab = mem["lab"]
+    if lab.get("recovered") or not lab["cuts"] or any(len(markets_by_tf.get(tf, [])) < len(e.ASSETS) for tf in STEP):
+        return
+    past = []
+    for key in lab.get("examined", []):
+        tf, trigger, filters, k, tp = key.split("|")
+        s = {"tf": tf, "trigger": trigger, "filters": [f for f in filters.split("+") if f],
+             "k": float(k), "tp": float(tp)}
+        _, _, cut2, end = [pd.Timestamp(x) for x in lab["cuts"][tf]]
+        past.append((evaluate(markets_by_tf[tf], s, cut2, end), key, s))
+    for exam, key, s in sorted(past, key=lambda x: -x[0]["z"]):
+        add_candidate(lab, s, key, exam, 80 if s["tf"] == "D1" else 150)
+    lab["recovered"] = True
 
 
 # ====================================================================== cerveau 3 : veilleur
@@ -685,7 +841,7 @@ def executor(mem, markets_by_tf, snapshot, now):
     # 2. nouveaux signaux
     known = {t["id"] for t in book["trades"]}
     for key, s in lab["found"].items():
-        if s["state"] not in ("démo", "confirmée"):
+        if s["state"] not in ("démo", "confirmée", "candidate"):
             continue
         born = max(start, pd.Timestamp(s["born"]))
         for m in markets_by_tf.get(s["tf"], []):
@@ -707,7 +863,11 @@ def executor(mem, markets_by_tf, snapshot, now):
                          "3 positions déjà ouvertes" if len(open_) >= MAX_OPEN else
                          "position déjà ouverte sur cet actif" if any(t["sym"] == m.sym for t in open_) else
                          "perte du jour maximale" if today <= -DAY_LOSS * CAPITAL else None)
+                trial = s["state"] == "candidate"
+                if trial:
+                    refus = "candidate non prouvée : suivie, pas prise"
                 book["trades"].append({
+                    "cand": trial,
                     "id": uid, "key": key, "tf": s["tf"], "sym": m.sym, "side": side, "k": s["k"], "tp_r": s["tp"],
                     "time": when.isoformat(), "price": price, "sl": price - g * s["k"] * float(m.atr[i]),
                     "tp": price + g * s["tp"] * s["k"] * float(m.atr[i]), "taken": refus is None, "reason": refus,
@@ -717,9 +877,10 @@ def executor(mem, markets_by_tf, snapshot, now):
     # 3. juger les démos
     for s in lab["found"].values():
         values = list(s["forward"].values())
-        if s["state"] == "démo" and len(values) >= DEMO_TRADES:
+        if s["state"] in ("démo", "candidate") and len(values) >= DEMO_TRADES:
             margin = 2 * np.std(values, ddof=1) / len(values) ** 0.5
-            s["state"] = "confirmée" if np.mean(values) > margin else "rejetée en démo"
+            bad = "candidate rejetée" if s["state"] == "candidate" else "rejetée en démo"
+            s["state"] = "confirmée" if np.mean(values) > margin else bad
     used = {t["context"] for t in book["trades"]}
     mem["contexts"] = {k: v for k, v in mem["contexts"].items() if k in used}
 
@@ -752,7 +913,7 @@ def suggestions(mem, snapshot, report, frames, stats, now):
     add = lambda who, text: out.append((who, text))
     lab = mem["lab"]
     demo = [s for s in lab["found"].values() if s["state"] == "démo"]
-    if lab["tried"] > 3000 and not lab["found"]:
+    if lab["tried"] > 3000 and not any(not x.get("cand") for x in lab["found"].values()):
         add("Testeur", "Aucune méthode n'a passé l'examen final, y compris avec volume réel, positions des "
                        "traders et surprises économiques (voir « Données utilisées »).")
     if demo:
@@ -769,7 +930,7 @@ def suggestions(mem, snapshot, report, frames, stats, now):
         add("Veilleur", "Le terminal principal n'a pas été mis à jour depuis plus de 3 h : vérifier son workflow.")
     if not snapshot["events"]:
         add("Veilleur", "Calendrier économique vide : vérifier sa source.")
-    refused = [t for t in mem["paper"]["trades"] if not t["taken"] and t["r"] is not None]
+    refused = [t for t in mem["paper"]["trades"] if not t["taken"] and not t.get("cand") and t["r"] is not None]
     if len(refused) >= 30:
         mean = np.mean([t["r"] for t in refused])
         add("Exécuteur", f"Les {len(refused)} signaux refusés auraient fait {mean:+.2f} R en moyenne : "
@@ -842,6 +1003,44 @@ def spark(values):
             f'points="{pts}"/></svg>')
 
 
+def funnel_html(lab):
+    funnel = lab.get("funnel", {})
+    out = ""
+    for stage, name in (("search", "1. Recherche"), ("valid", "2. Validation"), ("exam", "3. Examen final")):
+        box = funnel.get(stage)
+        if not box:
+            continue
+        total = sum(box.values())
+        out += (f'<p><b>{name}</b> : {box["ok"]:,} passent sur {total:,}<br><span class="n">pas assez de trades '
+                f'{box["trades"]:,} · perdantes après spread {box["loss"]:,} · pas assez mieux que le hasard '
+                f'{box["random"]:,}</span></p>')
+    near = ""
+    for x in funnel.get("near", []):
+        tf, trigger, filters, k, tp = x["key"].split("|")
+        near += (f'<p><b>{tf} · {esc(trigger)}</b><br><span class="n">{esc(filters.replace("+", ", ") or "sans filtre")} '
+                 f'· stop {k} ATR · TP {tp} R</span><br>Recherche {x["train"]["mean"]:+.2f} R sur {x["train"]["n"]} · '
+                 f'validation {x["valid"]["mean"]:+.2f} R sur {x["valid"]["n"]}</p>')
+    if not out:
+        return ""
+    html_ = card("<h3>Entonnoir (compté depuis cette mise à jour)</h3>" + out)
+    if near:
+        html_ += card("<h3>Passent la recherche, échouent à la validation</h3>" + near)
+    return html_
+
+
+def repair_html(lab):
+    rows = ""
+    for x in lab.get("journal", []):
+        tf, trigger, filters, k, tp = x["key"].split("|")
+        change = f'Modification : {esc(x["change"])}<br>' if x["change"] else ""
+        rows += (f'<p><b>{tf} · {esc(trigger)}</b><br><span class="n">{esc(filters.replace("+", ", ") or "sans filtre")}'
+                 f'</span><br>Bloquée à : {x["stage"]} ({REASONS[x["why"]]})<br>{change}→ {esc(x["result"])}</p>')
+    if not rows:
+        return ""
+    return card(f'<h3>Réparations</h3><p class="n">{len(lab.get("queue", []))} méthodes en attente. Chaque version '
+                f'modifiée repart de la recherche.</p>' + rows)
+
+
 def page(mem, snap, report, ideas, stats, now):
     lab, book = mem["lab"], mem["paper"]
     boxes = ""
@@ -863,7 +1062,7 @@ def page(mem, snap, report, ideas, stats, now):
                       f'<div class="pills">{trends}</div>')
 
     methods = ""
-    for s in sorted(lab["found"].values(), key=lambda s: s["state"]):
+    for s in sorted(lab["found"].values(), key=lambda s: (s["state"] != "confirmée", s["state"] != "démo", s["state"])):
         values = list(s["forward"].values())
         live = f"{np.mean(values):+.2f} R sur {len(values)}" if values else "rien encore"
         methods += card(f'<div class="row"><span class="sym">{s["tf"]} · {esc(s["trigger"])}</span>{pill(s["state"])}</div>'
@@ -871,7 +1070,13 @@ def page(mem, snap, report, ideas, stats, now):
                         f'<p>Examen : {s["exam"]["mean"]:+.2f} R sur {s["exam"]["n"]}<br>Démo : {live}</p>')
     test = card(f'<div class="row"><div><div class="stat">{lab["tried"]:,}</div><div class="n">méthodes essayées</div></div>'
                 f'<div><div class="stat">{lab["exams"]}</div><div class="n">examens finaux</div></div>'
-                f'<div><div class="stat">{len(lab["found"])}</div><div class="n">réussites</div></div></div>')
+                f'<div><div class="stat">{sum(x["state"] in ("démo", "confirmée") for x in lab["found"].values())}</div>'
+                f'<div class="n">réussites</div></div><div><div class="stat">'
+                f'{sum(x["state"] == "candidate" for x in lab["found"].values())}</div><div class="n">candidates</div></div></div>')
+    test += card('<p class="n">« Candidate » : score d\'au moins 2 à l\'examen mais sous la barre. Non prouvée, certaines '
+                 'sont là par hasard. Ne pas trader.</p>')
+    test += funnel_html(lab)
+    test += repair_html(lab)
     test += methods or card('<p class="n">Aucune méthode n\'a encore passé les trois contrôles.</p>')
 
     paper = card(f'<div class="n">Solde fictif</div><div class="stat">{book["balance"]:,.0f} $</div>'
@@ -951,6 +1156,8 @@ def main():
     snapshot = watcher(frames, now)
     snapshot["donnees"] = status
     stats = tester(mem, markets, BUDGET, random.Random())
+    recover_candidates(mem, markets)
+    repair(mem, markets, REPAIR_BUDGET, random.Random())
     executor(mem, markets, snapshot, now)
     report = analyst(mem, snapshot)
     ideas = suggestions(mem, snapshot, report, frames, stats, now)
