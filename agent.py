@@ -434,6 +434,10 @@ def watcher(frames, now):
                 trends[tf] = "haussière" if ema(c, 50).iloc[-1] > ema(c, 200).iloc[-1] else "baissière"
         assets[sym] = {"tendances": trends, "structure": (tech.get("structure") or {}).get("trend"),
                        "setup": setup.get("bias"), "score": setup.get("confidence_score")}
+        h1 = frames["H1"].get(sym)
+        if h1 is not None and len(h1):
+            assets[sym]["prix"] = float(h1["Close"].iloc[-1])
+            assets[sym]["courbe"] = [float(x) for x in h1["Close"].iloc[-48:]]
     synth = data.get("ai_synthesis") or {}
     lab = ia.get("lab") or {}
     return {"time": now.isoformat(), "regime": data.get("regime"), "macro": data.get("macro") or {},
@@ -578,67 +582,140 @@ def when(iso):
     return pd.Timestamp(iso).tz_convert("Europe/Paris").strftime("%d/%m %H:%M")
 
 
-def table(head, rows, empty):
-    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    if not body:
-        return f"<p class=n>{empty}</p>"
-    return "<table><tr>" + "".join(f"<th>{h}</th>" for h in head) + "</tr>" + body + "</table>"
+CSS = """:root{--bg:#0b0e14;--card:#131822;--card-2:#181f2c;--border:#252e40;--text:#e6edf7;--muted:#8b9bb4;
+--accent:#38bdf8;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);
+padding:12px 12px 36px;line-height:1.45}
+.card,.topbar{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top{align-items:flex-start;flex-wrap:nowrap}
+.brand{font-weight:800}.n{color:var(--muted);font-size:.8rem}
+.badge,.refresh{font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--border);
+background:var(--card-2);color:var(--text);text-decoration:none}
+.refresh{color:var(--accent);border-color:rgba(56,189,248,.45)}
+.warn{color:#fde68a;border-color:rgba(245,158,11,.6);background:rgba(245,158,11,.18)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.val{font-size:.92rem;font-weight:700}.pos{color:var(--green)}.neg{color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab-btn{flex:1 1 calc(33.33% - 6px);min-width:92px;background:var(--card);color:var(--muted);
+border:1px solid var(--border);border-radius:10px;padding:9px 6px;font-size:.75rem;font-weight:700}
+.tab-btn.active{background:var(--card-2);color:var(--accent);border-color:var(--accent)}
+.panel{display:none}.panel.active{display:block}
+.sym{font-weight:800;font-size:1.05rem}.price{font-size:1.35rem;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.pill{font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:7px;display:inline-block;border:1px solid var(--border)}
+.bull{color:#86efac;background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.45)}
+.bear{color:#fca5a5;background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.45)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.stat{font-size:1.35rem;font-weight:800}h3{font-size:.9rem;margin-bottom:8px}details{margin-top:8px}"""
+
+JS = """function show(t){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===t));
+try{localStorage.setItem('agentTab',t)}catch(e){}}
+document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+let t='watch';try{t=localStorage.getItem('agentTab')||t}catch(e){}
+if(!document.getElementById(t))t='watch';show(t);"""
+
+
+def card(inner):
+    return f'<div class="card">{inner}</div>'
+
+
+def pill(text, side=""):
+    return f'<span class="pill {side}">{esc(text)}</span>'
+
+
+def spark(values):
+    if len(values) < 2:
+        return ""
+    lo, hi = min(values), max(values)
+    pts = " ".join(f"{i * 112 / (len(values) - 1):.1f},{32 - (v - lo) / ((hi - lo) or 1) * 30:.1f}"
+                   for i, v in enumerate(values))
+    color = "#22c55e" if values[-1] >= values[0] else "#ef4444"
+    return (f'<svg width="112" height="34"><polyline fill="none" stroke="{color}" stroke-width="1.6" '
+            f'points="{pts}"/></svg>')
 
 
 def page(mem, snap, report, ideas, stats, now):
     lab, book = mem["lab"], mem["paper"]
-    assets = [(s, " · ".join(f"{k} {v}" for k, v in a["tendances"].items()),
-               f"{esc(a['setup'] or '-')} {esc(a['score'] or '')}") for s, a in snap["actifs"].items()]
-    events = "".join(f"<li>{when(x['date'])} · {esc(x['devise'])} · {esc(x['titre'])}</li>" for x in snap["events"])
-    news = "".join(f"<li>{esc(x)}</li>" for x in snap["news"])
-    macro = " · ".join(f"{esc(k)} {v.get('price')} ({v.get('change_24h'):+}%)" for k, v in snap["macro"].items())
-    methods = []
+    boxes = ""
+    for k, v in snap["macro"].items():
+        chg = v.get("change_24h") or 0
+        boxes += (f'<div class="box"><div class="n">{esc(k)}</div><div class="val">{esc(v.get("price"))}</div>'
+                  f'<div class="n {"pos" if chg >= 0 else "neg"}">{chg:+}%</div></div>')
+
+    watch = ""
+    for sym, a in snap["actifs"].items():
+        bias = a.get("setup")
+        side = "bull" if bias == "BULLISH" else "bear" if bias == "BEARISH" else ""
+        label = {"BULLISH": "HAUSSIER", "BEARISH": "BAISSIER"}.get(bias, "PAS DE SETUP")
+        trends = "".join(pill(f"{tf} {v}", "bull" if v == "haussière" else "bear") for tf, v in a["tendances"].items())
+        score = f'<span class="n">Score terminal : {esc(a["score"])}</span>' if a.get("score") is not None else ""
+        price_ = f'{a["prix"]:.5g}' if a.get("prix") is not None else "-"
+        watch += card(f'<div class="row top"><div><div class="sym">{sym}</div><div class="price">{price_}</div>{score}</div>'
+                      f'<div class="right">{pill(label, side)}{spark(a.get("courbe", []))}</div></div>'
+                      f'<div class="pills">{trends}</div>')
+
+    methods = ""
     for s in sorted(lab["found"].values(), key=lambda s: s["state"]):
         values = list(s["forward"].values())
-        live = f"{np.mean(values):+.2f} R / {len(values)}" if values else "-"
-        methods.append((f"{s['tf']} · {esc(s['trigger'])}<br><span class=n>{esc(', '.join(s['filters']) or 'sans filtre')}"
-                        f" · stop {s['k']} ATR · TP {s['tp']} R</span>", f"{s['exam']['mean']:+.2f} R / {s['exam']['n']}",
-                        live, s["state"]))
-    decisions = []
-    for t in sorted(book["trades"], key=lambda t: t["time"], reverse=True)[:40]:
+        live = f"{np.mean(values):+.2f} R sur {len(values)}" if values else "rien encore"
+        methods += card(f'<div class="row"><span class="sym">{s["tf"]} · {esc(s["trigger"])}</span>{pill(s["state"])}</div>'
+                        f'<p class="n">{esc(", ".join(s["filters"]) or "sans filtre")} · stop {s["k"]} ATR · TP {s["tp"]} R</p>'
+                        f'<p>Examen : {s["exam"]["mean"]:+.2f} R sur {s["exam"]["n"]}<br>Démo : {live}</p>')
+    test = card(f'<div class="row"><div><div class="stat">{lab["tried"]:,}</div><div class="n">méthodes essayées</div></div>'
+                f'<div><div class="stat">{lab["exams"]}</div><div class="n">examens finaux</div></div>'
+                f'<div><div class="stat">{len(lab["found"])}</div><div class="n">réussites</div></div></div>')
+    test += methods or card('<p class="n">Aucune méthode n\'a encore passé les trois contrôles.</p>')
+
+    paper = card(f'<div class="n">Solde fictif</div><div class="stat">{book["balance"]:,.0f} $</div>'
+                 f'<p class="n">Départ {CAPITAL:,.0f} $ · risque {RISK:.2%} par trade · exécution réelle désactivée</p>')
+    trades = sorted(book["trades"], key=lambda t: t["time"], reverse=True)[:40]
+    for t in trades:
         ctx = mem["contexts"].get(t["context"], {})
-        state = "en cours" if t["r"] is None else f"{t['r']:+.2f} R"
-        memo = (f"<details><summary>contexte</summary><span class=n>{esc(ctx.get('regime'))}<br>"
-                f"{esc(' | '.join(ctx.get('news', [])[:3]))}</span></details>")
-        decisions.append((f"{when(t['time'])} {t['sym']} {'ACHAT' if t['side'] == 0 else 'VENTE'} {t['tf']}<br>"
-                          f"<span class=n>SL {t['sl']:.5g} · TP {t['tp']:.5g}</span>",
-                          "pris (papier)" if t["taken"] else "refusé : " + esc(t["reason"]), state + memo))
+        result = "en cours" if t["r"] is None else f"{t['r']:+.2f} R"
+        buy = t["side"] == 0
+        paper += card(f'<div class="row"><span class="sym">{t["sym"]} · {t["tf"]}</span>'
+                      f'{pill("ACHAT" if buy else "VENTE", "bull" if buy else "bear")}</div>'
+                      f'<p class="n">{when(t["time"])} · SL {t["sl"]:.5g} · TP {t["tp"]:.5g}</p>'
+                      f'<p>{"Pris (papier)" if t["taken"] else "Refusé : " + esc(t["reason"])} · <b>{result}</b></p>'
+                      f'<details><summary class="n">Contexte de la décision</summary><p class="n">{esc(ctx.get("regime"))}<br>'
+                      f'{esc(" | ".join(ctx.get("news", [])[:3]))}</p></details>')
+    if not trades:
+        paper += card('<p class="n">Aucun signal pour le moment.</p>')
+
+    analysis = "".join(card(f'<div class="row"><span>{esc(a)}</span>'
+                            f'<b class="{"pos" if m > 0 else "neg"}">{m:+.2f} ±{d:.2f} R</b></div>'
+                            f'<p class="n">{n} trades</p>') for a, n, m, d in report)
+    analysis = analysis or card('<p class="n">Il faut au moins 20 trades terminés dans un même contexte.</p>')
+
+    events = "".join(card(f'<div class="row"><b>{esc(x["titre"])}</b>{pill(x["devise"])}</div>'
+                          f'<p class="n">{when(x["date"])}</p>') for x in snap["events"])
+    news = events + "".join(card(f"<p>{esc(x)}</p>") for x in snap["news"])
+    news = news or card('<p class="n">Aucune actualité.</p>')
+
+    advice = "".join(card(f'<h3>{esc(w)}</h3><p>{esc(t)}</p>') for w, t in ideas)
+    advice = advice or card('<p class="n">Rien à signaler.</p>')
+
+    tabs = [("watch", "Veilleur", watch), ("test", "Testeur", test), ("exec", "Exécuteur", paper),
+            ("ana", "Analyste", analysis), ("news", "News & Eco", news), ("imp", "Améliorations", advice)]
+    buttons = "".join(f'<button class="tab-btn" data-tab="{i}">{esc(n)}</button>' for i, n, _ in tabs)
+    panels = "".join(f'<div class="panel" id="{i}">{body}</div>' for i, _, body in tabs)
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alpha Agent</title><style>
-body{{font-family:sans-serif;background:#0b0e14;color:#e8ecf4;margin:14px;font-size:15px}}a{{color:#6ea8ff}}
-table{{width:100%;border-collapse:collapse;font-size:13px}}td,th{{border:1px solid #2a3242;padding:4px;text-align:left}}
-h3{{margin-top:26px}}li{{margin-bottom:6px}}.n{{color:#8b95a9;font-size:13px}}
-.s{{border:2px solid #e0a030;border-radius:8px;padding:10px}}</style></head><body>
-<h2>Alpha Agent</h2>
-<p><a href="index.html">Terminal</a> · <a href="ia.html">Terminal IA</a></p>
-<p class=s>Observation seulement. Exécution réelle <b>désactivée</b>. Mis à jour le {when(now.isoformat())}.</p>
-
-<h3>Suggestions des cerveaux</h3>
-<ul>{''.join(f'<li><b>{w}</b> : {esc(t)}</li>' for w, t in ideas) or '<li>Rien à signaler.</li>'}</ul>
-
-<h3>Veilleur</h3><p>Régime : {esc(snap['regime'])}<br><span class=n>{macro}</span></p>
-{table(['Actif', 'Tendances', 'Setup terminal'], assets, 'Pas de données.')}
-<h4>Annonces (72 h)</h4><ul>{events or '<li>Aucune.</li>'}</ul>
-<h4>Actualités et géopolitique</h4><ul>{news or '<li>Aucune.</li>'}</ul>
-
-<h3>Testeur</h3><p class=n>{lab['tried']} méthodes essayées au total ({stats['nouvelles']} à ce passage) ·
-{lab['exams']} examens finaux. Une méthode « démo » n'est pas encore prouvée.</p>
-{table(['Méthode', 'Examen', 'Démo', 'État'], methods, "Aucune méthode n'a encore passé les trois contrôles.")}
-
-<h3>Exécuteur (compte papier)</h3><p>Solde fictif : {book['balance']:,.0f} $
-<span class=n>(départ {CAPITAL:,.0f} $, risque {RISK:.2%} par trade)</span></p>
-{table(['Signal', 'Décision', 'Résultat'], decisions, 'Aucun signal pour le moment.')}
-
-<h3>Analyste</h3>
-{table(['Contexte', 'Trades', 'Par trade'], [(esc(a), n, f'{m:+.2f} ±{d:.2f} R') for a, n, m, d in report],
-       'Il faut au moins 20 trades terminés dans un même contexte.')}
-<p class=n>Prix Yahoo, différents de ton MT5. Spread déduit, glissement et swap non comptés.</p></body></html>"""
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Alpha Agent</title><style>{CSS}</style></head><body>
+<div class="topbar"><div class="row"><span class="brand">ALPHA AGENT</span>
+<a class="refresh" href="agent.html" onclick="location.replace('agent.html?t='+Date.now());return false">↻ Actualiser</a></div>
+<div class="row"><span class="badge">Maj {when(now.isoformat())}</span><span class="badge">{esc(snap['regime'])}</span>
+<span class="badge warn">Observation</span></div>
+<div class="row"><a class="badge" href="index.html">← Alpha Terminal</a><a class="badge" href="ia.html">Terminal IA</a></div></div>
+<div class="strip">{boxes}</div>
+<div class="tabs">{buttons}</div>{panels}
+<p class="n">Prix Yahoo, différents de ton MT5. Spread déduit, glissement et swap non comptés.</p>
+<script>{JS}</script></body></html>"""
 
 
 # ====================================================================== orchestration
