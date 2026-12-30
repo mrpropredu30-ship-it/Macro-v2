@@ -1116,7 +1116,8 @@ def checklist_html(mem):
 
 
 # ====================================================================== entrées Fibonacci (observation seule)
-FIBO = {"0.705": "0.705 (actuelle)", "0.618": "0.618", "0.5": "0.5", "mix": "Mix moitié 0.618, moitié 0.705"}
+FIBO = {"0.236": "0.236", "0.382": "0.382", "0.5": "0.5", "0.618": "0.618", "0.705": "0.705 (actuelle)",
+        "mix": "Mix moitié 0.618, moitié 0.705"}
 
 
 def compare_fibo(mem, now):
@@ -1126,7 +1127,7 @@ def compare_fibo(mem, now):
     for uid, t in (read_json("engine_state.json").get("trade_log") or {}).items():
         key = f"{uid}|{t.get('created_at')}"
         sym = t.get("sym")
-        if key in done or sym not in e.ASSETS:
+        if len(done.get(key, ())) == len(FIBO) or sym not in e.ASSETS:
             continue
         try:
             bias, a, b = str(t["setup_id"]).split("_")
@@ -1142,7 +1143,8 @@ def compare_fibo(mem, now):
                 continue
             price = float(seen["Close"].iloc[-1])
             found = {}
-            for name in ("0.705", "0.618", "0.5"):
+            levels = [n for n in FIBO if n != "mix"]
+            for name in levels:
                 level = float(t["entry"]) if name == "0.705" else (hi - float(name) * (hi - lo) if g > 0
                                                                    else lo + float(name) * (hi - lo))
                 if (price - level) * g < 0:  # prix déjà au-delà : l'ordre serait exécuté au prix du moment
@@ -1157,7 +1159,7 @@ def compare_fibo(mem, now):
                 fixed, rate = COMMISSION[sym]
                 cost = (SPREAD[sym] * (1 + SLIPPAGE) + fixed + rate * level) / risk if res[1] else 0.0
                 found[name] = [round(res[0] - cost, 3), res[1]]
-            if len(found) == 3:
+            if len(found) == len(levels):
                 found["mix"] = [round((found["0.618"][0] + found["0.705"][0]) / 2, 3),
                                 found["0.618"][1] or found["0.705"][1]]
                 done[key] = found
@@ -1166,7 +1168,7 @@ def compare_fibo(mem, now):
 
 
 def fibo_html(mem):
-    rows = list(mem.get("fibo", {}).values())
+    rows = [x for x in mem.get("fibo", {}).values() if len(x) == len(FIBO)]
     if not rows:
         return ""
     body = "".join(f'<p><b>{label}</b><br><span class="n">{sum(x[k][1] for x in rows)} entrées sur {len(rows)} setups · '
