@@ -1757,6 +1757,7 @@
       box.innerHTML = `<div class="card">
           <div class="card-top"><span class="asset-sym">Ce qui fait bouger le marché</span><span class="badge ${old ? "stale" : ""}">${esc(when)}${old ? " · périmé" : ""}</span></div>
           <div style="${small}">Lecture d'une IA, en observation. Les poids sont son estimation, pas une mesure.</div>
+          <div style="${small}">Titres lus : ${esc(Object.entries(r.sources || {}).map(([k, v]) => `${k} ${v}`).join(" · "))}</div>
         </div>${topics}
         <div class="card"><div class="card-top"><span class="asset-sym">Biais à 24 h</span></div></div>${biases}
         <div class="card"><div class="card-top" style="margin-bottom:6px;"><span class="asset-sym">A-t-elle raison ?</span></div>${score}</div>`;
