@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-30T12:53:06.811979+00:00
+Generated At (UTC): 2026-12-30T13:59:03.088189+00:00
 Market Regime: Tendance baissière dominante
 
 [Macro Context]
-  - DXY: price=106.916 | 24h=0.41%
-  - US10Y: price=5.064 | 24h=0.56%
-  - VIX: price=15.59 | 24h=-1.64%
+  - DXY: price=106.888 | 24h=0.42%
+  - US10Y: price=5.085 | 24h=0.45%
+  - VIX: price=15.6 | 24h=-0.76%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -14,12 +14,12 @@ Market Regime: Tendance baissière dominante
   - BOJ (JPY): next_meeting=2027-01-22
 
 [Setups]
-  - XAUUSD (BEARISH): entry=3607.72 | sl=3637.7 | tp1=3562.75 | tp2=3532.77 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
+  - XAUUSD (BEARISH): entry=3606.11 | sl=3637.7 | tp1=3558.73 | tp2=3527.14 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
   - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, SUPPORT, MACRO_CONTRE]
   - BTCUSD (BEARISH): entry=49512.0 | sl=50302.0 | tp1=48327.0 | tp2=47537.0 | RR1=1.5 | score=60 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.06279 | sl=1.0636 | tp1=1.06157 | tp2=1.06076 | RR1=1.51 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
-  - GBPUSD (BEARISH): entry=1.27754 | sl=1.28059 | tp1=1.27296 | tp2=1.26991 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=162.073 | sl=161.717 | tp1=162.607 | tp2=162.963 | RR1=1.5 | score=60 (delta=+0) | conf=[OTE, SUPPORT, LIQ_BELOW, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.06253 | sl=1.0636 | tp1=1.06092 | tp2=1.05985 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, MACRO_POUR]
+  - GBPUSD (BEARISH): entry=1.27739 | sl=1.28059 | tp1=1.27259 | tp2=1.26939 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, MACRO_POUR]
+  - USDJPY (BULLISH): entry=162.073 | sl=161.717 | tp1=162.607 | tp2=162.963 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, SUPPORT, LIQ_BELOW, MACRO_POUR]
 
 [Performance Summary]
   - Logged=16 | Closed=15 | Wins=3 | Losses=4 | Winrate=42.9%
