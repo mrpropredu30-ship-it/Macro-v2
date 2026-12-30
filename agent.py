@@ -1115,6 +1115,68 @@ def checklist_html(mem):
                 'déduits (swap non compté). Il faut au moins 100 setups terminés avant de conclure.</p>' + body)
 
 
+# ====================================================================== entrées Fibonacci (observation seule)
+FIBO = {"0.705": "0.705 (actuelle)", "0.618": "0.618", "0.5": "0.5", "mix": "Mix moitié 0.618, moitié 0.705"}
+
+
+def compare_fibo(mem, now):
+    """Mêmes setups du terminal, autres niveaux d'entrée. Même SL, TP toujours à 1,5 fois le risque, coûts d'entrée déduits."""
+    done = mem.setdefault("fibo", {})
+    cache = {}
+    for uid, t in (read_json("engine_state.json").get("trade_log") or {}).items():
+        key = f"{uid}|{t.get('created_at')}"
+        sym = t.get("sym")
+        if key in done or sym not in e.ASSETS:
+            continue
+        try:
+            bias, a, b = str(t["setup_id"]).split("_")
+            hi, lo = max(float(a), float(b)), min(float(a), float(b))
+            g = 1 if bias == "BULLISH" else -1
+            sl, born = float(t["sl"]), pd.Timestamp(t["created_at"])
+            if sym not in cache:
+                bars = clean(e.dl(e.ASSETS[sym]["ticker"], "60d", "15m"))
+                cache[sym] = bars[bars.index + pd.Timedelta(minutes=15) <= now]
+            bars = cache[sym]
+            seen = bars[bars.index + pd.Timedelta(minutes=15) <= born]
+            if seen.empty:
+                continue
+            price = float(seen["Close"].iloc[-1])
+            found = {}
+            for name in ("0.705", "0.618", "0.5"):
+                level = float(t["entry"]) if name == "0.705" else (hi - float(name) * (hi - lo) if g > 0
+                                                                   else lo + float(name) * (hi - lo))
+                if (price - level) * g < 0:  # prix déjà au-delà : l'ordre serait exécuté au prix du moment
+                    level = price
+                risk = (level - sl) * g
+                if risk <= 0:  # prix déjà au-delà du SL : pas d'entrée
+                    found[name] = [0.0, False]
+                    continue
+                res = follow_setup(bars, {**t, "tp1": level + g * 1.5 * risk}, level)
+                if res is None:
+                    break
+                fixed, rate = COMMISSION[sym]
+                cost = (SPREAD[sym] * (1 + SLIPPAGE) + fixed + rate * level) / risk if res[1] else 0.0
+                found[name] = [round(res[0] - cost, 3), res[1]]
+            if len(found) == 3:
+                found["mix"] = [round((found["0.618"][0] + found["0.705"][0]) / 2, 3),
+                                found["0.618"][1] or found["0.705"][1]]
+                done[key] = found
+        except (KeyError, ValueError, TypeError, ZeroDivisionError) as exc:
+            print(f"fibo {uid} : {exc}")
+
+
+def fibo_html(mem):
+    rows = list(mem.get("fibo", {}).values())
+    if not rows:
+        return ""
+    body = "".join(f'<p><b>{label}</b><br><span class="n">{sum(x[k][1] for x in rows)} entrées sur {len(rows)} setups · '
+                   f'total {sum(x[k][0] for x in rows):+.1f} R · {np.mean([x[k][0] for x in rows]):+.2f} R par setup'
+                   f'</span></p>' for k, label in FIBO.items())
+    return card('<h3>Entrées Fibonacci (observation)</h3>' + body + '<p class="n">Même SL, TP à 1,5 fois le risque, '
+                'spread, commissions et demi-spread de glissement déduits (ni swap, ni glissement au stop). Un setup sans '
+                'entrée compte 0 R. Il faut au moins 100 setups avant de conclure.</p>')
+
+
 def demo_results():
     """Rassemble les résultats en R de toutes les démos à partir de leurs journaux."""
     groups = {}
@@ -1369,6 +1431,7 @@ def page(mem, snap, report, ideas, stats, now):
                       '100 setups avant de conclure.</p>')
 
     bilan += checklist_html(mem)
+    bilan += fibo_html(mem)
 
     tabs = [("watch", "Veilleur", watch), ("bilan", "Bilan", bilan), ("test", "Testeur", test), ("exec", "Exécuteur", paper),
             ("ana", "Analyste", analysis), ("news", "News & Eco", news), ("imp", "Améliorations", advice)]
@@ -1421,6 +1484,10 @@ def main():
     repair(mem, markets, REPAIR_BUDGET, random.Random())
     executor(mem, markets, snapshot, now)
     compare_entries(mem, now)
+    try:
+        compare_fibo(mem, now)
+    except Exception as exc:  # observation seule : une panne ici ne doit rien arrêter
+        print(f"fibo : {exc}")
     try:
         checklist(mem, frames)
     except Exception as exc:  # observation seule : une panne ici ne doit rien arrêter
