@@ -1120,14 +1120,18 @@ FIBO = {"0.236": "0.236", "0.382": "0.382", "0.5": "0.5", "0.618": "0.618", "0.7
         "mix": "Mix moitié 0.618, moitié 0.705"}
 
 
+FIBO_TP = (1.5, 1.0)  # TP en multiples du risque
+
+
 def compare_fibo(mem, now):
-    """Mêmes setups du terminal, autres niveaux d'entrée. Même SL, TP toujours à 1,5 fois le risque, coûts d'entrée déduits."""
-    done = mem.setdefault("fibo", {})
+    """Mêmes setups du terminal, autres niveaux d'entrée. Même SL, TP à 1,5 ou 1 fois le risque, coûts d'entrée déduits."""
+    done = mem.setdefault("fibo_tp", {})
+    mem.pop("fibo", None)
     cache = {}
     for uid, t in (read_json("engine_state.json").get("trade_log") or {}).items():
         key = f"{uid}|{t.get('created_at')}"
         sym = t.get("sym")
-        if len(done.get(key, ())) == len(FIBO) or sym not in e.ASSETS:
+        if key in done or sym not in e.ASSETS:
             continue
         try:
             bias, a, b = str(t["setup_id"]).split("_")
@@ -1142,7 +1146,7 @@ def compare_fibo(mem, now):
             if seen.empty:
                 continue
             price = float(seen["Close"].iloc[-1])
-            found = {}
+            found = {str(tp_r): {} for tp_r in FIBO_TP}
             levels = [n for n in FIBO if n != "mix"]
             for name in levels:
                 level = float(t["entry"]) if name == "0.705" else (hi - float(name) * (hi - lo) if g > 0
@@ -1150,33 +1154,42 @@ def compare_fibo(mem, now):
                 if (price - level) * g < 0:  # prix déjà au-delà : l'ordre serait exécuté au prix du moment
                     level = price
                 risk = (level - sl) * g
-                if risk <= 0:  # prix déjà au-delà du SL : pas d'entrée
-                    found[name] = [0.0, False]
-                    continue
-                res = follow_setup(bars, {**t, "tp1": level + g * 1.5 * risk}, level)
-                if res is None:
-                    break
-                fixed, rate = COMMISSION[sym]
-                cost = (SPREAD[sym] * (1 + SLIPPAGE) + fixed + rate * level) / risk if res[1] else 0.0
-                found[name] = [round(res[0] - cost, 3), res[1]]
-            if len(found) == len(levels):
-                found["mix"] = [round((found["0.618"][0] + found["0.705"][0]) / 2, 3),
-                                found["0.618"][1] or found["0.705"][1]]
+                for tp_r in FIBO_TP:
+                    if risk <= 0:  # prix déjà au-delà du SL : pas d'entrée
+                        found[str(tp_r)][name] = [0.0, False]
+                        continue
+                    res = follow_setup(bars, {**t, "tp1": level + g * tp_r * risk}, level)
+                    if res is None:
+                        continue
+                    fixed, rate = COMMISSION[sym]
+                    cost = (SPREAD[sym] * (1 + SLIPPAGE) + fixed + rate * level) / risk if res[1] else 0.0
+                    found[str(tp_r)][name] = [round(res[0] - cost, 3), res[1]]
+            # on n'enregistre que quand toutes les variantes sont tranchées : elles portent sur les mêmes setups
+            if all(len(x) == len(levels) for x in found.values()):
+                for x in found.values():
+                    x["mix"] = [round((x["0.618"][0] + x["0.705"][0]) / 2, 3), x["0.618"][1] or x["0.705"][1]]
                 done[key] = found
         except (KeyError, ValueError, TypeError, ZeroDivisionError) as exc:
             print(f"fibo {uid} : {exc}")
 
 
 def fibo_html(mem):
-    rows = [x for x in mem.get("fibo", {}).values() if len(x) == len(FIBO)]
+    rows = list(mem.get("fibo_tp", {}).values())
     if not rows:
         return ""
-    body = "".join(f'<p><b>{label}</b><br><span class="n">{sum(x[k][1] for x in rows)} entrées sur {len(rows)} setups · '
-                   f'total {sum(x[k][0] for x in rows):+.1f} R · {np.mean([x[k][0] for x in rows]):+.2f} R par setup'
-                   f'</span></p>' for k, label in FIBO.items())
-    return card('<h3>Entrées Fibonacci (observation)</h3>' + body + '<p class="n">Même SL, TP à 1,5 fois le risque, '
-                'spread, commissions et demi-spread de glissement déduits (ni swap, ni glissement au stop). Un setup sans '
-                'entrée compte 0 R. Il faut au moins 100 setups avant de conclure.</p>')
+
+    def line(tp_r, name):
+        values = [x[str(tp_r)][name] for x in rows]
+        taken = [r for r, filled in values if filled]
+        won = f" · {100 * np.mean([r > 0 for r in taken]):.0f} % gagnants" if taken else ""
+        return (f'<br><span class="n">TP {tp_r:g} R : {len(taken)} entrées{won} · total '
+                f'{sum(r for r, _ in values):+.1f} R · {np.mean([r for r, _ in values]):+.2f} R par setup</span>')
+
+    body = "".join(f'<p><b>{label}</b>{"".join(line(tp_r, k) for tp_r in FIBO_TP)}</p>' for k, label in FIBO.items())
+    return card(f'<h3>Entrées Fibonacci (observation)</h3><p class="n">{len(rows)} setups terminés. Pour ne rien perdre '
+                'il faut environ 40 % de gagnants à 1,5 R et 50 % à 1 R.</p>' + body + '<p class="n">Même SL. Spread, '
+                'commissions et demi-spread de glissement déduits (ni swap, ni glissement au stop). Un setup sans entrée '
+                'compte 0 R. Il faut au moins 100 setups avant de conclure.</p>')
 
 
 def demo_results():
