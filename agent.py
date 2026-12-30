@@ -1043,6 +1043,74 @@ def compare_entries(mem, now):
             print(f"entrées {uid} : {exc}")
 
 
+# ====================================================================== liste de contrôles (observation seule)
+CHECKS = {"news": "Pas d'annonce majeure proche", "cost": "Coût d'entrée sous 10 % du risque",
+          "trend": "Dans le sens de la tendance H4", "rr": "Gain visé d'au moins 1,5 fois le risque"}
+
+
+def checklist(mem, frames):
+    """Note chaque setup du terminal avec ce qu'on savait à sa création. N'influence aucune décision."""
+    done = mem.setdefault("checklist", {})
+    for uid, t in (read_json("engine_state.json").get("trade_log") or {}).items():
+        key = f"{uid}|{t.get('created_at')}"
+        sym = t.get("sym")
+        if key in done or sym not in e.ASSETS:
+            continue
+        try:
+            born, g = pd.Timestamp(t["created_at"]), 1 if t["bias"] == "BULLISH" else -1
+            entry, sl, tp = float(t["entry"]), float(t["sl"]), float(t["tp1"])
+            risk = abs(entry - sl)
+            h4 = frames["H4"].get(sym)
+            seen = None if h4 is None else h4[h4.index + STEP["H4"] <= born]["Close"]
+            if seen is None or len(seen) <= 200:
+                continue  # tendance inconnue pour l'instant : on réessaiera
+            fixed, rate = COMMISSION[sym]
+            cost = (SPREAD[sym] * (1 + SLIPPAGE) + fixed + rate * entry) / risk
+            window = ((t.get("entry_context") or {}).get("macro_snapshot") or {}).get("events_window")
+            news = None
+            if window is not None:
+                ccys = {"USD"} | {"EURUSD": {"EUR"}, "GBPUSD": {"GBP"}, "USDJPY": {"JPY"}}.get(sym, set())
+                news = not any(ev.get("country") in ccys and -pd.Timedelta(hours=1)
+                               <= pd.Timestamp(ev["date"]) - born <= pd.Timedelta(hours=2) for ev in window)
+            done[key] = {"sym": sym, "side": g, "born": born.isoformat(), "cost": round(cost, 4),
+                         "checks": {"news": news, "cost": bool(cost <= 0.10),
+                                    "trend": bool((ema(seen, 50).iloc[-1] - ema(seen, 200).iloc[-1]) * g > 0),
+                                    "rr": bool(round((tp - entry) * g / risk, 2) >= 1.5)}}
+        except (KeyError, ValueError, TypeError, ZeroDivisionError) as exc:
+            print(f"contrôles {uid} : {exc}")
+
+
+def checklist_html(mem):
+    rows = []
+    for key, c in mem.get("checklist", {}).items():
+        out = mem.get("entries", {}).get(key)
+        r = None
+        if out:
+            r, entered = out["planned"]
+            r -= c["cost"] if entered else 0.0
+        rows.append((c, [k for k, v in c["checks"].items() if v is False], r))
+    if not rows:
+        return ""
+
+    def summary(values):
+        values = [r for r in values if r is not None]
+        return f"{np.mean(values):+.2f} R sur {len(values)} terminés" if values else "aucun terminé"
+
+    body = "".join(f'<p><b>{label}</b> : {len(sel)} setups · {summary(sel)}</p>' for label, sel in
+                   (("Pris", [r for _, bad, r in rows if not bad]), ("Refusés", [r for _, bad, r in rows if bad])))
+    body += "".join(f'<p class="n">{esc(name)} : {sum(k in bad for _, bad, _ in rows)} refus · '
+                    f'{summary([r for _, bad, r in rows if k in bad])}</p>' for k, name in CHECKS.items())
+    for c, bad, r in sorted(rows, key=lambda x: x[0]["born"], reverse=True)[:8]:
+        why = ", ".join("échec : " + CHECKS[k] for k in bad)
+        unknown = "" if c["checks"].get("news") is not None else " (annonces non vérifiables)"
+        body += (f'<p><b class="{"neg" if bad else "pos"}">{"Refusé" if bad else "Pris"}</b> · {esc(c["sym"])} '
+                 f'{"achat" if c["side"] > 0 else "vente"} du {when(c["born"])}'
+                 f'{"" if r is None else f" · {r:+.2f} R"}<br><span class="n">{esc(why)}{unknown}</span></p>')
+    return card('<h3>Liste de contrôles (observation)</h3><p class="n">Ne bloque et ne change rien. Chaque setup du '
+                'terminal est noté avec ce qu\'on savait à sa création. Résultats sur papier, coûts d\'entrée '
+                'déduits (swap non compté). Il faut au moins 100 setups terminés avant de conclure.</p>' + body)
+
+
 def demo_results():
     """Rassemble les résultats en R de toutes les démos à partir de leurs journaux."""
     groups = {}
@@ -1296,6 +1364,8 @@ def page(mem, snap, report, ideas, stats, now):
                       '<p class="n">Même SL, sortie à TP1. Un setup sans entrée compte 0 R. Il faut au moins '
                       '100 setups avant de conclure.</p>')
 
+    bilan += checklist_html(mem)
+
     tabs = [("watch", "Veilleur", watch), ("bilan", "Bilan", bilan), ("test", "Testeur", test), ("exec", "Exécuteur", paper),
             ("ana", "Analyste", analysis), ("news", "News & Eco", news), ("imp", "Améliorations", advice)]
     buttons = "".join(f'<button class="tab-btn" data-tab="{i}">{esc(n)}</button>' for i, n, _ in tabs)
@@ -1347,6 +1417,10 @@ def main():
     repair(mem, markets, REPAIR_BUDGET, random.Random())
     executor(mem, markets, snapshot, now)
     compare_entries(mem, now)
+    try:
+        checklist(mem, frames)
+    except Exception as exc:  # observation seule : une panne ici ne doit rien arrêter
+        print(f"liste de contrôles : {exc}")
     report = analyst(mem, snapshot)
     ideas = suggestions(mem, snapshot, report, frames, stats, now)
     tmp = MEMORY.with_suffix(".tmp")
