@@ -4,7 +4,7 @@ Pistes : suivre le gap d'ouverture, acheter la nuit, RSI 2 après une chute, ach
 Règles identiques au backtest, fixées à l'avance, jamais modifiées. Le programme recalcule tout à chaque passage depuis
 l'historique des bougies terminées (celles d'avant aujourd'hui, heure UTC) : un trade apparaît donc au plus tard le lendemain.
 Les trades d'avant le début de la démo ne comptent pas dans la mesure : ils servent seulement de référence sur 10 ans.
-Écrit or4_journal.json (date de début) et or4.html.
+Écrit or4_journal.json (date de début et trades depuis cette date) et or4.html.
 """
 import json
 from datetime import datetime, timezone
@@ -141,19 +141,29 @@ def cell(vals):
     return f"{len(s)} | {100 * (s > 0).mean():.0f} % | {s.mean():+.1f} (±{2 * s.std() / len(s) ** 0.5:.1f})"
 
 
-def page(all_trades, start_day, checked):
+def keep(book, trades, start_day):
+    """Journal des trades depuis le début de la démo. Un trade clos enregistré n'est plus jamais recalculé."""
+    key = lambda x: (x["strat"], x["asset"], x["entry"])
+    saved = {key(x): x for x in book if x["status"] == "closed"}
+    for x in trades:
+        if x["entry"] >= start_day:
+            saved.setdefault(key(x), {**x, "label": STRATS[x["strat"]]})
+    return sorted(saved.values(), key=key)
+
+
+def page(all_trades, book, start_day, checked):
     rows = ""
     for key, label in STRATS.items():
         t = [x for x in all_trades if x["strat"] == key and x["status"] == "closed"]
-        fwd = [x["bps"] for x in t if x["entry"] >= start_day]
+        fwd = [x["bps"] for x in book if x["strat"] == key and x["status"] == "closed"]
         ref = [x["bps"] for x in t]
         ref_txt = f"{len(ref)} trades, {np.mean(ref):+.1f} pb" if ref else "-"
         rows += f"<tr><td>{label}</td><td>{cell(fwd).replace(' | ', '</td><td>')}</td><td>{ref_txt}</td></tr>"
-    live = [x for x in all_trades if x["status"] == "open" and x["entry"] >= start_day]
+    live = [x for x in book if x["status"] == "open"]
     live_html = "".join(
         f"<li>{STRATS[x['strat']]} · {x['asset']} · {'ACHAT' if x['side'] > 0 else 'VENTE'} depuis le {x['entry']}</li>" for x in live
     ) or "<li>Aucune position ouverte.</li>"
-    done = sorted([x for x in all_trades if x["status"] == "closed" and x["entry"] >= start_day and x["strat"] != "night"],
+    done = sorted([x for x in book if x["status"] == "closed" and x["strat"] != "night"],
                   key=lambda x: (x["exit"], x["entry"]), reverse=True)[:40]
     hist = "".join(
         f"<li>{x['exit']} · {x['asset']} · {'achat' if x['side'] > 0 else 'vente'} (entrée {x['entry']}) · <b>{x['bps']:+.1f} pb</b></li>"
@@ -208,8 +218,9 @@ def main():
         journal = {"start_day": today.isoformat()}
     trades = build(today)
     journal["checked"] = now.strftime("%d/%m/%Y %H:%M UTC")
+    journal["trades"] = keep(journal.get("trades", []), trades, journal["start_day"])
     path.write_text(json.dumps(journal, ensure_ascii=False, indent=1), encoding="utf-8")
-    (HERE / "or4.html").write_text(page(trades, journal["start_day"], journal["checked"]), encoding="utf-8")
+    (HERE / "or4.html").write_text(page(trades, journal["trades"], journal["start_day"], journal["checked"]), encoding="utf-8")
 
 
 if __name__ == "__main__":

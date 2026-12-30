@@ -1070,6 +1070,22 @@ def demo_results():
     return groups
 
 
+def demo4_cards():
+    """La démo 4 n'a pas de stop : ses résultats sont en points de base, pas en R."""
+    groups = {}
+    for t in (read_json("or4_journal.json") or {}).get("trades", []):
+        groups.setdefault(t["label"], []).append(t)
+    out = ""
+    for name, trades in sorted(groups.items()):
+        values = [t["bps"] for t in sorted(trades, key=lambda t: (t["exit"] or "")) if t["status"] == "closed"]
+        opened = len(trades) - len(values)
+        mean = np.mean(values) if values else 0.0
+        figure = f'<b class="{"pos" if mean > 0 else "neg"}">{mean:+.1f} pb</b>' if values else "<b>-</b>"
+        out += card(f'<div class="row"><b>Démo 4 · {esc(name)}</b>{figure}</div><p class="n">{len(values)} trades · '
+                    f'total {sum(values):+.0f} pb · {opened} en cours</p>')
+    return out
+
+
 def record(values):
     """Total, pire série de pertes et pire recul, en R."""
     total = peak = drop = 0.0
@@ -1267,7 +1283,9 @@ def page(mem, snap, report, ideas, stats, now):
         rows += card(f'<div class="row"><b>{esc(name)}</b><b class="{"pos" if mean > 0 else "neg"}">{mean:+.2f} R</b></div>'
                      f'<p class="n">{record(values)}</p>')
     bilan = card('<h3>Toutes les démos</h3><p class="n">Gain moyen par trade. Avec peu de trades, un bon chiffre ne '
-                 'prouve rien. La démo 4 n\'enregistre pas ses trades : voir <a href="or4.html">sa page</a>.</p>')
+                 'prouve rien. La démo 4 est en points de base (1 pb = 0,01 %), sans stop : '
+                 '<a href="or4.html">sa page</a>.</p>')
+    rows += demo4_cards()
     bilan += rows or card('<p class="n">Aucun trade terminé.</p>')
     seen = list(mem.get("entries", {}).values())
     if seen:
