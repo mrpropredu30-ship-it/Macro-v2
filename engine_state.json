@@ -3829,7 +3829,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-30T22:40:28.117369+00:00",
+      "last_eval_at": "2026-12-30T23:37:21.957133+00:00",
       "entry_context": {
         "regime": "Tendance baissière dominante",
         "confidence_score": 82,
@@ -4221,5 +4221,187 @@
       "observation": "La confluence FVG_H1 ressort à 33% sur 6 trades.",
       "proposal": "À discuter : vérifier si FVG_H1 est utilisée dans des zones trop larges ou bruyantes."
     }
-  ]
+  ],
+  "pilote": {
+    "journal": [
+      {
+        "at": "2026-12-30T23:37:21.957133+00:00",
+        "sym": "XAUUSD",
+        "dir": -1,
+        "conviction": 60,
+        "price": 3534.5,
+        "momentum": -1,
+        "result": null
+      },
+      {
+        "at": "2026-12-30T23:37:21.957133+00:00",
+        "sym": "NAS100",
+        "dir": -1,
+        "conviction": 65,
+        "price": 27807.25,
+        "momentum": -1,
+        "result": null
+      },
+      {
+        "at": "2026-12-30T23:37:21.957133+00:00",
+        "sym": "BTCUSD",
+        "dir": 1,
+        "conviction": 60,
+        "price": 49886.62890625,
+        "momentum": 1,
+        "result": null
+      },
+      {
+        "at": "2026-12-30T23:37:21.957133+00:00",
+        "sym": "EURUSD",
+        "dir": -1,
+        "conviction": 60,
+        "price": 1.0601080656051636,
+        "momentum": -1,
+        "result": null
+      },
+      {
+        "at": "2026-12-30T23:37:21.957133+00:00",
+        "sym": "GBPUSD",
+        "dir": -1,
+        "conviction": 60,
+        "price": 1.2701799869537354,
+        "momentum": -1,
+        "result": null
+      },
+      {
+        "at": "2026-12-30T23:37:21.957133+00:00",
+        "sym": "USDJPY",
+        "dir": 1,
+        "conviction": 60,
+        "price": 162.4199981689453,
+        "momentum": -1,
+        "result": null
+      }
+    ],
+    "history": [
+      {
+        "at": "2026-12-30T23:37:21.957133+00:00",
+        "weights": {
+          "FED": 35,
+          "TECH_IA": 35,
+          "CRYPTO": 30
+        }
+      }
+    ],
+    "reading": {
+      "at": "2026-12-30T23:37:21.957133+00:00",
+      "model": "gemini-3.5-flash-lite",
+      "topics": [
+        {
+          "theme": "FED",
+          "title": "La Fed signale de nouvelles difficultés pour les marchés",
+          "why": "Les déclarations de la Fed pèsent sur le moral des investisseurs, maintenant une pression baissière générale.",
+          "weight": 35,
+          "sources": [
+            "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead"
+          ],
+          "assets": {
+            "NAS100": "BAISSIER",
+            "XAUUSD": "BAISSIER"
+          },
+          "delta": null,
+          "new": false
+        },
+        {
+          "theme": "TECH_IA",
+          "title": "Incertitude autour de l'intelligence artificielle et recul des actions",
+          "why": "Les marchés boursiers reculent en raison des doutes croissants sur le secteur technologique et l'IA.",
+          "weight": 35,
+          "sources": [
+            "Stock Market Today, Dec. 30: Markets Slide, but Cybersecurity Stocks Gain",
+            "Stocks drop as AI uncertainty mounts"
+          ],
+          "assets": {
+            "NAS100": "BAISSIER"
+          },
+          "delta": null,
+          "new": false
+        },
+        {
+          "theme": "CRYPTO",
+          "title": "Le Bitcoin résiste malgré un contexte prudent",
+          "why": "Le Bitcoin se maintient au-dessus de 48 000 dollars malgré la prudence générale des marchés financiers.",
+          "weight": 30,
+          "sources": [
+            "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead",
+            "ZEC Climbs Toward $1000 on ETF Inflows and Post-Quantum Upgrades"
+          ],
+          "assets": {
+            "BTCUSD": "HAUSSIER"
+          },
+          "delta": null,
+          "new": false
+        }
+      ],
+      "biases": {
+        "XAUUSD": {
+          "dir": "BAISSIER",
+          "conviction": 60,
+          "drivers": [
+            "Tendance technique baissière",
+            "Pression de la Fed",
+            "Hausse de la volatilité VIX"
+          ],
+          "risk": "Rebond inattendu sur les métaux précieux"
+        },
+        "NAS100": {
+          "dir": "BAISSIER",
+          "conviction": 65,
+          "drivers": [
+            "Incertitudes sur l'intelligence artificielle",
+            "Repli général des marchés d'actions",
+            "Tendance baissière technique"
+          ],
+          "risk": "Intervention ou pivot rapide de la Fed"
+        },
+        "BTCUSD": {
+          "dir": "HAUSSIER",
+          "conviction": 60,
+          "drivers": [
+            "Maintien au-dessus des 48 000 dollars",
+            "Flux positifs sur certains actifs cryptos",
+            "Résistance face aux marchés traditionnels"
+          ],
+          "risk": "Cassure des supports clés en cas de risk-off généralisé"
+        },
+        "EURUSD": {
+          "dir": "BAISSIER",
+          "conviction": 60,
+          "drivers": [
+            "Force du dollar américain",
+            "Tendance technique baissière",
+            "Contexte macroéconomique prudent"
+          ],
+          "risk": "Données économiques européennes meilleures que prévu"
+        },
+        "GBPUSD": {
+          "dir": "BAISSIER",
+          "conviction": 60,
+          "drivers": [
+            "Dollar fort",
+            "Tendance technique baissière",
+            "Aversion au risque"
+          ],
+          "risk": "Reprise inattendue de la livre sterling"
+        },
+        "USDJPY": {
+          "dir": "HAUSSIER",
+          "conviction": 60,
+          "drivers": [
+            "Tendance technique haussière",
+            "Résilience du dollar",
+            "Rendements obligataires élevés"
+          ],
+          "risk": "Intervention des autorités japonaises sur le change"
+        }
+      }
+    },
+    "last_try": "2026-12-30T23:37:21.957133+00:00"
+  }
 }
