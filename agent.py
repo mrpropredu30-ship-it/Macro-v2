@@ -86,7 +86,11 @@ def keep_history(sym, df):
     if old:
         old = pd.concat(old)
         old.index = pd.to_datetime(old.index, utc=True, format="ISO8601")
-        df = pd.concat([old, df[cols]])
+        new = df[cols].copy()
+        # un volume déjà enregistré n'est pas effacé quand la source ne le fournit plus
+        saved = old["Volume"][~old.index.duplicated(keep="last")].reindex(new.index)
+        new["Volume"] = new["Volume"].mask((new["Volume"] <= 0) & (saved > 0), saved)
+        df = pd.concat([old, new])
         df = df[~df.index.duplicated(keep="last")].sort_index()  # la donnée fraîche l'emporte
     for month, part in df[cols].groupby(df.index.strftime("%Y-%m")):
         path, text = HISTORY / f"{sym}-{month}.csv", part.to_csv(float_format="%.10g")
@@ -442,12 +446,16 @@ def bricks(df, tf, sym, macro):
     filt = {k: (a.to_numpy(bool), b.to_numpy(bool)) for k, (a, b) in filt.items()}
     filt.update({"marché en tendance (ADX)": both(adx > 25), "marché en range (ADX)": both(adx < 20),
                  "volatilité calme": both(calm < 1), "volatilité forte": both(calm > 1.2)})
-    if (v > 0).mean() > 0.8:
-        filt["volume fort"] = both(v > 1.3 * v.rolling(20).mean())
+    # couverture jugée depuis le premier volume connu : le contrat à terme commence plus tard que le comptant.
+    # Une bougie sans volume n'est ni « forte » ni « faible » : elle ne donne aucun signal de volume.
+    known = v.where(v > 0)
+    usual = known.rolling(20, min_periods=15).mean()
+    if (v > 0).any() and (v.loc[(v > 0).idxmax():] > 0).mean() > 0.8:
+        filt["volume fort"] = both(known > 1.3 * usual)
         day = df.index.date
         vwap = ((h + l + c) / 3 * v).groupby(day).cumsum() / v.groupby(day).cumsum().replace(0, np.nan)
         if tf != "D1":
-            filt["du bon côté du VWAP"] = ((c > vwap).to_numpy(), (c < vwap).to_numpy())
+            filt["du bon côté du VWAP"] = (((c > vwap) & (v > 0)).to_numpy(), ((c < vwap) & (v > 0)).to_numpy())
     closes = df.index + STEP[tf]
     # tendance de l'unité supérieure, connue seulement après sa clôture
     rule, delay = ("D", pd.Timedelta(days=1)) if tf != "D1" else ("W-SUN", pd.Timedelta(days=1))
@@ -472,9 +480,8 @@ def bricks(df, tf, sym, macro):
         filt["VIX bas"] = (vix < 18, vix < 18)
         filt["VIX haut"] = (vix > 22, vix > 22)
     if "volume fort" in filt:
-        usual = v.rolling(20).mean()
-        filt["volume faible"] = both(v < 0.7 * usual)
-        spike = v > 2 * usual.shift()
+        filt["volume faible"] = both(known < 0.7 * usual)
+        spike = known > 2 * usual.shift()
         trig["Pic de volume"] = ((spike & (body > 0)).to_numpy(bool), (spike & (body < 0)).to_numpy(bool))
     if sym in macro.get("COT", {}):
         filt.update(cot_filters(macro["COT"][sym], sym, closes))
@@ -1458,7 +1465,7 @@ def page(mem, snap, report, ideas, stats, now):
 <title>Alpha Agent</title><style>{CSS}</style></head><body>
 <div class="topbar"><div class="row"><span class="brand">ALPHA AGENT</span>
 <a class="refresh" href="agent.html" onclick="location.replace('agent.html?t='+Date.now());return false">↻ Actualiser</a></div>
-<div class="row"><span class="badge">Maj {when(now.isoformat())}</span><span class="badge">{esc(snap['regime'])}</span>
+<div class="row"><span class="badge">Maj {when(now.isoformat())} (heure de Paris)</span><span class="badge">{esc(snap['regime'])}</span>
 <span class="badge warn">Observation</span></div>
 <div class="row"><a class="badge" href="index.html">← Alpha Terminal</a><a class="badge" href="ia.html">Terminal IA</a></div></div>
 <div class="strip">{boxes}</div>
