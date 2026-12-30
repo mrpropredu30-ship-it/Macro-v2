@@ -3799,6 +3799,91 @@
           }
         }
       }
+    },
+    "USDJPY_BULLISH_162.912_161.717": {
+      "id": "USDJPY_BULLISH_162.912_161.717",
+      "sym": "USDJPY",
+      "setup_id": "BULLISH_162.912_161.717",
+      "pair": "H4/M15",
+      "bias": "BULLISH",
+      "entry": 162.073,
+      "sl": 161.717,
+      "tp1": 162.607,
+      "tp2": 162.963,
+      "rr_tp1": 1.5,
+      "confidence_score": 82,
+      "raw_confidence_score": 82,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "SUPPORT",
+        "LIQ_BELOW",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-30T04:55:52.697662+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Tendance baissière dominante",
+        "confidence_score": 82,
+        "raw_confidence_score": 82,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.784,
+            "change_24h": 0.33
+          },
+          "US10Y": {
+            "price": 5.064,
+            "change_24h": 0.56
+          },
+          "VIX": {
+            "price": 15.55,
+            "change_24h": 0.78
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "ENERGIE_MATIERES",
+            "CRYPTO_TECH",
+            "BANQUES_CENTRALES"
+          ],
+          "headlines_sample": [
+            "China blames Taiwan for betraying its own interests over US chip bill",
+            "Their Late Aunt Bought 36 Gold Bars in 2004, When an Ounce Cost Less Than $400. Two Sisters, 59 and 63, Found Them in Her Safe Deposit Box, and Each One’s Half Is Worth About $65,461",
+            "Bitcoin’s Coinbase Discount Just Hit Its Longest Streak On Record— Are US Buyers Finally Coming Back?",
+            "For most Cubans, day-to-day survival remains the priority"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [
+                {
+                  "title": "FOMC Meeting Minutes",
+                  "country": "USD",
+                  "date": "2026-12-30T14:00:00-05:00",
+                  "hours_since_event": -14.07
+                }
+              ],
+              "headlines": [
+                "Dollar perched near 22-month high ahead of Fed minutes",
+                "Gold holds losses as investors await Fed minutes amid rate-hike concerns"
+              ]
+            }
+          }
+        }
+      }
     }
   },
   "event_stats": {
@@ -4020,8 +4105,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
-        "last_seen_at": "2026-12-30T03:53:01.049633+00:00",
-        "hours_since_event": -15.12
+        "last_seen_at": "2026-12-30T04:55:52.697662+00:00",
+        "hours_since_event": -14.07
       }
     }
   },
