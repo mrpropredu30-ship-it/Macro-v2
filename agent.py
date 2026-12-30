@@ -43,7 +43,9 @@ SWAP = {"XAUUSD": (0.5534, 0.233), "NAS100": (6.0096, -0.7469), "BTCUSD": (30.01
 # commission à l'ouverture : (montant fixe, part du prix)
 COMMISSION = {"XAUUSD": (0.05, 0), "NAS100": (0, 0), "BTCUSD": (0, 0.0004),
               "EURUSD": (0.00005, 0), "GBPUSD": (0.00005, 0), "USDJPY": (0, 0.00005)}
-COSTS_VERSION = 2
+# glissement total quand le stop est touché, en part du prix (mesuré fin déc. 2026 : environ 125 points sur BTC, 0,35 sur l'or)
+STOP_SLIP = {"BTCUSD": 0.0025, "XAUUSD": 0.0001}
+COSTS_VERSION = 3
 EXITS = [(1.0, 1.0), (1.0, 2.0), (1.5, 1.5), (1.5, 2.0), (1.5, 3.0), (2.0, 2.0)]  # (stop en ATR, TP en R)
 BUDGET = float(os.environ.get("AGENT_BUDGET", "420"))  # secondes de recherche par passage
 DEMO_TRADES, MAX_DEMO = 100, 30
@@ -507,6 +509,8 @@ def outcomes(df, sym, atr, k, tp):
         nights = day[np.minimum(end, n - 1)] - day[np.minimum(rows + 1, n - 1)]
         fixed, rate = COMMISSION[sym]
         cost = SPREAD[sym] * (1 + SLIPPAGE) + fixed + rate * entry + SWAP[sym][0 if g > 0 else 1] * nights
+        # au stop, le glissement mesuré remplace le demi-spread déjà compté
+        cost = cost + np.where(lost, np.maximum(STOP_SLIP.get(sym, 0) * entry - SPREAD[sym] * SLIPPAGE, 0), 0)
         with np.errstate(invalid="ignore", divide="ignore"):
             r = ((price - entry) * g - cost) / risk
             r[~(risk > 3 * SPREAD[sym])] = np.nan
@@ -1381,7 +1385,7 @@ def page(mem, snap, report, ideas, stats, now):
 <div class="row"><a class="badge" href="index.html">← Alpha Terminal</a><a class="badge" href="ia.html">Terminal IA</a></div></div>
 <div class="strip">{boxes}</div>
 <div class="tabs">{buttons}</div>{panels}
-<p class="n">Prix Yahoo, différents de ton MT5. Spread, commissions et swaps de ton MT5 déduits ; glissement supposé d\'un demi-spread.</p>
+<p class="n">Prix Yahoo, différents de ton MT5. Spread, commissions et swaps de ton MT5 déduits ; glissement d\'un demi-spread, plus fort au stop sur BTC et or (mesuré sur tes trades).</p>
 <script>{JS}</script></body></html>"""
 
 
