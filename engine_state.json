@@ -3829,7 +3829,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-30T14:53:17.625796+00:00",
+      "last_eval_at": "2026-12-30T15:49:48.019104+00:00",
       "entry_context": {
         "regime": "Tendance baissière dominante",
         "confidence_score": 82,
@@ -3915,7 +3915,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": null,
+      "last_eval_at": "2026-12-30T15:49:48.019104+00:00",
       "entry_context": {
         "regime": "Tendance baissière dominante",
         "confidence_score": 94,
@@ -4197,8 +4197,8 @@
         "forecast": "",
         "previous": "",
         "first_seen_at": "2026-12-27T05:43:06.796500+00:00",
-        "last_seen_at": "2026-12-30T14:53:17.625796+00:00",
-        "hours_since_event": -4.11
+        "last_seen_at": "2026-12-30T15:49:48.019104+00:00",
+        "hours_since_event": -3.17
       }
     }
   },

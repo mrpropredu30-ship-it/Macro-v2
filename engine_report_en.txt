@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-30T14:53:17.625796+00:00
-Market Regime: Tendance baissière dominante
+Generated At (UTC): 2026-12-30T15:49:48.019104+00:00
+Market Regime: Transition / Mixte
 
 [Macro Context]
-  - DXY: price=106.795 | 24h=0.35%
-  - US10Y: price=5.058 | 24h=0.0%
-  - VIX: price=15.66 | 24h=1.16%
+  - DXY: price=106.803 | 24h=0.28%
+  - US10Y: price=5.068 | 24h=0.16%
+  - VIX: price=15.79 | 24h=-0.13%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -15,9 +15,9 @@ Market Regime: Tendance baissière dominante
 
 [Setups]
   - XAUUSD (BEARISH): entry=3606.11 | sl=3637.7 | tp1=3558.73 | tp2=3527.14 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, MACRO_POUR]
-  - NAS100 (BULLISH): entry=27824.8 | sl=27585.0 | tp1=28184.5 | tp2=28424.3 | RR1=1.5 | score=67 (delta=+0) | conf=[OTE, SUPPORT, MACRO_CONTRE]
+  - NAS100 (BEARISH): entry=28105.1 | sl=28196.0 | tp1=27968.7 | tp2=27877.8 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
   - BTCUSD (BEARISH): entry=49512.0 | sl=50302.0 | tp1=48327.0 | tp2=47537.0 | RR1=1.5 | score=60 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.06253 | sl=1.0636 | tp1=1.06092 | tp2=1.05985 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.06253 | sl=1.0636 | tp1=1.06092 | tp2=1.05985 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_ABOVE, LIQ_BELOW, MACRO_POUR]
   - GBPUSD (BEARISH): entry=1.27739 | sl=1.28059 | tp1=1.27259 | tp2=1.26939 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, LIQ_ABOVE, MACRO_POUR]
   - USDJPY (BULLISH): entry=162.073 | sl=161.717 | tp1=162.607 | tp2=162.963 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, SUPPORT, LIQ_BELOW, MACRO_POUR]
 
