@@ -1,4 +1,426 @@
 {
  "start_day": "2026-12-17",
- "checked": "30/12/2026 03:06 UTC"
+ "checked": "30/12/2026 04:12 UTC",
+ "trades": [
+  {
+   "strat": "gap",
+   "asset": "FTSE 100",
+   "side": -1,
+   "entry": "2026-12-18",
+   "exit": "2026-12-18",
+   "bps": -86.47141812863546,
+   "status": "closed",
+   "label": "Gap suivi (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "CAC 40",
+   "side": 1,
+   "entry": "2026-12-17",
+   "exit": "2026-12-18",
+   "bps": -4.650504575522072,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "CAC 40",
+   "side": 1,
+   "entry": "2026-12-18",
+   "exit": "2026-12-21",
+   "bps": 20.42990385584509,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "CAC 40",
+   "side": 1,
+   "entry": "2026-12-21",
+   "exit": "2026-12-22",
+   "bps": 73.38772689041463,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "CAC 40",
+   "side": 1,
+   "entry": "2026-12-22",
+   "exit": "2026-12-23",
+   "bps": 65.73846789911886,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "CAC 40",
+   "side": 1,
+   "entry": "2026-12-23",
+   "exit": "2026-12-24",
+   "bps": 18.046244741833696,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "CAC 40",
+   "side": 1,
+   "entry": "2026-12-24",
+   "exit": "2026-12-28",
+   "bps": -13.023638376195244,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "CAC 40",
+   "side": 1,
+   "entry": "2026-12-28",
+   "exit": "2026-12-29",
+   "bps": 0.08304563590333558,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "DAX",
+   "side": 1,
+   "entry": "2026-12-17",
+   "exit": "2026-12-18",
+   "bps": -8.36701978399934,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "DAX",
+   "side": 1,
+   "entry": "2026-12-18",
+   "exit": "2026-12-21",
+   "bps": 83.37186515835016,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "DAX",
+   "side": 1,
+   "entry": "2026-12-21",
+   "exit": "2026-12-22",
+   "bps": 69.47353439528547,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "DAX",
+   "side": 1,
+   "entry": "2026-12-22",
+   "exit": "2026-12-23",
+   "bps": 85.05509815194912,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "DAX",
+   "side": 1,
+   "entry": "2026-12-23",
+   "exit": "2026-12-28",
+   "bps": 12.331984232516248,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "DAX",
+   "side": 1,
+   "entry": "2026-12-28",
+   "exit": "2026-12-29",
+   "bps": 9.79350367984,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "FTSE 100",
+   "side": 1,
+   "entry": "2026-12-17",
+   "exit": "2026-12-18",
+   "bps": -2.9437256574762465,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "FTSE 100",
+   "side": 1,
+   "entry": "2026-12-18",
+   "exit": "2026-12-21",
+   "bps": -1.6252708218036354,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "FTSE 100",
+   "side": 1,
+   "entry": "2026-12-21",
+   "exit": "2026-12-22",
+   "bps": -1.535035104849534,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "FTSE 100",
+   "side": 1,
+   "entry": "2026-12-22",
+   "exit": "2026-12-23",
+   "bps": -1.4440203027523673,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "FTSE 100",
+   "side": 1,
+   "entry": "2026-12-23",
+   "exit": "2026-12-24",
+   "bps": -2.6419451816419564,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "FTSE 100",
+   "side": 1,
+   "entry": "2026-12-24",
+   "exit": "2026-12-29",
+   "bps": -1.5428780398620816,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nasdaq",
+   "side": 1,
+   "entry": "2026-12-17",
+   "exit": "2026-12-18",
+   "bps": -10.35790584311158,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nasdaq",
+   "side": 1,
+   "entry": "2026-12-18",
+   "exit": "2026-12-21",
+   "bps": 70.69311140736701,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nasdaq",
+   "side": 1,
+   "entry": "2026-12-21",
+   "exit": "2026-12-22",
+   "bps": -113.87033462106255,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nasdaq",
+   "side": 1,
+   "entry": "2026-12-22",
+   "exit": "2026-12-23",
+   "bps": -11.759318550944807,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nasdaq",
+   "side": 1,
+   "entry": "2026-12-23",
+   "exit": "2026-12-24",
+   "bps": 30.79794313275186,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nasdaq",
+   "side": 1,
+   "entry": "2026-12-24",
+   "exit": "2026-12-28",
+   "bps": -63.670365927070094,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nasdaq",
+   "side": 1,
+   "entry": "2026-12-28",
+   "exit": "2026-12-29",
+   "bps": -15.587461019244351,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nikkei",
+   "side": 1,
+   "entry": "2026-12-17",
+   "exit": "2026-12-18",
+   "bps": 65.29047143918088,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nikkei",
+   "side": 1,
+   "entry": "2026-12-18",
+   "exit": "2026-12-21",
+   "bps": 92.75646369466517,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nikkei",
+   "side": 1,
+   "entry": "2026-12-21",
+   "exit": "2026-12-22",
+   "bps": -8.77313150295844,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nikkei",
+   "side": 1,
+   "entry": "2026-12-22",
+   "exit": "2026-12-23",
+   "bps": -30.04510418463302,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nikkei",
+   "side": 1,
+   "entry": "2026-12-23",
+   "exit": "2026-12-24",
+   "bps": 79.50308458536593,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nikkei",
+   "side": 1,
+   "entry": "2026-12-24",
+   "exit": "2026-12-25",
+   "bps": -22.13205701419163,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nikkei",
+   "side": 1,
+   "entry": "2026-12-25",
+   "exit": "2026-12-28",
+   "bps": -25.74093302547564,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nikkei",
+   "side": 1,
+   "entry": "2026-12-28",
+   "exit": "2026-12-29",
+   "bps": 56.04124340786254,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "S&P 500",
+   "side": 1,
+   "entry": "2026-12-17",
+   "exit": "2026-12-18",
+   "bps": 1.6957284449035122,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "S&P 500",
+   "side": 1,
+   "entry": "2026-12-18",
+   "exit": "2026-12-21",
+   "bps": 58.15331645748301,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "S&P 500",
+   "side": 1,
+   "entry": "2026-12-21",
+   "exit": "2026-12-22",
+   "bps": -50.27759868394787,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "S&P 500",
+   "side": 1,
+   "entry": "2026-12-22",
+   "exit": "2026-12-23",
+   "bps": -3.5573074114816343,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "S&P 500",
+   "side": 1,
+   "entry": "2026-12-23",
+   "exit": "2026-12-24",
+   "bps": 22.273635608920152,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "S&P 500",
+   "side": 1,
+   "entry": "2026-12-24",
+   "exit": "2026-12-28",
+   "bps": -50.35219135600699,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "S&P 500",
+   "side": 1,
+   "entry": "2026-12-28",
+   "exit": "2026-12-29",
+   "bps": -18.336657024516033,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  }
+ ]
 }
