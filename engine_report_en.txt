@@ -1,9 +1,9 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-30T00:06:24.107185+00:00
+Generated At (UTC): 2026-12-30T01:00:20.798687+00:00
 Market Regime: Tendance baissière dominante
 
 [Macro Context]
-  - DXY: price=106.772 | 24h=0.33%
+  - DXY: price=106.754 | 24h=0.36%
   - US10Y: price=5.064 | 24h=0.56%
   - VIX: price=15.55 | 24h=0.78%
 
