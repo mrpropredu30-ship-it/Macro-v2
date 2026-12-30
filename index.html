@@ -821,6 +821,7 @@
 
   <div class="tabs">
     <button class="tab-btn active" data-tab="ia">Synthèse IA</button>
+    <button class="tab-btn" data-tab="pilote">Pilote</button>
     <button class="tab-btn" data-tab="setups">Setups</button>
     <button class="tab-btn" data-tab="results">Résultats</button>
     <button class="tab-btn" data-tab="struct">Structure</button>
@@ -838,6 +839,8 @@
     </div>
     <div id="ia-setup-cards"></div>
   </section>
+
+  <section id="tab-pilote" class="hidden"></section>
 
   <section id="tab-setups" class="hidden"></section>
 
@@ -1691,6 +1694,11 @@
       renderMacro(stateData.macro);
       renderSynthesis(stateData.ai_synthesis);
       renderSetups(getTechMap(stateData), stateData.events);
+      try {
+        renderPilote(stateData.pilote);
+      } catch (_) {
+        document.getElementById("tab-pilote").innerHTML = `<div class="card">Erreur d'affichage du pilote.</div>`;
+      }
       renderResults();
       renderNews(stateData.headlines, stateData.events);
       renderImprovements(stateData);
@@ -1699,6 +1707,59 @@
       } catch (_) {
         document.getElementById("st-body").innerHTML = `<div class="card">Erreur d'affichage de la structure.</div>`;
       }
+    }
+
+    // ================= ONGLET PILOTE =================
+    function renderPilote(p) {
+      const box = document.getElementById("tab-pilote");
+      const r = p && p.reading;
+      if (!r) {
+        box.innerHTML = `<div class="card">Pas encore de lecture. Elle arrive après le prochain passage du moteur.</div>`;
+        return;
+      }
+      const color = (d) => d === "HAUSSIER" ? "var(--green)" : d === "BAISSIER" ? "var(--red)" : "var(--amber)";
+      const arrow = (d) => d === "HAUSSIER" ? "↑" : d === "BAISSIER" ? "↓" : "→";
+      const small = "font-size:0.8rem;color:var(--muted);margin-top:4px;";
+      const when = new Date(r.at).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      const old = Date.now() - new Date(r.at).getTime() > 8 * 3600 * 1000;
+
+      const topics = r.topics.map((t) => {
+        const move = t.new ? "nouveau" : (t.delta ? `${t.delta > 0 ? "▲" : "▼"} ${Math.abs(t.delta)} pts` : "");
+        const assets = Object.entries(t.assets || {})
+          .map(([s, d]) => `<span style="color:${color(d)};margin-right:10px;">${esc(s)} ${arrow(d)}</span>`).join("");
+        return `<div class="card">
+          <div class="card-top"><span class="asset-sym">${esc(t.title)}</span><span class="badge" style="white-space:nowrap;">${esc(t.weight)} %</span></div>
+          <div style="height:5px;background:var(--card-3);border-radius:3px;margin:8px 0;"><div style="height:5px;width:${Number(t.weight) || 0}%;background:var(--accent);border-radius:3px;"></div></div>
+          <div style="${small}">${esc(p.themes[t.theme] || t.theme)} ${esc(move)}</div>
+          <div style="margin-top:6px;font-size:0.88rem;">${esc(t.why)}</div>
+          <div style="margin-top:6px;font-weight:700;font-size:0.82rem;">${assets}</div>
+          <div style="${small}">Source : ${esc(t.sources[0])}</div>
+        </div>`;
+      }).join("");
+
+      const biases = Object.entries(r.biases).map(([sym, b]) => `<div class="card">
+          <div class="card-top"><span class="asset-sym">${esc(sym)}</span>
+            <span style="font-weight:800;color:${color(b.dir)};">${arrow(b.dir)} ${esc(b.dir)}${b.dir === "NEUTRE" ? "" : ` ${esc(b.conviction)} %`}</span></div>
+          ${(b.drivers || []).map((d) => `<div style="font-size:0.85rem;margin-top:4px;">• ${esc(d)}</div>`).join("")}
+          <div style="${small}">Risque clé : ${esc(b.risk)}</div>
+        </div>`).join("");
+
+      const s = p.stats || {};
+      const pct = (v) => v === null || v === undefined ? "—" : `${v} %`;
+      let score = `<div style="${small}">${s.pending || 0} biais en attente. Le premier résultat tombe 24 h après.</div>`;
+      if (s.scored) {
+        score = `<div style="font-size:0.9rem;">IA : <b>${pct(s.ai)}</b> (±${esc(s.margin)}) sur ${esc(s.scored)} biais</div>
+          <div style="${small}">Sur les mêmes cas : toujours acheter ${pct(s.always_up)}, suivre les 24 h précédentes ${pct(s.momentum)}</div>
+          ${s.buckets.map((k) => `<div style="${small}">Conviction ${esc(k.label)} : ${pct(k.rate)} (${esc(k.n)})</div>`).join("")}
+          <div style="${small}">${s.scored < s.min_scored ? `Trop peu de cas pour conclure (objectif : ${esc(s.min_scored)}).` : "Utile seulement si l'IA dépasse nettement les deux repères."}</div>`;
+      }
+
+      box.innerHTML = `<div class="card">
+          <div class="card-top"><span class="asset-sym">Ce qui fait bouger le marché</span><span class="badge ${old ? "stale" : ""}">${esc(when)}${old ? " · périmé" : ""}</span></div>
+          <div style="${small}">Lecture d'une IA, en observation. Les poids sont son estimation, pas une mesure.</div>
+        </div>${topics}
+        <div class="card"><div class="card-top"><span class="asset-sym">Biais à 24 h</span></div></div>${biases}
+        <div class="card"><div class="card-top" style="margin-bottom:6px;"><span class="asset-sym">A-t-elle raison ?</span></div>${score}</div>`;
     }
 
     // ================= ONGLET STRUCTURE =================
@@ -2113,7 +2174,7 @@
     }
 
     function activateTab(target) {
-      const validTabs = ["ia", "setups", "results", "struct", "news", "imp"];
+      const validTabs = ["ia", "pilote", "setups", "results", "struct", "news", "imp"];
       if (!validTabs.includes(target)) target = "ia";
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.getAttribute("data-tab") === target);

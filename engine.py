@@ -1994,6 +1994,15 @@ def run_engine(
     payload["has_new_improvement_alerts"] = bool(new_suggestions)
     payload["improvement_alert_message"] = improvement_alert_msg
 
+    pilote_state = state.get("pilote")
+    pilote_public = None
+    try:
+        import pilote
+        pilote_public, pilote_state = pilote.run(
+            payload, headlines, events, pilote_state, now_utc, dl, ASSETS, GEMINI_API_KEY)
+    except Exception as e:  # le pilote ne doit jamais bloquer le terminal
+        print(f"[WARN] Pilote : {e}")
+
     html_report_path = os.path.splitext(report_path)[0] + ".html"
     html_report = build_html_dashboard(payload, improvement_history=improvement_history)
 
@@ -2005,6 +2014,7 @@ def run_engine(
                 "trade_log": trade_log,
                 "event_stats": event_stats,
                 "improvement_history": improvement_history,
+                "pilote": pilote_state,
             }, f, ensure_ascii=False, indent=2, default=str)
         with open(report_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2, default=str)
@@ -2047,6 +2057,8 @@ def run_engine(
         else:
             existing_data.pop("ai_synthesis", None)
         existing_data["ai_last_attempt_at"] = ai_last_attempt_at
+        if pilote_public:
+            existing_data["pilote"] = pilote_public
 
         if data_json_path:
             with open(data_json_path, "w", encoding="utf-8") as df:
