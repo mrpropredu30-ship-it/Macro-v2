@@ -3829,7 +3829,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-31T10:22:18.847751+00:00",
+      "last_eval_at": "2026-12-31T11:18:54.910860+00:00",
       "entry_context": {
         "regime": "Tendance baissière dominante",
         "confidence_score": 82,
@@ -4439,10 +4439,19 @@
           "TECH_IA": 15,
           "CHINE": 10
         }
+      },
+      {
+        "at": "2026-12-31T11:18:54.910860+00:00",
+        "weights": {
+          "FED": 40,
+          "DOLLAR": 30,
+          "GEOPOLITIQUE": 20,
+          "CRYPTO": 10
+        }
       }
     ],
     "reading": {
-      "at": "2026-12-31T07:05:23.445909+00:00",
+      "at": "2026-12-31T11:18:54.910860+00:00",
       "model": "gemini-3.5-flash-lite",
       "sources": {
         "Terminal": 12,
@@ -4455,69 +4464,69 @@
       "topics": [
         {
           "theme": "FED",
-          "title": "Minutes de la Fed et hausses de taux",
-          "why": "Les comptes-rendus de la Fed montrent que de nouvelles hausses de taux sont probables, soutenant fortement le dollar et faisant monter les rendements obligataires.",
-          "weight": 45,
+          "title": "Les minutes de la Fed indiquent de futures hausses de taux",
+          "why": "Les minutes du FOMC montrent une orientation plus belliqueuse et des anticipations de nouvelles hausses de taux, ce qui soutient fortement le dollar.",
+          "weight": 40,
           "sources": [
-            "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes",
+            "Bitcoin Climbs Back Above $51,000 Hours After Fed Minutes Point to More Rate Hikes",
             "Dollar holds near 22-month high as Fed minutes show more rate hikes likely",
-            "Treasury yields rise for second day as investors brace for Fed minutes"
+            "Minutes of the Federal Open Market Committee, December 8-9, 2026"
           ],
           "assets": {
-            "XAUUSD": "BAISSIER",
-            "NAS100": "BAISSIER",
-            "EURUSD": "BAISSIER",
-            "GBPUSD": "BAISSIER",
             "USDJPY": "HAUSSIER",
-            "BTCUSD": "BAISSIER"
+            "EURUSD": "BAISSIER",
+            "GBPUSD": "BAISSIER"
           },
           "delta": null,
           "new": false
         },
         {
-          "theme": "GEOPOLITIQUE",
-          "title": "Tensions commerciales et nouveaux tarifs douaniers",
-          "why": "Trump signe des lois interdisant les voitures chinoises et impose des tarifs douaniers de 15% sur le cuivre raffiné, pesant sur le commerce mondial.",
+          "theme": "DOLLAR",
+          "title": "Le dollar termine sa meilleure année depuis 2015",
+          "why": "Porté par les paris sur de nouvelles hausses de taux de la Fed, le dollar domine les autres monnaies et se maintient près de sommets.",
           "weight": 30,
           "sources": [
-            "Trump signs legislation banning Chinese cars from U.S. market, Reuters reports",
-            "U.S. to impose 15% tariff on refined copper imports; prices spike",
-            "Trump imposes 15% tariff on refined copper imports from January 1"
+            "Dollar closes out best year since 2015 as Fed hike bets swamp euro, pound",
+            "Sterling today: Pound heads for worst year since 2022 as dollar dominates",
+            "Sterling today: Pound hits 52-week low as dollar rallies on Fed hike bets"
           ],
           "assets": {
-            "NAS100": "BAISSIER",
+            "EURUSD": "BAISSIER",
+            "GBPUSD": "BAISSIER",
             "XAUUSD": "BAISSIER"
           },
           "delta": null,
           "new": false
         },
         {
-          "theme": "TECH_IA",
-          "title": "Inquiétudes autour de l'IA pour 2027",
-          "why": "Les investisseurs se soucient des risques liés à l'intelligence artificielle et aux technologies d'ici 2027, créant de la prudence sur les marchés boursiers.",
-          "weight": 15,
+          "theme": "GEOPOLITIQUE",
+          "title": "Tensions géopolitiques et tarifs douaniers",
+          "why": "Les tensions liées à l'Iran et l'instauration de tarifs douaniers sur le cuivre brut par Trump pèsent sur le climat macroéconomique mondial.",
+          "weight": 20,
           "sources": [
-            "Analysis-Wars, hacks and the AI race top investors’ 2027 geopolitical risk watchlist",
-            "Stocks drift, dollar stands tall as AI worries loom over 2027",
-            "VanEck Reveals 6 Stocks To Watch For 2027"
+            "Fed hawkishness, Iran tensions and copper tariffs - What’s moving markets",
+            "Trump hits refined copper imports with 15% tariff",
+            "Reaction to US imposing import tariffs on refined copper"
           ],
           "assets": {
+            "XAUUSD": "HAUSSIER",
             "NAS100": "BAISSIER"
           },
           "delta": null,
           "new": false
         },
         {
-          "theme": "CHINE",
-          "title": "Ralentissement manufacturier et mesures douanières",
-          "why": "La Chine fait face à un déclin persistant de ses usines en décembre en raison d'une demande en berne, malgré des flux de devises favorables pour le yuan.",
+          "theme": "CRYPTO",
+          "title": "Rebonds du Bitcoin malgré une année difficile",
+          "why": "Le Bitcoin tente de se reprendre au-dessus des 51 000 dollars malgré une année 2026 marquée par des sorties de capitaux sur les ETF.",
           "weight": 10,
           "sources": [
-            "China’s yuan poised for best year since 2020 as exports, FX inflows fuel gains",
-            "China extends tariff suspensions on Canadian farm, seafood goods through 2028",
-            "China’s factory slump persists in December as demand sags"
+            "Bitcoin just hit a 26-day high",
+            "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch"
           ],
-          "assets": {},
+          "assets": {
+            "BTCUSD": "HAUSSIER"
+          },
           "delta": null,
           "new": false
         }
@@ -4525,65 +4534,65 @@
       "biases": {
         "XAUUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 60,
           "drivers": [
-            "Dollar fort soutenu par les anticipations de hausses de taux de la Fed",
-            "Hausse des rendements obligataires",
-            "Tensions géopolitiques"
+            "Hausse du dollar",
+            "Minutes de la Fed restrictives",
+            "Taux obligataires soutenus"
           ],
-          "risk": "Un retournement rapide du dollar suite à des données d'inflation plus faibles"
+          "risk": "Une escalade géopolitique majeure inattendue"
         },
         "NAS100": {
           "dir": "BAISSIER",
-          "conviction": 60,
-          "drivers": [
-            "Politique monétaire plus stricte de la Fed",
-            "Inquiétudes sur la valorisation de la tech et l'IA en 2027",
-            "Tensions commerciales et tarifs douaniers"
-          ],
-          "risk": "Un rebond inattendu de l'appétit pour le risque sur les grandes capitalisations"
-        },
-        "BTCUSD": {
-          "dir": "BAISSIER",
           "conviction": 55,
           "drivers": [
-            "Force globale du dollar",
-            "Conditions financières plus restrictives",
-            "Signaux on-chain faibles sur certains réseaux"
+            "Taux directeurs orientés à la hausse",
+            "Politique monétaire restrictive de la Fed",
+            "Tensions sur le commerce"
           ],
-          "risk": "Une adoption institutionnelle accrue indépendante de la macro"
+          "risk": "Un retournement soudain de la politique de la Fed"
+        },
+        "BTCUSD": {
+          "dir": "HAUSSIER",
+          "conviction": 50,
+          "drivers": [
+            "Rebond technique récent au-dessus de 51 000 USD",
+            "Intérêt persistant malgré les sorties d'ETF"
+          ],
+          "risk": "Persistance des flux sortants des ETF institutionnels"
         },
         "EURUSD": {
           "dir": "BAISSIER",
           "conviction": 65,
           "drivers": [
-            "Dollar fort porté par les minutes hawkish de la Fed",
-            "Faiblesse relative de la zone euro",
-            "Achats massifs de dollars"
+            "Force du dollar",
+            "Minutes de la Fed belliqueuses",
+            "Affaiblissement de la livre et de l'euro face au billet vert"
           ],
-          "risk": "Un indicateur américain très décevant affaiblissant le billet vert"
+          "risk": "Données macroéconomiques américaines décevantes"
         },
         "GBPUSD": {
           "dir": "BAISSIER",
           "conviction": 65,
           "drivers": [
-            "Poids du rallye du dollar",
-            "Minutes de la Fed favorisant de nouvelles hausses de taux",
-            "Baisse de la livre sterling proche de plus bas annuels"
+            "Dollar dominant au plus haut",
+            "Pression des anticipations de taux de la Fed",
+            "Pousse de la livre vers de nouveaux plus bas annuels"
           ],
-          "risk": "Des chiffres d'inflation britanniques surprenant à la hausse"
+          "risk": "Changement radical dans la communication de la Banque d'Angleterre"
         },
         "USDJPY": {
           "dir": "HAUSSIER",
           "conviction": 60,
           "drivers": [
-            "Force persistante du dollar américain",
-            "Écart de taux favorable aux États-Unis"
+            "Raffermissement général du dollar",
+            "Minutes de la Fed hawkish",
+            "Écart de taux favorable"
           ],
-          "risk": "Intervention directe des autorités japonaises sur les marchés des changes"
+          "risk": "Intervention des autorités japonaises sur les devises"
         }
       }
     },
-    "last_try": "2026-12-31T10:22:18.847751+00:00"
+    "last_try": "2026-12-31T11:18:54.910860+00:00"
   }
 }
