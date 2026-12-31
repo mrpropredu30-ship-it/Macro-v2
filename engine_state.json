@@ -4448,11 +4448,20 @@
           "GEOPOLITIQUE": 20,
           "CRYPTO": 10
         }
+      },
+      {
+        "at": "2026-12-31T14:28:23.272945+00:00",
+        "weights": {
+          "FED": 40,
+          "GEOPOLITIQUE": 25,
+          "TECH_IA": 20,
+          "CRYPTO": 15
+        }
       }
     ],
     "reading": {
-      "at": "2026-12-31T11:18:54.910860+00:00",
-      "model": "gemini-3.5-flash-lite",
+      "at": "2026-12-31T14:28:23.272945+00:00",
+      "model": "gemini-3.8-flash",
       "sources": {
         "Terminal": 12,
         "FXStreet": 0,
@@ -4464,33 +4473,16 @@
       "topics": [
         {
           "theme": "FED",
-          "title": "Les minutes de la Fed indiquent de futures hausses de taux",
-          "why": "Les minutes du FOMC montrent une orientation plus belliqueuse et des anticipations de nouvelles hausses de taux, ce qui soutient fortement le dollar.",
+          "title": "Minutes bellicistes de la Fed et envolée des rendements obligataires",
+          "why": "Les minutes du FOMC indiquent la probabilité de nouvelles hausses de taux, propulsant le rendement américain à 10 ans au-dessus de 5 % et le dollar vers des sommets annuels.",
           "weight": 40,
           "sources": [
-            "Bitcoin Climbs Back Above $51,000 Hours After Fed Minutes Point to More Rate Hikes",
-            "Dollar holds near 22-month high as Fed minutes show more rate hikes likely",
-            "Minutes of the Federal Open Market Committee, December 8-9, 2026"
+            "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots",
+            "Dollar closes out best year since 2015 as Fed hike bets swamp euro, pound",
+            "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes"
           ],
           "assets": {
             "USDJPY": "HAUSSIER",
-            "EURUSD": "BAISSIER",
-            "GBPUSD": "BAISSIER"
-          },
-          "delta": null,
-          "new": false
-        },
-        {
-          "theme": "DOLLAR",
-          "title": "Le dollar termine sa meilleure année depuis 2015",
-          "why": "Porté par les paris sur de nouvelles hausses de taux de la Fed, le dollar domine les autres monnaies et se maintient près de sommets.",
-          "weight": 30,
-          "sources": [
-            "Dollar closes out best year since 2015 as Fed hike bets swamp euro, pound",
-            "Sterling today: Pound heads for worst year since 2022 as dollar dominates",
-            "Sterling today: Pound hits 52-week low as dollar rallies on Fed hike bets"
-          ],
-          "assets": {
             "EURUSD": "BAISSIER",
             "GBPUSD": "BAISSIER",
             "XAUUSD": "BAISSIER"
@@ -4500,16 +4492,31 @@
         },
         {
           "theme": "GEOPOLITIQUE",
-          "title": "Tensions géopolitiques et tarifs douaniers",
-          "why": "Les tensions liées à l'Iran et l'instauration de tarifs douaniers sur le cuivre brut par Trump pèsent sur le climat macroéconomique mondial.",
-          "weight": 20,
+          "title": "Droits de douane imposés par Trump et tensions sur les matières premières",
+          "why": "L'imposition de 15 % de tarifs sur le cuivre et les spéculations autour de l'Iran font bondir le pétrole et les métaux de base, ravivant les craintes d'inflation.",
+          "weight": 25,
           "sources": [
-            "Fed hawkishness, Iran tensions and copper tariffs - What’s moving markets",
-            "Trump hits refined copper imports with 15% tariff",
-            "Reaction to US imposing import tariffs on refined copper"
+            "Analysis-From solar power to alleged spying: Trump strikes threaten China-Cuba ties",
+            "Oil and copper jump as Trump imposes tariffs and Iran speculation grows",
+            "Trump hits refined copper imports with 15% tariff"
           ],
           "assets": {
-            "XAUUSD": "HAUSSIER",
+            "NAS100": "BAISSIER",
+            "XAUUSD": "HAUSSIER"
+          },
+          "delta": null,
+          "new": false
+        },
+        {
+          "theme": "TECH_IA",
+          "title": "Wall Street sous pression face aux taux et aux doutes sur l'IA",
+          "why": "Les indices boursiers reculent en raison du maintien de taux directeurs élevés, des incertitudes sur le secteur de l'IA et de la poussée des prix de l'énergie.",
+          "weight": 20,
+          "sources": [
+            "Wall St headed for weakest year since 2022 as AI jitters, rate hikes dent appetite",
+            "Exchange-Traded Funds, Equity Futures Lower Pre-Bell Thursday Amid Oil Surge"
+          ],
+          "assets": {
             "NAS100": "BAISSIER"
           },
           "delta": null,
@@ -4517,16 +4524,14 @@
         },
         {
           "theme": "CRYPTO",
-          "title": "Rebonds du Bitcoin malgré une année difficile",
-          "why": "Le Bitcoin tente de se reprendre au-dessus des 51 000 dollars malgré une année 2026 marquée par des sorties de capitaux sur les ETF.",
-          "weight": 10,
+          "title": "Rebond technique du Bitcoin après un lourd plongeon annuel",
+          "why": "Le Bitcoin franchit brièvement 51 000 $ grâce à des liquidations de positions vendeuses, malgré une baisse annuelle de 45 % et un contexte de taux restrictifs.",
+          "weight": 15,
           "sources": [
-            "Bitcoin just hit a 26-day high",
-            "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch"
+            "Eric Trump lost $970M as Bitcoin crashed 45% — and portfolios heavy on crypto faced the same brutal wipeout",
+            "Bitcoin Briefly Tops $51,000 as Short Sellers Get Squeezed, Zcash and Dash Rally"
           ],
-          "assets": {
-            "BTCUSD": "HAUSSIER"
-          },
+          "assets": {},
           "delta": null,
           "new": false
         }
@@ -4534,65 +4539,66 @@
       "biases": {
         "XAUUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 75,
           "drivers": [
-            "Hausse du dollar",
-            "Minutes de la Fed restrictives",
-            "Taux obligataires soutenus"
+            "Rendement US 10 ans au-dessus de 5,15 %",
+            "Dollar américain au plus haut grâce à la Fed",
+            "Baisse continue des cours du métal précieux"
           ],
-          "risk": "Une escalade géopolitique majeure inattendue"
+          "risk": "Escalade géopolitique majeure au Moyen-Orient provoquant un achat refuge d'urgence."
         },
         "NAS100": {
           "dir": "BAISSIER",
-          "conviction": 55,
+          "conviction": 75,
           "drivers": [
-            "Taux directeurs orientés à la hausse",
-            "Politique monétaire restrictive de la Fed",
-            "Tensions sur le commerce"
+            "Taux souverains à 10 ans au plus haut depuis 2001",
+            "Inquiétudes sur les valorisations liées à l'IA",
+            "Sursaut du pétrole pesant sur les marges et regain du VIX"
           ],
-          "risk": "Un retournement soudain de la politique de la Fed"
+          "risk": "Achats de soutien ou rééquilibrages de fin d'année sur les grandes capitalisations."
         },
         "BTCUSD": {
-          "dir": "HAUSSIER",
-          "conviction": 50,
+          "dir": "NEUTRE",
+          "conviction": 55,
           "drivers": [
-            "Rebond technique récent au-dessus de 51 000 USD",
-            "Intérêt persistant malgré les sorties d'ETF"
+            "Rebond technique provoqué par un squeeze de vendeurs courts",
+            "Environnement de taux réels élevés défavorable aux actifs risqués",
+            "Tendance lourde fragilisée par la chute annuelle de 45 %"
           ],
-          "risk": "Persistance des flux sortants des ETF institutionnels"
+          "risk": "Poursuite brutale des rachats de positions vendeuses propulsant les cours."
         },
         "EURUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 80,
           "drivers": [
-            "Force du dollar",
-            "Minutes de la Fed belliqueuses",
-            "Affaiblissement de la livre et de l'euro face au billet vert"
+            "Minutes de la Fed signalant des hausses de taux additionnelles",
+            "Dollar dominant sur l'ensemble du marché des changes",
+            "Écart de taux nettement défavorable à l'euro"
           ],
-          "risk": "Données macroéconomiques américaines décevantes"
+          "risk": "Prises de bénéfices de fin d'année sur les positions longues en dollar."
         },
         "GBPUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 80,
           "drivers": [
-            "Dollar dominant au plus haut",
-            "Pression des anticipations de taux de la Fed",
-            "Pousse de la livre vers de nouveaux plus bas annuels"
+            "Pire trajectoire annuelle pour la livre depuis 2022",
+            "Domination globale du dollar américain soutenu par le FOMC",
+            "Pression baissière accrue par l'envolée des rendements US"
           ],
-          "risk": "Changement radical dans la communication de la Banque d'Angleterre"
+          "risk": "Rebond technique sur des volumes réduits lors du passage au nouvel an."
         },
         "USDJPY": {
           "dir": "HAUSSIER",
-          "conviction": 60,
+          "conviction": 75,
           "drivers": [
-            "Raffermissement général du dollar",
-            "Minutes de la Fed hawkish",
-            "Écart de taux favorable"
+            "Rendement 10 ans américain au-dessus de 5,15 %",
+            "Perspective de durcissement prolongé de la Fed",
+            "Divergence de rendement écrasante en faveur du dollar"
           ],
-          "risk": "Intervention des autorités japonaises sur les devises"
+          "risk": "Intervention directe ou verbale des autorités japonaises pour freiner la dépréciation du yen."
         }
       }
     },
-    "last_try": "2026-12-31T11:18:54.910860+00:00"
+    "last_try": "2026-12-31T14:28:23.272945+00:00"
   }
 }
