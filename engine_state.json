@@ -3829,7 +3829,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-31T02:51:13.454037+00:00",
+      "last_eval_at": "2026-12-31T03:52:15.220532+00:00",
       "entry_context": {
         "regime": "Tendance baissière dominante",
         "confidence_score": 82,
@@ -3971,6 +3971,82 @@
               "headlines": [
                 "Gold price today, Wednesday, December 30, 2026: Gold prices dip below $3,600 on strong dollar, Fed expectations",
                 "Exchange-Traded Funds Higher, Equity Futures Mixed Pre-Bell Wednesday Ahead of FOMC Meeting Minutes"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "XAUUSD_BEARISH_3637.7_3519.4": {
+      "id": "XAUUSD_BEARISH_3637.7_3519.4",
+      "sym": "XAUUSD",
+      "setup_id": "BEARISH_3637.7_3519.4",
+      "pair": "H4/M15",
+      "bias": "BEARISH",
+      "entry": 3602.45,
+      "sl": 3637.7,
+      "tp1": 3549.57,
+      "tp2": 3514.32,
+      "rr_tp1": 1.5,
+      "confidence_score": 82,
+      "raw_confidence_score": 82,
+      "adaptive_delta": 0,
+      "entry_confluences": [
+        "OTE",
+        "FVG_H1",
+        "MACRO_POUR"
+      ],
+      "status": "pending",
+      "result": null,
+      "triggered": false,
+      "outcome": "EN_COURS",
+      "created_at": "2026-12-31T03:52:15.220532+00:00",
+      "entered_at": null,
+      "tp1_at": null,
+      "closed_at": null,
+      "last_eval_at": null,
+      "entry_context": {
+        "regime": "Tendance baissière dominante",
+        "confidence_score": 82,
+        "raw_confidence_score": 82,
+        "adaptive_delta": 0,
+        "rr_tp1": 1.5,
+        "macro": {
+          "DXY": {
+            "price": 106.986,
+            "change_24h": 0.15
+          },
+          "US10Y": {
+            "price": 5.056,
+            "change_24h": -0.16
+          },
+          "VIX": {
+            "price": 16.81,
+            "change_24h": 8.1
+          }
+        },
+        "macro_snapshot": {
+          "themes": [
+            "GEOPOLITIQUE",
+            "CRYPTO_TECH",
+            "BANQUES_CENTRALES",
+            "ENERGIE_MATIERES",
+            "INFLATION_EMPLOI"
+          ],
+          "headlines_sample": [
+            "China extends tariff suspensions on Canadian farm, seafood goods through 2028",
+            "China’s factory slump persists in December as demand sags",
+            "Stocks dip, dollar stands tall as AI worries loom over 2027",
+            "Bitcoin Climbs To 26-Day High As Developers Draw The Line On Quantum Security"
+          ],
+          "events_window": [],
+          "central_banks": {
+            "FED": {
+              "ccy": "USD",
+              "next_meeting": "2027-01-27",
+              "events": [],
+              "headlines": [
+                "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drop"
               ]
             }
           }
@@ -4325,6 +4401,15 @@
         "price": 162.40199279785156,
         "momentum": -1,
         "result": null
+      },
+      {
+        "at": "2026-12-31T03:52:15.220532+00:00",
+        "sym": "BTCUSD",
+        "dir": 1,
+        "conviction": 60,
+        "price": 51079.87109375,
+        "momentum": 1,
+        "result": null
       }
     ],
     "history": [
@@ -4336,10 +4421,19 @@
           "TECH_IA": 20,
           "CRYPTO": 15
         }
+      },
+      {
+        "at": "2026-12-31T03:52:15.220532+00:00",
+        "weights": {
+          "FED": 40,
+          "TECH_IA": 25,
+          "GEOPOLITIQUE": 20,
+          "CRYPTO": 15
+        }
       }
     ],
     "reading": {
-      "at": "2026-12-31T00:10:51.024554+00:00",
+      "at": "2026-12-31T03:52:15.220532+00:00",
       "model": "gemini-3.5-flash-lite",
       "sources": {
         "Terminal": 12,
@@ -4352,15 +4446,16 @@
       "topics": [
         {
           "theme": "FED",
-          "title": "Minutes de la Fed et perspectives de hausse des taux",
-          "why": "Les minutes de la Fed montrent des signaux de douleur supplémentaire et des anticipations de nouvelles hausses de taux, renforçant le dollar et pesant sur les autres devises.",
+          "title": "Perspectives de hausses de taux de la Fed",
+          "why": "Les minutes de la Fed montrent des perspectives de hausses de taux supplémentaires, soutenant fortement le dollar et pesant sur l'or.",
           "weight": 40,
           "sources": [
-            "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead",
+            "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drop",
             "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes",
             "Dollar holds near 22-month high as Fed minutes show more rate hikes likely"
           ],
           "assets": {
+            "XAUUSD": "BAISSIER",
             "EURUSD": "BAISSIER",
             "GBPUSD": "BAISSIER",
             "USDJPY": "HAUSSIER"
@@ -4369,27 +4464,12 @@
           "new": false
         },
         {
-          "theme": "TAUX",
-          "title": "Hausse des rendements obligataires du Trésor",
-          "why": "Les rendements des bons du Trésor américain augmentent face aux craintes d'inflation et aux perspectives de resserrement monétaire.",
+          "theme": "TECH_IA",
+          "title": "Inquiétudes autour de l'IA et des marchés boursiers",
+          "why": "Les doutes et les incertitudes concernant l'intelligence artificielle pèsent sur les actions et font reculer les marchés boursiers.",
           "weight": 25,
           "sources": [
-            "Treasury yields rise for second day as investors brace for Fed minutes",
-            "Treasury yields jump to multi-week highs as haven demand fades, inflation worries"
-          ],
-          "assets": {
-            "XAUUSD": "BAISSIER"
-          },
-          "delta": null,
-          "new": false
-        },
-        {
-          "theme": "TECH_IA",
-          "title": "Incertitudes autour de l'intelligence artificielle et recul des actions",
-          "why": "Les marchés boursiers reculent en raison de doutes croissants sur le secteur de l'intelligence artificielle et de la baisse générale des indices.",
-          "weight": 20,
-          "sources": [
-            "Stock Market Today, Dec. 30: Markets Slide, but Cybersecurity Stocks Gain",
+            "Stocks dip, dollar stands tall as AI worries loom over 2027",
             "Stocks drop as AI uncertainty mounts"
           ],
           "assets": {
@@ -4399,15 +4479,32 @@
           "new": false
         },
         {
+          "theme": "GEOPOLITIQUE",
+          "title": "Tensions géopolitiques et douanes",
+          "why": "Trump envisage de nouvelles frappes contre l'Iran et impose des tarifs douaniers, ce qui accroît les risques géopolitiques.",
+          "weight": 20,
+          "sources": [
+            "Trump weighs fresh Iran strikes as Hormuz tensions threaten escalation - report",
+            "Trump imposes 15% tariff on refined copper imports from January 1"
+          ],
+          "assets": {
+            "XAUUSD": "HAUSSIER"
+          },
+          "delta": null,
+          "new": false
+        },
+        {
           "theme": "CRYPTO",
-          "title": "Évolutions et régulations sur le marché des cryptomonnaies",
-          "why": "Le Bitcoin se maintient autour de 48 000 dollars malgré un contexte de durcissement monétaire et de nouvelles réglementations locales.",
+          "title": "Rebond du Bitcoin et sécurité quantique",
+          "why": "Le Bitcoin progresse et repasse au-dessus de certains seuils alors que les développeurs se concentrent sur la sécurité quantique.",
           "weight": 15,
           "sources": [
-            "Crypto ATMs must leave the Land of 10,000 Lakes",
-            "AsiaStrategy Opens Door to Merger With Bitcoin Lender SALT"
+            "Bitcoin Climbs To 26-Day High As Developers Draw The Line On Quantum Security",
+            "Bitcoin Just Recovered Above $50,000. Here’s Why"
           ],
-          "assets": {},
+          "assets": {
+            "BTCUSD": "HAUSSIER"
+          },
           "delta": null,
           "new": false
         }
@@ -4415,66 +4512,66 @@
       "biases": {
         "XAUUSD": {
           "dir": "BAISSIER",
-          "conviction": 70,
+          "conviction": 65,
           "drivers": [
-            "Rendements obligataires élevés",
-            "Dollar fort soutenu par la Fed",
-            "Anticipations de taux directeurs plus restrictifs"
+            "Dollar fort soutenu par les perspectives hawkish de la Fed",
+            "Hausse des rendements obligataires",
+            "Quatrième perte mensuelle consécutive pour l'or"
           ],
-          "risk": "Un retournement surprise des rendements obligataires à la baisse"
+          "risk": "Escalade majeure au Moyen-Orient provoquant un afflux massif vers les valeurs refuges."
         },
         "NAS100": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 60,
           "drivers": [
-            "Incertitudes persistantes sur la tech et l'IA",
-            "Repli général des marchés actions",
-            "Conditions de financement plus strictes"
+            "Inquiétudes persistantes sur le secteur de l'IA",
+            "Hausse des taux et conditions monétaires plus strictes",
+            "Climat général de prudence sur les actions"
           ],
-          "risk": "Une publication de résultats d'entreprises technologiques meilleure que prévu"
+          "risk": "Publication de résultats technologiques meilleurs que prévu."
         },
         "BTCUSD": {
-          "dir": "NEUTRE",
-          "conviction": 50,
+          "dir": "HAUSSIER",
+          "conviction": 60,
           "drivers": [
-            "Résistance du prix au-dessus de 48 000 USD",
-            "Pression macroéconomique liée à la Fed",
-            "Facteurs réglementaires contradictoires"
+            "Le Bitcoin repasse au-dessus de 50 000 dollars",
+            "Progrès sur la sécurité quantique salués par les développeurs",
+            "Dynamique technique de court terme favorable"
           ],
-          "risk": "Une cassure nette des supports clés en raison du resserrement monétaire"
+          "risk": "Resserrement réglementaire imprévu ou aversion globale au risque sur les marchés."
         },
         "EURUSD": {
           "dir": "BAISSIER",
-          "conviction": 75,
+          "conviction": 65,
           "drivers": [
             "Dollar proche de ses plus hauts de 22 mois",
-            "Minutes de la Fed orientées vers de nouvelles hausses",
+            "Minutes de la Fed orientées vers de nouvelles hausses de taux",
             "Affaiblissement des devises face au billet vert"
           ],
-          "risk": "Des indicateurs macroéconomiques américains décevants forçant la Fed à faire une pause"
+          "risk": "Données d'inflation en zone euro surprenant fortement à la hausse."
         },
         "GBPUSD": {
           "dir": "BAISSIER",
-          "conviction": 75,
+          "conviction": 65,
           "drivers": [
-            "Livre sterling au plus bas sur 52 semaines",
+            "Livre sterling touchant un plus bas de 52 semaines",
             "Rallye du dollar américain soutenu par la Fed",
-            "Pari des investisseurs sur de nouvelles hausses de taux aux US"
+            "Paris sur les hausses de taux aux États-Unis"
           ],
-          "risk": "Un indicateur d'inflation britannique surprenant à la hausse"
+          "risk": "Indicateurs macroéconomiques britanniques nettement supérieurs aux attentes."
         },
         "USDJPY": {
           "dir": "HAUSSIER",
-          "conviction": 70,
+          "conviction": 60,
           "drivers": [
-            "Raffermissement général du dollar",
-            "Écart de taux favorable aux États-Unis",
-            "Minutes de la Fed hawkish"
+            "Force généralisée du dollar américain",
+            "Rendements du Trésor à des niveaux élevés",
+            "Politique de la Fed jugée plus restrictive"
           ],
-          "risk": "Une intervention des autorités japonaises sur le marché des changes"
+          "risk": "Intervention verbale ou physique des autorités japonaises sur le yen."
         }
       }
     },
-    "last_try": "2026-12-31T00:10:51.024554+00:00"
+    "last_try": "2026-12-31T03:52:15.220532+00:00"
   }
 }
