@@ -173,7 +173,12 @@ def parse_event_date(raw_date):
     return None
 
 
+CALENDAR_OK = True  # faux si la source du calendrier n'a pas répondu à ce passage
+
+
 def get_news_and_calendar():
+    global CALENDAR_OK
+    CALENDAR_OK = False
     headlines = []
     now_utc = datetime.now(timezone.utc)
     cutoff = now_utc - timedelta(hours=NEWS_MAX_AGE_HOURS)
@@ -208,7 +213,9 @@ def get_news_and_calendar():
     try:
         r = requests.get("https://nfs.faireconomy.media/ff_calendar_thisweek.json", timeout=10)
         if r.status_code == 200:
-            for ev in r.json():
+            rows = r.json()
+            CALENDAR_OK = isinstance(rows, list) and len(rows) > 0
+            for ev in rows:
                 if not isinstance(ev, dict):
                     continue
                 ev_time = parse_event_date(ev.get("date"))
@@ -2033,6 +2040,7 @@ def run_engine(
             "version": "2.0",
             "headlines": headlines,
             "events": events,
+            "calendar_ok": CALENDAR_OK,
             "updated_at": now_utc.isoformat(),
             "generated_at": payload.get("generated_at"),
             "regime": payload.get("regime"),

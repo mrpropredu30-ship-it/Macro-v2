@@ -183,7 +183,7 @@ def load_cot(status):
         except Exception as exc:
             print(f"COT {sym} : indisponible ({exc})")
     status["Positions des traders (COT)"] = (
-        f"{len(out)}/6 actifs, dernier rapport connu depuis le "
+        f"{len(out)}/6 actifs, dernier rapport utilisable à partir du "
         f"{max(v['net'].index[-1] for v in out.values()):%d/%m/%Y}" if out else "indisponible à ce passage")
     return out
 
@@ -862,7 +862,7 @@ def watcher(frames, now):
     synth = data.get("ai_synthesis") or {}
     lab = ia.get("lab") or {}
     return {"time": now.isoformat(), "regime": data.get("regime"), "macro": data.get("macro") or {},
-            "events": events[:12], "news": [h.get("title", "") for h in (data.get("headlines") or [])[:8]],
+            "events": events[:12], "calendar_ok": data.get("calendar_ok"), "news": [h.get("title", "") for h in (data.get("headlines") or [])[:8]],
             "synthese": str(synth.get("summary", ""))[:600], "actifs": assets,
             "terminal_maj": data.get("updated_at"),
             "ia": {"appris": ia.get("learned", 0), "variantes": len(lab.get("trials", {}))},
@@ -989,8 +989,10 @@ def suggestions(mem, snapshot, report, frames, stats, now):
         add("Veilleur", "Prix indisponibles : " + ", ".join(missing))
     if snapshot["terminal_maj"] and now - pd.Timestamp(snapshot["terminal_maj"]) > pd.Timedelta(hours=3):
         add("Veilleur", "Le terminal principal n'a pas été mis à jour depuis plus de 3 h : vérifier son workflow.")
-    if not snapshot["events"]:
-        add("Veilleur", "Calendrier économique vide : vérifier sa source.")
+    if snapshot.get("calendar_ok") is False:
+        add("Veilleur", "Calendrier économique injoignable : vérifier sa source. Les annonces ne bloquent plus les trades.")
+    elif not snapshot["events"]:
+        add("Veilleur", "Aucune annonce majeure dans les 72 h au calendrier de la semaine.")
     refused = [t for t in mem["paper"]["trades"] if not t["taken"] and not t.get("cand") and t["r"] is not None]
     if len(refused) >= 30:
         mean = np.mean([t["r"] for t in refused])
