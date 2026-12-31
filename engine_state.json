@@ -4082,7 +4082,7 @@
       "entered_at": "2026-12-31T16:50:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-31T22:11:45.385668+00:00",
+      "last_eval_at": "2026-12-31T23:10:19.524329+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 67,
@@ -4544,11 +4544,21 @@
           "CROISSANCE": 20,
           "CRYPTO": 10
         }
+      },
+      {
+        "at": "2026-12-31T23:10:19.524329+00:00",
+        "weights": {
+          "FED": 35,
+          "DOLLAR": 25,
+          "GEOPOLITIQUE": 20,
+          "CROISSANCE": 10,
+          "CRYPTO": 10
+        }
       }
     ],
     "reading": {
-      "at": "2026-12-31T20:12:43.996132+00:00",
-      "model": "gemini-3.5-flash-lite",
+      "at": "2026-12-31T23:10:19.524329+00:00",
+      "model": "gemini-3.8-flash",
       "sources": {
         "Terminal": 12,
         "FXStreet": 0,
@@ -4560,46 +4570,67 @@
       "topics": [
         {
           "theme": "FED",
-          "title": "Hausse des taux et perspectives agressives de la Fed",
-          "why": "Les minutes de la Fed et les anticipations de hausse des taux soutiennent le dollar et pèsent sur les actifs risqués.",
-          "weight": 40,
+          "title": "Minutes FOMC agressives et anticipations de nouvelles hausses",
+          "why": "Les minutes de la Réserve fédérale révèlent une orientation résolument hawkish avec la probabilité de hausses de taux supplémentaires, propulsant le rendement du Trésor à 10 ans au-delà de 5%.",
+          "weight": 35,
           "sources": [
-            "Fed injects $20.5 billion in repo facility ahead of year-end",
-            "Traders expect three Fed rate hikes by June as inflation risks rise",
-            "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots"
+            "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots",
+            "Dollar holds near 22-month high as Fed minutes show more rate hikes likely",
+            "Minutes of the Federal Open Market Committee, December 8-9, 2026"
           ],
           "assets": {
             "XAUUSD": "BAISSIER",
-            "USDJPY": "HAUSSIER"
+            "NAS100": "BAISSIER",
+            "USDJPY": "HAUSSIER",
+            "EURUSD": "BAISSIER"
           },
           "new": false,
-          "delta": 0
+          "delta": -5
         },
         {
           "theme": "DOLLAR",
-          "title": "Domination et force record du dollar",
-          "why": "Le dollar enregistre sa meilleure année depuis des années, soutenu par les anticipations de resserrement monétaire.",
-          "weight": 30,
+          "title": "Le dollar américain domine et atteint des sommets pluriannuels",
+          "why": "Soutenu par la posture stricte de la Fed, le billet vert enregistre sa plus forte progression annuelle depuis 2014 et évolue près de ses plus hauts de 22 mois face à l'euro et la livre.",
+          "weight": 25,
           "sources": [
-            "Dollar posts best year in a decade",
-            "Breaking down the dollar’s future as the world’s leading currency",
-            "Dollar closes out best year since 2015 as Fed hike bets swamp euro, pound"
+            "Dollar closes out best year since 2014 as Fed hike bets swamp euro, pound",
+            "Sterling today: Pound heads for worst year since 2022 as dollar dominates",
+            "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes"
           ],
           "assets": {
             "EURUSD": "BAISSIER",
-            "GBPUSD": "BAISSIER"
+            "GBPUSD": "BAISSIER",
+            "USDJPY": "HAUSSIER",
+            "XAUUSD": "BAISSIER"
+          },
+          "new": true,
+          "delta": null
+        },
+        {
+          "theme": "GEOPOLITIQUE",
+          "title": "Nouvelle offensive protectionniste américaine sur le cuivre et l'automobile",
+          "why": "L'administration Trump intensifie les tensions commerciales en relevant les droits de douane sur les véhicules canadiens à 35% et en imposant une taxe de 15% sur les importations de cuivre raffiné.",
+          "weight": 20,
+          "sources": [
+            "US raises tariff on Canadian passenger vehicles to 35% from 25%",
+            "Trump hits refined copper imports with 15% tariff",
+            "Reaction to US imposing import tariffs on refined copper"
+          ],
+          "assets": {
+            "NAS100": "BAISSIER",
+            "EURUSD": "BAISSIER"
           },
           "new": true,
           "delta": null
         },
         {
           "theme": "CROISSANCE",
-          "title": "Tensions sur les actions et craintes liées à l'IA",
-          "why": "Les marchés d'actions peinent face aux taux élevés et aux inquiétudes concernant l'intelligence artificielle.",
-          "weight": 20,
+          "title": "Chute des indices boursiers américains sous le poids des taux et des tarifs",
+          "why": "Wall Street termine l'année en nette baisse pour la quatrième séance consécutive, plombée par les rendements obligataires élevés et le retour des barrières tarifaires.",
+          "weight": 10,
           "sources": [
-            "Equities stumble towards their weakest year since 2022 as AI worries, rate hikes weigh",
-            "Sector Update: Financial Stocks Fall in Afternoon Trading"
+            "Stock Market Today, Dec. 31: Dow, S&P 500, and Nasdaq Tumble as Oil Surges and Copper Tariffs Shake Wall Street on 2026's Final Trading Day",
+            "US stocks stumble to end 2026, down for fourth straight day"
           ],
           "assets": {
             "NAS100": "BAISSIER"
@@ -4609,13 +4640,12 @@
         },
         {
           "theme": "CRYPTO",
-          "title": "Baisse du bitcoin et piratages records",
-          "why": "Le bitcoin subit une forte correction annuelle aggravée par des volumes de vol records.",
+          "title": "Le Bitcoin casse le support psychologique des 50 000 dollars",
+          "why": "Dans un climat d'aversion au risque et de remontée des taux réels, le marché des cryptomonnaies faiblit avec un Bitcoin retombé sous le seuil des 50 000 $.",
           "weight": 10,
           "sources": [
-            "CryptoQuant Sees $99,000 Bitcoin in 2027, but Key Factors Could Shape Its Path",
-            "Bitcoin Plunged 42% In 2026. Then Crypto Thieves Stole A Record $10 Billion, And AI Could Make Things Worse In 2027.",
-            "Crypto hackers stole record $10B in 2026 as AI fears, rising rates weigh on Bitcoin"
+            "Crypto Market Today, Dec. 31: Bitcoin's Rally Fizzles as Prices Slip Below $50,000. Can Crypto Rebound in 2027?",
+            "Bitcoin Fell Below $50,000. I Still Think It Will Top $100K by the End of 2027."
           ],
           "assets": {
             "BTCUSD": "BAISSIER"
@@ -4627,66 +4657,66 @@
       "biases": {
         "XAUUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 75,
           "drivers": [
-            "Hausse des taux de la Fed",
-            "Rendements obligataires élevés",
-            "Force du dollar"
+            "Rendement US10Y au-dessus de 5,2%",
+            "Dollar fort proche de ses sommets",
+            "Minutes hawkish de la Fed"
           ],
-          "risk": "Inflexion dovish imprévue de la Fed"
+          "risk": "Afflux vers les valeurs refuges en cas d'escalade des tensions commerciales"
         },
         "NAS100": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 75,
           "drivers": [
-            "Pression des taux directeurs",
-            "Inquiétudes sur la valorisation de la tech",
-            "Hausse du rendement du 10 ans"
+            "Pression des taux longs au plus haut",
+            "Impact direct des nouveaux tarifs douaniers",
+            "Quatre séances consécutives de repli"
           ],
-          "risk": "Baisse surprise des taux ou détente obligataire"
+          "risk": "Rachats techniques opportunistes en début d'année"
         },
         "BTCUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 70,
           "drivers": [
-            "Climat macroéconomique restrictif",
-            "Piratages et craintes de régulation",
-            "Baisse des actifs risqués"
+            "Cassure du seuil des 50 000 $",
+            "Contexte d'aversion au risque",
+            "Concurrence des rendements sans risque élevés"
           ],
-          "risk": "Appétit soudain pour le risque sur les cryptos"
+          "risk": "Rebond technique rapide sur support psychologique"
         },
         "EURUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 75,
           "drivers": [
-            "Force exceptionnelle du dollar",
-            "Paris sur de nouvelles hausses de taux aux USA",
-            "Divergence monétaire"
+            "Dollar au plus haut de 22 mois",
+            "Divergence de politique monétaire pro-Fed",
+            "Menaces tarifaires pesant sur le commerce mondial"
           ],
-          "risk": "Statistiques macro en zone euro meilleures que prévu"
+          "risk": "Prises de bénéfices sur le dollar en début de nouvelle année"
         },
         "GBPUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 75,
           "drivers": [
-            "Dominance du dollar",
-            "Faiblesse de la livre sterling",
-            "Resserrement de la Fed"
+            "Dollar dominant sur l'ensemble du Forex",
+            "Pire année pour la livre depuis 2022",
+            "Attentes de hausses de taux aux États-Unis"
           ],
-          "risk": "Données d'inflation britannique surprenant à la hausse"
+          "risk": "Survente à court terme entraînant une correction technique"
         },
         "USDJPY": {
           "dir": "HAUSSIER",
-          "conviction": 60,
+          "conviction": 75,
           "drivers": [
-            "Hausse des rendements obligataires américains",
-            "Force globale du dollar",
-            "Politique monétaire restrictive de la Fed"
+            "Flambée du rendement US10Y à 5,20%",
+            "Écart de taux nettement favorable au dollar",
+            "Vigueur généralisée du billet vert"
           ],
-          "risk": "Intervention des autorités japonaises sur les devises"
+          "risk": "Intervention verbale ou directe des autorités financières japonaises"
         }
       }
     },
-    "last_try": "2026-12-31T20:12:43.996132+00:00"
+    "last_try": "2026-12-31T23:10:19.524329+00:00"
   }
 }
