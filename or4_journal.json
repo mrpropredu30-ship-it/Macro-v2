@@ -1,6 +1,6 @@
 {
  "start_day": "2026-12-17",
- "checked": "31/12/2026 01:20 UTC",
+ "checked": "31/12/2026 03:06 UTC",
  "trades": [
   {
    "strat": "gap",
@@ -9,6 +9,16 @@
    "entry": "2026-12-18",
    "exit": "2026-12-18",
    "bps": -86.47141812863546,
+   "status": "closed",
+   "label": "Gap suivi (6 indices)"
+  },
+  {
+   "strat": "gap",
+   "asset": "FTSE 100",
+   "side": 1,
+   "entry": "2026-12-30",
+   "exit": "2026-12-30",
+   "bps": -0.35586224320227444,
    "status": "closed",
    "label": "Gap suivi (6 indices)"
   },
@@ -84,6 +94,16 @@
   },
   {
    "strat": "night",
+   "asset": "CAC 40",
+   "side": 1,
+   "entry": "2026-12-29",
+   "exit": "2026-12-30",
+   "bps": 10.291808082165456,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
    "asset": "DAX",
    "side": 1,
    "entry": "2026-12-17",
@@ -144,6 +164,16 @@
   },
   {
    "strat": "night",
+   "asset": "DAX",
+   "side": 1,
+   "entry": "2026-12-29",
+   "exit": "2026-12-30",
+   "bps": 15.947260928772302,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
    "asset": "FTSE 100",
    "side": 1,
    "entry": "2026-12-17",
@@ -199,6 +229,16 @@
    "entry": "2026-12-24",
    "exit": "2026-12-29",
    "bps": -1.5428780398620816,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "FTSE 100",
+   "side": 1,
+   "entry": "2026-12-29",
+   "exit": "2026-12-30",
+   "bps": -0.8124757320351321,
    "status": "closed",
    "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
   },
@@ -359,6 +399,16 @@
    "entry": "2026-12-28",
    "exit": "2026-12-29",
    "bps": 56.04124340786254,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "Nikkei",
+   "side": 1,
+   "entry": "2026-12-29",
+   "exit": "2026-12-30",
+   "bps": -33.48490110288505,
    "status": "closed",
    "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
   },
