@@ -3829,7 +3829,7 @@
       "entered_at": null,
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2026-12-30T23:37:21.957133+00:00",
+      "last_eval_at": "2026-12-31T00:10:51.024554+00:00",
       "entry_context": {
         "regime": "Tendance baissière dominante",
         "confidence_score": 82,
@@ -4223,7 +4223,8 @@
     }
   ],
   "pilote": {
-    "journal": [
+    "version": 2,
+    "archive": [
       {
         "at": "2026-12-30T23:37:21.957133+00:00",
         "sym": "XAUUSD",
@@ -4279,30 +4280,104 @@
         "result": null
       }
     ],
+    "journal": [
+      {
+        "at": "2026-12-31T00:10:51.024554+00:00",
+        "sym": "XAUUSD",
+        "dir": -1,
+        "conviction": 70,
+        "price": 3534.5,
+        "momentum": -1,
+        "result": null
+      },
+      {
+        "at": "2026-12-31T00:10:51.024554+00:00",
+        "sym": "NAS100",
+        "dir": -1,
+        "conviction": 65,
+        "price": 27807.25,
+        "momentum": -1,
+        "result": null
+      },
+      {
+        "at": "2026-12-31T00:10:51.024554+00:00",
+        "sym": "EURUSD",
+        "dir": -1,
+        "conviction": 75,
+        "price": 1.0599957704544067,
+        "momentum": -1,
+        "result": null
+      },
+      {
+        "at": "2026-12-31T00:10:51.024554+00:00",
+        "sym": "GBPUSD",
+        "dir": -1,
+        "conviction": 75,
+        "price": 1.2699863910675049,
+        "momentum": -1,
+        "result": null
+      },
+      {
+        "at": "2026-12-31T00:10:51.024554+00:00",
+        "sym": "USDJPY",
+        "dir": 1,
+        "conviction": 70,
+        "price": 162.40199279785156,
+        "momentum": -1,
+        "result": null
+      }
+    ],
     "history": [
       {
-        "at": "2026-12-30T23:37:21.957133+00:00",
+        "at": "2026-12-31T00:10:51.024554+00:00",
         "weights": {
-          "FED": 35,
-          "TECH_IA": 35,
-          "CRYPTO": 30
+          "FED": 40,
+          "TAUX": 25,
+          "TECH_IA": 20,
+          "CRYPTO": 15
         }
       }
     ],
     "reading": {
-      "at": "2026-12-30T23:37:21.957133+00:00",
+      "at": "2026-12-31T00:10:51.024554+00:00",
       "model": "gemini-3.5-flash-lite",
+      "sources": {
+        "Terminal": 12,
+        "FXStreet": 0,
+        "Investing Forex": 8,
+        "Fed décisions": 1,
+        "Fed discours": 0,
+        "BCE": 0
+      },
       "topics": [
         {
           "theme": "FED",
-          "title": "La Fed signale de nouvelles difficultés pour les marchés",
-          "why": "Les déclarations de la Fed pèsent sur le moral des investisseurs, maintenant une pression baissière générale.",
-          "weight": 35,
+          "title": "Minutes de la Fed et perspectives de hausse des taux",
+          "why": "Les minutes de la Fed montrent des signaux de douleur supplémentaire et des anticipations de nouvelles hausses de taux, renforçant le dollar et pesant sur les autres devises.",
+          "weight": 40,
           "sources": [
-            "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead"
+            "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead",
+            "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes",
+            "Dollar holds near 22-month high as Fed minutes show more rate hikes likely"
           ],
           "assets": {
-            "NAS100": "BAISSIER",
+            "EURUSD": "BAISSIER",
+            "GBPUSD": "BAISSIER",
+            "USDJPY": "HAUSSIER"
+          },
+          "delta": null,
+          "new": false
+        },
+        {
+          "theme": "TAUX",
+          "title": "Hausse des rendements obligataires du Trésor",
+          "why": "Les rendements des bons du Trésor américain augmentent face aux craintes d'inflation et aux perspectives de resserrement monétaire.",
+          "weight": 25,
+          "sources": [
+            "Treasury yields rise for second day as investors brace for Fed minutes",
+            "Treasury yields jump to multi-week highs as haven demand fades, inflation worries"
+          ],
+          "assets": {
             "XAUUSD": "BAISSIER"
           },
           "delta": null,
@@ -4310,9 +4385,9 @@
         },
         {
           "theme": "TECH_IA",
-          "title": "Incertitude autour de l'intelligence artificielle et recul des actions",
-          "why": "Les marchés boursiers reculent en raison des doutes croissants sur le secteur technologique et l'IA.",
-          "weight": 35,
+          "title": "Incertitudes autour de l'intelligence artificielle et recul des actions",
+          "why": "Les marchés boursiers reculent en raison de doutes croissants sur le secteur de l'intelligence artificielle et de la baisse générale des indices.",
+          "weight": 20,
           "sources": [
             "Stock Market Today, Dec. 30: Markets Slide, but Cybersecurity Stocks Gain",
             "Stocks drop as AI uncertainty mounts"
@@ -4325,16 +4400,14 @@
         },
         {
           "theme": "CRYPTO",
-          "title": "Le Bitcoin résiste malgré un contexte prudent",
-          "why": "Le Bitcoin se maintient au-dessus de 48 000 dollars malgré la prudence générale des marchés financiers.",
-          "weight": 30,
+          "title": "Évolutions et régulations sur le marché des cryptomonnaies",
+          "why": "Le Bitcoin se maintient autour de 48 000 dollars malgré un contexte de durcissement monétaire et de nouvelles réglementations locales.",
+          "weight": 15,
           "sources": [
-            "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead",
-            "ZEC Climbs Toward $1000 on ETF Inflows and Post-Quantum Upgrades"
+            "Crypto ATMs must leave the Land of 10,000 Lakes",
+            "AsiaStrategy Opens Door to Merger With Bitcoin Lender SALT"
           ],
-          "assets": {
-            "BTCUSD": "HAUSSIER"
-          },
+          "assets": {},
           "delta": null,
           "new": false
         }
@@ -4342,66 +4415,66 @@
       "biases": {
         "XAUUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 70,
           "drivers": [
-            "Tendance technique baissière",
-            "Pression de la Fed",
-            "Hausse de la volatilité VIX"
+            "Rendements obligataires élevés",
+            "Dollar fort soutenu par la Fed",
+            "Anticipations de taux directeurs plus restrictifs"
           ],
-          "risk": "Rebond inattendu sur les métaux précieux"
+          "risk": "Un retournement surprise des rendements obligataires à la baisse"
         },
         "NAS100": {
           "dir": "BAISSIER",
           "conviction": 65,
           "drivers": [
-            "Incertitudes sur l'intelligence artificielle",
-            "Repli général des marchés d'actions",
-            "Tendance baissière technique"
+            "Incertitudes persistantes sur la tech et l'IA",
+            "Repli général des marchés actions",
+            "Conditions de financement plus strictes"
           ],
-          "risk": "Intervention ou pivot rapide de la Fed"
+          "risk": "Une publication de résultats d'entreprises technologiques meilleure que prévu"
         },
         "BTCUSD": {
-          "dir": "HAUSSIER",
-          "conviction": 60,
+          "dir": "NEUTRE",
+          "conviction": 50,
           "drivers": [
-            "Maintien au-dessus des 48 000 dollars",
-            "Flux positifs sur certains actifs cryptos",
-            "Résistance face aux marchés traditionnels"
+            "Résistance du prix au-dessus de 48 000 USD",
+            "Pression macroéconomique liée à la Fed",
+            "Facteurs réglementaires contradictoires"
           ],
-          "risk": "Cassure des supports clés en cas de risk-off généralisé"
+          "risk": "Une cassure nette des supports clés en raison du resserrement monétaire"
         },
         "EURUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 75,
           "drivers": [
-            "Force du dollar américain",
-            "Tendance technique baissière",
-            "Contexte macroéconomique prudent"
+            "Dollar proche de ses plus hauts de 22 mois",
+            "Minutes de la Fed orientées vers de nouvelles hausses",
+            "Affaiblissement des devises face au billet vert"
           ],
-          "risk": "Données économiques européennes meilleures que prévu"
+          "risk": "Des indicateurs macroéconomiques américains décevants forçant la Fed à faire une pause"
         },
         "GBPUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 75,
           "drivers": [
-            "Dollar fort",
-            "Tendance technique baissière",
-            "Aversion au risque"
+            "Livre sterling au plus bas sur 52 semaines",
+            "Rallye du dollar américain soutenu par la Fed",
+            "Pari des investisseurs sur de nouvelles hausses de taux aux US"
           ],
-          "risk": "Reprise inattendue de la livre sterling"
+          "risk": "Un indicateur d'inflation britannique surprenant à la hausse"
         },
         "USDJPY": {
           "dir": "HAUSSIER",
-          "conviction": 60,
+          "conviction": 70,
           "drivers": [
-            "Tendance technique haussière",
-            "Résilience du dollar",
-            "Rendements obligataires élevés"
+            "Raffermissement général du dollar",
+            "Écart de taux favorable aux États-Unis",
+            "Minutes de la Fed hawkish"
           ],
-          "risk": "Intervention des autorités japonaises sur le change"
+          "risk": "Une intervention des autorités japonaises sur le marché des changes"
         }
       }
     },
-    "last_try": "2026-12-30T23:37:21.957133+00:00"
+    "last_try": "2026-12-31T00:10:51.024554+00:00"
   }
 }
