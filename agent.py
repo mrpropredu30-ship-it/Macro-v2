@@ -1361,6 +1361,11 @@ def repair_html(lab):
 
 
 def page(mem, snap, report, ideas, stats, now):
+    # traductions des titres (faites par le terminal), gardées pour les décisions anciennes
+    titres = mem.setdefault("titres_fr", {})
+    titres.update(read_json("data.json").get("titles_fr") or {})
+    for vieux in list(titres)[:-1000]:
+        del titres[vieux]
     lab, book = mem["lab"], mem["paper"]
     boxes = ""
     for k, v in snap["macro"].items():
@@ -1415,7 +1420,7 @@ def page(mem, snap, report, ideas, stats, now):
                       f'<p class="n">{when(t["time"])} · SL {t["sl"]:.5g} · TP {t["tp"]:.5g}</p>'
                       f'<p>{"Pris (papier)" if t["taken"] else "Refusé : " + esc(t["reason"])} · <b>{result}</b></p>'
                       f'<details><summary class="n">Contexte de la décision</summary><p class="n">{esc(ctx.get("regime"))}<br>'
-                      f'{esc(" | ".join(ctx.get("news", [])[:3]))}</p></details>')
+                      f'{esc(" | ".join(titres.get(x, x) for x in ctx.get("news", [])[:3]))}</p></details>')
     if not trades:
         paper += card('<p class="n">Aucun signal pour le moment.</p>')
 
@@ -1426,7 +1431,7 @@ def page(mem, snap, report, ideas, stats, now):
 
     events = "".join(card(f'<div class="row"><b>{esc(x["titre"])}</b>{pill(x["devise"])}</div>'
                           f'<p class="n">{when(x["date"])}</p>') for x in snap["events"])
-    news = events + "".join(card(f"<p>{esc(x)}</p>") for x in snap["news"])
+    news = events + "".join(card(f"<p>{esc(titres.get(x, x))}</p>") for x in snap["news"])
     news = news or card('<p class="n">Aucune actualité.</p>')
 
     advice = "".join(card(f'<h3>{esc(w)}</h3><p>{esc(t)}</p>') for w, t in ideas)

@@ -1577,7 +1577,7 @@
       } else {
         hList.innerHTML = headlines.map((h) => `
           <div class="news-item">
-            <div class="news-title">${esc(h.title)}</div>
+            <div class="news-title">${esc(h.title_fr || h.title)}</div>
             <div class="news-meta">${esc(h.published || "")} • ${esc(h.source || "")}</div>
           </div>
         `).join("");

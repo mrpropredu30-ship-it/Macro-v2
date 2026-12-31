@@ -6138,62 +6138,74 @@
     {
       "title": "Bitcoin just hit a 26-day high",
       "published": "31/12 11:02 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "Le bitcoin vient d'atteindre son plus haut depuis 26 jours"
     },
     {
       "title": "Outflows, Iran war end Indian shares’ 11-year winning streak; earnings brighten 2027 outlook",
       "published": "31/12 11:00 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "Sorties de capitaux et guerre en Iran stoppent 11 ans de hausse des actions indiennes ; les résultats éclaircissent 2027"
     },
     {
       "title": "Bitcoin Climbs Back Above $51,000 Hours After Fed Minutes Point to More Rate Hikes",
       "published": "31/12 10:45 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "Le bitcoin repasse au-dessus de 51 000 $ quelques heures après des minutes de la Fed annonçant d'autres hausses de taux"
     },
     {
       "title": "Bitcoin Heads Into 2027 Facing Its First Back-To-Back Annual Losses — Why This Year Was So Brutal",
       "published": "31/12 10:16 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "Le bitcoin aborde 2027 après, pour la première fois, deux années de baisse d'affilée : pourquoi 2026 a été si rude"
     },
     {
       "title": "Markets in 2026: Bombs, bonds and bots",
       "published": "31/12 09:48 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "Les marchés en 2026 : bombes, obligations et robots"
     },
     {
       "title": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch",
       "published": "31/12 09:22 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "Wall Street en a-t-elle fini avec le bitcoin ? 7,4 milliards $ ont quitté les ETF en 2026, avec une nuance"
     },
     {
       "title": "Coinbase CEO Sees Bitcoin At $400,000 By 2030 — Now His Own Strategist Warns The Rally Could Take Years",
       "published": "31/12 09:13 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "Le patron de Coinbase voit le bitcoin à 400 000 $ en 2030 ; son propre stratégiste prévient que la hausse pourrait prendre des années"
     },
     {
       "title": "IAMGOLD (TSX:IMG) Stock May Be Below Fair Value After Gold Project Stake",
       "published": "31/12 09:07 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "L'action IAMGOLD pourrait être sous sa juste valeur après une prise de participation dans un projet aurifère"
     },
     {
       "title": "Riot Platforms (RIOT) Stock Looks Overvalued On Extended Credit Line News",
       "published": "31/12 09:07 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "L'action Riot Platforms paraît surévaluée après la prolongation de sa ligne de crédit"
     },
     {
       "title": "Fed hawkishness, Iran tensions and copper tariffs - What’s moving markets",
       "published": "31/12 09:01 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "Fermeté de la Fed, tensions avec l'Iran et droits sur le cuivre : ce qui fait bouger les marchés"
     },
     {
       "title": "Nativo Resources jumps as first cash lands for Peruvian gold plant",
       "published": "31/12 08:54 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "Nativo Resources bondit avec les premiers encaissements de son usine d'or au Pérou"
     },
     {
       "title": "China passes financial law to boost investor protections, curb illegal activity",
       "published": "31/12 08:53 UTC",
-      "source": "Macro/Market"
+      "source": "Macro/Market",
+      "title_fr": "La Chine adopte une loi financière pour mieux protéger les investisseurs et freiner les activités illégales"
     }
   ],
   "events": [],
@@ -6432,5 +6444,30 @@
       "AUTRE": "Autre"
     }
   },
-  "calendar_ok": true
+  "calendar_ok": true,
+  "titles_fr": {
+    "China extends tariff suspensions on Canadian farm, seafood goods through 2028": "La Chine prolonge jusqu'en 2028 la suspension de droits de douane sur les produits agricoles et de la mer canadiens",
+    "China’s factory slump persists in December as demand sags": "En Chine, le repli de l'industrie se poursuit en décembre avec une demande en berne",
+    "Stocks dip, dollar stands tall as AI worries loom over 2027": "Les actions reculent, le dollar reste fort, les inquiétudes sur l'IA pèsent sur 2027",
+    "Arbitrum Is Bouncing, but 3 On-Chain Signals Look Weak": "Arbitrum rebondit, mais 3 signaux de la blockchain restent faibles",
+    "Factbox-Asian financial firms tighten online controls amid cyber threats over holidays": "Les sociétés financières asiatiques renforcent leurs contrôles en ligne face aux cybermenaces des fêtes",
+    "Analysis-Wars, hacks and the AI race top investors’ 2027 geopolitical risk watchlist": "Guerres, piratages et course à l'IA en tête des risques géopolitiques surveillés par les investisseurs en 2027",
+    "Meet 2026's 3 Biggest Crypto Winners and the 3 That Crashed Hardest": "Les 3 plus grands gagnants crypto de 2026 et les 3 plus fortes chutes",
+    "Take Out Hyperliquid And Zcash, And Crypto’s 2026 Winners Look Very Different, Grayscale Data Shows": "Sans Hyperliquid ni Zcash, le palmarès crypto 2026 est très différent, selon les données de Grayscale",
+    "Bitcoin tops $51,000 as quantum-security compromise fuels year-end rally": "Le bitcoin dépasse 51 000 $, un compromis sur la sécurité quantique alimente le rallye de fin d'année",
+    "McEwen Still Aims to Double Gold Output by 2030": "McEwen vise toujours à doubler sa production d'or d'ici 2030",
+    "The Zacks Analyst Blog Highlights IBIT, FBTC,BTC and MSBT": "Le blog des analystes de Zacks met en avant IBIT, FBTC, BTC et MSBT",
+    "Bitcoin just hit a 26-day high": "Le bitcoin vient d'atteindre son plus haut depuis 26 jours",
+    "Outflows, Iran war end Indian shares’ 11-year winning streak; earnings brighten 2027 outlook": "Sorties de capitaux et guerre en Iran stoppent 11 ans de hausse des actions indiennes ; les résultats éclaircissent 2027",
+    "Bitcoin Climbs Back Above $51,000 Hours After Fed Minutes Point to More Rate Hikes": "Le bitcoin repasse au-dessus de 51 000 $ quelques heures après des minutes de la Fed annonçant d'autres hausses de taux",
+    "Bitcoin Heads Into 2027 Facing Its First Back-To-Back Annual Losses — Why This Year Was So Brutal": "Le bitcoin aborde 2027 après, pour la première fois, deux années de baisse d'affilée : pourquoi 2026 a été si rude",
+    "Markets in 2026: Bombs, bonds and bots": "Les marchés en 2026 : bombes, obligations et robots",
+    "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch": "Wall Street en a-t-elle fini avec le bitcoin ? 7,4 milliards $ ont quitté les ETF en 2026, avec une nuance",
+    "Coinbase CEO Sees Bitcoin At $400,000 By 2030 — Now His Own Strategist Warns The Rally Could Take Years": "Le patron de Coinbase voit le bitcoin à 400 000 $ en 2030 ; son propre stratégiste prévient que la hausse pourrait prendre des années",
+    "IAMGOLD (TSX:IMG) Stock May Be Below Fair Value After Gold Project Stake": "L'action IAMGOLD pourrait être sous sa juste valeur après une prise de participation dans un projet aurifère",
+    "Riot Platforms (RIOT) Stock Looks Overvalued On Extended Credit Line News": "L'action Riot Platforms paraît surévaluée après la prolongation de sa ligne de crédit",
+    "Fed hawkishness, Iran tensions and copper tariffs - What’s moving markets": "Fermeté de la Fed, tensions avec l'Iran et droits sur le cuivre : ce qui fait bouger les marchés",
+    "Nativo Resources jumps as first cash lands for Peruvian gold plant": "Nativo Resources bondit avec les premiers encaissements de son usine d'or au Pérou",
+    "China passes financial law to boost investor protections, curb illegal activity": "La Chine adopte une loi financière pour mieux protéger les investisseurs et freiner les activités illégales"
+  }
 }
