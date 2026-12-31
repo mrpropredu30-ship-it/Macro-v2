@@ -1,11 +1,11 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-31T18:13:48.869379+00:00
+Generated At (UTC): 2026-12-31T19:21:14.844438+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
-  - DXY: price=107.397 | 24h=0.42%
-  - US10Y: price=5.191 | 24h=2.59%
-  - VIX: price=19.16 | 24h=13.57%
+  - DXY: price=107.427 | 24h=0.4%
+  - US10Y: price=5.208 | 24h=3.09%
+  - VIX: price=18.54 | 24h=8.48%
 
 [Central Banks Next Meetings]
   - FED (USD): next_meeting=2027-01-27
@@ -15,11 +15,11 @@ Market Regime: Consolidation / Range
 
 [Setups]
   - XAUUSD (BULLISH): entry=3545.2 | sl=3519.4 | tp1=3583.9 | tp2=3609.7 | RR1=1.5 | score=79 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]
-  - NAS100 (BEARISH): entry=27736.5 | sl=27905.0 | tp1=27483.8 | tp2=27315.2 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
+  - NAS100 (BEARISH): entry=27714.9 | sl=27905.0 | tp1=27429.8 | tp2=27239.7 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, RESISTANCE, MACRO_POUR]
   - BTCUSD (BULLISH): entry=48839.0 | sl=47650.0 | tp1=50622.0 | tp2=51812.0 | RR1=1.5 | score=45 (delta=+0) | conf=[OTE, FVG_H1, OB, MACRO_CONTRE]
-  - EURUSD (BEARISH): entry=1.06089 | sl=1.0636 | tp1=1.05683 | tp2=1.05412 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.06086 | sl=1.0636 | tp1=1.05675 | tp2=1.05401 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
   - GBPUSD (BEARISH): entry=1.27633 | sl=1.28059 | tp1=1.26994 | tp2=1.26568 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - USDJPY (BULLISH): entry=162.295 | sl=162.037 | tp1=162.682 | tp2=162.94 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW, MACRO_POUR]
+  - USDJPY (BULLISH): entry=162.305 | sl=162.037 | tp1=162.707 | tp2=162.975 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW, MACRO_POUR]
 
 [Performance Summary]
   - Logged=19 | Closed=17 | Wins=3 | Losses=4 | Winrate=42.9%
