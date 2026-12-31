@@ -1,6 +1,6 @@
 {
  "start_day": "2026-12-17",
- "checked": "30/12/2026 23:51 UTC",
+ "checked": "31/12/2026 01:20 UTC",
  "trades": [
   {
    "strat": "gap",
@@ -274,6 +274,16 @@
   },
   {
    "strat": "night",
+   "asset": "Nasdaq",
+   "side": 1,
+   "entry": "2026-12-29",
+   "exit": "2026-12-30",
+   "bps": 12.713252916549457,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
    "asset": "Nikkei",
    "side": 1,
    "entry": "2026-12-17",
@@ -419,6 +429,16 @@
    "entry": "2026-12-28",
    "exit": "2026-12-29",
    "bps": -18.336657024516033,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "S&P 500",
+   "side": 1,
+   "entry": "2026-12-29",
+   "exit": "2026-12-30",
+   "bps": 3.3019205328763697,
    "status": "closed",
    "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
   }
