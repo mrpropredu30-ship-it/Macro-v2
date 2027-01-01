@@ -4082,7 +4082,7 @@
       "entered_at": "2026-12-31T16:50:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2027-01-01T02:54:38.595985+00:00",
+      "last_eval_at": "2027-01-01T03:54:57.469321+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 67,
@@ -4450,7 +4450,8 @@
         "conviction": 75,
         "price": 1.0599957704544067,
         "momentum": -1,
-        "result": null
+        "result": "JUSTE",
+        "exit": 1.0551862716674805
       },
       {
         "at": "2026-12-31T00:10:51.024554+00:00",
@@ -4459,7 +4460,8 @@
         "conviction": 75,
         "price": 1.2699863910675049,
         "momentum": -1,
-        "result": null
+        "result": "JUSTE",
+        "exit": 1.266688585281372
       },
       {
         "at": "2026-12-31T00:10:51.024554+00:00",
@@ -4468,7 +4470,8 @@
         "conviction": 70,
         "price": 162.40199279785156,
         "momentum": -1,
-        "result": null
+        "result": "JUSTE",
+        "exit": 162.86399841308594
       },
       {
         "at": "2026-12-31T03:52:15.220532+00:00",
