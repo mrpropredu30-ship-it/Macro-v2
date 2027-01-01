@@ -1,6 +1,6 @@
 {
  "start_day": "2026-12-17",
- "checked": "01/01/2027 16:00 UTC",
+ "checked": "01/01/2027 16:59 UTC",
  "trades": [
   {
    "strat": "gap",
