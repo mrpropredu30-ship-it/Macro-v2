@@ -1,5 +1,5 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2026-12-31T23:10:19.524329+00:00
+Generated At (UTC): 2027-01-01T00:04:19.252402+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
