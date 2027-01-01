@@ -1,5 +1,5 @@
 === QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===
-Generated At (UTC): 2027-01-01T21:36:08.978868+00:00
+Generated At (UTC): 2027-01-01T22:12:49.730438+00:00
 Market Regime: Consolidation / Range
 
 [Macro Context]
@@ -16,24 +16,27 @@ Market Regime: Consolidation / Range
 [Setups]
   - XAUUSD (BULLISH): entry=3545.2 | sl=3519.4 | tp1=3583.9 | tp2=3609.7 | RR1=1.5 | score=67 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]
   - NAS100 (BEARISH): entry=27714.9 | sl=27905.0 | tp1=27429.8 | tp2=27239.7 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - BTCUSD (BEARISH): entry=49108.0 | sl=49708.0 | tp1=48208.0 | tp2=47608.0 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
-  - EURUSD (BEARISH): entry=1.06066 | sl=1.0636 | tp1=1.05625 | tp2=1.05331 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, LIQ_ABOVE, MACRO_POUR]
+  - BTCUSD (BEARISH): entry=49020.0 | sl=49708.0 | tp1=47988.0 | tp2=47300.0 | RR1=1.5 | score=82 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
+  - EURUSD (BEARISH): entry=1.06066 | sl=1.0636 | tp1=1.05625 | tp2=1.05331 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]
   - GBPUSD (BEARISH): entry=1.27633 | sl=1.28059 | tp1=1.26994 | tp2=1.26568 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]
   - USDJPY (BULLISH): entry=162.321 | sl=162.037 | tp1=162.747 | tp2=163.031 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW, MACRO_POUR]
 
 [Performance Summary]
-  - Logged=19 | Closed=17 | Wins=3 | Losses=4 | Winrate=42.9%
+  - Logged=19 | Closed=18 | Wins=3 | Losses=5 | Winrate=37.5%
 
 [Correction Notes]
-  - Résultat cumulé : +0.25 R (1 R = le risque d'un trade).
+  - Résultat cumulé : -0.75 R (1 R = le risque d'un trade).
   - Cerveau · MACRO_POUR : +0.81 R par trade sur 4 (en observation 4/20).
-  - Cerveau · OB : +0.21 R par trade sur 6 (en observation 6/20).
   - Cerveau · LIQ_ABOVE : +0.21 R par trade sur 6 (en observation 6/20).
   - Cerveau · LIQ_BELOW : +0.06 R par trade sur 4 (en observation 4/20).
-  - Cerveau · OTE : +0.04 R par trade sur 7 (en observation 7/20).
-  - Cerveau · FVG_H1 : +0.04 R par trade sur 7 (en observation 7/20).
+  - Cerveau · OB : +0.04 R par trade sur 7 (en observation 7/20).
+  - Cerveau · OTE : -0.09 R par trade sur 8 (en observation 8/20).
+  - Cerveau · FVG_H1 : -0.09 R par trade sur 8 (en observation 8/20).
   - Cerveau · RESISTANCE : -1.00 R par trade sur 1 (en observation 1/20).
-  - Cerveau · MACRO_CONTRE : -1.00 R par trade sur 3 (en observation 3/20).
+  - Cerveau · MACRO_CONTRE : -1.00 R par trade sur 4 (en observation 4/20).
+  - Cerveau · SUPPORT : -1.00 R par trade sur 1 (en observation 1/20).
 
 [Improvement Suggestions — Review Before Any Code Change]
-  - [execution_levels] 10/17 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.
+  - [execution_levels] 10/18 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.
+  - [confluence_weighting] La confluence OTE ressort à 38% sur 8 trades. -> À discuter : vérifier si OTE est utilisée dans des zones trop larges ou bruyantes.
+  - [confluence_weighting] La confluence FVG_H1 ressort à 38% sur 8 trades. -> À discuter : vérifier si FVG_H1 est utilisée dans des zones trop larges ou bruyantes.
