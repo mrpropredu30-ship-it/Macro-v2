@@ -4082,7 +4082,7 @@
       "entered_at": "2026-12-31T16:50:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2027-01-01T20:38:14.714750+00:00",
+      "last_eval_at": "2027-01-01T21:36:08.978868+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 67,
@@ -4645,85 +4645,88 @@
           "GEOPOLITIQUE": 15,
           "DOLLAR": 15
         }
+      },
+      {
+        "at": "2027-01-01T21:36:08.978868+00:00",
+        "weights": {
+          "DOLLAR": 40,
+          "FED": 35,
+          "CRYPTO": 15,
+          "GEOPOLITIQUE": 10
+        }
       }
     ],
     "reading": {
-      "at": "2027-01-01T18:06:34.525737+00:00",
+      "at": "2027-01-01T21:36:08.978868+00:00",
       "model": "gemini-3.5-flash-lite",
       "sources": {
         "Terminal": 12,
         "FXStreet": 0,
         "Investing Forex": 8,
-        "Fed décisions": 1,
+        "Fed décisions": 0,
         "Fed discours": 0,
         "BCE": 0
       },
       "topics": [
         {
-          "theme": "FED",
-          "title": "Hausse des taux et dollar fort en fin d'année 2026",
-          "why": "Le dollar termine sa meilleure année depuis 2014 et les rendements obligataires américains dépassent 5% pour la première fois depuis 2001, portés par des paris sur les hausses de taux de la Fed et des minutes jugées hawkish.",
+          "theme": "DOLLAR",
+          "title": "Le dollar termine sa meilleure année depuis 2014",
+          "why": "Le dollar profite des anticipations de hausse des taux de la Fed et de minutes jugées hawkish.",
           "weight": 40,
           "sources": [
             "Dollar closes out best year since 2014 as Fed hike bets swamp euro, pound",
-            "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots",
+            "Breaking down the dollar’s future as the world’s leading currency",
             "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes"
           ],
           "assets": {
-            "XAUUSD": "BAISSIER",
-            "NAS100": "BAISSIER",
             "EURUSD": "BAISSIER",
             "GBPUSD": "BAISSIER",
-            "USDJPY": "HAUSSIER",
-            "BTCUSD": "BAISSIER"
+            "USDJPY": "HAUSSIER"
+          },
+          "new": false,
+          "delta": 15
+        },
+        {
+          "theme": "FED",
+          "title": "Paris sur des hausses de taux de la Fed et rendement à 10 ans élevé",
+          "why": "Les paris sur un resserrement monétaire de la Fed font monter le rendement du 10 ans au-dessus de 5% pour la fin d'année.",
+          "weight": 35,
+          "sources": [
+            "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots"
+          ],
+          "assets": {
+            "XAUUSD": "BAISSIER",
+            "NAS100": "BAISSIER"
           },
           "new": false,
           "delta": 0
         },
         {
           "theme": "CRYPTO",
-          "title": "Baisse annuelle marquée du Bitcoin en 2026",
-          "why": "Le Bitcoin clôture l'année 2026 sur une chute importante de plus de 43%, pesant sur les actions liées comme Strategy et Coinbase, malgré quelques mouvements de portefeuilles historiques.",
-          "weight": 30,
+          "title": "Début d'année difficile pour le Bitcoin et les ETF",
+          "why": "Le Bitcoin commence 2027 sous les 50 000 dollars suite à des sorties nettes records sur les ETF.",
+          "weight": 15,
           "sources": [
-            "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
-            "Is Strategy (MSTR) A Bargain After Bitcoin’s 45% Slide?",
-            "Bitcoin ends 2026 down 43.7%, its worst year since 2022"
+            "Bitcoin Starts 2027 Below $50K as ETFs Post Record $7.29B Annual Outflows"
           ],
           "assets": {
             "BTCUSD": "BAISSIER"
           },
           "new": false,
-          "delta": 20
+          "delta": 5
         },
         {
           "theme": "GEOPOLITIQUE",
-          "title": "Taxes douanières sur le cuivre raffiné aux États-Unis",
-          "why": "L'administration Trump impose de nouveaux tarifs douaniers de 15% sur les importations de cuivre raffiné, modifiant le paysage des flux commerciaux.",
-          "weight": 15,
+          "title": "Tarifs douaniers sur le cuivre raffiné",
+          "why": "Trump impose des taxes de 15% sur les importations de cuivre raffiné.",
+          "weight": 10,
           "sources": [
             "Trump hits refined copper imports with 15% tariff",
             "Reaction to US imposing import tariffs on refined copper"
           ],
           "assets": {},
-          "new": true,
-          "delta": null
-        },
-        {
-          "theme": "DOLLAR",
-          "title": "Faiblesse marquée du dollar canadien et de la livre sterling",
-          "why": "La livre sterling et le dollar canadien affichent de fortes baisses annuelles face à la domination du dollar américain en fin d'année 2026.",
-          "weight": 15,
-          "sources": [
-            "Loonie ends 2026 on a sour note, drops about 5% for the year",
-            "Sterling today: Pound heads for worst year since 2022 as dollar dominates"
-          ],
-          "assets": {
-            "EURUSD": "BAISSIER",
-            "GBPUSD": "BAISSIER"
-          },
           "new": false,
-          "delta": -15
+          "delta": -10
         }
       ],
       "biases": {
@@ -4731,64 +4734,59 @@
           "dir": "BAISSIER",
           "conviction": 65,
           "drivers": [
-            "Rendements obligataires au-dessus de 5%",
-            "Force du dollar américain",
-            "Paris sur la politique restrictive de la Fed"
+            "Dollar fort",
+            "Rendements obligataires élevés",
+            "Mauvaise performance annuelle de l'or"
           ],
-          "risk": "Baisse inattendue des taux directeurs"
+          "risk": "Baisse surprise des taux ou retournement rapide du dollar"
         },
         "NAS100": {
           "dir": "BAISSIER",
           "conviction": 60,
           "drivers": [
-            "Taux à 10 ans élevés au-dessus de 5%",
-            "Conditions financières resserrées",
-            "Pression sur les actifs risqués"
+            "Hausse des rendements obligataires au-dessus de 5%",
+            "Politique monétaire restrictive de la Fed"
           ],
-          "risk": "Rebond rapide des valeurs technologiques"
+          "risk": "Détente brutale des taux longs"
         },
         "BTCUSD": {
           "dir": "BAISSIER",
-          "conviction": 70,
+          "conviction": 60,
           "drivers": [
-            "Pire année depuis 2022 avec une baisse de plus de 43%",
-            "Pression sur les actions du secteur crypto",
-            "Réveil de portefeuilles anciens (Satoshi-era)"
+            "Sorties massives des ETF",
+            "Prix sous les 50 000 dollars"
           ],
-          "risk": "Retour massif des flux institutionnels acheteurs"
+          "risk": "Rebonds des flux institutionnels sur les ETF"
         },
         "EURUSD": {
           "dir": "BAISSIER",
-          "conviction": 70,
+          "conviction": 65,
           "drivers": [
-            "Dollar au plus haut depuis 2014",
-            "Paris sur les hausses de taux de la Fed",
-            "Faiblesse relative européenne face au billet vert"
+            "Domination du dollar",
+            "Anticipations de resserrement de la Fed"
           ],
-          "risk": "Données d'inflation en zone euro très supérieures aux attentes"
+          "risk": "Changement de ton inattendu de la BCE"
         },
         "GBPUSD": {
           "dir": "BAISSIER",
           "conviction": 65,
           "drivers": [
-            "Pire année pour la livre depuis 2022",
-            "Domination globale du dollar américain",
-            "Écart de politique monétaire avec la Fed"
+            "Force du dollar",
+            "Pire année pour la livre depuis 2022"
           ],
-          "risk": "Indicateurs macroéconomiques britanniques très solides"
+          "risk": "Données économiques britanniques nettement supérieures aux attentes"
         },
         "USDJPY": {
           "dir": "HAUSSIER",
           "conviction": 65,
           "drivers": [
-            "Rendements obligataires américains élevés",
-            "Force généralisée du dollar",
-            "Minutes de la Fed hawkish"
+            "Indice DXY fort",
+            "Écart de taux favorable au dollar"
           ],
           "risk": "Intervention des autorités japonaises sur les devises"
         }
       }
     },
-    "last_try": "2027-01-01T18:06:34.525737+00:00"
+    "last_try": "2027-01-01T21:36:08.978868+00:00"
   }
 }
