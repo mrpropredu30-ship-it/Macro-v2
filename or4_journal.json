@@ -1,6 +1,6 @@
 {
  "start_day": "2026-12-17",
- "checked": "01/01/2027 01:28 UTC",
+ "checked": "01/01/2027 03:04 UTC",
  "trades": [
   {
    "strat": "gap",
@@ -19,6 +19,16 @@
    "entry": "2026-12-30",
    "exit": "2026-12-30",
    "bps": -0.35586224320227444,
+   "status": "closed",
+   "label": "Gap suivi (6 indices)"
+  },
+  {
+   "strat": "gap",
+   "asset": "FTSE 100",
+   "side": 1,
+   "entry": "2026-12-31",
+   "exit": "2026-12-31",
+   "bps": 7.497268186480223,
    "status": "closed",
    "label": "Gap suivi (6 indices)"
   },
@@ -99,6 +109,16 @@
    "entry": "2026-12-29",
    "exit": "2026-12-30",
    "bps": 10.291808082165456,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "CAC 40",
+   "side": 1,
+   "entry": "2026-12-30",
+   "exit": "2026-12-31",
+   "bps": -45.474118509585495,
    "status": "closed",
    "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
   },
@@ -239,6 +259,16 @@
    "entry": "2026-12-29",
    "exit": "2026-12-30",
    "bps": -0.8124757320351321,
+   "status": "closed",
+   "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
+  },
+  {
+   "strat": "night",
+   "asset": "FTSE 100",
+   "side": 1,
+   "entry": "2026-12-30",
+   "exit": "2026-12-31",
+   "bps": -0.8119199747838017,
    "status": "closed",
    "label": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)"
   },
