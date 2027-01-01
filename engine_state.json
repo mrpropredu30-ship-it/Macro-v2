@@ -4082,7 +4082,7 @@
       "entered_at": "2026-12-31T16:50:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2027-01-01T10:24:32.945549+00:00",
+      "last_eval_at": "2027-01-01T11:19:10.159941+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 67,
@@ -4621,10 +4621,18 @@
           "GEOPOLITIQUE": 35,
           "CRYPTO": 25
         }
+      },
+      {
+        "at": "2027-01-01T11:19:10.159941+00:00",
+        "weights": {
+          "DOLLAR": 40,
+          "GEOPOLITIQUE": 35,
+          "CRYPTO": 25
+        }
       }
     ],
     "reading": {
-      "at": "2027-01-01T08:28:36.522609+00:00",
+      "at": "2027-01-01T11:19:10.159941+00:00",
       "model": "gemini-3.5-flash-lite",
       "sources": {
         "Terminal": 12,
@@ -4636,113 +4644,114 @@
       },
       "topics": [
         {
-          "theme": "FED",
-          "title": "La domination du dollar et les anticipations de hausse de taux de la Fed",
-          "why": "Le dollar termine sa meilleure année depuis 2014, soutenu par des paris sur de nouvelles hausses de taux de la Fed et des rendements obligataires élevés.",
+          "theme": "DOLLAR",
+          "title": "Dollar strengthens on Fed rate hike bets and hawkish minutes",
+          "why": "Le dollar enregistre sa meilleure année depuis 2014, soutenu par des anticipations de hausse des taux de la Fed et des rendements obligataires élevés.",
           "weight": 40,
           "sources": [
             "Dollar closes out best year since 2014 as Fed hike bets swamp euro, pound",
             "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots",
-            "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes"
+            "Sterling today: Pound heads for worst year since 2022 as dollar dominates"
           ],
           "assets": {
             "EURUSD": "BAISSIER",
             "GBPUSD": "BAISSIER",
-            "USDJPY": "HAUSSIER"
+            "USDJPY": "HAUSSIER",
+            "XAUUSD": "BAISSIER"
           },
-          "new": false,
-          "delta": 0
+          "new": true,
+          "delta": null
         },
         {
           "theme": "GEOPOLITIQUE",
-          "title": "Tensions commerciales et nouvelles taxes douanières américaines",
-          "why": "Les États-Unis augmentent les tarifs sur les automobiles canadiennes et imposent une taxe de 15% sur le cuivre raffiné, alimentant la guerre commerciale.",
+          "title": "U.S. tariffs on Canadian autos and refined copper trigger trade tensions",
+          "why": "Les États-Unis augmentent les taxes sur les voitures canadiennes et imposent des tarifs sur le cuivre, provoquant des représailles de la Chine et affectant le dollar canadien.",
           "weight": 35,
           "sources": [
             "US raises tariff on Canadian autos, intensifying trade war",
-            "Trump hits refined copper imports with 15% tariff",
-            "Reaction to US imposing import tariffs on refined copper"
+            "China vows countermeasures over U.S. car ban",
+            "Loonie ends 2026 on a sour note, drops about 5% for the year"
           ],
           "assets": {
             "XAUUSD": "HAUSSIER"
           },
           "new": false,
-          "delta": 15
+          "delta": 10
         },
         {
           "theme": "CRYPTO",
-          "title": "Difficultés persistantes sur le marché des cryptomonnaies après une chute en 2026",
-          "why": "Le marché des cryptomonnaies tente de trouver un plancher après une baisse prononcée en 2026, avec des questions sur la survie et les stratégies des entreprises du secteur.",
+          "title": "Bitcoin struggles below $50,000 amid rate pain and crypto winter context",
+          "why": "Le bitcoin peine à se maintenir sous les 50 000 dollars dans un contexte de taux élevés et de difficultés persistantes suite à l'hiver crypto.",
           "weight": 25,
           "sources": [
-            "Bitcoin Fell 44% in 2026. Here's What a Crypto Winter Means for Coinbase in 2027.",
-            "Is Bitcoin Too Cheap to Ignore at $49,300?",
-            "MicroStrategy's New Financial Experiment Puts MSTR Stock on the Line"
+            "Bitcoin Is Struggling To Hold $50,000. But The 'Godfather Of Crypto' Says It Could Hit $1 Million By 2037.",
+            "Bitcoin pinned below $50k as 2027 heralds more rate pain",
+            "Bitcoin Fell 44% in 2026. Here's What a Crypto Winter Means for Coinbase in 2027."
           ],
           "assets": {
             "BTCUSD": "BAISSIER"
           },
           "new": false,
-          "delta": 15
+          "delta": 10
         }
       ],
       "biases": {
         "XAUUSD": {
-          "dir": "HAUSSIER",
+          "dir": "BAISSIER",
           "conviction": 60,
           "drivers": [
-            "Tensions commerciales et tarifs douaniers",
-            "Recherche de valeur refuge face aux incertitudes géopolitiques"
+            "Hausse des taux et rendements de la Fed",
+            "Dollar fort"
           ],
-          "risk": "Une hausse continue et agressive des taux réels et du dollar."
+          "risk": "Escalade géopolitique majeure augmentant la valeur refuge"
         },
         "NAS100": {
           "dir": "NEUTRE",
           "conviction": 50,
           "drivers": [
-            "Taux à 10 ans au-dessus de 5 pourcent",
-            "Absence de nouvelles technologiques macroéconomiques directes"
+            "Taux à 10 ans au-dessus de 5%",
+            "Absence de données directes sur les technologiques"
           ],
-          "risk": "Une surprise macroéconomique sur la croissance."
+          "risk": "Baisse inattendue des taux directeurs"
         },
         "BTCUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 65,
           "drivers": [
-            "Dynamique négative héritée de 2026",
-            "Pression persistante sur les acteurs majeurs du secteur"
+            "Pression sous les 50 000 USD",
+            "Contexte de taux restrictifs"
           ],
-          "risk": "Un retournement soudain du sentiment de risque général."
+          "risk": "Retournement haussier rapide des flux institutionnels"
         },
         "EURUSD": {
           "dir": "BAISSIER",
           "conviction": 70,
           "drivers": [
-            "Force du dollar et anticipations de resserrement de la Fed",
-            "Faiblesse de l'euro face à la domination du billet vert"
+            "Dominance du dollar",
+            "Anticipations de hausse de taux de la Fed"
           ],
-          "risk": "Un indicateur américain inattendu montrant un net ralentissement."
+          "risk": "Données macroéconomiques européennes fortement meilleures que prévu"
         },
         "GBPUSD": {
           "dir": "BAISSIER",
           "conviction": 70,
           "drivers": [
-            "Pire année pour la livre sterling face au dollar dominant",
-            "Achèvement des flux de fin d'année en faveur du dollar"
+            "Poids du dollar fort",
+            "Mauvaise performance annuelle de la livre"
           ],
-          "risk": "Un discours de la banque centrale britannique plus hawkish que prévu."
+          "risk": "Surprise hawkish de la Banque d'Angleterre"
         },
         "USDJPY": {
           "dir": "HAUSSIER",
-          "conviction": 65,
+          "conviction": 60,
           "drivers": [
-            "Rendements obligataires américains élevés",
-            "DXY fort et soutenu par les minutes de la Fed"
+            "Force du dollar",
+            "Écart de taux favorable au billet vert"
           ],
-          "risk": "Une intervention des autorités japonaises sur le marché des changes."
+          "risk": "Intervention des autorités japonaises sur les devises"
         }
       }
     },
-    "last_try": "2027-01-01T08:28:36.522609+00:00"
+    "last_try": "2027-01-01T11:19:10.159941+00:00"
   }
 }
