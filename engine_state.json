@@ -4082,7 +4082,7 @@
       "entered_at": "2026-12-31T16:50:00+00:00",
       "tp1_at": null,
       "closed_at": null,
-      "last_eval_at": "2027-01-01T13:34:56.966472+00:00",
+      "last_eval_at": "2027-01-01T14:27:14.949924+00:00",
       "entry_context": {
         "regime": "Consolidation / Range",
         "confidence_score": 67,
@@ -4629,10 +4629,17 @@
           "GEOPOLITIQUE": 35,
           "CRYPTO": 25
         }
+      },
+      {
+        "at": "2027-01-01T14:27:14.949924+00:00",
+        "weights": {
+          "FED": 40,
+          "AUTRE": 30
+        }
       }
     ],
     "reading": {
-      "at": "2027-01-01T11:19:10.159941+00:00",
+      "at": "2027-01-01T14:27:14.949924+00:00",
       "model": "gemini-3.5-flash-lite",
       "sources": {
         "Terminal": 12,
@@ -4644,114 +4651,112 @@
       },
       "topics": [
         {
-          "theme": "DOLLAR",
-          "title": "Dollar strengthens on Fed rate hike bets and hawkish minutes",
-          "why": "Le dollar enregistre sa meilleure année depuis 2014, soutenu par des anticipations de hausse des taux de la Fed et des rendements obligataires élevés.",
+          "theme": "FED",
+          "title": "Hausse des taux et dollar fort",
+          "why": "Le dollar termine sa meilleure année depuis 2014 porté par les anticipations de hausse des taux de la Fed et des minutes jugées hawkish.",
           "weight": 40,
           "sources": [
             "Dollar closes out best year since 2014 as Fed hike bets swamp euro, pound",
             "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots",
-            "Sterling today: Pound heads for worst year since 2022 as dollar dominates"
+            "Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes"
           ],
           "assets": {
-            "EURUSD": "BAISSIER",
-            "GBPUSD": "BAISSIER",
             "USDJPY": "HAUSSIER",
-            "XAUUSD": "BAISSIER"
-          },
-          "new": true,
-          "delta": null
-        },
-        {
-          "theme": "GEOPOLITIQUE",
-          "title": "U.S. tariffs on Canadian autos and refined copper trigger trade tensions",
-          "why": "Les États-Unis augmentent les taxes sur les voitures canadiennes et imposent des tarifs sur le cuivre, provoquant des représailles de la Chine et affectant le dollar canadien.",
-          "weight": 35,
-          "sources": [
-            "US raises tariff on Canadian autos, intensifying trade war",
-            "China vows countermeasures over U.S. car ban",
-            "Loonie ends 2026 on a sour note, drops about 5% for the year"
-          ],
-          "assets": {
-            "XAUUSD": "HAUSSIER"
+            "EURUSD": "BAISSIER",
+            "GBPUSD": "BAISSIER"
           },
           "new": false,
-          "delta": 10
+          "delta": 5
         },
         {
-          "theme": "CRYPTO",
-          "title": "Bitcoin struggles below $50,000 amid rate pain and crypto winter context",
-          "why": "Le bitcoin peine à se maintenir sous les 50 000 dollars dans un contexte de taux élevés et de difficultés persistantes suite à l'hiver crypto.",
-          "weight": 25,
+          "theme": "AUTRE",
+          "title": "Difficultés sur le marché des cryptomonnaies",
+          "why": "Le bitcoin lutte pour se maintenir autour de 50 000 dollars et l'inflation pèse sur les performances de la cryptomonnaie.",
+          "weight": 30,
           "sources": [
-            "Bitcoin Is Struggling To Hold $50,000. But The 'Godfather Of Crypto' Says It Could Hit $1 Million By 2037.",
-            "Bitcoin pinned below $50k as 2027 heralds more rate pain",
-            "Bitcoin Fell 44% in 2026. Here's What a Crypto Winter Means for Coinbase in 2027."
+            "Inflation didn't stop cash beating Bitcoin",
+            "When Will Bitcoin Recover? Two Reports Point to the Same Month",
+            "Bitcoin Is Struggling To Hold $50,000. But The 'Godfather Of Crypto' Says It Could Hit $1 Million By 2037."
           ],
           "assets": {
             "BTCUSD": "BAISSIER"
           },
-          "new": false,
-          "delta": 10
+          "delta": null,
+          "new": false
+        },
+        {
+          "theme": "AUTRE",
+          "title": "Objectifs haussiers sur l'or",
+          "why": "Plusieurs analystes et institutions maintiennent des cibles élevées pour les prix de l'or d'ici 2027.",
+          "weight": 30,
+          "sources": [
+            "Your Iamgold Shares Are A Bet On $4,000 Gold",
+            "UBS Maintains $5,000 Gold Price Target for End-2027 and Forecasts Silver at $90 as Precious Metals Recovery Expected",
+            "'Mysterious' Crypto Whale Scoops Up $4 Million in Tokenized Gold—Betting on a 2027 Bullion Comeback?"
+          ],
+          "assets": {
+            "XAUUSD": "HAUSSIER"
+          },
+          "delta": null,
+          "new": false
         }
       ],
       "biases": {
         "XAUUSD": {
-          "dir": "BAISSIER",
+          "dir": "HAUSSIER",
           "conviction": 60,
           "drivers": [
-            "Hausse des taux et rendements de la Fed",
-            "Dollar fort"
+            "Objectifs de prix élevés par les analystes",
+            "Intérêt des investisseurs pour les métaux précieux"
           ],
-          "risk": "Escalade géopolitique majeure augmentant la valeur refuge"
+          "risk": "Hausse continue des rendements obligataires américains"
         },
         "NAS100": {
           "dir": "NEUTRE",
           "conviction": 50,
           "drivers": [
-            "Taux à 10 ans au-dessus de 5%",
-            "Absence de données directes sur les technologiques"
+            "Données macro insuffisantes pour trancher"
           ],
-          "risk": "Baisse inattendue des taux directeurs"
+          "risk": "Volatilité des taux d'intérêt"
         },
         "BTCUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 60,
           "drivers": [
-            "Pression sous les 50 000 USD",
-            "Contexte de taux restrictifs"
+            "Difficultés à tenir le seuil des 50 000 dollars",
+            "Concurrence de la liquidité en cash face à l'inflation"
           ],
-          "risk": "Retournement haussier rapide des flux institutionnels"
+          "risk": "Retournement rapide des flux institutionnels"
         },
         "EURUSD": {
           "dir": "BAISSIER",
           "conviction": 70,
           "drivers": [
-            "Dominance du dollar",
-            "Anticipations de hausse de taux de la Fed"
+            "Force du dollar américain",
+            "Anticipations de politique monétaire restrictive de la Fed"
           ],
-          "risk": "Données macroéconomiques européennes fortement meilleures que prévu"
+          "risk": "Intervention ou discours inattendu de la BCE"
         },
         "GBPUSD": {
           "dir": "BAISSIER",
           "conviction": 70,
           "drivers": [
-            "Poids du dollar fort",
-            "Mauvaise performance annuelle de la livre"
+            "Domination globale du dollar",
+            "Poids des anticipations sur la Fed"
           ],
-          "risk": "Surprise hawkish de la Banque d'Angleterre"
+          "risk": "Données britanniques plus fortes que prévu"
         },
         "USDJPY": {
           "dir": "HAUSSIER",
-          "conviction": 60,
+          "conviction": 65,
           "drivers": [
-            "Force du dollar",
-            "Écart de taux favorable au billet vert"
+            "Rendements américains élevés",
+            "DXY en hausse"
           ],
-          "risk": "Intervention des autorités japonaises sur les devises"
+          "risk": "Intervention des autorités japonaises sur les changes"
         }
       }
     },
-    "last_try": "2027-01-01T11:19:10.159941+00:00"
+    "last_try": "2027-01-01T14:27:14.949924+00:00"
   }
 }
