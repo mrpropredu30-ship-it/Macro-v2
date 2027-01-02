@@ -141,6 +141,22 @@ def cell(vals):
     return f"{len(s)} | {100 * (s > 0).mean():.0f} % | {s.mean():+.1f} (±{2 * s.std() / len(s) ** 0.5:.1f})"
 
 
+def detail(all_trades, book):
+    """Un tableau par piste à plusieurs actifs (les écarts n'ont qu'une ligne, déjà affichée plus haut)."""
+    out = ""
+    for key in ("gap", "night", "rsi", "vix"):
+        rows = ""
+        for asset in (("S&P 500", "Nasdaq") if key == "vix" else INDICES):
+            mine = lambda x: x["strat"] == key and x["asset"] == asset and x["status"] == "closed"
+            fwd = [x["bps"] for x in book if mine(x)]
+            ref = [x["bps"] for x in all_trades if mine(x)]
+            ref_txt = f"{len(ref)} trades, {np.mean(ref):+.1f} pb" if ref else "-"
+            rows += f"<tr><td>{asset}</td><td>{cell(fwd).replace(' | ', '</td><td>')}</td><td>{ref_txt}</td></tr>"
+        out += (f"<h4>{STRATS[key]}</h4><table><tr><th>Actif</th><th>Trades</th><th>Gagnants</th>"
+                f"<th>Par trade</th><th>Référence 10 ans</th></tr>{rows}</table>")
+    return out
+
+
 def keep(book, trades, start_day):
     """Journal des trades depuis le début de la démo. Un trade clos enregistré n'est plus jamais recalculé."""
     key = lambda x: (x["strat"], x["asset"], x["entry"])
@@ -180,6 +196,7 @@ Résultats en points de base (1 pb = 0,01 %) après coûts. Prix officiels d'ouv
 auraient des écarts plus larges, surtout à l'ouverture. Les frais de nuit des CFD ne sont pas comptés. Colonne de droite : référence sur 10 ans
 avec les mêmes règles. Ne conclure qu'à partir de 30 à 50 trades clos par piste ; certaines pistes sont rares (quelques trades par an).</p>
 <table><tr><th>Piste</th><th>Trades</th><th>Gagnants</th><th>Par trade</th><th>Référence 10 ans</th></tr>{rows}</table>
+<h3>Détail par actif</h3>{detail(all_trades, book)}
 <h3>En cours</h3><ul>{live_html}</ul>
 <h3>Derniers trades clos (hors « nuit », 40)</h3><ul>{hist}</ul></body></html>"""
 
