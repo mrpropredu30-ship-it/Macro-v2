@@ -1,0 +1,17 @@
+name: Backtest reels M5
+on:
+  push:
+    branches: [backtest-reels]
+permissions:
+  contents: read
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pandas yfinance
+      - run: python reels/bt.py m5
