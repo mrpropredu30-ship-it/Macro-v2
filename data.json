@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2027-01-02T09:38:26.438208+00:00",
-  "generated_at": "2027-01-02T09:38:26.438208+00:00",
+  "updated_at": "2027-01-02T10:35:56.676804+00:00",
+  "generated_at": "2027-01-02T10:35:56.676804+00:00",
   "regime": "Consolidation / Range",
   "macro": {
     "DXY": {
@@ -943,6 +943,13 @@
         "confidence_score": 67,
         "raw_confidence_score": 67,
         "adaptive_delta": 0,
+        "score_parts": {
+          "tendance": 18,
+          "zone": 30,
+          "ratio": 14,
+          "dollar": 5
+        },
+        "too_late": true,
         "entry_confluences": [
           "OTE",
           "FVG_H1",
@@ -1886,6 +1893,13 @@
         "confidence_score": 72,
         "raw_confidence_score": 72,
         "adaptive_delta": 0,
+        "score_parts": {
+          "tendance": 30,
+          "zone": 8,
+          "ratio": 14,
+          "dollar": 20
+        },
+        "too_late": true,
         "entry_confluences": [
           "OTE",
           "FVG_H1",
@@ -1946,10 +1960,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 46979.0,
+      "price": 47078.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 46979.0,
+        "price": 47078.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -1961,7 +1975,7 @@
           "dir": "BEARISH",
           "lo": 46370.0,
           "hi": 49711.0,
-          "pos": 0.18,
+          "pos": 0.21,
           "ote": [
             48435.0,
             48996.0
@@ -1970,55 +1984,55 @@
         "zones": [
           {
             "kind": "resistance",
-            "lo": 47112.0,
-            "hi": 47777.0,
-            "low": 47112.0,
-            "high": 47777.0,
+            "lo": 47110.0,
+            "hi": 47779.0,
+            "low": 47110.0,
+            "high": 47779.0,
             "n": 7,
             "age": 19
           },
           {
             "kind": "support",
-            "lo": 46345.0,
-            "hi": 46612.0,
-            "low": 46345.0,
-            "high": 46612.0,
+            "lo": 46343.0,
+            "hi": 46614.0,
+            "low": 46343.0,
+            "high": 46614.0,
             "n": 2,
             "age": 94
           },
           {
             "kind": "support",
-            "lo": 45546.0,
-            "hi": 46463.0,
-            "low": 45546.0,
-            "high": 46463.0,
+            "lo": 45544.0,
+            "hi": 46465.0,
+            "low": 45544.0,
+            "high": 46465.0,
             "n": 8,
             "age": 2
           },
           {
             "kind": "resistance",
-            "lo": 48036.0,
-            "hi": 48335.0,
-            "low": 48036.0,
-            "high": 48335.0,
+            "lo": 48034.0,
+            "hi": 48337.0,
+            "low": 48034.0,
+            "high": 48337.0,
             "n": 3,
             "age": 16
           },
           {
             "kind": "resistance",
-            "lo": 48566.0,
-            "hi": 49331.0,
-            "low": 48566.0,
-            "high": 49331.0,
+            "lo": 48564.0,
+            "hi": 49333.0,
+            "low": 48564.0,
+            "high": 49333.0,
             "n": 7,
             "age": 10
           },
           {
             "kind": "resistance",
-            "lo": 49390.0,
-            "hi": 50013.0,
-            "low": 49390.0,
-            "high": 50013.0,
+            "lo": 49388.0,
+            "hi": 50015.0,
+            "low": 49388.0,
+            "high": 50015.0,
             "n": 4,
             "age": 6
           }
@@ -2026,12 +2040,21 @@
         "fvg": [
           {
             "tf": "H1",
+            "dir": "bear",
+            "lo": 48587.0,
+            "hi": 48708.0,
+            "low": 48587.0,
+            "high": 48708.0,
+            "age": 128
+          },
+          {
+            "tf": "H1",
             "dir": "bull",
             "lo": 48737.0,
             "hi": 48861.0,
             "low": 48737.0,
             "high": 48861.0,
-            "age": 106
+            "age": 107
           },
           {
             "tf": "H1",
@@ -2040,7 +2063,7 @@
             "hi": 48576.0,
             "low": 48400.0,
             "high": 48576.0,
-            "age": 95
+            "age": 96
           },
           {
             "tf": "H1",
@@ -2049,7 +2072,7 @@
             "hi": 48500.0,
             "low": 48052.0,
             "high": 48500.0,
-            "age": 76
+            "age": 77
           },
           {
             "tf": "H1",
@@ -2058,7 +2081,7 @@
             "hi": 48584.0,
             "low": 48445.0,
             "high": 48584.0,
-            "age": 64
+            "age": 65
           },
           {
             "tf": "H1",
@@ -2067,7 +2090,7 @@
             "hi": 48760.0,
             "low": 48415.0,
             "high": 48760.0,
-            "age": 60
+            "age": 61
           },
           {
             "tf": "H1",
@@ -2076,7 +2099,7 @@
             "hi": 49601.0,
             "low": 49028.0,
             "high": 49601.0,
-            "age": 59
+            "age": 60
           },
           {
             "tf": "H1",
@@ -2085,7 +2108,7 @@
             "hi": 50662.0,
             "low": 50111.0,
             "high": 50662.0,
-            "age": 57
+            "age": 58
           },
           {
             "tf": "H1",
@@ -2094,7 +2117,7 @@
             "hi": 50413.0,
             "low": 49711.0,
             "high": 50413.0,
-            "age": 42
+            "age": 43
           },
           {
             "tf": "H1",
@@ -2103,16 +2126,7 @@
             "hi": 49588.0,
             "low": 49244.0,
             "high": 49588.0,
-            "age": 41
-          },
-          {
-            "tf": "H1",
-            "dir": "bull",
-            "lo": 49152.0,
-            "hi": 49246.0,
-            "low": 49152.0,
-            "high": 49246.0,
-            "age": 27
+            "age": 42
           },
           {
             "tf": "H1",
@@ -2121,7 +2135,7 @@
             "hi": 49323.0,
             "low": 49125.0,
             "high": 49323.0,
-            "age": 19
+            "age": 20
           },
           {
             "tf": "H1",
@@ -2130,7 +2144,7 @@
             "hi": 48643.0,
             "low": 47916.0,
             "high": 48643.0,
-            "age": 12
+            "age": 13
           }
         ],
         "ob": [
@@ -2144,12 +2158,12 @@
         ],
         "liquidity": {
           "above": [
-            46979.0,
-            47539.0
+            47101.0,
+            47818.0
           ],
           "below": [
-            46970.0,
-            46370.0
+            47078.0,
+            46519.0
           ]
         },
         "pivots": {
@@ -2185,34 +2199,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2027-01-01T11:15:00+00:00",
-            49576.0,
-            49588.0,
-            49497.0,
-            49511.0
-          ],
-          [
-            "2027-01-01T11:30:00+00:00",
-            49513.0,
-            49513.0,
-            49438.0,
-            49471.0
-          ],
-          [
-            "2027-01-01T11:45:00+00:00",
-            49459.0,
-            49491.0,
-            49388.0,
-            49403.0
-          ],
-          [
-            "2027-01-01T12:00:00+00:00",
-            49403.0,
-            49467.0,
-            49403.0,
-            49419.0
-          ],
           [
             "2027-01-01T12:15:00+00:00",
             49424.0,
@@ -2811,22 +2797,57 @@
           [
             "2027-01-02T09:30:00+00:00",
             46974.0,
-            47015.0,
-            46936.0,
-            46979.0
+            47035.0,
+            46919.0,
+            46974.0
+          ],
+          [
+            "2027-01-02T09:45:00+00:00",
+            46974.0,
+            46990.0,
+            46861.0,
+            46882.0
+          ],
+          [
+            "2027-01-02T10:00:00+00:00",
+            46874.0,
+            46982.0,
+            46857.0,
+            46975.0
+          ],
+          [
+            "2027-01-02T10:15:00+00:00",
+            46974.0,
+            47212.0,
+            46974.0,
+            47182.0
+          ],
+          [
+            "2027-01-02T10:30:00+00:00",
+            47180.0,
+            47215.0,
+            47078.0,
+            47078.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_49711.0_46370.0",
         "pair": "H4/M15",
-        "price": 46979.0,
+        "price": 47078.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": 3.7,
+        "distance_entry_pct": 3.48,
         "bias": "BEARISH",
         "confidence_score": 94,
         "raw_confidence_score": 94,
         "adaptive_delta": 0,
+        "score_parts": {
+          "tendance": 30,
+          "zone": 30,
+          "ratio": 14,
+          "dollar": 20
+        },
+        "too_late": true,
         "entry_confluences": [
           "OTE",
           "FVG_H1",
@@ -2838,14 +2859,14 @@
           "low": 48435.0,
           "high": 48996.0,
           "liq_above": [
-            46979.0,
             47101.0,
-            47231.0
+            47212.0,
+            47309.0
           ],
           "liq_below": [
-            46970.0,
-            46874.0,
-            46772.0
+            47078.0,
+            46974.0,
+            46886.0
           ],
           "entry_ref": 48716.0,
           "sl_ref": 49711.0,
@@ -2857,29 +2878,29 @@
         "Journalier": {
           "structure": "Haussière",
           "elan": "Baissier",
-          "rsi": 42.1,
+          "rsi": 42.3,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Baissière",
           "elan": "Baissier fort",
-          "rsi": 35.0,
+          "rsi": 36.1,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Compression",
-          "elan": "Neutre",
-          "rsi": 32.1,
+          "elan": "Haussier",
+          "rsi": 34.9,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "15 min": {
-          "structure": "Range",
-          "elan": "Haussier",
-          "rsi": 49.3,
-          "volatilite": "Faible",
+          "structure": "Haussière",
+          "elan": "Haussier, s'essouffle",
+          "rsi": 53.5,
+          "volatilite": "Normale",
           "ma200": "En dessous"
         }
       }
@@ -3771,6 +3792,13 @@
         "confidence_score": 94,
         "raw_confidence_score": 94,
         "adaptive_delta": 0,
+        "score_parts": {
+          "tendance": 30,
+          "zone": 30,
+          "ratio": 14,
+          "dollar": 20
+        },
+        "too_late": true,
         "entry_confluences": [
           "OTE",
           "FVG_H1",
@@ -4714,6 +4742,13 @@
         "confidence_score": 94,
         "raw_confidence_score": 94,
         "adaptive_delta": 0,
+        "score_parts": {
+          "tendance": 30,
+          "zone": 30,
+          "ratio": 14,
+          "dollar": 20
+        },
+        "too_late": true,
         "entry_confluences": [
           "OTE",
           "FVG_H1",
@@ -5657,6 +5692,13 @@
         "confidence_score": 72,
         "raw_confidence_score": 72,
         "adaptive_delta": 0,
+        "score_parts": {
+          "tendance": 30,
+          "zone": 8,
+          "ratio": 14,
+          "dollar": 20
+        },
+        "too_late": true,
         "entry_confluences": [
           "OTE",
           "FVG_H1",
@@ -5714,6 +5756,13 @@
       "confidence_score": 67,
       "raw_confidence_score": 67,
       "adaptive_delta": 0,
+      "score_parts": {
+        "tendance": 18,
+        "zone": 30,
+        "ratio": 14,
+        "dollar": 5
+      },
+      "too_late": true,
       "entry_confluences": [
         "OTE",
         "FVG_H1",
@@ -5749,6 +5798,13 @@
       "confidence_score": 72,
       "raw_confidence_score": 72,
       "adaptive_delta": 0,
+      "score_parts": {
+        "tendance": 30,
+        "zone": 8,
+        "ratio": 14,
+        "dollar": 20
+      },
+      "too_late": true,
       "entry_confluences": [
         "OTE",
         "FVG_H1",
@@ -5778,13 +5834,20 @@
     "BTCUSD": {
       "setup_id": "BEARISH_49711.0_46370.0",
       "pair": "H4/M15",
-      "price": 46979.0,
+      "price": 47078.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": 3.7,
+      "distance_entry_pct": 3.48,
       "bias": "BEARISH",
       "confidence_score": 94,
       "raw_confidence_score": 94,
       "adaptive_delta": 0,
+      "score_parts": {
+        "tendance": 30,
+        "zone": 30,
+        "ratio": 14,
+        "dollar": 20
+      },
+      "too_late": true,
       "entry_confluences": [
         "OTE",
         "FVG_H1",
@@ -5796,14 +5859,14 @@
         "low": 48435.0,
         "high": 48996.0,
         "liq_above": [
-          46979.0,
           47101.0,
-          47231.0
+          47212.0,
+          47309.0
         ],
         "liq_below": [
-          46970.0,
-          46874.0,
-          46772.0
+          47078.0,
+          46974.0,
+          46886.0
         ],
         "entry_ref": 48716.0,
         "sl_ref": 49711.0,
@@ -5821,6 +5884,13 @@
       "confidence_score": 94,
       "raw_confidence_score": 94,
       "adaptive_delta": 0,
+      "score_parts": {
+        "tendance": 30,
+        "zone": 30,
+        "ratio": 14,
+        "dollar": 20
+      },
+      "too_late": true,
       "entry_confluences": [
         "OTE",
         "FVG_H1",
@@ -5856,6 +5926,13 @@
       "confidence_score": 94,
       "raw_confidence_score": 94,
       "adaptive_delta": 0,
+      "score_parts": {
+        "tendance": 30,
+        "zone": 30,
+        "ratio": 14,
+        "dollar": 20
+      },
+      "too_late": true,
       "entry_confluences": [
         "OTE",
         "FVG_H1",
@@ -5890,6 +5967,13 @@
       "confidence_score": 72,
       "raw_confidence_score": 72,
       "adaptive_delta": 0,
+      "score_parts": {
+        "tendance": 30,
+        "zone": 8,
+        "ratio": 14,
+        "dollar": 20
+      },
+      "too_late": true,
       "entry_confluences": [
         "OTE",
         "FVG_H1",
@@ -6248,21 +6332,21 @@
       "points": 0
     }
   },
-  "ai_last_attempt_at": "2027-01-02T06:52:29.370869+00:00",
+  "ai_last_attempt_at": "2027-01-02T10:35:56.676804+00:00",
   "ai_synthesis": {
     "status": "ok",
-    "model": "gemini-3.5-flash-lite",
-    "summary": "Synthèse générée le 02/01 à 07:52 (heure de Paris)\n\nEn tant qu'analyste quantitatif et macro-technique, voici un résumé concis, structuré et factuel basé sur les données fournies. Aucun trade n'est garanti.\n\n### 1. Risques Macro et Géopolitiques & Menaces sur les Setups\n*   **Risque géopolitique majeur :** Les frappes américano-israéliennes sur l'Iran pèsent lourdement sur les marchés, anéantissant la reprise du Nouvel An sur le Bitcoin et renforçant la volatilité.\n*   **Menace sur les setups :** Ce climat géopolitique incertain et les tensions au Moyen-Orient menacent directement le setup **XAUUSD** (marqué **MACRO_CONTRE**, ce qui pèse historiquement sur ses performances avec une moyenne de -1.00 R par trade sur cet échantillon).\n\n### 2. Régime de Marché\n*   **Phase :** Consolidation / Range.\n*   **Contexte macro-technique :** Le dollar américain (DXY à 107,44, +0,44 %) et les rendements obligataires (US10Y à 5,2 %, +2,85 %) affichent une fermeté, tandis que la volatilité (VIX à 17,68, +5,18 %) progresse.\n\n### 3. Opportunités et Setups Clés\n*   **XAUUSD (Haussier) :** Marqué **MACRO_CONTRE** (Confiance : 67, Prix : 3588.9).\n*   **NAS100 (Baissier) :** Marqué MACRO_POUR (Confiance : 72, Prix : 27471.0).\n*   **BTCUSD (Baissier) :** Marqué MACRO_POUR (Confiance : 94, Prix : 46875.0), sous pression après les tensions géopolitiques.\n*   **EURUSD (Baissier) :** Marqué MACRO_POUR (Confiance : 94, Prix : 1.05441).\n*   **GBPUSD (Baissier) :** Marqué MACRO_POUR (Confiance : 94, Prix : 1.2677).\n*   **USDJPY (Haussier) :** Marqué MACRO_POUR (Confiance : 72, Prix : 162.55).\n\n*(Note : Tous les setups visent un ratio R/R standard de TP1 à 1.5).*\n\n### 4. Statistiques Clés\n*   **Performance globale :** 18 trades clôturés, 3 gagnants, 5 perdants. Winrate global de **37,5 %** pour un résultat cumulé de **-0.75 R**.\n*   **Filtres de performance :** \n    *   Le confluent **MACRO_POUR** surperforme positivement (+0.81 R par trade).\n    *   Le filtre **MACRO_CONTRE** sous-performe lourdement (-1.00 R par trade).\n    *   Les trades avec un score de confiance $\\ge 70$ affichent un winrate de **50 %** (2 victoires, 2 pertes sur 4 trades terminés).",
-    "last_ok_at": "2027-01-02T06:52:29.370869+00:00"
+    "model": "gemini-3.8-flash",
+    "summary": "Synthèse générée le 02/01 à 11:35 (heure de Paris)\n\n### 1. Risques macroéconomiques et géopolitiques\n\n* **Tensions géopolitiques (Axe Corée du Nord / Russie / Chine) :** Les titres soulignent le soutien économique sino-russe à Pyongyang. Une montée des frictions géopolitiques ou des sanctions accrues menace les dynamiques de risque globales. Elle peut déclencher des flux soudains de repli vers les valeurs refuges (JPY), menaçant directement le setup haussier sur l'**USDJPY**.\n* **Menaces technologiques et sentiment dégradé sur les cryptomonnaies :** Les risques théoriques liés à l'informatique quantique (« quantum advances » menaçant les réserves historiques de Bitcoin) conjugués à un sentiment de marché négatif en ce début 2027 fragilisent la structure de marché du **BTCUSD**. Cela peut engendrer des décrochages de liquidité imprévisibles, rendant le setup vendeur particulièrement volatil.\n* **Pression macroéconomique (DXY & US10Y) :** La hausse combinée du Dollar Index (**DXY à 107,45**, +0,44 %) et des rendements obligataires (**US10Y à 5,20 %**, +2,85 %), accompagnée d'une hausse de la volatilité (**VIX à 17,68**, +5,18 %), constitue un vent de face direct qui menace le setup haussier sur l'**XAUUSD**.\n* **Événements à venir :** Aucun événement à court terme n'est répertorié dans les données immédiates (`upcoming_events: []`). Les prochaines échéances de banques centrales restent distantes (BOJ le 22/01, Fed le 27/01, BCE et BoE le 04/02/2027).\n\n---\n\n### 2. Régime de marché\n\n* **Régime global :** **Consolidation / Range**.\n* **Environnement macro :** Régime de taux élevés persistants (US10Y > 5 %) et dollar fort soutenant un biais baissier sur les devises majeures face au dollar et sur les actifs à risque, avec une aversion au risque en légère hausse (VIX en progression de +5,18 %).\n\n---\n\n### 3. Opportunités et analyse des Setups\n\n*Avertissement : Aucun trade n'est certain ni garanti. Par ailleurs, **l'ensemble des setups ci-dessous affiche l'attribut `too_late: true`**, signifiant que les prix actuels ont déjà entamé leur mouvement par rapport aux points d'entrée de référence.*\n\n* **XAUUSD (BULLISH) – ⚠️ ALERTE MACRO_CONTRE :**\n  * **Score :** 67 | **Prix actuel :** 3588,9 | **Distance entrée :** -1,22 %\n  * **Confluences :** OTE, FVG_H1, **MACRO_CONTRE**.\n  * **Observation :** Ce setup va à contre-courant de la pression haussière sur le dollar et les rendements. L'échantillon historique interne montre que le filtre `MACRO_CONTRE` génère une perte moyenne de -1.00 R.\n* **EURUSD (BEARISH – MACRO_POUR) :**\n  * **Score :** 94 | **Prix actuel :** 1,05441 | **Distance entrée :** +0,59 %\n  * **Confluences :** OTE, FVG_H1, OB, Résistance.\n* **GBPUSD (BEARISH – MACRO_POUR) :**\n  * **Score :** 94 | **Prix actuel :** 1,26770 | **Distance entrée :** +0,68 %\n  * **Confluences :** OTE, FVG_H1, Résistance.\n* **BTCUSD (BEARISH – MACRO_POUR) :**\n  * **Score :** 94 | **Prix actuel :** 47 078 | **Distance entrée :** +3,48 %\n  * **Confluences :** OTE, FVG_H1, Résistance.\n* **NAS100 (BEARISH – MACRO_POUR) :**\n  * **Score :** 72 | **Prix actuel :** 27 471 | **Distance entrée :** +0,89 %\n  * **Confluences :** OTE, FVG_H1, Résistance.\n* **USDJPY (BULLISH – MACRO_POUR) :**\n  * **Score :** 72 | **Prix actuel :** 162,55 | **Distance entrée :** -0,14 %\n  * **Confluences :** OTE, FVG_H1, OB, Liq_Below.\n\n---\n\n### 4. Statistiques clés et Performance quantitative\n\n* **Performance globale :**\n  * Résultat cumulé : **-0,75 R**\n  * Taux de réussite (Winrate) : **37,5 %** (3 gains / 5 pertes sur 18 positions terminées).\n  * Setups avec score ≥ 70 : 50 % de réussite (2 gains / 2 pertes).\n* **Historique par actif :**\n  * **EURUSD :** 100 % (1/1)\n  * **GBPUSD :** 66,7 % (2/3)\n  * **BTCUSD :** 0 % (0/2)\n  * **USDJPY :** 0 % (0/1)\n  * **XAUUSD :** 0 % (0/1)\n  * **NAS100 :** Aucun trade clôturé répertorié.\n* **Signaux quantitatifs clés (Heuristiques) :**\n  * Les setups alignés avec la macro (**MACRO_POUR**) rapportent en moyenne **+0,81 R** par trade (sur 4 observations).\n  * Les setups contraires (**MACRO_CONTRE**) affichent **-1,00 R** par trade (sur 4 observations).\n  * Les zones de liquidité (`LIQ_ABOVE` : +0,21 R, `LIQ_BELOW` : +0,06 R) surperforment les simples entrées sur FVG/OTE (-0,09 R chacune).",
+    "last_ok_at": "2027-01-02T10:35:56.676804+00:00"
   },
   "pilote": {
     "reading": {
-      "at": "2027-01-02T06:52:29.370869+00:00",
-      "model": "gemini-3.5-flash-lite",
+      "at": "2027-01-02T10:35:56.676804+00:00",
+      "model": "gemini-3.8-flash",
       "sources": {
         "Terminal": 12,
         "FXStreet": 0,
-        "Investing Forex": 7,
+        "Investing Forex": 5,
         "Fed décisions": 0,
         "Fed discours": 0,
         "BCE": 0
@@ -6270,114 +6354,128 @@
       "topics": [
         {
           "theme": "FED",
-          "title": "Le dollar et les rendements obligataires portés par la politique de la Fed",
-          "why": "Le dollar termine sa meilleure année depuis 2014 et les taux à 10 ans dépassent 5% en raison des paris sur les taux de la Fed.",
-          "weight": 40,
+          "title": "Le dollar porté par les anticipations de politique monétaire stricte de la Fed",
+          "why": "Les anticipations de maintien de taux élevés ou de hausses de la Fed ont permis au dollar de réaliser sa meilleure année depuis 2014, écrasant l'euro et la livre.",
+          "weight": 35,
           "sources": [
             "Dollar closes out best year since 2014 as Fed hike bets swamp euro, pound",
-            "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots",
-            "Sterling today: Pound heads for worst year since 2022 as dollar dominates"
+            "Breaking down the dollar’s future as the world’s leading currency"
           ],
           "assets": {
             "EURUSD": "BAISSIER",
             "GBPUSD": "BAISSIER",
-            "USDJPY": "HAUSSIER",
-            "XAUUSD": "BAISSIER",
-            "NAS100": "BAISSIER"
-          },
-          "new": false,
-          "delta": 0
-        },
-        {
-          "theme": "GEOPOLITIQUE",
-          "title": "Tensions géopolitiques et impact sur les marchés",
-          "why": "Des frappes américano-israéliennes sur l'Iran pèsent sur les actifs risqués comme le bitcoin.",
-          "weight": 30,
-          "sources": [
-            "US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery"
-          ],
-          "assets": {
-            "BTCUSD": "BAISSIER",
-            "XAUUSD": "HAUSSIER"
+            "USDJPY": "HAUSSIER"
           },
           "new": false,
           "delta": -5
         },
         {
-          "theme": "AUTRE",
-          "title": "Tarifs douaniers sur le cuivre",
-          "why": "Imposition de taxes de 15% sur les importations de cuivre raffiné par l'administration américaine.",
+          "theme": "TAUX",
+          "title": "Les rendements obligataires américains à 10 ans s'installent au-dessus de 5%",
+          "why": "Le taux souverain américain US10Y dépasse les 5,20 %, atteignant des sommets inédits depuis plus de deux décennies, ce qui pénalise les actifs non rémunérés et valorisés sur le long terme.",
           "weight": 30,
           "sources": [
-            "Trump hits refined copper imports with 15% tariff",
-            "Reaction to US imposing import tariffs on refined copper"
+            "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots"
           ],
           "assets": {
+            "XAUUSD": "BAISSIER",
             "NAS100": "BAISSIER"
           },
-          "delta": null,
-          "new": false
+          "new": true,
+          "delta": null
+        },
+        {
+          "theme": "GEOPOLITIQUE",
+          "title": "Nouvelles tensions commerciales avec des droits de douane de 15% sur le cuivre",
+          "why": "L'annonce de tarifs douaniers sur le cuivre par Donald Trump relance le protectionnisme commercial et entretient les craintes inflationnistes.",
+          "weight": 20,
+          "sources": [
+            "Trump hits refined copper imports with 15% tariff"
+          ],
+          "assets": {
+            "NAS100": "BAISSIER",
+            "EURUSD": "BAISSIER"
+          },
+          "new": true,
+          "delta": null
+        },
+        {
+          "theme": "CRYPTO",
+          "title": "Début d'année difficile pour le Bitcoin et craintes quantiques",
+          "why": "Le plongeon du Bitcoin en ce début d'année et les débats sur les risques informatiques quantiques pèsent lourdement sur le sentiment du secteur crypto.",
+          "weight": 15,
+          "sources": [
+            "Bitcoin founder’s £40bn hoard threatened by quantum advances",
+            "Peter Schiff Says Bitcoin's New Year's Plunge Is An 'Ominous Start' To 2027, Warns BTC Could Be Headed For 'Another Disastrous Year'",
+            "Is Quantum Computing the 'Big Bad Wolf' Threatening Bitcoin and Cybersecurity? D-Wave CEO Says It's 'Actually the Solution'"
+          ],
+          "assets": {
+            "BTCUSD": "BAISSIER"
+          },
+          "new": true,
+          "delta": null
         }
       ],
       "biases": {
         "XAUUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 65,
           "drivers": [
-            "Hausse du dollar",
-            "Rendements obligataires élevés",
-            "Pression macroéconomique"
+            "Rendement US10Y élevé à 5,20%",
+            "Vigueur continue du dollar américain (DXY à 107,45)",
+            "Coût d'opportunité défavorable aux métaux précieux"
           ],
-          "risk": "Escalade géopolitique majeure"
+          "risk": "Aversion brutale au risque stimulant les achats d'or comme valeur refuge"
         },
         "NAS100": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 65,
           "drivers": [
-            "Taux à 10 ans au-dessus de 5%",
-            "Impact des tarifs douaniers",
-            "Force du dollar"
+            "Pression des taux obligataires souverains au-delà de 5%",
+            "Progression de la volatilité avec le VIX en hausse de 5%",
+            "Inquiétudes sur les barrières douanières"
           ],
-          "risk": "Baisse inattendue des taux"
+          "risk": "Achats à bon compte sur les grandes valeurs technologiques"
         },
         "BTCUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 65,
           "drivers": [
-            "Frappes US-Israël en Iran",
-            "Repli suite au Nouvel An",
-            "Dominance du dollar"
+            "Chute marquée en ouverture d'année",
+            "Inquiétudes médiatisées sur la menace quantique",
+            "Contexte de taux d'intérêt réels élevés défavorable aux actifs spéculatifs"
           ],
-          "risk": "Apaisement rapide au Moyen-Orient"
+          "risk": "Rebond technique court terme après les ventes de capitulation"
         },
         "EURUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 70,
           "drivers": [
-            "Force du dollar",
-            "Paris sur la Fed",
-            "Affaiblissement de l'euro sur l'année"
+            "Force générale du dollar américain face aux devises majeures",
+            "Divergence de politique monétaire favorable au dollar",
+            "Progression du DXY au-dessus de 107,4"
           ],
-          "risk": "Revirement dovish de la Fed"
+          "risk": "Prises de bénéfices sur les positions acheteuses de dollar"
         },
         "GBPUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 70,
           "drivers": [
-            "Domination du dollar",
-            "Pire année pour la livre depuis 2022",
-            "Taux US élevés"
+            "Dollar swamping la livre sterling selon les flux récents",
+            "Différentiel de taux à l'avantage du billet vert",
+            "Fermeté des rendements obligataires américains"
           ],
-          "risk": "Données britanniques meilleures que prévu"
+          "risk": "Resserrement inattendu des anticipations de taux britanniques"
         },
         "USDJPY": {
           "dir": "HAUSSIER",
-          "conviction": 60,
+          "conviction": 70,
           "drivers": [
-            "Force du dollar",
-            "Rendements américains élevés"
+            "Écart de rendement massif avec le 10 ans US à 5,20%",
+            "Dynamique haussière solide du dollar américain",
+            "Absence de resserrement suffisant au Japon pour combler l'écart"
           ],
-          "risk": "Intervention des autorités japonaises"
+          "risk": "Menace d'intervention sur les changes par les autorités japonaises"
         }
       }
     },

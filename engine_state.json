@@ -4691,15 +4691,24 @@
           "GEOPOLITIQUE": 30,
           "AUTRE": 30
         }
+      },
+      {
+        "at": "2027-01-02T10:35:56.676804+00:00",
+        "weights": {
+          "FED": 35,
+          "TAUX": 30,
+          "GEOPOLITIQUE": 20,
+          "CRYPTO": 15
+        }
       }
     ],
     "reading": {
-      "at": "2027-01-02T06:52:29.370869+00:00",
-      "model": "gemini-3.5-flash-lite",
+      "at": "2027-01-02T10:35:56.676804+00:00",
+      "model": "gemini-3.8-flash",
       "sources": {
         "Terminal": 12,
         "FXStreet": 0,
-        "Investing Forex": 7,
+        "Investing Forex": 5,
         "Fed décisions": 0,
         "Fed discours": 0,
         "BCE": 0
@@ -4707,117 +4716,131 @@
       "topics": [
         {
           "theme": "FED",
-          "title": "Le dollar et les rendements obligataires portés par la politique de la Fed",
-          "why": "Le dollar termine sa meilleure année depuis 2014 et les taux à 10 ans dépassent 5% en raison des paris sur les taux de la Fed.",
-          "weight": 40,
+          "title": "Le dollar porté par les anticipations de politique monétaire stricte de la Fed",
+          "why": "Les anticipations de maintien de taux élevés ou de hausses de la Fed ont permis au dollar de réaliser sa meilleure année depuis 2014, écrasant l'euro et la livre.",
+          "weight": 35,
           "sources": [
             "Dollar closes out best year since 2014 as Fed hike bets swamp euro, pound",
-            "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots",
-            "Sterling today: Pound heads for worst year since 2022 as dollar dominates"
+            "Breaking down the dollar’s future as the world’s leading currency"
           ],
           "assets": {
             "EURUSD": "BAISSIER",
             "GBPUSD": "BAISSIER",
-            "USDJPY": "HAUSSIER",
-            "XAUUSD": "BAISSIER",
-            "NAS100": "BAISSIER"
-          },
-          "new": false,
-          "delta": 0
-        },
-        {
-          "theme": "GEOPOLITIQUE",
-          "title": "Tensions géopolitiques et impact sur les marchés",
-          "why": "Des frappes américano-israéliennes sur l'Iran pèsent sur les actifs risqués comme le bitcoin.",
-          "weight": 30,
-          "sources": [
-            "US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery"
-          ],
-          "assets": {
-            "BTCUSD": "BAISSIER",
-            "XAUUSD": "HAUSSIER"
+            "USDJPY": "HAUSSIER"
           },
           "new": false,
           "delta": -5
         },
         {
-          "theme": "AUTRE",
-          "title": "Tarifs douaniers sur le cuivre",
-          "why": "Imposition de taxes de 15% sur les importations de cuivre raffiné par l'administration américaine.",
+          "theme": "TAUX",
+          "title": "Les rendements obligataires américains à 10 ans s'installent au-dessus de 5%",
+          "why": "Le taux souverain américain US10Y dépasse les 5,20 %, atteignant des sommets inédits depuis plus de deux décennies, ce qui pénalise les actifs non rémunérés et valorisés sur le long terme.",
           "weight": 30,
           "sources": [
-            "Trump hits refined copper imports with 15% tariff",
-            "Reaction to US imposing import tariffs on refined copper"
+            "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots"
           ],
           "assets": {
+            "XAUUSD": "BAISSIER",
             "NAS100": "BAISSIER"
           },
-          "delta": null,
-          "new": false
+          "new": true,
+          "delta": null
+        },
+        {
+          "theme": "GEOPOLITIQUE",
+          "title": "Nouvelles tensions commerciales avec des droits de douane de 15% sur le cuivre",
+          "why": "L'annonce de tarifs douaniers sur le cuivre par Donald Trump relance le protectionnisme commercial et entretient les craintes inflationnistes.",
+          "weight": 20,
+          "sources": [
+            "Trump hits refined copper imports with 15% tariff"
+          ],
+          "assets": {
+            "NAS100": "BAISSIER",
+            "EURUSD": "BAISSIER"
+          },
+          "new": true,
+          "delta": null
+        },
+        {
+          "theme": "CRYPTO",
+          "title": "Début d'année difficile pour le Bitcoin et craintes quantiques",
+          "why": "Le plongeon du Bitcoin en ce début d'année et les débats sur les risques informatiques quantiques pèsent lourdement sur le sentiment du secteur crypto.",
+          "weight": 15,
+          "sources": [
+            "Bitcoin founder’s £40bn hoard threatened by quantum advances",
+            "Peter Schiff Says Bitcoin's New Year's Plunge Is An 'Ominous Start' To 2027, Warns BTC Could Be Headed For 'Another Disastrous Year'",
+            "Is Quantum Computing the 'Big Bad Wolf' Threatening Bitcoin and Cybersecurity? D-Wave CEO Says It's 'Actually the Solution'"
+          ],
+          "assets": {
+            "BTCUSD": "BAISSIER"
+          },
+          "new": true,
+          "delta": null
         }
       ],
       "biases": {
         "XAUUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 65,
           "drivers": [
-            "Hausse du dollar",
-            "Rendements obligataires élevés",
-            "Pression macroéconomique"
+            "Rendement US10Y élevé à 5,20%",
+            "Vigueur continue du dollar américain (DXY à 107,45)",
+            "Coût d'opportunité défavorable aux métaux précieux"
           ],
-          "risk": "Escalade géopolitique majeure"
+          "risk": "Aversion brutale au risque stimulant les achats d'or comme valeur refuge"
         },
         "NAS100": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 65,
           "drivers": [
-            "Taux à 10 ans au-dessus de 5%",
-            "Impact des tarifs douaniers",
-            "Force du dollar"
+            "Pression des taux obligataires souverains au-delà de 5%",
+            "Progression de la volatilité avec le VIX en hausse de 5%",
+            "Inquiétudes sur les barrières douanières"
           ],
-          "risk": "Baisse inattendue des taux"
+          "risk": "Achats à bon compte sur les grandes valeurs technologiques"
         },
         "BTCUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 65,
           "drivers": [
-            "Frappes US-Israël en Iran",
-            "Repli suite au Nouvel An",
-            "Dominance du dollar"
+            "Chute marquée en ouverture d'année",
+            "Inquiétudes médiatisées sur la menace quantique",
+            "Contexte de taux d'intérêt réels élevés défavorable aux actifs spéculatifs"
           ],
-          "risk": "Apaisement rapide au Moyen-Orient"
+          "risk": "Rebond technique court terme après les ventes de capitulation"
         },
         "EURUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 70,
           "drivers": [
-            "Force du dollar",
-            "Paris sur la Fed",
-            "Affaiblissement de l'euro sur l'année"
+            "Force générale du dollar américain face aux devises majeures",
+            "Divergence de politique monétaire favorable au dollar",
+            "Progression du DXY au-dessus de 107,4"
           ],
-          "risk": "Revirement dovish de la Fed"
+          "risk": "Prises de bénéfices sur les positions acheteuses de dollar"
         },
         "GBPUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 70,
           "drivers": [
-            "Domination du dollar",
-            "Pire année pour la livre depuis 2022",
-            "Taux US élevés"
+            "Dollar swamping la livre sterling selon les flux récents",
+            "Différentiel de taux à l'avantage du billet vert",
+            "Fermeté des rendements obligataires américains"
           ],
-          "risk": "Données britanniques meilleures que prévu"
+          "risk": "Resserrement inattendu des anticipations de taux britanniques"
         },
         "USDJPY": {
           "dir": "HAUSSIER",
-          "conviction": 60,
+          "conviction": 70,
           "drivers": [
-            "Force du dollar",
-            "Rendements américains élevés"
+            "Écart de rendement massif avec le 10 ans US à 5,20%",
+            "Dynamique haussière solide du dollar américain",
+            "Absence de resserrement suffisant au Japon pour combler l'écart"
           ],
-          "risk": "Intervention des autorités japonaises"
+          "risk": "Menace d'intervention sur les changes par les autorités japonaises"
         }
       }
     },
-    "last_try": "2027-01-02T06:52:29.370869+00:00"
+    "last_try": "2027-01-02T10:35:56.676804+00:00"
   }
 }
