@@ -1392,6 +1392,7 @@
                   <span class="asset-sub">${esc(data.name || ASSET_NAMES[sym] || "")}</span>
                 </div>
                 <span class="conf-badge ${confClass}">CONFIANCE ${esc(score)}/100</span>
+                ${setup.score_parts ? `<div class="mt5-price-line">Score : tendance ${esc(setup.score_parts.tendance)}/30 · zone ${esc(setup.score_parts.zone)}/30 · ratio ${esc(setup.score_parts.ratio)}/20 · dollar ${esc(setup.score_parts.dollar)}/20${setup.adaptive_delta ? ` · ajustement ${esc(setup.adaptive_delta)}` : ""}<br>Ce n'est pas une probabilité de gain.</div>` : ""}
                 <div class="spot-price">${esc(spotFormatted)}</div>
                 <div class="mt5-price-line">MT5 est. : ${esc(mt5Spot)}</div>
               </div>
@@ -1400,6 +1401,8 @@
                 ${sparklineHtml}
               </div>
             </div>
+
+            ${setup.too_late ? `<div class="news-alert-banner">TROP TARD : le prix a déjà fait l'essentiel du chemin vers TP1 (ou dépassé le SL). Ne pas entrer sur ce plan.</div>` : ""}
 
             ${eventAlert ? `<div class="news-alert-banner">${esc(eventAlert)}</div>` : ""}
 

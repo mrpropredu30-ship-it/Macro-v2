@@ -679,7 +679,7 @@ def build_structure(sym, decimals, df_h4, df_h1, df_m15, df_d, price):
         "naked": naked,
         "ohlc": ohlc_tail(df_m15, ts, r, 90),
     }
-def score_setup(sym, bias, htf_trend, ltf_trend, entry_ref, ob_low, ob_high, sl_ref, tp1_ref, macro, adaptive_delta=0):
+def score_setup(sym, bias, htf_trend, ltf_trend, entry_ref, ob_low, ob_high, sl_ref, tp1_ref, macro, adaptive_delta=0, parts=None):
     score = 0
     if htf_trend == ltf_trend == bias:
         score += 30
@@ -687,6 +687,7 @@ def score_setup(sym, bias, htf_trend, ltf_trend, entry_ref, ob_low, ob_high, sl_
         score += 18
     else:
         score += 8
+    trend_pts = score
 
     entry = float(entry_ref)
     low_c = min(float(ob_low), float(ob_high))
@@ -700,6 +701,7 @@ def score_setup(sym, bias, htf_trend, ltf_trend, entry_ref, ob_low, ob_high, sl_
         score += 18
     else:
         score += 8
+    zone_pts = score - trend_pts
 
     risk = abs(entry - float(sl_ref))
     reward = abs(float(tp1_ref) - entry)
@@ -714,6 +716,8 @@ def score_setup(sym, bias, htf_trend, ltf_trend, entry_ref, ob_low, ob_high, sl_
         else:
             score += 4
 
+    rr_pts = score - trend_pts - zone_pts
+
     macro_dict = macro if isinstance(macro, dict) else {}
     dxy_info = macro_dict.get("DXY") if isinstance(macro_dict.get("DXY"), dict) else {}
     dxy_chg = float(dxy_info.get("change_24h") or 0.0)
@@ -726,6 +730,8 @@ def score_setup(sym, bias, htf_trend, ltf_trend, entry_ref, ob_low, ob_high, sl_
         score += 20 if ((bias == "BULLISH" and dxy_chg > 0) or (bias == "BEARISH" and dxy_chg < 0)) else 5
     else:
         score += 12
+    if parts is not None:
+        parts.update(tendance=trend_pts, zone=zone_pts, ratio=rr_pts, dollar=score - trend_pts - zone_pts - rr_pts)
 
     try:
         delta = int(round(float(adaptive_delta or 0)))
@@ -941,7 +947,8 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
         tp1_ref=tp1_ref,
         macro=macro,
     )
-    raw_score = score_setup(**score_kwargs, adaptive_delta=0)
+    score_parts = {}
+    raw_score = score_setup(**score_kwargs, adaptive_delta=0, parts=score_parts)
     confidence = score_setup(**score_kwargs, adaptive_delta=adaptive_delta)
 
     risk = abs(entry_ref - sl_ref)
@@ -960,6 +967,8 @@ def compute_mtf_setup(sym, df_htf, df_ltf, htf_label, ltf_label, decimals, macro
         "confidence_score": confidence,
         "raw_confidence_score": raw_score,
         "adaptive_delta": int(confidence - raw_score),
+        "score_parts": score_parts,
+        "too_late": setup_too_late(direction, current_price, entry_ref, sl_ref, tp1_ref),
         "entry_confluences": entry_confluences,
         "ob": {
             "type": ob["type"] if ob else ("OB Haussier" if direction == "BULLISH" else "OB Baissier"),

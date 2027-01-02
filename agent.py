@@ -1056,6 +1056,49 @@ def compare_entries(mem, now):
             print(f"entrées {uid} : {exc}")
 
 
+# ====================================================================== stop élargi (observation seule)
+WIDE_SINCE = "2027-01-02T11:00:00+00:00"  # setups nés après : données neuves
+WIDE = 1.5
+
+
+def compare_stops(mem, now):
+    """Même entrée : stop prévu contre stop 1,5 fois plus large, TP à 1,5 R de chaque stop, coûts déduits."""
+    done = mem.setdefault("stops", {})
+    log = read_json("engine_state.json").get("trade_log") or {}
+    cache = {}
+    for uid, t in log.items():
+        key = f"{uid}|{t.get('created_at')}"
+        sym = t.get("sym")
+        try:
+            if key in done or sym not in e.ASSETS or pd.Timestamp(t["created_at"]) < pd.Timestamp(WIDE_SINCE):
+                continue
+            if sym not in cache:
+                bars = clean(e.dl(e.ASSETS[sym]["ticker"], "60d", "15m"))
+                cache[sym] = bars[bars.index + pd.Timedelta(minutes=15) <= now]
+            g = 1 if t["bias"] == "BULLISH" else -1
+            entry, risk = float(t["entry"]), abs(float(t["entry"]) - float(t["sl"]))
+            fixed, rate = COMMISSION[sym]
+            cost = SPREAD[sym] * (1 + SLIPPAGE) + fixed + rate * entry
+            row = {}
+            for name, width in (("normal", 1.0), ("large", WIDE)):
+                plan = dict(t, sl=entry - g * risk * width, tp1=entry + g * risk * width * 1.5)
+                res = follow_setup(cache[sym], plan, entry)
+                if res:
+                    row[name] = round(res[0] - (cost / (risk * width) if res[1] else 0.0), 3)
+            if len(row) == 2:
+                done[key] = row
+        except (KeyError, ValueError, TypeError, ZeroDivisionError) as exc:
+            print(f"stops {uid} : {exc}")
+
+
+def stops_html(mem):
+    rows = list(mem.get("stops", {}).values())
+    lines = "".join(f'<p><b>{label}</b> : {np.mean([x[k] for x in rows]):+.2f} R par setup</p>'
+                    for k, label in (("normal", "Stop prévu"), ("large", "Stop 1,5 fois plus large"))) if rows else ""
+    return card(f'<h3>Stop élargi (papier)</h3>{lines}<p class="n">{len(rows)} setups terminés depuis le 02/01. '
+                'Spread et commissions déduits (ni swap, ni glissement au stop). Au moins 100 avant de conclure.</p>')
+
+
 # ====================================================================== liste de contrôles (observation seule)
 CHECKS = {"news": "Pas d'annonce majeure proche", "cost": "Coût d'entrée sous 10 % du risque",
           "trend": "Dans le sens de la tendance H4", "rr": "Gain visé d'au moins 1,5 fois le risque"}
@@ -1373,7 +1416,8 @@ def page(mem, snap, report, ideas, stats, now):
         boxes += (f'<div class="box"><div class="n">{esc(k)}</div><div class="val">{esc(v.get("price"))}</div>'
                   f'<div class="n {"pos" if chg >= 0 else "neg"}">{chg:+}%</div></div>')
 
-    watch = ""
+    watch = card('<p class="n">Haussier / baissier en haut à droite = structure H4 du terminal. Les étiquettes H1, H4, D1 = '
+                 'moyennes EMA 50/200. Les deux peuvent se contredire. Le score n\'est pas une probabilité de gain.</p>')
     for sym, a in snap["actifs"].items():
         bias = a.get("setup")
         side = "bull" if bias == "BULLISH" else "bear" if bias == "BEARISH" else ""
@@ -1402,6 +1446,8 @@ def page(mem, snap, report, ideas, stats, now):
                 f'<div><div class="stat">{sum(x["state"] in ("démo", "confirmée") for x in lab["found"].values())}</div>'
                 f'<div class="n">réussites</div></div><div><div class="stat">'
                 f'{sum(x["state"] == "candidate" for x in lab["found"].values())}</div><div class="n">candidates</div></div></div>')
+    if BUDGET <= 0:
+        test += card('<p class="n">Recherche en pause depuis le 02/01 : seules les méthodes déjà retenues sont suivies.</p>')
     test += card('<p class="n">« Candidate » : score d\'au moins 2 à l\'examen mais sous la barre. Non prouvée, certaines '
                  'sont là par hasard. Ne pas trader.</p>')
     test += funnel_html(lab)
@@ -1459,6 +1505,7 @@ def page(mem, snap, report, ideas, stats, now):
                       '<p class="n">Même SL, sortie à TP1. Un setup sans entrée compte 0 R. Il faut au moins '
                       '100 setups avant de conclure.</p>')
 
+    bilan += stops_html(mem)
     bilan += checklist_html(mem)
     bilan += fibo_html(mem)
 
@@ -1510,9 +1557,13 @@ def main():
     stats = tester(mem, markets, BUDGET, random.Random())
     recover_candidates(mem, markets)
     recheck_costs(mem, markets)
-    repair(mem, markets, REPAIR_BUDGET, random.Random())
+    repair(mem, markets, REPAIR_BUDGET if BUDGET > 0 else 0, random.Random())
     executor(mem, markets, snapshot, now)
     compare_entries(mem, now)
+    try:
+        compare_stops(mem, now)
+    except Exception as exc:  # observation seule : une panne ici ne doit rien arrêter
+        print(f"stops : {exc}")
     try:
         compare_fibo(mem, now)
     except Exception as exc:  # observation seule : une panne ici ne doit rien arrêter

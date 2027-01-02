@@ -20,6 +20,8 @@ jobs:
           python-version: "3.11"
       - run: pip install feedparser numpy pandas requests yfinance
       - run: python agent.py
+        env:
+          AGENT_BUDGET: "0"  # recherche en pause ; supprimer ces deux lignes pour la relancer
       - run: |
           git config user.email "action@github.com"
           git config user.name "GitHub Action"
