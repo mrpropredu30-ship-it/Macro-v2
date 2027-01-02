@@ -1762,13 +1762,41 @@ def _age(iso_date, now_utc):
         return None
 
 
+def late_symbols(setups):
+    return sorted(s for s, v in (setups or {}).items() if v.get("too_late"))
+
+
+def synthesis_input(payload):
+    """Données envoyées à l'IA. Un setup dépassé n'y garde ni score ni niveaux : elle ne peut pas le proposer."""
+    setups = payload.get("setups") or {}
+    blocked = payload.get("annonce_proche") or {}
+    events = payload.get("upcoming_events")
+    if not payload.get("calendar_ok", True):
+        events = "calendrier économique indisponible"
+    return {
+        "setups_encore_valides": {s: v for s, v in setups.items() if not v.get("too_late") and not blocked.get(s)},
+        "setups_depasses_ne_pas_jouer": late_symbols(setups),
+        "setups_bloques_par_une_annonce": {s: t for s, t in blocked.items() if t},
+        "regime": payload.get("regime"),
+        "annonces_a_venir": events or "aucune annonce importante dans le calendrier",
+        "titres_actualite": payload.get("news_titles"),
+        "macro": payload.get("macro"),
+        "banques_centrales": payload.get("central_banks"),
+        "stats": payload.get("stats"),
+        "notes": payload.get("correction_notes"),
+        "generated_at": payload.get("generated_at"),
+    }
+
+
 def update_ai_synthesis(payload, previous, now_utc):
     """Garde la dernière synthèse réussie (datée) et limite les appels à Gemini."""
     old = previous.get("ai_synthesis")
     old = old if isinstance(old, dict) and old.get("summary") else None
     last_attempt = previous.get("ai_last_attempt_at")
     ok_age = _age(old.get("last_ok_at"), now_utc) if old else None
-    if ok_age is not None and ok_age < SYNTHESIS_REFRESH:
+    late = late_symbols(payload.get("setups"))
+    # Un setup qui devient dépassé (ou cesse de l'être) périme le texte avant l'échéance.
+    if ok_age is not None and ok_age < SYNTHESIS_REFRESH and old.get("depasses") == late:
         return old, last_attempt
     attempt_age = _age(last_attempt, now_utc)
     if attempt_age is not None and attempt_age < SYNTHESIS_RETRY:
@@ -1783,6 +1811,7 @@ def update_ai_synthesis(payload, previous, now_utc):
         "model": model,
         "summary": f"Synthèse générée le {stamp} (heure de Paris)\n\n{text}",
         "last_ok_at": now_utc.isoformat(),
+        "depasses": late,
     }
     return new, now_utc.isoformat()
 
@@ -1790,27 +1819,20 @@ def update_ai_synthesis(payload, previous, now_utc):
 def generate_ai_synthesis(payload):
     if not GEMINI_API_KEY:
         return None
-    compact_payload = {
-        "generated_at": payload.get("generated_at"),
-        "regime": payload.get("regime"),
-        "news_titles": payload.get("news_titles"),
-        "upcoming_events": payload.get("upcoming_events"),
-        "macro": payload.get("macro"),
-        "central_banks": payload.get("central_banks"),
-        "setups": payload.get("setups"),
-        "stats": payload.get("stats"),
-        "correction_notes": payload.get("correction_notes"),
-    }
     try:
         # Si le premier modèle est surchargé, on bascule sur le second (plus léger), puis on alterne.
         models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
         prompt = (
             "Tu es un analyste quantitatif et macro-technique. Résume en français de façon concise, structurée et factuelle "
             "les opportunités, risques, régimes de marché et statistiques clés à partir de ce JSON. "
-            "Commence par les risques macro et géopolitiques tirés de news_titles et upcoming_events, en disant "
-            "quels setups ils menacent. N'invente aucun événement. Signale les setups marqués MACRO_CONTRE "
-            "et ne présente aucun trade comme sûr :\n"
-            + json.dumps(compact_payload, ensure_ascii=False, default=str)[:12000]
+            "Commence par les risques macro et géopolitiques tirés de titres_actualite et annonces_a_venir, en disant "
+            "quels setups ils menacent. N'invente aucun événement, aucun prix et aucun niveau. "
+            "Les seules opportunités possibles sont dans setups_encore_valides ; s'il est vide, écris clairement "
+            "qu'aucun setup n'est jouable pour le moment. Les actifs de setups_depasses_ne_pas_jouer sont à citer "
+            "uniquement comme dépassés, à ne pas jouer. Le score n'est pas une probabilité de gain. "
+            "Signale les setups marqués MACRO_CONTRE et ne présente aucun trade comme sûr. "
+            "N'écris jamais les noms des champs du JSON :\n"
+            + json.dumps(synthesis_input(payload), ensure_ascii=False, default=str)[:12000]
         )
         for attempt in range(2):  # un essai par modèle, pour ménager le quota
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{models[attempt % 2]}:generateContent?key={GEMINI_API_KEY}"
@@ -1999,6 +2021,8 @@ def run_engine(
     }
     payload["news_titles"] = [h.get("title") for h in headlines]
     payload["upcoming_events"] = events
+    payload["annonce_proche"] = blocked
+    payload["calendar_ok"] = CALENDAR_OK
     english_report = build_english_report(payload)
     payload["english_report"] = english_report
 

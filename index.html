@@ -836,6 +836,7 @@
         <span class="asset-sym">Synthèse IA</span>
         <span id="ai-model-badge" class="badge">—</span>
       </div>
+      <div id="ai-status" class="news-alert-banner hidden"></div>
       <div id="ai-summary" class="synthesis-box">Chargement...</div>
     </div>
     <div id="ia-setup-cards"></div>
@@ -1591,6 +1592,21 @@
         box.textContent = formatCleanAiText(aiSynthesis.summary || aiSynthesis);
     }
 
+    // Statut calculé sur les données du moment : il prime sur le texte rédigé plus tôt.
+    function renderSynthesisStatus(setups, ai) {
+      const box = document.getElementById("ai-status");
+      const all = Object.entries(setups || {});
+      const late = all.filter(([, s]) => s.too_late).map(([sym]) => sym).sort();
+      const outdated = ai && JSON.stringify(ai.depasses || []) !== JSON.stringify(late);
+      if (!late.length && !outdated) { box.classList.add("hidden"); return; }
+      const lines = [];
+      if (late.length === all.length && all.length) lines.push("Aucun setup jouable pour le moment : tous sont dépassés.");
+      else if (late.length) lines.push("Dépassés, ne pas jouer : " + late.join(", ") + ".");
+      if (outdated) lines.push("Le texte ci-dessous a été rédigé avant ce changement.");
+      box.textContent = lines.join(" ");
+      box.classList.remove("hidden");
+    }
+
     function renderNews(headlines, events) {
       const hList = document.getElementById("headlines-list");
       const eList = document.getElementById("events-list");
@@ -1716,6 +1732,7 @@
       updateWinrateSummary();
       renderMacro(stateData.macro);
       renderSynthesis(stateData.ai_synthesis);
+      renderSynthesisStatus(stateData.setups, stateData.ai_synthesis);
       renderSetups(getTechMap(stateData), stateData.events);
       try {
         renderPilote(stateData.pilote);
