@@ -1799,7 +1799,8 @@ def update_ai_synthesis(payload, previous, now_utc):
     if ok_age is not None and ok_age < SYNTHESIS_REFRESH and old.get("depasses") == late:
         return old, last_attempt
     attempt_age = _age(last_attempt, now_utc)
-    if attempt_age is not None and attempt_age < SYNTHESIS_RETRY:
+    ancien_format = old is not None and "depasses" not in old  # texte sans statut : à refaire sans attendre
+    if not ancien_format and attempt_age is not None and attempt_age < SYNTHESIS_RETRY:
         return old, last_attempt
     result = generate_ai_synthesis(payload)
     if not result:
