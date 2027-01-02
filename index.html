@@ -807,7 +807,6 @@
       <span class="brand">ALPHA TERMINAL</span>
       <div class="topbar-actions">
         <span id="freshness-badge" class="badge">Chargement...</span>
-        <a class="refresh-btn" href="agent.html" style="text-decoration:none">Agent IA</a>
         <button id="manual-refresh-btn" class="refresh-btn" type="button" title="Actualiser maintenant">↻</button>
       </div>
     </div>
@@ -827,6 +826,7 @@
     <button class="tab-btn" data-tab="struct">Structure</button>
     <button class="tab-btn" data-tab="news">News &amp; Eco</button>
     <button class="tab-btn" data-tab="imp">Améliorations</button>
+    <button class="tab-btn" data-tab="agent">Agent</button>
   </div>
 
   <section id="tab-ia">
@@ -867,6 +867,10 @@
       </div>
       <div id="events-list">Chargement...</div>
     </div>
+  </section>
+
+  <section id="tab-agent" class="hidden">
+    <iframe id="agent-frame" title="Alpha Agent" style="width:100%;height:80vh;border:0;display:block;"></iframe>
   </section>
 
   <section id="tab-imp" class="hidden">
@@ -2178,7 +2182,7 @@
     }
 
     function activateTab(target) {
-      const validTabs = ["ia", "pilote", "setups", "results", "struct", "news", "imp"];
+      const validTabs = ["ia", "pilote", "setups", "results", "struct", "news", "imp", "agent"];
       if (!validTabs.includes(target)) target = "ia";
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.getAttribute("data-tab") === target);
@@ -2189,6 +2193,28 @@
       try {
         localStorage.setItem(TAB_STORAGE_KEY, target);
       } catch (_) {}
+      if (target === "agent") loadAgent();
+    }
+
+    // Alpha Agent affiché dans un onglet : rechargé à chaque ouverture, hauteur suivant son contenu.
+    function loadAgent() {
+      const frame = document.getElementById("agent-frame");
+      frame.onload = () => {
+        const doc = frame.contentDocument;
+        if (!doc || !doc.body) return;
+        const style = doc.createElement("style");
+        style.textContent = 'a[href="index.html"]{display:none} body{margin:0;padding-left:0;padding-right:0}';
+        doc.head.appendChild(style);
+        const other = doc.querySelector('a[href="ia.html"]');
+        if (other) other.target = "_top";
+        const fit = () => {
+          const h = doc.body.getBoundingClientRect().height;
+          if (h > 0) frame.style.height = Math.ceil(h) + 24 + "px";
+        };
+        new frame.contentWindow.ResizeObserver(fit).observe(doc.body);
+        fit();
+      };
+      frame.src = "agent.html?t=" + Date.now();
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
