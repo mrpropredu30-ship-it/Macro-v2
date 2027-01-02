@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2027-01-02T10:35:56.676804+00:00",
-  "generated_at": "2027-01-02T10:35:56.676804+00:00",
+  "updated_at": "2027-01-02T10:58:22.201392+00:00",
+  "generated_at": "2027-01-02T10:58:22.201392+00:00",
   "regime": "Consolidation / Range",
   "macro": {
     "DXY": {
@@ -1960,10 +1960,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 47078.0,
+      "price": 47144.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 47078.0,
+        "price": 47144.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -1975,7 +1975,7 @@
           "dir": "BEARISH",
           "lo": 46370.0,
           "hi": 49711.0,
-          "pos": 0.21,
+          "pos": 0.23,
           "ote": [
             48435.0,
             48996.0
@@ -1983,7 +1983,7 @@
         },
         "zones": [
           {
-            "kind": "resistance",
+            "kind": "en_cours",
             "lo": 47110.0,
             "hi": 47779.0,
             "low": 47110.0,
@@ -2001,15 +2001,6 @@
             "age": 94
           },
           {
-            "kind": "support",
-            "lo": 45544.0,
-            "hi": 46465.0,
-            "low": 45544.0,
-            "high": 46465.0,
-            "n": 8,
-            "age": 2
-          },
-          {
             "kind": "resistance",
             "lo": 48034.0,
             "hi": 48337.0,
@@ -2017,6 +2008,15 @@
             "high": 48337.0,
             "n": 3,
             "age": 16
+          },
+          {
+            "kind": "support",
+            "lo": 45544.0,
+            "hi": 46465.0,
+            "low": 45544.0,
+            "high": 46465.0,
+            "n": 8,
+            "age": 2
           },
           {
             "kind": "resistance",
@@ -2158,11 +2158,11 @@
         ],
         "liquidity": {
           "above": [
-            47101.0,
+            47161.0,
             47818.0
           ],
           "below": [
-            47078.0,
+            47135.0,
             46519.0
           ]
         },
@@ -2199,13 +2199,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2027-01-01T12:15:00+00:00",
-            49424.0,
-            49425.0,
-            49343.0,
-            49350.0
-          ],
           [
             "2027-01-01T12:30:00+00:00",
             49374.0,
@@ -2826,17 +2819,24 @@
             "2027-01-02T10:30:00+00:00",
             47180.0,
             47215.0,
-            47078.0,
-            47078.0
+            47077.0,
+            47113.0
+          ],
+          [
+            "2027-01-02T10:45:00+00:00",
+            47095.0,
+            47144.0,
+            47072.0,
+            47144.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_49711.0_46370.0",
         "pair": "H4/M15",
-        "price": 47078.0,
+        "price": 47144.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": 3.48,
+        "distance_entry_pct": 3.33,
         "bias": "BEARISH",
         "confidence_score": 94,
         "raw_confidence_score": 94,
@@ -2859,14 +2859,14 @@
           "low": 48435.0,
           "high": 48996.0,
           "liq_above": [
-            47101.0,
-            47212.0,
-            47309.0
+            47161.0,
+            47268.0,
+            47376.0
           ],
           "liq_below": [
-            47078.0,
-            46974.0,
-            46886.0
+            47135.0,
+            47031.0,
+            46925.0
           ],
           "entry_ref": 48716.0,
           "sl_ref": 49711.0,
@@ -2878,28 +2878,28 @@
         "Journalier": {
           "structure": "Haussière",
           "elan": "Baissier",
-          "rsi": 42.3,
+          "rsi": 42.5,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Baissière",
           "elan": "Baissier fort",
-          "rsi": 36.1,
+          "rsi": 36.8,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Compression",
           "elan": "Haussier",
-          "rsi": 34.9,
+          "rsi": 36.4,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "15 min": {
           "structure": "Haussière",
-          "elan": "Haussier, s'essouffle",
-          "rsi": 53.5,
+          "elan": "Haussier fort",
+          "rsi": 56.4,
           "volatilite": "Normale",
           "ma200": "En dessous"
         }
@@ -5834,9 +5834,9 @@
     "BTCUSD": {
       "setup_id": "BEARISH_49711.0_46370.0",
       "pair": "H4/M15",
-      "price": 47078.0,
+      "price": 47144.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": 3.48,
+      "distance_entry_pct": 3.33,
       "bias": "BEARISH",
       "confidence_score": 94,
       "raw_confidence_score": 94,
@@ -5859,14 +5859,14 @@
         "low": 48435.0,
         "high": 48996.0,
         "liq_above": [
-          47101.0,
-          47212.0,
-          47309.0
+          47161.0,
+          47268.0,
+          47376.0
         ],
         "liq_below": [
-          47078.0,
-          46974.0,
-          46886.0
+          47135.0,
+          47031.0,
+          46925.0
         ],
         "entry_ref": 48716.0,
         "sl_ref": 49711.0,
@@ -6212,6 +6212,12 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "Oil-linked crypto futures surge on Hyperliquid after US-Israel strikes on Iran",
+      "published": "02/01 10:46 UTC",
+      "source": "Macro/Market",
+      "title_fr": "Les contrats à terme sur les cryptomonnaies indexées sur le pétrole s'envolent sur Hyperliquid après les frappes américano-israéliennes sur l'Iran"
+    },
+    {
       "title": "North Korean economy supported by Russia and China ties, but gains are uneven",
       "published": "02/01 09:18 UTC",
       "source": "Macro/Market",
@@ -6276,12 +6282,6 @@
       "published": "02/01 00:01 UTC",
       "source": "Macro/Market",
       "title_fr": "L'informatique quantique est-elle le « grand méchant loup » qui menace Bitcoin et la cybersécurité ? Le PDG de D-Wave affirme que c'est « en réalité la solution »"
-    },
-    {
-      "title": "Her Late Brother Paid About $34,000 for a Kilo Gold Bar in 2010 and Kept It in a Bank Box. His 68-Year-Old Sister Now Owns It, It’s Worth About $116,900, and the Gain From His Lifetime Will Never Be Taxed",
-      "published": "01/01 23:47 UTC",
-      "source": "Macro/Market",
-      "title_fr": "Son défunt frère a payé environ 34 000 dollars pour un lingot d'or d'un kilo en 2010 et l'a gardé dans un coffre de banque. Sa sœur de 68 ans le possède désormais, il vaut environ 116 900 dollars, et la plus-value de sa vie ne sera jamais taxée"
     }
   ],
   "events": [],
@@ -6740,6 +6740,7 @@
     "Her Late Mother Kept 24 Gold Coins in a Box of Christmas Ornaments After Paying About $7,595 for Them in 2002. Her 66-Year-Old Daughter Found Them Worth $87,282, and the IRS Counts Her Cost as $80,124": "Sa défunte mère a gardé 24 pièces d'or dans une boîte de décorations de Noël après les avoir payées environ 7 595 $ en 2002. Sa fille de 66 ans les a trouvées d'une valeur de 87 282 $, et l'IRS évalue son coût d'acquisition à 80 124 $",
     "Centerra Gold (TSX:CG) Stock Still Looks Like A Bargain On Earnings": "L'action Centerra Gold (TSX:CG) a toujours l'air d'une bonne affaire au vu de ses bénéfices",
     "Peter Schiff Says Bitcoin's New Year's Plunge Is An 'Ominous Start' To 2027, Warns BTC Could Be Headed For 'Another Disastrous Year'": "Peter Schiff qualifie la chute du Nouvel An du Bitcoin de \"début de mauvais augure\" pour 2027 et prévient que le BTC pourrait se diriger vers \"une autre année désastreuse\"",
-    "Bitcoin founder’s £40bn hoard threatened by quantum advances": "Le pactole de 40 milliards de livres du fondateur du Bitcoin menacé par les progrès quantiques"
+    "Bitcoin founder’s £40bn hoard threatened by quantum advances": "Le pactole de 40 milliards de livres du fondateur du Bitcoin menacé par les progrès quantiques",
+    "Oil-linked crypto futures surge on Hyperliquid after US-Israel strikes on Iran": "Les contrats à terme sur les cryptomonnaies indexées sur le pétrole s'envolent sur Hyperliquid après les frappes américano-israéliennes sur l'Iran"
   }
 }

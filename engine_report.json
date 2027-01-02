@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generated_at": "2027-01-02T10:35:56.676804+00:00",
+  "generated_at": "2027-01-02T10:58:22.201392+00:00",
   "regime": "Consolidation / Range",
   "macro": {
     "DXY": {
@@ -1959,10 +1959,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 47078.0,
+      "price": 47144.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 47078.0,
+        "price": 47144.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -1974,7 +1974,7 @@
           "dir": "BEARISH",
           "lo": 46370.0,
           "hi": 49711.0,
-          "pos": 0.21,
+          "pos": 0.23,
           "ote": [
             48435.0,
             48996.0
@@ -1982,7 +1982,7 @@
         },
         "zones": [
           {
-            "kind": "resistance",
+            "kind": "en_cours",
             "lo": 47110.0,
             "hi": 47779.0,
             "low": 47110.0,
@@ -2000,15 +2000,6 @@
             "age": 94
           },
           {
-            "kind": "support",
-            "lo": 45544.0,
-            "hi": 46465.0,
-            "low": 45544.0,
-            "high": 46465.0,
-            "n": 8,
-            "age": 2
-          },
-          {
             "kind": "resistance",
             "lo": 48034.0,
             "hi": 48337.0,
@@ -2016,6 +2007,15 @@
             "high": 48337.0,
             "n": 3,
             "age": 16
+          },
+          {
+            "kind": "support",
+            "lo": 45544.0,
+            "hi": 46465.0,
+            "low": 45544.0,
+            "high": 46465.0,
+            "n": 8,
+            "age": 2
           },
           {
             "kind": "resistance",
@@ -2157,11 +2157,11 @@
         ],
         "liquidity": {
           "above": [
-            47101.0,
+            47161.0,
             47818.0
           ],
           "below": [
-            47078.0,
+            47135.0,
             46519.0
           ]
         },
@@ -2198,13 +2198,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2027-01-01T12:15:00+00:00",
-            49424.0,
-            49425.0,
-            49343.0,
-            49350.0
-          ],
           [
             "2027-01-01T12:30:00+00:00",
             49374.0,
@@ -2825,17 +2818,24 @@
             "2027-01-02T10:30:00+00:00",
             47180.0,
             47215.0,
-            47078.0,
-            47078.0
+            47077.0,
+            47113.0
+          ],
+          [
+            "2027-01-02T10:45:00+00:00",
+            47095.0,
+            47144.0,
+            47072.0,
+            47144.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_49711.0_46370.0",
         "pair": "H4/M15",
-        "price": 47078.0,
+        "price": 47144.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": 3.48,
+        "distance_entry_pct": 3.33,
         "bias": "BEARISH",
         "confidence_score": 94,
         "raw_confidence_score": 94,
@@ -2858,14 +2858,14 @@
           "low": 48435.0,
           "high": 48996.0,
           "liq_above": [
-            47101.0,
-            47212.0,
-            47309.0
+            47161.0,
+            47268.0,
+            47376.0
           ],
           "liq_below": [
-            47078.0,
-            46974.0,
-            46886.0
+            47135.0,
+            47031.0,
+            46925.0
           ],
           "entry_ref": 48716.0,
           "sl_ref": 49711.0,
@@ -2877,28 +2877,28 @@
         "Journalier": {
           "structure": "Haussière",
           "elan": "Baissier",
-          "rsi": 42.3,
+          "rsi": 42.5,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Baissière",
           "elan": "Baissier fort",
-          "rsi": 36.1,
+          "rsi": 36.8,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Compression",
           "elan": "Haussier",
-          "rsi": 34.9,
+          "rsi": 36.4,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "15 min": {
           "structure": "Haussière",
-          "elan": "Haussier, s'essouffle",
-          "rsi": 53.5,
+          "elan": "Haussier fort",
+          "rsi": 56.4,
           "volatilite": "Normale",
           "ma200": "En dessous"
         }
@@ -5833,9 +5833,9 @@
     "BTCUSD": {
       "setup_id": "BEARISH_49711.0_46370.0",
       "pair": "H4/M15",
-      "price": 47078.0,
+      "price": 47144.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": 3.48,
+      "distance_entry_pct": 3.33,
       "bias": "BEARISH",
       "confidence_score": 94,
       "raw_confidence_score": 94,
@@ -5858,14 +5858,14 @@
         "low": 48435.0,
         "high": 48996.0,
         "liq_above": [
-          47101.0,
-          47212.0,
-          47309.0
+          47161.0,
+          47268.0,
+          47376.0
         ],
         "liq_below": [
-          47078.0,
-          46974.0,
-          46886.0
+          47135.0,
+          47031.0,
+          46925.0
         ],
         "entry_ref": 48716.0,
         "sl_ref": 49711.0,
@@ -6236,6 +6236,7 @@
   "headlines_count": 12,
   "high_impact_events_count": 0,
   "news_titles": [
+    "Oil-linked crypto futures surge on Hyperliquid after US-Israel strikes on Iran",
     "North Korean economy supported by Russia and China ties, but gains are uneven",
     "Bitcoin founder’s £40bn hoard threatened by quantum advances",
     "Centerra Gold (TSX:CG) Stock Still Looks Like A Bargain On Earnings",
@@ -6246,11 +6247,19 @@
     "Could $5,000 in Avalanche or Solana Become $25,000 by 2030?",
     "Crypto’s Brutal 2026 Had Some Unlikely Winners — These 5 Coins Defied the Rout, With One Surging Nearly 1,900%",
     "What Could 50,000 Dogecoin Be Worth by 2032?",
-    "Is Quantum Computing the 'Big Bad Wolf' Threatening Bitcoin and Cybersecurity? D-Wave CEO Says It's 'Actually the Solution'",
-    "Her Late Brother Paid About $34,000 for a Kilo Gold Bar in 2010 and Kept It in a Bank Box. His 68-Year-Old Sister Now Owns It, It’s Worth About $116,900, and the Gain From His Lifetime Will Never Be Taxed"
+    "Is Quantum Computing the 'Big Bad Wolf' Threatening Bitcoin and Cybersecurity? D-Wave CEO Says It's 'Actually the Solution'"
   ],
   "upcoming_events": [],
-  "english_report": "=== QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===\nGenerated At (UTC): 2027-01-02T10:35:56.676804+00:00\nMarket Regime: Consolidation / Range\n\n[Macro Context]\n  - DXY: price=107.447 | 24h=0.44%\n  - US10Y: price=5.2 | 24h=2.85%\n  - VIX: price=17.68 | 24h=5.18%\n\n[Central Banks Next Meetings]\n  - FED (USD): next_meeting=2027-01-27\n  - ECB (EUR): next_meeting=2027-02-04\n  - BOE (GBP): next_meeting=2027-02-04\n  - BOJ (JPY): next_meeting=2027-01-22\n\n[Setups]\n  - XAUUSD (BULLISH): entry=3545.2 | sl=3519.4 | tp1=3583.9 | tp2=3609.7 | RR1=1.5 | score=67 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]\n  - NAS100 (BEARISH): entry=27714.9 | sl=27905.0 | tp1=27429.8 | tp2=27239.7 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]\n  - BTCUSD (BEARISH): entry=48716.0 | sl=49711.0 | tp1=47224.0 | tp2=46228.0 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]\n  - EURUSD (BEARISH): entry=1.06066 | sl=1.0636 | tp1=1.05625 | tp2=1.05331 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]\n  - GBPUSD (BEARISH): entry=1.27633 | sl=1.28059 | tp1=1.26994 | tp2=1.26568 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]\n  - USDJPY (BULLISH): entry=162.321 | sl=162.037 | tp1=162.747 | tp2=163.031 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW, MACRO_POUR]\n\n[Performance Summary]\n  - Logged=19 | Closed=18 | Wins=3 | Losses=5 | Winrate=37.5%\n\n[Correction Notes]\n  - Résultat cumulé : -0.75 R (1 R = le risque d'un trade).\n  - Cerveau · MACRO_POUR : +0.81 R par trade sur 4 (en observation 4/20).\n  - Cerveau · LIQ_ABOVE : +0.21 R par trade sur 6 (en observation 6/20).\n  - Cerveau · LIQ_BELOW : +0.06 R par trade sur 4 (en observation 4/20).\n  - Cerveau · OB : +0.04 R par trade sur 7 (en observation 7/20).\n  - Cerveau · OTE : -0.09 R par trade sur 8 (en observation 8/20).\n  - Cerveau · FVG_H1 : -0.09 R par trade sur 8 (en observation 8/20).\n  - Cerveau · RESISTANCE : -1.00 R par trade sur 1 (en observation 1/20).\n  - Cerveau · MACRO_CONTRE : -1.00 R par trade sur 4 (en observation 4/20).\n  - Cerveau · SUPPORT : -1.00 R par trade sur 1 (en observation 1/20).\n\n[Improvement Suggestions — Review Before Any Code Change]\n  - [execution_levels] 10/18 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.\n  - [confluence_weighting] La confluence OTE ressort à 38% sur 8 trades. -> À discuter : vérifier si OTE est utilisée dans des zones trop larges ou bruyantes.\n  - [confluence_weighting] La confluence FVG_H1 ressort à 38% sur 8 trades. -> À discuter : vérifier si FVG_H1 est utilisée dans des zones trop larges ou bruyantes.",
+  "annonce_proche": {
+    "XAUUSD": null,
+    "NAS100": null,
+    "BTCUSD": null,
+    "EURUSD": null,
+    "GBPUSD": null,
+    "USDJPY": null
+  },
+  "calendar_ok": true,
+  "english_report": "=== QUANT / MACRO-TECHNICAL ENGINE REPORT v2 (EN) ===\nGenerated At (UTC): 2027-01-02T10:58:22.201392+00:00\nMarket Regime: Consolidation / Range\n\n[Macro Context]\n  - DXY: price=107.447 | 24h=0.44%\n  - US10Y: price=5.2 | 24h=2.85%\n  - VIX: price=17.68 | 24h=5.18%\n\n[Central Banks Next Meetings]\n  - FED (USD): next_meeting=2027-01-27\n  - ECB (EUR): next_meeting=2027-02-04\n  - BOE (GBP): next_meeting=2027-02-04\n  - BOJ (JPY): next_meeting=2027-01-22\n\n[Setups]\n  - XAUUSD (BULLISH): entry=3545.2 | sl=3519.4 | tp1=3583.9 | tp2=3609.7 | RR1=1.5 | score=67 (delta=+0) | conf=[OTE, FVG_H1, MACRO_CONTRE]\n  - NAS100 (BEARISH): entry=27714.9 | sl=27905.0 | tp1=27429.8 | tp2=27239.7 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]\n  - BTCUSD (BEARISH): entry=48716.0 | sl=49711.0 | tp1=47224.0 | tp2=46228.0 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]\n  - EURUSD (BEARISH): entry=1.06066 | sl=1.0636 | tp1=1.05625 | tp2=1.05331 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR]\n  - GBPUSD (BEARISH): entry=1.27633 | sl=1.28059 | tp1=1.26994 | tp2=1.26568 | RR1=1.5 | score=94 (delta=+0) | conf=[OTE, FVG_H1, RESISTANCE, MACRO_POUR]\n  - USDJPY (BULLISH): entry=162.321 | sl=162.037 | tp1=162.747 | tp2=163.031 | RR1=1.5 | score=72 (delta=+0) | conf=[OTE, FVG_H1, OB, LIQ_BELOW, MACRO_POUR]\n\n[Performance Summary]\n  - Logged=19 | Closed=18 | Wins=3 | Losses=5 | Winrate=37.5%\n\n[Correction Notes]\n  - Résultat cumulé : -0.75 R (1 R = le risque d'un trade).\n  - Cerveau · MACRO_POUR : +0.81 R par trade sur 4 (en observation 4/20).\n  - Cerveau · LIQ_ABOVE : +0.21 R par trade sur 6 (en observation 6/20).\n  - Cerveau · LIQ_BELOW : +0.06 R par trade sur 4 (en observation 4/20).\n  - Cerveau · OB : +0.04 R par trade sur 7 (en observation 7/20).\n  - Cerveau · OTE : -0.09 R par trade sur 8 (en observation 8/20).\n  - Cerveau · FVG_H1 : -0.09 R par trade sur 8 (en observation 8/20).\n  - Cerveau · RESISTANCE : -1.00 R par trade sur 1 (en observation 1/20).\n  - Cerveau · MACRO_CONTRE : -1.00 R par trade sur 4 (en observation 4/20).\n  - Cerveau · SUPPORT : -1.00 R par trade sur 1 (en observation 1/20).\n\n[Improvement Suggestions — Review Before Any Code Change]\n  - [execution_levels] 10/18 setups clôturés sans entrée effective (MANQUE/EXPIRE/REMPLACE). -> À discuter : analyser si entry_ref (OTE 0.705) est parfois trop éloigné du prix courant ou si le délai de 72h mérite un ajustement.\n  - [confluence_weighting] La confluence OTE ressort à 38% sur 8 trades. -> À discuter : vérifier si OTE est utilisée dans des zones trop larges ou bruyantes.\n  - [confluence_weighting] La confluence FVG_H1 ressort à 38% sur 8 trades. -> À discuter : vérifier si FVG_H1 est utilisée dans des zones trop larges ou bruyantes.",
   "ai_synthesis": {
     "status": "ok",
     "model": "gemini-3.8-flash",
