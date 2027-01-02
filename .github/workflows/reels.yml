@@ -14,4 +14,4 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install numpy pandas yfinance
-      - run: python reels/bt.py m5
+      - run: python reels/ftse.py
