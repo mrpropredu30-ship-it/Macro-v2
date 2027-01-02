@@ -1,0 +1,28 @@
+name: Demo or 8 tendance volume
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: demo-or8
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy pandas requests yfinance
+      - run: python or_demo8.py
+      - run: |
+          git config user.email "action@github.com"
+          git config user.name "GitHub Action"
+          git add or8_journal.json or8.html
+          git diff --staged --quiet && exit 0
+          git commit -m "demo or 8"
+          git pull --rebase origin main
+          git push
