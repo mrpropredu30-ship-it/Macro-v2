@@ -1,8 +1,8 @@
 {
   "version": "2.0",
-  "updated_at": "2027-01-02T08:43:14.017726+00:00",
-  "generated_at": "2027-01-02T08:43:14.017726+00:00",
-  "regime": "Tendance baissière dominante",
+  "updated_at": "2027-01-02T09:38:26.438208+00:00",
+  "generated_at": "2027-01-02T09:38:26.438208+00:00",
+  "regime": "Consolidation / Range",
   "macro": {
     "DXY": {
       "price": 107.447,
@@ -1946,10 +1946,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 46771.0,
+      "price": 46979.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 46771.0,
+        "price": 46979.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -1961,22 +1961,13 @@
           "dir": "BEARISH",
           "lo": 46370.0,
           "hi": 49711.0,
-          "pos": 0.12,
+          "pos": 0.18,
           "ote": [
             48435.0,
             48996.0
           ]
         },
         "zones": [
-          {
-            "kind": "support",
-            "lo": 46345.0,
-            "hi": 46611.0,
-            "low": 46345.0,
-            "high": 46611.0,
-            "n": 2,
-            "age": 94
-          },
           {
             "kind": "resistance",
             "lo": 47112.0,
@@ -1985,6 +1976,15 @@
             "high": 47777.0,
             "n": 7,
             "age": 19
+          },
+          {
+            "kind": "support",
+            "lo": 46345.0,
+            "hi": 46612.0,
+            "low": 46345.0,
+            "high": 46612.0,
+            "n": 2,
+            "age": 94
           },
           {
             "kind": "support",
@@ -1998,17 +1998,17 @@
           {
             "kind": "resistance",
             "lo": 48036.0,
-            "hi": 48334.0,
+            "hi": 48335.0,
             "low": 48036.0,
-            "high": 48334.0,
+            "high": 48335.0,
             "n": 3,
             "age": 16
           },
           {
             "kind": "resistance",
-            "lo": 48567.0,
+            "lo": 48566.0,
             "hi": 49331.0,
-            "low": 48567.0,
+            "low": 48566.0,
             "high": 49331.0,
             "n": 7,
             "age": 10
@@ -2031,7 +2031,7 @@
             "hi": 48861.0,
             "low": 48737.0,
             "high": 48861.0,
-            "age": 105
+            "age": 106
           },
           {
             "tf": "H1",
@@ -2040,7 +2040,7 @@
             "hi": 48576.0,
             "low": 48400.0,
             "high": 48576.0,
-            "age": 94
+            "age": 95
           },
           {
             "tf": "H1",
@@ -2049,7 +2049,7 @@
             "hi": 48500.0,
             "low": 48052.0,
             "high": 48500.0,
-            "age": 75
+            "age": 76
           },
           {
             "tf": "H1",
@@ -2058,7 +2058,7 @@
             "hi": 48584.0,
             "low": 48445.0,
             "high": 48584.0,
-            "age": 63
+            "age": 64
           },
           {
             "tf": "H1",
@@ -2067,7 +2067,7 @@
             "hi": 48760.0,
             "low": 48415.0,
             "high": 48760.0,
-            "age": 59
+            "age": 60
           },
           {
             "tf": "H1",
@@ -2076,7 +2076,7 @@
             "hi": 49601.0,
             "low": 49028.0,
             "high": 49601.0,
-            "age": 58
+            "age": 59
           },
           {
             "tf": "H1",
@@ -2085,7 +2085,7 @@
             "hi": 50662.0,
             "low": 50111.0,
             "high": 50662.0,
-            "age": 56
+            "age": 57
           },
           {
             "tf": "H1",
@@ -2094,7 +2094,7 @@
             "hi": 50413.0,
             "low": 49711.0,
             "high": 50413.0,
-            "age": 41
+            "age": 42
           },
           {
             "tf": "H1",
@@ -2103,7 +2103,7 @@
             "hi": 49588.0,
             "low": 49244.0,
             "high": 49588.0,
-            "age": 40
+            "age": 41
           },
           {
             "tf": "H1",
@@ -2112,7 +2112,7 @@
             "hi": 49246.0,
             "low": 49152.0,
             "high": 49246.0,
-            "age": 26
+            "age": 27
           },
           {
             "tf": "H1",
@@ -2121,7 +2121,7 @@
             "hi": 49323.0,
             "low": 49125.0,
             "high": 49323.0,
-            "age": 18
+            "age": 19
           },
           {
             "tf": "H1",
@@ -2130,7 +2130,7 @@
             "hi": 48643.0,
             "low": 47916.0,
             "high": 48643.0,
-            "age": 11
+            "age": 12
           }
         ],
         "ob": [
@@ -2144,11 +2144,11 @@
         ],
         "liquidity": {
           "above": [
-            46812.0,
-            47376.0
+            46979.0,
+            47539.0
           ],
           "below": [
-            46768.0,
+            46970.0,
             46370.0
           ]
         },
@@ -2185,34 +2185,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2027-01-01T10:15:00+00:00",
-            49488.0,
-            49509.0,
-            49385.0,
-            49385.0
-          ],
-          [
-            "2027-01-01T10:30:00+00:00",
-            49384.0,
-            49476.0,
-            49384.0,
-            49460.0
-          ],
-          [
-            "2027-01-01T10:45:00+00:00",
-            49460.0,
-            49516.0,
-            49430.0,
-            49515.0
-          ],
-          [
-            "2027-01-01T11:00:00+00:00",
-            49527.0,
-            49595.0,
-            49520.0,
-            49571.0
-          ],
           [
             "2027-01-01T11:15:00+00:00",
             49576.0,
@@ -2812,17 +2784,45 @@
             "2027-01-02T08:30:00+00:00",
             46863.0,
             46874.0,
-            46765.0,
-            46771.0
+            46763.0,
+            46799.0
+          ],
+          [
+            "2027-01-02T08:45:00+00:00",
+            46799.0,
+            46902.0,
+            46751.0,
+            46890.0
+          ],
+          [
+            "2027-01-02T09:00:00+00:00",
+            46894.0,
+            46988.0,
+            46874.0,
+            46948.0
+          ],
+          [
+            "2027-01-02T09:15:00+00:00",
+            46945.0,
+            46993.0,
+            46886.0,
+            46979.0
+          ],
+          [
+            "2027-01-02T09:30:00+00:00",
+            46974.0,
+            47015.0,
+            46936.0,
+            46979.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_49711.0_46370.0",
         "pair": "H4/M15",
-        "price": 46771.0,
+        "price": 46979.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": 4.16,
+        "distance_entry_pct": 3.7,
         "bias": "BEARISH",
         "confidence_score": 94,
         "raw_confidence_score": 94,
@@ -2838,14 +2838,14 @@
           "low": 48435.0,
           "high": 48996.0,
           "liq_above": [
-            46812.0,
-            46903.0,
-            46989.0
+            46979.0,
+            47101.0,
+            47231.0
           ],
           "liq_below": [
-            46768.0,
-            46676.0,
-            46519.0
+            46970.0,
+            46874.0,
+            46772.0
           ],
           "entry_ref": 48716.0,
           "sl_ref": 49711.0,
@@ -2856,30 +2856,30 @@
       "timeframes": {
         "Journalier": {
           "structure": "Haussière",
-          "elan": "Baissier fort",
-          "rsi": 41.5,
+          "elan": "Baissier",
+          "rsi": 42.1,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Baissière",
           "elan": "Baissier fort",
-          "rsi": 32.7,
+          "rsi": 35.0,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
-          "structure": "Baissière",
-          "elan": "Baissier",
-          "rsi": 26.7,
-          "volatilite": "Élevée",
+          "structure": "Compression",
+          "elan": "Neutre",
+          "rsi": 32.1,
+          "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "15 min": {
-          "structure": "Baissière",
-          "elan": "Baissier",
-          "rsi": 38.6,
-          "volatilite": "Normale",
+          "structure": "Range",
+          "elan": "Haussier",
+          "rsi": 49.3,
+          "volatilite": "Faible",
           "ma200": "En dessous"
         }
       }
@@ -5778,9 +5778,9 @@
     "BTCUSD": {
       "setup_id": "BEARISH_49711.0_46370.0",
       "pair": "H4/M15",
-      "price": 46771.0,
+      "price": 46979.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": 4.16,
+      "distance_entry_pct": 3.7,
       "bias": "BEARISH",
       "confidence_score": 94,
       "raw_confidence_score": 94,
@@ -5796,14 +5796,14 @@
         "low": 48435.0,
         "high": 48996.0,
         "liq_above": [
-          46812.0,
-          46903.0,
-          46989.0
+          46979.0,
+          47101.0,
+          47231.0
         ],
         "liq_below": [
-          46768.0,
-          46676.0,
-          46519.0
+          46970.0,
+          46874.0,
+          46772.0
         ],
         "entry_ref": 48716.0,
         "sl_ref": 49711.0,
@@ -6128,6 +6128,18 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "North Korean economy supported by Russia and China ties, but gains are uneven",
+      "published": "02/01 09:18 UTC",
+      "source": "Macro/Market",
+      "title_fr": "L'économie nord-coréenne soutenue par les liens avec la Russie et la Chine, mais les gains sont inégaux"
+    },
+    {
+      "title": "Bitcoin founder’s £40bn hoard threatened by quantum advances",
+      "published": "02/01 09:00 UTC",
+      "source": "Macro/Market",
+      "title_fr": "Le pactole de 40 milliards de livres du fondateur du Bitcoin menacé par les progrès quantiques"
+    },
+    {
       "title": "Centerra Gold (TSX:CG) Stock Still Looks Like A Bargain On Earnings",
       "published": "02/01 08:08 UTC",
       "source": "Macro/Market",
@@ -6170,12 +6182,6 @@
       "title_fr": "Le brutal 2026 de la crypto a eu des gagnants inattendus : ces 5 pièces ont défié la débâcle, l'une d'elles s'envolant de près de 1 900 %"
     },
     {
-      "title": "North Korean economy supported by Russia and China ties, but gains are uneven",
-      "published": "02/01 01:18 UTC",
-      "source": "Macro/Market",
-      "title_fr": "L'économie nord-coréenne soutenue par les liens avec la Russie et la Chine, mais les gains sont inégaux"
-    },
-    {
       "title": "What Could 50,000 Dogecoin Be Worth by 2032?",
       "published": "02/01 00:46 UTC",
       "source": "Macro/Market",
@@ -6192,12 +6198,6 @@
       "published": "01/01 23:47 UTC",
       "source": "Macro/Market",
       "title_fr": "Son défunt frère a payé environ 34 000 dollars pour un lingot d'or d'un kilo en 2010 et l'a gardé dans un coffre de banque. Sa sœur de 68 ans le possède désormais, il vaut environ 116 900 dollars, et la plus-value de sa vie ne sera jamais taxée"
-    },
-    {
-      "title": "US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery",
-      "published": "01/01 23:36 UTC",
-      "source": "Macro/Market",
-      "title_fr": "Les frappes américano-israéliennes sur l'Iran anéantissent la reprise du Nouvel An du Bitcoin"
     }
   ],
   "events": [],
@@ -6641,6 +6641,7 @@
     "TeraWulf (WULF) Fell While It Turned A Profit": "TeraWulf (WULF) en baisse malgré le retour aux bénéfices",
     "Her Late Mother Kept 24 Gold Coins in a Box of Christmas Ornaments After Paying About $7,595 for Them in 2002. Her 66-Year-Old Daughter Found Them Worth $87,282, and the IRS Counts Her Cost as $80,124": "Sa défunte mère a gardé 24 pièces d'or dans une boîte de décorations de Noël après les avoir payées environ 7 595 $ en 2002. Sa fille de 66 ans les a trouvées d'une valeur de 87 282 $, et l'IRS évalue son coût d'acquisition à 80 124 $",
     "Centerra Gold (TSX:CG) Stock Still Looks Like A Bargain On Earnings": "L'action Centerra Gold (TSX:CG) a toujours l'air d'une bonne affaire au vu de ses bénéfices",
-    "Peter Schiff Says Bitcoin's New Year's Plunge Is An 'Ominous Start' To 2027, Warns BTC Could Be Headed For 'Another Disastrous Year'": "Peter Schiff qualifie la chute du Nouvel An du Bitcoin de \"début de mauvais augure\" pour 2027 et prévient que le BTC pourrait se diriger vers \"une autre année désastreuse\""
+    "Peter Schiff Says Bitcoin's New Year's Plunge Is An 'Ominous Start' To 2027, Warns BTC Could Be Headed For 'Another Disastrous Year'": "Peter Schiff qualifie la chute du Nouvel An du Bitcoin de \"début de mauvais augure\" pour 2027 et prévient que le BTC pourrait se diriger vers \"une autre année désastreuse\"",
+    "Bitcoin founder’s £40bn hoard threatened by quantum advances": "Le pactole de 40 milliards de livres du fondateur du Bitcoin menacé par les progrès quantiques"
   }
 }
