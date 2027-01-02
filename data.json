@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2027-01-02T02:46:38.092866+00:00",
-  "generated_at": "2027-01-02T02:46:38.092866+00:00",
+  "updated_at": "2027-01-02T03:46:16.406058+00:00",
+  "generated_at": "2027-01-02T03:46:16.406058+00:00",
   "regime": "Consolidation / Range",
   "macro": {
     "DXY": {
@@ -1946,10 +1946,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 47257.0,
+      "price": 47303.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 47257.0,
+        "price": 47303.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -1961,7 +1961,7 @@
           "dir": "BEARISH",
           "lo": 46382.0,
           "hi": 49708.0,
-          "pos": 0.26,
+          "pos": 0.28,
           "ote": [
             48437.0,
             48996.0
@@ -2015,10 +2015,10 @@
           },
           {
             "kind": "support",
-            "lo": 43516.0,
-            "hi": 43926.0,
-            "low": 43516.0,
-            "high": 43926.0,
+            "lo": 43515.0,
+            "hi": 43927.0,
+            "low": 43515.0,
+            "high": 43927.0,
             "n": 2,
             "age": 87
           }
@@ -2031,7 +2031,7 @@
             "hi": 49008.0,
             "low": 48801.0,
             "high": 49008.0,
-            "age": 121
+            "age": 122
           },
           {
             "tf": "H1",
@@ -2040,7 +2040,7 @@
             "hi": 48708.0,
             "low": 48587.0,
             "high": 48708.0,
-            "age": 120
+            "age": 121
           },
           {
             "tf": "H1",
@@ -2049,7 +2049,7 @@
             "hi": 48580.0,
             "low": 48390.0,
             "high": 48580.0,
-            "age": 88
+            "age": 89
           },
           {
             "tf": "H1",
@@ -2058,7 +2058,7 @@
             "hi": 48500.0,
             "low": 48051.0,
             "high": 48500.0,
-            "age": 69
+            "age": 70
           },
           {
             "tf": "H1",
@@ -2067,7 +2067,7 @@
             "hi": 48589.0,
             "low": 48429.0,
             "high": 48589.0,
-            "age": 57
+            "age": 58
           },
           {
             "tf": "H1",
@@ -2076,7 +2076,7 @@
             "hi": 48751.0,
             "low": 48407.0,
             "high": 48751.0,
-            "age": 53
+            "age": 54
           },
           {
             "tf": "H1",
@@ -2085,7 +2085,7 @@
             "hi": 49596.0,
             "low": 49029.0,
             "high": 49596.0,
-            "age": 52
+            "age": 53
           },
           {
             "tf": "H1",
@@ -2094,7 +2094,7 @@
             "hi": 50668.0,
             "low": 50087.0,
             "high": 50668.0,
-            "age": 50
+            "age": 51
           },
           {
             "tf": "H1",
@@ -2103,7 +2103,7 @@
             "hi": 50422.0,
             "low": 49708.0,
             "high": 50422.0,
-            "age": 35
+            "age": 36
           },
           {
             "tf": "H1",
@@ -2112,7 +2112,7 @@
             "hi": 49588.0,
             "low": 49241.0,
             "high": 49588.0,
-            "age": 34
+            "age": 35
           },
           {
             "tf": "H1",
@@ -2121,7 +2121,7 @@
             "hi": 49323.0,
             "low": 49119.0,
             "high": 49323.0,
-            "age": 12
+            "age": 13
           },
           {
             "tf": "H1",
@@ -2130,7 +2130,7 @@
             "hi": 48640.0,
             "low": 47916.0,
             "high": 48640.0,
-            "age": 5
+            "age": 6
           }
         ],
         "ob": [
@@ -2144,11 +2144,11 @@
         ],
         "liquidity": {
           "above": [
-            47268.0,
-            48061.0
+            47305.0,
+            47807.0
           ],
           "below": [
-            47236.0,
+            47277.0,
             46382.0
           ]
         },
@@ -2185,34 +2185,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2027-01-01T04:30:00+00:00",
-            49161.0,
-            49161.0,
-            49035.0,
-            49075.0
-          ],
-          [
-            "2027-01-01T04:45:00+00:00",
-            49088.0,
-            49106.0,
-            49040.0,
-            49068.0
-          ],
-          [
-            "2027-01-01T05:00:00+00:00",
-            49068.0,
-            49152.0,
-            49046.0,
-            49119.0
-          ],
-          [
-            "2027-01-01T05:15:00+00:00",
-            49119.0,
-            49119.0,
-            49063.0,
-            49082.0
-          ],
           [
             "2027-01-01T05:30:00+00:00",
             49079.0,
@@ -2811,18 +2783,46 @@
           [
             "2027-01-02T02:45:00+00:00",
             47228.0,
-            47257.0,
-            47200.0,
-            47257.0
+            47287.0,
+            47153.0,
+            47162.0
+          ],
+          [
+            "2027-01-02T03:00:00+00:00",
+            47162.0,
+            47332.0,
+            47077.0,
+            47162.0
+          ],
+          [
+            "2027-01-02T03:15:00+00:00",
+            47156.0,
+            47278.0,
+            47121.0,
+            47245.0
+          ],
+          [
+            "2027-01-02T03:30:00+00:00",
+            47233.0,
+            47330.0,
+            47216.0,
+            47283.0
+          ],
+          [
+            "2027-01-02T03:45:00+00:00",
+            47280.0,
+            47311.0,
+            47277.0,
+            47303.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_49708.0_46382.0",
         "pair": "H4/M15",
-        "price": 47257.0,
+        "price": 47303.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": 3.09,
+        "distance_entry_pct": 2.99,
         "bias": "BEARISH",
         "confidence_score": 94,
         "raw_confidence_score": 94,
@@ -2838,14 +2838,14 @@
           "low": 48437.0,
           "high": 48996.0,
           "liq_above": [
-            47268.0,
-            47376.0,
+            47305.0,
+            47440.0,
             47539.0
           ],
           "liq_below": [
-            47236.0,
-            47131.0,
-            47033.0
+            47277.0,
+            47176.0,
+            47090.0
           ],
           "entry_ref": 48716.0,
           "sl_ref": 49708.0,
@@ -2857,29 +2857,29 @@
         "Journalier": {
           "structure": "Haussière",
           "elan": "Baissier",
-          "rsi": 42.8,
+          "rsi": 42.9,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Range",
           "elan": "Baissier fort",
-          "rsi": 35.2,
+          "rsi": 35.5,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Baissière",
           "elan": "Baissier, s'essouffle",
-          "rsi": 29.4,
+          "rsi": 30.5,
           "volatilite": "Élevée",
           "ma200": "En dessous"
         },
         "15 min": {
-          "structure": "Baissière",
+          "structure": "Range",
           "elan": "Haussier, s'essouffle",
-          "rsi": 41.9,
-          "volatilite": "Élevée",
+          "rsi": 44.9,
+          "volatilite": "Normale",
           "ma200": "En dessous"
         }
       }
@@ -5778,9 +5778,9 @@
     "BTCUSD": {
       "setup_id": "BEARISH_49708.0_46382.0",
       "pair": "H4/M15",
-      "price": 47257.0,
+      "price": 47303.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": 3.09,
+      "distance_entry_pct": 2.99,
       "bias": "BEARISH",
       "confidence_score": 94,
       "raw_confidence_score": 94,
@@ -5796,14 +5796,14 @@
         "low": 48437.0,
         "high": 48996.0,
         "liq_above": [
-          47268.0,
-          47376.0,
+          47305.0,
+          47440.0,
           47539.0
         ],
         "liq_below": [
-          47236.0,
-          47131.0,
-          47033.0
+          47277.0,
+          47176.0,
+          47090.0
         ],
         "entry_ref": 48716.0,
         "sl_ref": 49708.0,
@@ -6128,6 +6128,18 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "Top bank resets gold price target for 2027",
+      "published": "02/01 03:33 UTC",
+      "source": "Macro/Market",
+      "title_fr": "Une grande banque révise son objectif de cours pour l'or à l'horizon 2027"
+    },
+    {
+      "title": "TeraWulf (WULF) Fell While It Turned A Profit",
+      "published": "02/01 03:12 UTC",
+      "source": "Macro/Market",
+      "title_fr": "TeraWulf (WULF) en baisse malgré le retour aux bénéfices"
+    },
+    {
       "title": "Could $5,000 in Avalanche or Solana Become $25,000 by 2030?",
       "published": "02/01 01:41 UTC",
       "source": "Macro/Market",
@@ -6186,18 +6198,6 @@
       "published": "01/01 22:05 UTC",
       "source": "Macro/Market",
       "title_fr": "Marché des cryptomonnaies aujourd'hui, 1er janv. : le Bitcoin commence 2027 dans le rouge après une année brutale. Les cryptos peuvent-elles rebondir ?"
-    },
-    {
-      "title": "Elon Musk’s Grok Predicts Dogecoin’s Price if Bitcoin Hits $100,000",
-      "published": "01/01 22:02 UTC",
-      "source": "Macro/Market",
-      "title_fr": "Grok d'Elon Musk prédit le prix du Dogecoin si le Bitcoin atteint 100 000 dollars"
-    },
-    {
-      "title": "Can Stellar Stay Above 10 Cents After Another Losing Year?",
-      "published": "01/01 21:36 UTC",
-      "source": "Macro/Market",
-      "title_fr": "Stellar peut-il se maintenir au-dessus de 10 centimes après une nouvelle année de pertes ?"
     }
   ],
   "events": [],
@@ -6248,17 +6248,17 @@
       "points": 0
     }
   },
-  "ai_last_attempt_at": "2027-01-02T00:55:16.401555+00:00",
+  "ai_last_attempt_at": "2027-01-02T03:46:16.406058+00:00",
   "ai_synthesis": {
     "status": "ok",
-    "model": "gemini-3.5-flash-lite",
-    "summary": "Synthèse générée le 02/01 à 01:55 (heure de Paris)\n\nVoici l'analyse quantitative, macro-technique et factuelle basée sur le JSON fourni :\n\n### 1. Risques Macro et Géopolitiques & Menaces sur les Setups\n* **Risques identifiés (via les actualités) :** \n  * Les frappes américano-israéliennes sur l'Iran pèsent sur les actifs d'appétit pour le risque et impactent la reprise du Bitcoin.\n  * Tensions sur le marché des cryptomonnaies : l'or et le Bitcoin sortent d'une année difficile, accentués par des incidents de sécurité (suspension de service sur Binance Wallet) et des signaux de dominance de l'USDT inédits depuis la chute de FTX.\n  * Contexte de taux et devises : rendements obligataires haussiers (US10Y à 5.2 %, +2.85 %) et dollar fort (DXY à 107.45, +0.44 %).\n* **Setups menacés :** \n  * Le setup **XAUUSD** (Or) est directement menacé par le régime de correction de l'or et est explicitement marqué **MACRO_CONTRE**, ce qui fragilise sa configuration haussière dans ce contexte de rendement obligataire élevé et de dollar fort. Aucun trade n'est garanti.\n\n### 2. Régime de Marché\n* **Régime global :** Consolidation / Range.\n\n### 3. Statistiques Clés du Système\n* **Performance globale :** \n  * Total R : -0.75 R\n  * Trades clôturés : 18 (sur 19 enregistrés)\n  * Victoires : 3 | Défaites : 5\n  * Taux de réussite (Winrate) global : 37.5 %\n* **Performance par score de confiance :** \n  * Scores $\\ge$ 70 : 50.0 % de winrate (2 victoires, 2 défaites sur 4 trades terminés).\n* **Efficacité des confluences (top / flop) :**\n  * *Top :* `MACRO_POUR` (+0.81 R/trade) et `LIQ_ABOVE` (+0.21 R/trade).\n  * *Flop :* `MACRO_CONTRE`, `RESISTANCE` et `SUPPORT` (-1.00 R/trade chacun).\n\n### 4. Opportunités et Setups (Rappel : Aucun trade n'est sûr)\n* **EURUSD (Bearish) :** \n  * *Confiance :* 94 (Score élevé) | *Confluences :* OTE, FVG_H1, OB, RESISTANCE, `MACRO_POUR`.\n  * *Prix actuel :* 1.05441 (Distance d'entrée : 0.59%).\n* **GBPUSD (Bearish) :** \n  * *Confiance :* 94 (Score élevé) | *Confluences :* OTE, FVG_H1, RESISTANCE, `MACRO_POUR`.\n  * *Prix actuel :* 1.2677 (Distance d'entrée : 0.68%).\n* **NAS100 (Bearish) :** \n  * *Confiance :* 72 | *Confluences :* OTE, FVG_H1, RESISTANCE, `MACRO_POUR`.\n  * *Prix actuel :* 27471.0.\n* **BTCUSD (Bearish) :** \n  * *Confiance :* 72 | *Confluences :* OTE, FVG_H1, RESISTANCE, `MACRO_POUR`.\n  * *Prix actuel :* 46746.0.\n* **USDJPY (Bullish) :** \n  * *Confiance :* 72 | *Confluences :* OTE, FVG_H1, OB, LIQ_BELOW, `MACRO_POUR`.\n  * *Prix actuel :* 162.55.\n* **XAUUSD (Bullish) — *ATTENTION (MACRO_CONTRE)* :** \n  * *Confiance :* 67 | *Confluences :* OTE, FVG_H1, `MACRO_CONTRE`.\n  * *Prix actuel :* 3588.9.",
-    "last_ok_at": "2027-01-02T00:55:16.401555+00:00"
+    "model": "gemini-3.8-flash",
+    "summary": "Synthèse générée le 02/01 à 04:46 (heure de Paris)\n\nVoici une synthèse concise, factuelle et structurée basée sur les données fournies :\n\n---\n\n### 1. Risques Macroéconomiques et Géopolitiques\n\n* **Événements à venir :** Aucun événement programmé dans le calendrier (`upcoming_events: []`).\n* **Actualités géopolitiques et de marché :**\n  * **Frappes américano-israéliennes sur l'Iran** signalées dans les titres, ayant effacé le rebond de début d'année sur les cryptomonnaies.\n  * **Tensions géopolitiques élargies** mentionnées (liens économiques Corée du Nord / Russie / Chine).\n  * **Stress sur les cryptoactifs :** Signal de dominance de l'USDT inédit depuis l'effondrement de FTX ; début d'année 2027 dans le rouge pour Bitcoin.\n* **Indicateurs de tension macroéconomique :**\n  * **US10Y** : Forte progression à **5,20 %** (+2,85 %).\n  * **DXY** : Renforcement du dollar à **107,447** (+0,44 %).\n  * **VIX** : Montée de la volatilité à **17,68** (+5,18 %).\n* **Setups directement menacés par ces risques :**\n  * **XAUUSD (BULLISH)** : Setup le plus vulnérable. La combinaison de la hausse rapide des rendements réels/obligataires (US10Y à 5,20 %) et de la vigueur du dollar (DXY > 107,4) s'oppose frontalement à ce scénario haussier.\n  * **NAS100 (BEARISH) & BTCUSD (BEARISH)** : Bien qu'orientés dans le sens de la baisse, l'accélération de la volatilité (VIX +5,18 %) et les incertitudes liées aux frappes au Moyen-Orient augmentent le risque d'invalidation technique ou de mèches de volatilité à court terme.\n\n---\n\n### 2. Régime de Marché\n\n* **Régime global :** **Consolidation / Range**.\n* La fermeté du dollar et la persistance de taux souverains élevés imposent une sélection rigoureuse des niveaux sans présumer de cassures directionnelles nettes.\n\n---\n\n### 3. Analyse des Setups (Sous réserve d'exécution — aucun trade n'est garanti)\n\n#### ⚠️ Signalement critique : Setup en divergence macroéconomique\n* **XAUUSD — Biais BULLISH (Score : 67 | RR TP1 : 1.5) :**\n  * **ALERTE : Marqué `MACRO_CONTRE`**.\n  * Références : Entrée 3545.2, SL 3519.4, TP1 3583.9.\n  * *Commentaire :* Les statistiques internes montrent que le facteur `MACRO_CONTRE` enregistre une performance moyenne de **-1.00 R**. Ce scénario présente un risque d'échec élevé compte tenu de l'environnement de taux et de dollar fort.\n\n#### Setups alignés avec le flux macro (`MACRO_POUR`)\n* **BTCUSD — Biais BEARISH (Score élevé : 94 | RR TP1 : 1.5) :**\n  * Entrée ref : 48716.0 | SL ref : 49708.0 | TP1 ref : 47228.0 (Distance entrée : +2,99 %).\n  * Confluences : OTE, FVG_H1, RESISTANCE, MACRO_POUR. Contexte de faiblesse crypto (frappes Iran, dominance USDT).\n* **EURUSD — Biais BEARISH (Score élevé : 94 | RR TP1 : 1.5) :**\n  * Entrée ref : 1.06066 | SL ref : 1.06360 | TP1 ref : 1.05625 (Distance entrée : +0,59 %).\n  * Confluences : OTE, FVG_H1, OB, RESISTANCE, MACRO_POUR.\n* **GBPUSD — Biais BEARISH (Score élevé : 94 | RR TP1 : 1.5) :**\n  * Entrée ref : 1.27633 | SL ref : 1.28059 | TP1 ref : 1.26994 (Distance entrée : +0,68 %).\n  * Confluences : OTE, FVG_H1, RESISTANCE, MACRO_POUR.\n* **NAS100 — Biais BEARISH (Score : 72 | RR TP1 : 1.5) :**\n  * Entrée ref : 27714.9 | SL ref : 27905.0 | TP1 ref : 27429.8 (Distance entrée : +0,89 %).\n  * Confluences : OTE, FVG_H1, RESISTANCE, MACRO_POUR.\n* **USDJPY — Biais BULLISH (Score : 72 | RR TP1 : 1.5) :**\n  * Entrée ref : 162.321 | SL ref : 162.037 | TP1 ref : 162.747 (Distance entrée : -0,14 %).\n  * Confluences : OTE, FVG_H1, OB, LIQ_BELOW, MACRO_POUR. Aligné sur la poussée de l'US10Y.\n\n---\n\n### 4. Statistiques Clés et Performance Quantitative\n\n* **Historique des trades :**\n  * PnL cumulé : **-0,75 R** sur 18 positions clôturées.\n  * Taux de réussite global : **37,5 %** (3 victoires, 5 défaites enregistrées sur les données résolues).\n  * Setups avec Score $\\ge$ 70 : Winrate de **50,0 %** (2 victoires, 2 défaites).\n* **Performance par actif :**\n  * `EURUSD` : 100 % (1/1)\n  * `GBPUSD` : 66,7 % (2/3)\n  * `BTCUSD` : 0 % (0/2)\n  * `XAUUSD` : 0 % (0/1)\n  * `USDJPY` : 0 % (0/1)\n  * `NAS100` : Aucun trade clôturé (0/0)\n* **Pondération des facteurs (notes d'ajustement) :**\n  * `MACRO_POUR` délivre une contribution positive (**+0,81 R** / trade sur 4 obs).\n  * `MACRO_CONTRE` délivre une contribution négative maximale (**-1,00 R** / trade sur 4 obs).\n  * Les facteurs techniques `OTE` et `FVG_H1` affichent un léger biais négatif (**-0,09 R** sur 8 obs), tandis que `RESISTANCE` ressort à **-1,00 R** (1 obs).",
+    "last_ok_at": "2027-01-02T03:46:16.406058+00:00"
   },
   "pilote": {
     "reading": {
-      "at": "2027-01-02T00:55:16.401555+00:00",
-      "model": "gemini-3.5-flash-lite",
+      "at": "2027-01-02T03:46:16.406058+00:00",
+      "model": "gemini-3.8-flash",
       "sources": {
         "Terminal": 12,
         "FXStreet": 0,
@@ -6270,9 +6270,9 @@
       "topics": [
         {
           "theme": "FED",
-          "title": "Hausse des taux et force du dollar",
-          "why": "Les paris sur des hausses de taux de la Fed et des rendements à 10 ans au-dessus de 5 % portent le dollar à son meilleur bilan annuel depuis 2014.",
-          "weight": 40,
+          "title": "Anticipations de durcissement de la Fed et envolée des rendements obligataires",
+          "why": "Les paris sur de nouvelles hausses de taux de la Fed propulsent le rendement à 10 ans américain au-dessus de 5% pour la première fois depuis 2001, offrant un puissant soutien au dollar.",
+          "weight": 35,
           "sources": [
             "Dollar closes out best year since 2014 as Fed hike bets swamp euro, pound",
             "U.S. 10-year yield heads for 1st year-end above 5% since 2001 on Fed pivots"
@@ -6281,109 +6281,134 @@
             "EURUSD": "BAISSIER",
             "GBPUSD": "BAISSIER",
             "USDJPY": "HAUSSIER",
-            "XAUUSD": "BAISSIER"
+            "NAS100": "BAISSIER"
           },
           "new": false,
-          "delta": 5
+          "delta": 0
         },
         {
           "theme": "GEOPOLITIQUE",
-          "title": "Frappes US-Israël sur l'Iran",
-          "why": "Les frappes américano-israéliennes sur l'Iran provoquent de l'aversion au risque et pèsent sur les marchés, notamment la crypto.",
+          "title": "Frappes américano-israéliennes contre l'Iran",
+          "why": "L'escalade militaire directe au Moyen-Orient déclenche une vague d'aversion au risque immédiate, frappant durement les cryptomonnaies et alimentant la demande d'actifs refuges.",
           "weight": 30,
           "sources": [
             "US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery"
           ],
           "assets": {
             "BTCUSD": "BAISSIER",
-            "XAUUSD": "HAUSSIER"
+            "XAUUSD": "HAUSSIER",
+            "NAS100": "BAISSIER"
           },
           "new": false,
-          "delta": -5
+          "delta": 10
         },
         {
-          "theme": "CROISSANCE",
-          "title": "Tarifs douaniers sur le cuivre par Trump",
-          "why": "Donald Trump impose des droits de douane de 15 % sur les importations de cuivre raffiné, marquant une hausse du protectionnisme.",
+          "theme": "DOLLAR",
+          "title": "Hégémonie globale du billet vert face aux devises majeures",
+          "why": "Le dollar conclut sa meilleure année depuis 2014, infligeant de lourdes pertes à l'euro et à la livre sterling en raison d'un différentiel de taux nettement favorable aux États-Unis.",
           "weight": 15,
           "sources": [
-            "Trump hits refined copper imports with 15% tariff"
+            "Breaking down the dollar’s future as the world’s leading currency",
+            "Sterling today: Pound heads for worst year since 2022 as dollar dominates"
+          ],
+          "assets": {
+            "EURUSD": "BAISSIER",
+            "GBPUSD": "BAISSIER"
+          },
+          "new": false,
+          "delta": 5
+        },
+        {
+          "theme": "AUTRE",
+          "title": "Droits de douane américains de 15% imposés sur le cuivre raffiné",
+          "why": "L'instauration de tarifs douaniers sur le cuivre par l'administration Trump ravive les craintes protectionnistes et ajoute des pressions sur les coûts industriels.",
+          "weight": 10,
+          "sources": [
+            "Trump hits refined copper imports with 15% tariff",
+            "Reaction to US imposing import tariffs on refined copper"
           ],
           "assets": {
             "NAS100": "BAISSIER"
           },
-          "new": false,
-          "delta": -5
+          "delta": null,
+          "new": false
         },
         {
           "theme": "CRYPTO",
-          "title": "Difficultés du marché crypto et incidents",
-          "why": "Le marché des cryptomonnaies sort d'une année difficile et subit une baisse de la dominance de l'USDT et des incidents de sécurité.",
-          "weight": 15,
+          "title": "Fuite vers la sécurité et stress persistant sur les cryptomonnaies",
+          "why": "La dominance du stablecoin USDT atteint des niveaux comparables à la crise FTX, reflétant un repli défensif massif des capitaux après une année difficile.",
+          "weight": 10,
           "sources": [
             "USDT Dominance Flashes a Signal Not Seen Since the FTX Collapse",
-            "Binance Wallet suspends crucial service after third-party security incident"
+            "Crypto Market Today, Jan. 1: Bitcoin Starts 2027 in the Red After a Brutal Year. Can Crypto Stage a Comeback?"
           ],
           "assets": {
             "BTCUSD": "BAISSIER"
           },
           "new": false,
-          "delta": 5
+          "delta": 0
         }
       ],
       "biases": {
         "XAUUSD": {
-          "dir": "BAISSIER",
+          "dir": "HAUSSIER",
           "conviction": 60,
           "drivers": [
-            "Dollar fort soutenu par la Fed",
-            "Rendements obligataires élevés"
+            "Demande refuge activée par les frappes militaires sur l'Iran",
+            "Aversion au risque généralisée avec un VIX en hausse de plus de 5%",
+            "Révision à la hausse des cibles de cours par les grandes banques"
           ],
-          "risk": "Escalade géopolitique majeure au Moyen-Orient"
+          "risk": "Flambée des rendements obligataires réels avec un US10Y au-dessus de 5,20%."
         },
         "NAS100": {
           "dir": "BAISSIER",
-          "conviction": 55,
+          "conviction": 70,
           "drivers": [
-            "Taux à 10 ans au-dessus de 5 %",
-            "Tensions géopolitiques et tarifs douaniers"
+            "Rendement 10 ans américain à 5,20%, très pénalisant pour les valeurs de croissance",
+            "Choc géopolitique au Moyen-Orient favorisant le désengagement des actifs risqués",
+            "Résurgence de craintes tarifaires avec les taxes sur le cuivre"
           ],
-          "risk": "Baisse inattendue des taux directeurs"
+          "risk": "Désescalade géopolitique rapide entraînant des rachats à bon compte."
         },
         "BTCUSD": {
           "dir": "BAISSIER",
-          "conviction": 60,
+          "conviction": 75,
           "drivers": [
-            "Frappes US-Israël sur l'Iran",
-            "Climat technique et fondamental difficile"
+            "Frappes militaires sur l'Iran brisant la dynamique de début d'année",
+            "Signal de stress extrême avec l'envolée de la dominance de l'USDT",
+            "Pression macroéconomique exercée par un dollar fort et des taux US élevés"
           ],
-          "risk": "Détente rapide au Moyen-Orient"
+          "risk": "Stabilisation au Moyen-Orient provoquant un rebond technique de soulagement."
         },
         "EURUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 70,
           "drivers": [
-            "Dollar au plus haut depuis 2014",
-            "Paris sur les hausses de taux de la Fed"
+            "Dollar soutenu par les anticipations de hausses de taux de la Fed",
+            "Différentiel de taux nettement favorable aux États-Unis (US10Y à 5,20%)",
+            "Climat d'aversion au risque pénalisant les devises cycliques"
           ],
-          "risk": "Données d'inflation US nettement plus faibles que prévu"
+          "risk": "Prises de bénéfices sur le dollar après sa progression continue."
         },
         "GBPUSD": {
           "dir": "BAISSIER",
-          "conviction": 65,
+          "conviction": 70,
           "drivers": [
-            "Domination du dollar",
-            "Poids des anticipations de la Fed"
+            "Pression baissière continue sur la livre, vers sa pire performance depuis 2022",
+            "Dollar souverain avec un indice DXY qui dépasse les 107,40",
+            "Écart de rendement défavorable face à la fermeté des taux américains"
           ],
-          "risk": "Surprise positive sur l'économie britannique"
+          "risk": "Rebond technique de la livre sterling après des ventes excessives en fin d'année."
         },
         "USDJPY": {
-          "dir": "BAISSIER",
-          "conviction": 50,
+          "dir": "HAUSSIER",
+          "conviction": 65,
           "drivers": [
-            "Données mitigées sur le dollar"
+            "Bond du rendement souverain américain 10 ans de près de 3% à 5,20%",
+            "Divergence de politique monétaire amplifiée par les paris de resserrement Fed",
+            "Force globale du billet vert face à l'ensemble des devises du G10"
           ],
-          "risk": "Intervention de la banque centrale japonaise"
+          "risk": "Afflux de capitaux vers le yen en tant que valeur refuge contre le risque géopolitique."
         }
       }
     },
@@ -6635,6 +6660,8 @@
     "North Korean economy supported by Russia and China ties, but gains are uneven": "L'économie nord-coréenne soutenue par les liens avec la Russie et la Chine, mais les gains sont inégaux",
     "What Could 50,000 Dogecoin Be Worth by 2032?": "Combien 50 000 Dogecoin pourraient-ils valoir d'ici 2032 ?",
     "Is Quantum Computing the 'Big Bad Wolf' Threatening Bitcoin and Cybersecurity? D-Wave CEO Says It's 'Actually the Solution'": "L'informatique quantique est-elle le « grand méchant loup » qui menace Bitcoin et la cybersécurité ? Le PDG de D-Wave affirme que c'est « en réalité la solution »",
-    "Crypto’s Brutal 2026 Had Some Unlikely Winners — These 5 Coins Defied the Rout, With One Surging Nearly 1,900%": "Le brutal 2026 de la crypto a eu des gagnants inattendus : ces 5 pièces ont défié la débâcle, l'une d'elles s'envolant de près de 1 900 %"
+    "Crypto’s Brutal 2026 Had Some Unlikely Winners — These 5 Coins Defied the Rout, With One Surging Nearly 1,900%": "Le brutal 2026 de la crypto a eu des gagnants inattendus : ces 5 pièces ont défié la débâcle, l'une d'elles s'envolant de près de 1 900 %",
+    "Top bank resets gold price target for 2027": "Une grande banque révise son objectif de cours pour l'or à l'horizon 2027",
+    "TeraWulf (WULF) Fell While It Turned A Profit": "TeraWulf (WULF) en baisse malgré le retour aux bénéfices"
   }
 }
