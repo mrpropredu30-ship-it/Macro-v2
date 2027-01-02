@@ -827,6 +827,7 @@
     <button class="tab-btn" data-tab="news">News &amp; Eco</button>
     <button class="tab-btn" data-tab="imp">Améliorations</button>
     <button class="tab-btn" data-tab="agent">Agent</button>
+    <button class="tab-btn" data-tab="demos">Démos</button>
   </div>
 
   <section id="tab-ia">
@@ -871,6 +872,21 @@
 
   <section id="tab-agent" class="hidden">
     <iframe id="agent-frame" title="Alpha Agent" style="width:100%;height:80vh;border:0;display:block;"></iframe>
+  </section>
+
+  <section id="tab-demos" class="hidden">
+    <div id="demo-buttons" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <button type="button" class="refresh-btn demo-btn" data-page="or.html">1 · Or H1/M15</button>
+      <button type="button" class="refresh-btn demo-btn" data-page="or2.html">2 · Or stops élargis</button>
+      <button type="button" class="refresh-btn demo-btn" data-page="or3.html">3 · Cassure New York</button>
+      <button type="button" class="refresh-btn demo-btn" data-page="or4.html">4 · Pistes journalières</button>
+      <button type="button" class="refresh-btn demo-btn" data-page="or5.html">5 · Session asiatique</button>
+      <button type="button" class="refresh-btn demo-btn" data-page="or6.html">6 · 5 indicateurs</button>
+      <button type="button" class="refresh-btn demo-btn" data-page="or7.html">7 · GBPUSD</button>
+      <button type="button" class="refresh-btn demo-btn" data-page="or8.html">8 · Tendance + volume</button>
+      <button type="button" class="refresh-btn demo-btn" data-page="ia.html">Terminal IA</button>
+    </div>
+    <iframe id="demo-frame" title="Démo" style="width:100%;height:80vh;border:0;display:block;"></iframe>
   </section>
 
   <section id="tab-imp" class="hidden">
@@ -2182,7 +2198,7 @@
     }
 
     function activateTab(target) {
-      const validTabs = ["ia", "pilote", "setups", "results", "struct", "news", "imp", "agent"];
+      const validTabs = ["ia", "pilote", "setups", "results", "struct", "news", "imp", "agent", "demos"];
       if (!validTabs.includes(target)) target = "ia";
       document.querySelectorAll(".tab-btn").forEach((b) => {
         b.classList.toggle("active", b.getAttribute("data-tab") === target);
@@ -2194,16 +2210,42 @@
         localStorage.setItem(TAB_STORAGE_KEY, target);
       } catch (_) {}
       if (target === "agent") loadAgent();
+      if (target === "demos") showDemo();
     }
+
+    // Démos : un bouton par page, la dernière consultée est retenue.
+    function showDemo(page) {
+      const buttons = Array.from(document.querySelectorAll(".demo-btn"));
+      if (!page) {
+        try { page = localStorage.getItem("alpha_demo"); } catch (_) {}
+      }
+      if (!buttons.some((b) => b.dataset.page === page)) page = buttons[0].dataset.page;
+      buttons.forEach((b) => {
+        const on = b.dataset.page === page;
+        b.style.borderColor = on ? "#38bdf8" : "";
+        b.style.background = on ? "#1e293b" : "";
+        b.setAttribute("aria-pressed", on);
+      });
+      try { localStorage.setItem("alpha_demo", page); } catch (_) {}
+      loadFrame("demo-frame", page, "body{margin:0;padding:4px 0}");
+    }
+    document.querySelectorAll(".demo-btn").forEach((b) => {
+      b.addEventListener("click", () => showDemo(b.dataset.page));
+    });
 
     // Alpha Agent affiché dans un onglet : rechargé à chaque ouverture, hauteur suivant son contenu.
     function loadAgent() {
-      const frame = document.getElementById("agent-frame");
+      loadFrame("agent-frame", "agent.html", 'a[href="index.html"],.strip,.topbar .row:first-child{display:none} body{margin:0;padding-left:0;padding-right:0}');
+    }
+
+    function loadFrame(id, page, css) {
+      const frame = document.getElementById(id);
+      frame.style.height = "80vh";
       frame.onload = () => {
         const doc = frame.contentDocument;
         if (!doc || !doc.body) return;
         const style = doc.createElement("style");
-        style.textContent = 'a[href="index.html"],.strip,.topbar .row:first-child{display:none} body{margin:0;padding-left:0;padding-right:0}';
+        style.textContent = css;
         doc.head.appendChild(style);
         const other = doc.querySelector('a[href="ia.html"]');
         if (other) other.target = "_top";
@@ -2214,7 +2256,7 @@
         new frame.contentWindow.ResizeObserver(fit).observe(doc.body);
         fit();
       };
-      frame.src = "agent.html?t=" + Date.now();
+      frame.src = page + "?t=" + Date.now();
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
