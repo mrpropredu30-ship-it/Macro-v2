@@ -1,7 +1,7 @@
 {
   "version": "2.0",
-  "updated_at": "2027-01-02T11:08:52.796284+00:00",
-  "generated_at": "2027-01-02T11:08:52.796284+00:00",
+  "updated_at": "2027-01-02T12:02:05.120247+00:00",
+  "generated_at": "2027-01-02T12:02:05.120247+00:00",
   "regime": "Consolidation / Range",
   "macro": {
     "DXY": {
@@ -1960,10 +1960,10 @@
     "BTCUSD": {
       "sym": "BTCUSD",
       "name": "Bitcoin (BTCUSD)",
-      "price": 47158.0,
+      "price": 47103.0,
       "structure": {
         "sym": "BTCUSD",
-        "price": 47158.0,
+        "price": 47103.0,
         "trend": "BEARISH",
         "signal": {
           "kind": "CHoCH",
@@ -1975,7 +1975,7 @@
           "dir": "BEARISH",
           "lo": 46370.0,
           "hi": 49711.0,
-          "pos": 0.24,
+          "pos": 0.22,
           "ote": [
             48435.0,
             48996.0
@@ -1983,70 +1983,61 @@
         },
         "zones": [
           {
-            "kind": "en_cours",
-            "lo": 47110.0,
-            "hi": 47779.0,
-            "low": 47110.0,
-            "high": 47779.0,
+            "kind": "resistance",
+            "lo": 47115.0,
+            "hi": 47774.0,
+            "low": 47115.0,
+            "high": 47774.0,
             "n": 7,
-            "age": 19
+            "age": 20
           },
           {
             "kind": "support",
-            "lo": 46343.0,
-            "hi": 46614.0,
-            "low": 46343.0,
-            "high": 46614.0,
-            "n": 2,
-            "age": 94
-          },
-          {
-            "kind": "resistance",
-            "lo": 48034.0,
-            "hi": 48337.0,
-            "low": 48034.0,
-            "high": 48337.0,
+            "lo": 46280.0,
+            "hi": 46609.0,
+            "low": 46280.0,
+            "high": 46609.0,
             "n": 3,
-            "age": 16
+            "age": 3
+          },
+          {
+            "kind": "resistance",
+            "lo": 48039.0,
+            "hi": 48332.0,
+            "low": 48039.0,
+            "high": 48332.0,
+            "n": 3,
+            "age": 17
           },
           {
             "kind": "support",
-            "lo": 45544.0,
-            "hi": 46465.0,
-            "low": 45544.0,
-            "high": 46465.0,
-            "n": 8,
-            "age": 2
-          },
-          {
-            "kind": "resistance",
-            "lo": 48564.0,
-            "hi": 49333.0,
-            "low": 48564.0,
-            "high": 49333.0,
+            "lo": 45549.0,
+            "hi": 46266.0,
+            "low": 45549.0,
+            "high": 46266.0,
             "n": 7,
-            "age": 10
+            "age": 60
           },
           {
             "kind": "resistance",
-            "lo": 49388.0,
-            "hi": 50015.0,
-            "low": 49388.0,
-            "high": 50015.0,
+            "lo": 48569.0,
+            "hi": 49328.0,
+            "low": 48569.0,
+            "high": 49328.0,
+            "n": 7,
+            "age": 11
+          },
+          {
+            "kind": "resistance",
+            "lo": 49393.0,
+            "hi": 50010.0,
+            "low": 49393.0,
+            "high": 50010.0,
             "n": 4,
-            "age": 6
+            "age": 7
           }
         ],
         "fvg": [
-          {
-            "tf": "H1",
-            "dir": "bear",
-            "lo": 48587.0,
-            "hi": 48708.0,
-            "low": 48587.0,
-            "high": 48708.0,
-            "age": 129
-          },
           {
             "tf": "H1",
             "dir": "bull",
@@ -2054,7 +2045,7 @@
             "hi": 48861.0,
             "low": 48737.0,
             "high": 48861.0,
-            "age": 108
+            "age": 109
           },
           {
             "tf": "H1",
@@ -2063,7 +2054,7 @@
             "hi": 48576.0,
             "low": 48400.0,
             "high": 48576.0,
-            "age": 97
+            "age": 98
           },
           {
             "tf": "H1",
@@ -2072,7 +2063,7 @@
             "hi": 48500.0,
             "low": 48052.0,
             "high": 48500.0,
-            "age": 78
+            "age": 79
           },
           {
             "tf": "H1",
@@ -2081,7 +2072,7 @@
             "hi": 48584.0,
             "low": 48445.0,
             "high": 48584.0,
-            "age": 66
+            "age": 67
           },
           {
             "tf": "H1",
@@ -2090,7 +2081,7 @@
             "hi": 48760.0,
             "low": 48415.0,
             "high": 48760.0,
-            "age": 62
+            "age": 63
           },
           {
             "tf": "H1",
@@ -2099,7 +2090,7 @@
             "hi": 49601.0,
             "low": 49028.0,
             "high": 49601.0,
-            "age": 61
+            "age": 62
           },
           {
             "tf": "H1",
@@ -2108,7 +2099,7 @@
             "hi": 50662.0,
             "low": 50111.0,
             "high": 50662.0,
-            "age": 59
+            "age": 60
           },
           {
             "tf": "H1",
@@ -2117,7 +2108,7 @@
             "hi": 50413.0,
             "low": 49711.0,
             "high": 50413.0,
-            "age": 44
+            "age": 45
           },
           {
             "tf": "H1",
@@ -2126,7 +2117,16 @@
             "hi": 49588.0,
             "low": 49244.0,
             "high": 49588.0,
-            "age": 43
+            "age": 44
+          },
+          {
+            "tf": "H1",
+            "dir": "bull",
+            "lo": 49152.0,
+            "hi": 49246.0,
+            "low": 49152.0,
+            "high": 49246.0,
+            "age": 30
           },
           {
             "tf": "H1",
@@ -2135,7 +2135,7 @@
             "hi": 49323.0,
             "low": 49125.0,
             "high": 49323.0,
-            "age": 21
+            "age": 22
           },
           {
             "tf": "H1",
@@ -2144,7 +2144,7 @@
             "hi": 48643.0,
             "low": 47916.0,
             "high": 48643.0,
-            "age": 14
+            "age": 15
           }
         ],
         "ob": [
@@ -2158,11 +2158,11 @@
         ],
         "liquidity": {
           "above": [
-            47161.0,
+            47112.0,
             48225.0
           ],
           "below": [
-            47151.0,
+            47092.0,
             46519.0
           ]
         },
@@ -2199,34 +2199,6 @@
         },
         "naked": [],
         "ohlc": [
-          [
-            "2027-01-01T12:45:00+00:00",
-            49381.0,
-            49381.0,
-            49209.0,
-            49321.0
-          ],
-          [
-            "2027-01-01T13:00:00+00:00",
-            49323.0,
-            49483.0,
-            49323.0,
-            49460.0
-          ],
-          [
-            "2027-01-01T13:15:00+00:00",
-            49468.0,
-            49488.0,
-            49435.0,
-            49439.0
-          ],
-          [
-            "2027-01-01T13:30:00+00:00",
-            49429.0,
-            49520.0,
-            49429.0,
-            49502.0
-          ],
           [
             "2027-01-01T13:45:00+00:00",
             49502.0,
@@ -2825,24 +2797,52 @@
           [
             "2027-01-02T11:00:00+00:00",
             47119.0,
-            47171.0,
-            47106.0,
-            47158.0
+            47179.0,
+            47088.0,
+            47088.0
+          ],
+          [
+            "2027-01-02T11:15:00+00:00",
+            47088.0,
+            47214.0,
+            47088.0,
+            47157.0
+          ],
+          [
+            "2027-01-02T11:30:00+00:00",
+            47175.0,
+            47185.0,
+            47079.0,
+            47094.0
+          ],
+          [
+            "2027-01-02T11:45:00+00:00",
+            47092.0,
+            47130.0,
+            47077.0,
+            47123.0
+          ],
+          [
+            "2027-01-02T12:00:00+00:00",
+            47129.0,
+            47129.0,
+            47091.0,
+            47103.0
           ]
         ]
       },
       "setup": {
         "setup_id": "BEARISH_49711.0_46370.0",
         "pair": "H4/M15",
-        "price": 47158.0,
+        "price": 47103.0,
         "rr_tp1": 1.5,
-        "distance_entry_pct": 3.3,
+        "distance_entry_pct": 3.43,
         "bias": "BEARISH",
-        "confidence_score": 94,
-        "raw_confidence_score": 94,
+        "confidence_score": 82,
+        "raw_confidence_score": 82,
         "adaptive_delta": 0,
         "score_parts": {
-          "tendance": 30,
+          "tendance": 18,
           "zone": 30,
           "ratio": 14,
           "dollar": 20
@@ -2859,14 +2859,14 @@
           "low": 48435.0,
           "high": 48996.0,
           "liq_above": [
-            47161.0,
-            47268.0,
-            47376.0
+            47112.0,
+            47212.0,
+            47309.0
           ],
           "liq_below": [
-            47151.0,
-            47057.0,
-            46970.0
+            47092.0,
+            46974.0,
+            46886.0
           ],
           "entry_ref": 48716.0,
           "sl_ref": 49711.0,
@@ -2878,28 +2878,28 @@
         "Journalier": {
           "structure": "Haussière",
           "elan": "Baissier",
-          "rsi": 42.5,
+          "rsi": 42.4,
           "volatilite": "Normale",
           "ma200": null
         },
         "4 h": {
           "structure": "Baissière",
           "elan": "Baissier fort",
-          "rsi": 36.9,
+          "rsi": 36.4,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "1 h": {
           "structure": "Compression",
-          "elan": "Haussier",
-          "rsi": 36.8,
+          "elan": "Haussier fort",
+          "rsi": 35.6,
           "volatilite": "Normale",
           "ma200": "En dessous"
         },
         "15 min": {
-          "structure": "Haussière",
-          "elan": "Haussier fort",
-          "rsi": 57.1,
+          "structure": "Range",
+          "elan": "Neutre",
+          "rsi": 53.4,
           "volatilite": "Faible",
           "ma200": "En dessous"
         }
@@ -5834,15 +5834,15 @@
     "BTCUSD": {
       "setup_id": "BEARISH_49711.0_46370.0",
       "pair": "H4/M15",
-      "price": 47158.0,
+      "price": 47103.0,
       "rr_tp1": 1.5,
-      "distance_entry_pct": 3.3,
+      "distance_entry_pct": 3.43,
       "bias": "BEARISH",
-      "confidence_score": 94,
-      "raw_confidence_score": 94,
+      "confidence_score": 82,
+      "raw_confidence_score": 82,
       "adaptive_delta": 0,
       "score_parts": {
-        "tendance": 30,
+        "tendance": 18,
         "zone": 30,
         "ratio": 14,
         "dollar": 20
@@ -5859,14 +5859,14 @@
         "low": 48435.0,
         "high": 48996.0,
         "liq_above": [
-          47161.0,
-          47268.0,
-          47376.0
+          47112.0,
+          47212.0,
+          47309.0
         ],
         "liq_below": [
-          47151.0,
-          47057.0,
-          46970.0
+          47092.0,
+          46974.0,
+          46886.0
         ],
         "entry_ref": 48716.0,
         "sl_ref": 49711.0,
@@ -6212,6 +6212,18 @@
   "improvement_alert_message": null,
   "headlines": [
     {
+      "title": "Trump's re-escalation of the Iran war could change how investors need to play the next two years",
+      "published": "02/01 11:44 UTC",
+      "source": "Macro/Market",
+      "title_fr": "La reprise de l'escalade de la guerre contre l'Iran par Trump pourrait modifier la stratégie des investisseurs pour les deux prochaines années"
+    },
+    {
+      "title": "$1 Million For Ten Years: VOO's Stocks Became $3.86 Million, Gold $3.08 Million",
+      "published": "02/01 11:00 UTC",
+      "source": "Macro/Market",
+      "title_fr": "1 million de dollars pendant dix ans : les actions du VOO atteignent 3,86 millions de dollars, l'or 3,08 millions de dollars"
+    },
+    {
       "title": "Oil-linked crypto futures surge on Hyperliquid after US-Israel strikes on Iran",
       "published": "02/01 10:46 UTC",
       "source": "Macro/Market",
@@ -6270,18 +6282,6 @@
       "published": "02/01 01:30 UTC",
       "source": "Macro/Market",
       "title_fr": "Le brutal 2026 de la crypto a eu des gagnants inattendus : ces 5 pièces ont défié la débâcle, l'une d'elles s'envolant de près de 1 900 %"
-    },
-    {
-      "title": "What Could 50,000 Dogecoin Be Worth by 2032?",
-      "published": "02/01 00:46 UTC",
-      "source": "Macro/Market",
-      "title_fr": "Combien 50 000 Dogecoin pourraient-ils valoir d'ici 2032 ?"
-    },
-    {
-      "title": "Is Quantum Computing the 'Big Bad Wolf' Threatening Bitcoin and Cybersecurity? D-Wave CEO Says It's 'Actually the Solution'",
-      "published": "02/01 00:01 UTC",
-      "source": "Macro/Market",
-      "title_fr": "L'informatique quantique est-elle le « grand méchant loup » qui menace Bitcoin et la cybersécurité ? Le PDG de D-Wave affirme que c'est « en réalité la solution »"
     }
   ],
   "events": [],
@@ -6749,6 +6749,8 @@
     "Centerra Gold (TSX:CG) Stock Still Looks Like A Bargain On Earnings": "L'action Centerra Gold (TSX:CG) a toujours l'air d'une bonne affaire au vu de ses bénéfices",
     "Peter Schiff Says Bitcoin's New Year's Plunge Is An 'Ominous Start' To 2027, Warns BTC Could Be Headed For 'Another Disastrous Year'": "Peter Schiff qualifie la chute du Nouvel An du Bitcoin de \"début de mauvais augure\" pour 2027 et prévient que le BTC pourrait se diriger vers \"une autre année désastreuse\"",
     "Bitcoin founder’s £40bn hoard threatened by quantum advances": "Le pactole de 40 milliards de livres du fondateur du Bitcoin menacé par les progrès quantiques",
-    "Oil-linked crypto futures surge on Hyperliquid after US-Israel strikes on Iran": "Les contrats à terme sur les cryptomonnaies indexées sur le pétrole s'envolent sur Hyperliquid après les frappes américano-israéliennes sur l'Iran"
+    "Oil-linked crypto futures surge on Hyperliquid after US-Israel strikes on Iran": "Les contrats à terme sur les cryptomonnaies indexées sur le pétrole s'envolent sur Hyperliquid après les frappes américano-israéliennes sur l'Iran",
+    "Trump's re-escalation of the Iran war could change how investors need to play the next two years": "La reprise de l'escalade de la guerre contre l'Iran par Trump pourrait modifier la stratégie des investisseurs pour les deux prochaines années",
+    "$1 Million For Ten Years: VOO's Stocks Became $3.86 Million, Gold $3.08 Million": "1 million de dollars pendant dix ans : les actions du VOO atteignent 3,86 millions de dollars, l'or 3,08 millions de dollars"
   }
 }
