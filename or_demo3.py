@@ -1,4 +1,4 @@
-"""Démo 3 : cassure d'ouverture de New York, M15, 6 actifs, trois sorties testées côte à côte.
+"""Démo 3 : cassure d'ouverture de New York, M15, 5 actifs, trois sorties testées côte à côte.
 
 Zone = 4 bougies M15 à partir de 9 h 30 (New York). Entrée au close de la première bougie qui sort de la zone
 (avant 15 h), sortie sur stop, objectif ou à la dernière bougie avant 16 h. Une seule cassure par jour et par actif.
@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 NY = "America/New_York"
 ASSETS = {
     "Or": ("GC=F", 0.30), "Argent": ("SI=F", 0.03), "Nasdaq": ("NQ=F", 2.0),
-    "S&P 500": ("ES=F", 0.5), "Pétrole": ("CL=F", 0.03), "EURUSD": ("EURUSD=X", 0.00008),
+    "S&P 500": ("ES=F", 0.5), "EURUSD": ("EURUSD=X", 0.00008),
 }
 VARIANTS = {  # lettre : (objectif en R, stop au milieu de la zone, libellé)
     "A": (1.0, False, "Stop côté opposé, TP 1 R"),
@@ -73,6 +73,9 @@ def update(journal, frames, now):
     """Recalcule les jours depuis le début à partir des bougies terminées ; les jours plus anciens sont conservés."""
     trades = journal.setdefault("trades", {})
     start = journal["start_day"]
+    # Un actif retiré de la démo disparaît aussi des résultats.
+    for key in [k for k, t in trades.items() if t["asset"] not in ASSETS]:
+        del trades[key]
     for name, df in frames.items():
         spread = ASSETS[name][1]
         local = df[df.index + BAR <= now].copy()
@@ -132,7 +135,7 @@ table{{width:100%;border-collapse:collapse}}td,th{{border:1px solid #2a3242;padd
 li{{margin-bottom:8px}}.n{{color:#8b95a9;font-size:13px}}</style></head><body>
 <h2>Démo 3 · cassure d'ouverture NY</h2>
 <p class="n">Zone 9 h 30-10 h 30 (heure de New York), entrée à la première clôture M15 hors zone avant 15 h, sortie à 16 h au plus tard.
-Prix des contrats à terme, différents de ton MT5. Spread déduit. Aucun ordre réel. Mesure depuis le {journal['start_day']}.
+Pétrole retiré le 02/01/2027 (non tradé). Prix des contrats à terme, différents de ton MT5. Spread déduit. Aucun ordre réel. Mesure depuis le {journal['start_day']}.
 Vérifié vers {when(journal['checked'])}. Objectif : 50 trades clos par variante avant de conclure.</p>
 <table><tr><th></th><th>Trades</th><th>Gagnants</th><th>Par trade</th></tr>{rows}</table>
 {asset_table}
