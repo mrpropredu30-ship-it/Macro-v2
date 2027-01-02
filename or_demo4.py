@@ -4,6 +4,7 @@ Pistes : suivre le gap d'ouverture, acheter la nuit, RSI 2 après une chute, ach
 Règles identiques au backtest, fixées à l'avance, jamais modifiées. Le programme recalcule tout à chaque passage depuis
 l'historique des bougies terminées (celles d'avant aujourd'hui, heure UTC) : un trade apparaît donc au plus tard le lendemain.
 Les trades d'avant le début de la démo ne comptent pas dans la mesure : ils servent seulement de référence sur 10 ans.
+FTSE 100 retiré le 02/01/2027 : Yahoo donne une ouverture égale à la clôture de la veille 99 % du temps.
 Écrit or4_journal.json (date de début et trades depuis cette date) et or4.html.
 """
 import json
@@ -17,12 +18,12 @@ import engine as e
 
 HERE = Path(__file__).resolve().parent
 COST_IDX = 2.0  # points de base par aller-retour sur un indice
-INDICES = {"S&P 500": "^GSPC", "Nasdaq": "^IXIC", "DAX": "^GDAXI", "CAC 40": "^FCHI", "FTSE 100": "^FTSE", "Nikkei": "^N225"}
+INDICES = {"S&P 500": "^GSPC", "Nasdaq": "^IXIC", "DAX": "^GDAXI", "CAC 40": "^FCHI", "Nikkei": "^N225"}
 OTHERS = {"Or": ("GC=F", 0.30), "Argent": ("SI=F", 0.03), "EURUSD": ("EURUSD=X", 0.00008), "GBPUSD": ("GBPUSD=X", 0.00012)}
 STRATS = {
-    "gap": "Gap suivi (6 indices)",
-    "night": "Nuit : achat à la clôture, vente à l'ouverture (6 indices)",
-    "rsi": "RSI 2 sous 10, au-dessus de la moyenne 200 j (6 indices)",
+    "gap": "Gap suivi (5 indices)",
+    "night": "Nuit : achat à la clôture, vente à l'ouverture (5 indices)",
+    "rsi": "RSI 2 sous 10, au-dessus de la moyenne 200 j (5 indices)",
     "vix": "Pic du VIX : achat 5 jours (S&P 500, Nasdaq)",
     "pair_or": "Écart Or / Argent",
     "pair_nq": "Écart Nasdaq / S&P 500",
@@ -160,7 +161,7 @@ def detail(all_trades, book):
 def keep(book, trades, start_day):
     """Journal des trades depuis le début de la démo. Un trade clos enregistré n'est plus jamais recalculé."""
     key = lambda x: (x["strat"], x["asset"], x["entry"])
-    saved = {key(x): x for x in book if x["status"] == "closed"}
+    saved = {key(x): {**x, "label": STRATS[x["strat"]]} for x in book if x["status"] == "closed" and x["asset"] != "FTSE 100"}
     for x in trades:
         if x["entry"] >= start_day:
             saved.setdefault(key(x), {**x, "label": STRATS[x["strat"]]})
@@ -194,7 +195,7 @@ li{{margin-bottom:6px}}.n{{color:#8b95a9;font-size:12px}}</style></head><body>
 <p class="n">Mesure depuis le {start_day}. Mise à jour {checked}. Les trades apparaissent au plus tard le lendemain de leur clôture.
 Résultats en points de base (1 pb = 0,01 %) après coûts. Prix officiels d'ouverture et de clôture, sans ordre réel : de vrais ordres
 auraient des écarts plus larges, surtout à l'ouverture. Les frais de nuit des CFD ne sont pas comptés. Colonne de droite : référence sur 10 ans
-avec les mêmes règles. Ne conclure qu'à partir de 30 à 50 trades clos par piste ; certaines pistes sont rares (quelques trades par an).</p>
+avec les mêmes règles. FTSE 100 retiré (prix d'ouverture Yahoo faux). Ne conclure qu'à partir de 30 à 50 trades clos par piste ; certaines pistes sont rares (quelques trades par an).</p>
 <table><tr><th>Piste</th><th>Trades</th><th>Gagnants</th><th>Par trade</th><th>Référence 10 ans</th></tr>{rows}</table>
 <h3>Détail par actif</h3>{detail(all_trades, book)}
 <h3>En cours</h3><ul>{live_html}</ul>
