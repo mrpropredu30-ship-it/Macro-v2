@@ -2203,7 +2203,7 @@
         const doc = frame.contentDocument;
         if (!doc || !doc.body) return;
         const style = doc.createElement("style");
-        style.textContent = 'a[href="index.html"]{display:none} body{margin:0;padding-left:0;padding-right:0}';
+        style.textContent = 'a[href="index.html"],.strip,.topbar .row:first-child{display:none} body{margin:0;padding-left:0;padding-right:0}';
         doc.head.appendChild(style);
         const other = doc.querySelector('a[href="ia.html"]');
         if (other) other.target = "_top";
